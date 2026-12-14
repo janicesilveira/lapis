@@ -18,51 +18,45 @@
 <body>
 <header class="top">
  <a class="logo" href="#" id="home-link" aria-label="Lápis, página inicial"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="5.5" fill="none" stroke="#d9a521" stroke-width="2"/><circle cx="16" cy="16" r="1.6" fill="#d9a521"/></svg><span>Lápis</span></a>
- <nav class="topnav" id="topnav"><a href="#leituras">Leituras</a><a href="#como">Como funciona</a><a href="#perguntas">Perguntas</a></nav>
+ <nav class="topnav" id="topnav"><a href="#leituras">Ferramentas</a><a href="#como">Como funciona</a><a href="#perguntas">Perguntas</a></nav>
  <button id="btn-new" class="pill hidden" type="button">Nova leitura</button>
- <button id="btn-start-top" class="pill gold" type="button">Começar</button>
+ <button id="btn-start-top" class="pill gold" type="button">Escolher ferramenta</button>
 </header>
 
 <main id="v-inicio">
- <section class="hero sky">
+ <section class="hero sky" id="leituras">
   <canvas class="stars" aria-hidden="true"></canvas>
-  <div class="in hero-grid">
-   <div class="hero-copy">
-    <p class="kicker">Astrologia da alma</p>
-    <h1>O céu que você trouxe ao nascer, lido com cuidado.</h1>
-    <p class="lead">Duas leituras para quem usa a astrologia como caminho de autoconhecimento, calculadas com precisão astronômica a partir da sua data, hora e cidade de nascimento.</p>
-    <div class="ctas"><button class="cta" type="button" data-kind="sol">Onde passar meu aniversário</button><button class="cta ghost-l" type="button" data-kind="alma">Ler meu Mapa da Alma</button></div>
-    <p class="fine">Gratuito, sem cadastro. Seus dados ficam só no seu aparelho.</p>
-   </div>
-   <figure class="hero-wheel"><div id="intro-wheel"></div><figcaption id="now-cap">O céu deste instante</figcaption></figure>
-  </div>
- </section>
-
- <section class="band" id="leituras">
   <div class="in">
-   <h2>Duas leituras, dois momentos da alma</h2>
-   <div class="choices">
-    <article class="choice">
-     <div class="choice-art sol" aria-hidden="true"><span class="g">☉&#xFE0E;</span></div>
-     <div class="choice-body">
-      <p class="kicker">Revolução Solar relocada</p>
-      <h3>Onde o Sol renasce</h3>
-      <p>No instante exato em que o Sol volta ao grau do seu nascimento, o lugar onde você está decide em que área da vida o novo ano acontece.</p>
-      <ul class="ticks"><li>As melhores cidades no Brasil e no mundo</li><li>Os céus do ano e a alma do ano</li><li>O ritual do instante e o relatório em PDF</li></ul>
-      <button class="cta" type="button" data-kind="sol">Começar</button>
-     </div>
+   <div class="hero-head">
+    <p class="kicker">Astrologia para autoconhecimento</p>
+    <h1>Duas ferramentas para ler o seu céu</h1>
+    <p class="lead">Escolha uma delas, responda algumas perguntas sobre o seu nascimento e receba na hora um relatório completo, para ler no celular e baixar em PDF.</p>
+   </div>
+   <div class="tools">
+    <article class="tool tool-sol">
+     <div class="tool-top"><span class="tool-n">Ferramenta 1</span><span class="tool-g" aria-hidden="true">☉&#xFE0E;</span></div>
+     <h2>Onde o Sol renasce</h2>
+     <p class="tool-q">Onde devo passar meu próximo aniversário?</p>
+     <dl class="tool-dl">
+      <div><dt>Para que serve</dt><dd>Mostra as cidades do Brasil e do mundo onde o seu novo ano solar começa com o céu mais favorável, pela técnica da Revolução Solar.</dd></div>
+      <div><dt>Você recebe</dt><dd>O ranking de cidades, o dia e a hora exatos do seu retorno solar, o tema do ano e um ritual para o instante.</dd></div>
+      <div><dt>Você precisa de</dt><dd>Data, <b>hora</b> e cidade de nascimento.</dd></div>
+     </dl>
+     <button class="cta" type="button" data-kind="sol">Descobrir minhas cidades</button>
     </article>
-    <article class="choice">
-     <div class="choice-art alma" aria-hidden="true"><span class="g">☽&#xFE0E;</span></div>
-     <div class="choice-body">
-      <p class="kicker">Mapa natal</p>
-      <h3>Mapa da Alma</h3>
-      <p>A leitura do seu mapa de nascimento na linha de Liz Greene, Arroyo, Sasportas e Alice Bailey: quem você é e o que a alma veio aprender.</p>
-      <ul class="ticks"><li>Seu temperamento pelos quatro elementos</li><li>O caminho da alma, os mestres e a sombra</li><li>As 12 salas da vida, uma a uma</li></ul>
-      <button class="cta" type="button" data-kind="alma">Começar</button>
-     </div>
+    <article class="tool tool-alma">
+     <div class="tool-top"><span class="tool-n">Ferramenta 2</span><span class="tool-g" aria-hidden="true">☽&#xFE0E;</span></div>
+     <h2>Mapa da Alma</h2>
+     <p class="tool-q">Quem sou eu e o que vim aprender?</p>
+     <dl class="tool-dl">
+      <div><dt>Para que serve</dt><dd>Lê o seu mapa de nascimento como um caminho de autoconhecimento, na linha de Liz Greene, Arroyo, Sasportas e Alice Bailey.</dd></div>
+      <div><dt>Você recebe</dt><dd>O seu temperamento pelos quatro elementos, o caminho da alma, a sombra e as 12 salas da vida, uma a uma.</dd></div>
+      <div><dt>Você precisa de</dt><dd>Data, hora e cidade de nascimento. Sem a hora, sai uma versão mais curta.</dd></div>
+     </dl>
+     <button class="cta alma" type="button" data-kind="alma">Ler meu Mapa da Alma</button>
     </article>
    </div>
+   <p class="fine center">Gratuito e sem cadastro. Leva uns dois minutos. Seus dados ficam só no seu aparelho.</p>
   </div>
  </section>
 
@@ -70,9 +64,9 @@
   <div class="in">
    <h2>Como funciona</h2>
    <ol class="how">
-    <li><b>1</b><h3>Conte quando e onde nasceu</h3><p>Data, hora e cidade, uma pergunta por vez. Se não souber a hora, o Mapa da Alma sai mesmo assim.</p></li>
-    <li><b>2</b><h3>O Lápis calcula o seu céu</h3><p>Planetas, casas e o retorno do Sol, com fusos e horários de verão históricos de cada cidade.</p></li>
-    <li><b>3</b><h3>Leia, guarde e compartilhe</h3><p>Um relatório para ler no celular, baixar em PDF e um cartão para mandar a quem você ama.</p></li>
+    <li><b>1</b><h3>Escolha a ferramenta</h3><p>Onde o Sol renasce, para o aniversário, ou Mapa da Alma, para se conhecer.</p></li><li><b>2</b><h3>Conte quando e onde nasceu</h3><p>Data, hora e cidade, uma pergunta por tela. Se não souber a hora, o Mapa da Alma sai mesmo assim.</p></li>
+    <li><b>3</b><h3>O Lápis calcula o seu céu</h3><p>Planetas, casas e o retorno do Sol, com fusos e horários de verão históricos de cada cidade.</p></li>
+    <li><b>4</b><h3>Leia, guarde e compartilhe</h3><p>Um relatório para ler no celular, baixar em PDF e um cartão para mandar a quem você ama.</p></li>
    </ol>
    <div class="stats">
     <div><b>&lt; 1′</b><span>de diferença para a Swiss Ephemeris, referência dos astrólogos</span></div>
@@ -97,6 +91,7 @@
 <main id="v-form" class="hidden">
  <section class="band form-band">
   <div class="narrow">
+   <p class="toolbadge" id="toolbadge"></p>
    <div class="progress"><div class="progress-bar"><i id="prog-fill"></i></div><span id="prog-txt"></span></div>
    <form id="form" novalidate>
     <div class="q" data-q="nome">

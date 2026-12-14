@@ -54,13 +54,11 @@ function show(id) {
 }
 const nowP = L.planets(new Date());
 const nowH = L.houses(new Date(), -23.55, -46.63);
-$('#intro-wheel').innerHTML = C.mandala({ planets: nowP, houses: nowH, label: 'Mandala com o céu deste instante sobre São Paulo' });
-$('#wait-wheel').innerHTML = $('#intro-wheel').innerHTML;
-$('#now-cap').textContent = `O céu deste instante sobre São Paulo · Sol em ${L.SIGNS[L.signOf(nowP.sol.lon)]}, Lua em ${L.SIGNS[L.signOf(nowP.lua.lon)]}`;
+$('#wait-wheel').innerHTML = C.mandala({ planets: nowP, houses: nowH, label: 'Mandala do céu' });
 for (const cv of $$('#v-inicio canvas.stars')) stars(cv);
 $('#home-link').onclick = e => { e.preventDefault(); show('v-inicio'); };
 $('#btn-new').onclick = () => { show('v-inicio'); setTimeout(() => $('#leituras').scrollIntoView(), 50); };
-$('#btn-start-top').onclick = () => $('#leituras').scrollIntoView();
+$('#btn-start-top').onclick = () => $('#leituras').scrollIntoView({ behavior: 'smooth' });
 document.addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b && !b.closest('#v-rel')) startForm(b.dataset.kind); });
 
 /* ---------- formulário: uma pergunta por tela ---------- */
@@ -86,6 +84,8 @@ $('#semhora').onchange = () => {
 async function startForm(kind) {
   state.kind = kind; state.i = 0;
   show('v-form');
+  $('#toolbadge').className = 'toolbadge ' + kind;
+  $('#toolbadge').innerHTML = kind === 'sol' ? '<span class="g">☉&#xFE0E;</span> Ferramenta 1 · Onde o Sol renasce' : '<span class="g">☽&#xFE0E;</span> Ferramenta 2 · Mapa da Alma';
   await restore();
   renderQ();
 }
@@ -321,7 +321,7 @@ function renderSol(b) {
 <header class="rhero sky" id="topo"><canvas class="stars" aria-hidden="true"></canvas>
  <div class="in hero-grid">
   <div>
-   <p class="kicker">Onde o Sol renasce · ${ano}${nome ? ' · ' + nome : ''}</p>
+   <p class="kicker">Ferramenta 1 · Onde o Sol renasce · ${ano}${nome ? ' · ' + nome : ''}</p>
    <h1>${casaSol === 10 ? 'Seu Sol ao meio‑dia' : esc(tema.tema)}</h1>
    <p class="lead">Para o seu ano solar começar com ${casaSol === 10 ? 'o Sol no alto do mapa' : 'o melhor céu possível'}, esteja em <strong>${esc(best.city.name)}</strong>${second.length ? ` ou em <strong>${second.map(x => esc(x.city.name)).join('</strong> ou <strong>')}</strong>` : ''} no instante em que o Sol volta ao seu grau natal.</p>
    <div class="when">
