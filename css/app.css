@@ -423,3 +423,32 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .pdf .soul .bul b{color:#14183a}
 .pdf .soul .bul li::before{color:#8a650c}
 .pdf .soul h2,.pdf .soul p,.pdf .soul li{color:#14183a}
+/* resultados em abas (acordeão) */
+#v-rel{padding-bottom:96px}
+.acc{max-width:1180px;margin:14px auto;padding:0 max(3vw,12px)}
+.acc>summary{list-style:none;display:flex;align-items:center;gap:14px;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;min-height:64px;box-shadow:var(--shadow)}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:hover{border-color:var(--gold)}
+.acc>summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.acc[open]>summary{border-color:var(--gold);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.acc-g{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--lapis);color:#fff;font:20px/1 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif}
+.acc-t{flex:1;font:600 clamp(20px,2.4vw,24px)/1.2 var(--disp);color:var(--ink)}
+.acc-n{font:600 12.5px var(--sans);color:var(--soft);white-space:nowrap}
+.acc-i{flex:none;width:14px;height:14px;border-right:2.5px solid var(--soft);border-bottom:2.5px solid var(--soft);transform:rotate(45deg);margin:-6px 6px 0 4px;transition:transform .2s}
+.acc[open] .acc-i{transform:rotate(225deg);margin-top:6px}
+.acc>section{border:1px solid var(--gold);border-top:0;border-radius:0 0 18px 18px;padding:28px clamp(16px,3vw,36px)!important;margin:0}
+.acc>section>.in{padding:0;max-width:none}
+.acc-h{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.acc-next{margin-top:26px;display:flex;justify-content:flex-end}
+.acc-go{font:600 15px var(--sans)}
+.soul .acc-go{color:#fff;border-color:rgba(255,255,255,.4)}
+/* barra fixa para levar o relatório */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:10px;padding:12px max(4vw,12px) calc(12px + env(safe-area-inset-bottom));background:#0b1236;border-top:1px solid rgba(217,165,33,.45)}
+.dock .cta{min-width:200px}
+.dock .ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+@media(max-width:600px){.dock .cta{min-width:0;flex:1}.dock .ghost{flex:1}.acc-n{display:none}}
+/* rolagem mais leve */
+.navr{display:none}
+.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0b1236}
+@media print{.dock{display:none}}
+.acc>summary::after{display:none!important;content:none}

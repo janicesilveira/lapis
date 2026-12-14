@@ -286,14 +286,29 @@ function bindReport() {
   const openK = k => { if (reportCtx && reportCtx.planets[k]) openInfo(planetInfo(k, reportCtx)); };
   rel.onclick = e => { const t = e.target.closest('[data-k]'); if (t && !t.closest('#intencoes')) openK(t.dataset.k); };
   rel.onkeydown = e => { const t = e.target.closest('.plbtn'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openK(t.dataset.k); } };
-  // navegação com seção ativa
-  const links = [...rel.querySelectorAll('.navr a')];
-  const io = new IntersectionObserver(es => {
-    for (const en of es) if (en.isIntersecting) { for (const a of links) a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); const on = links.find(a => a.classList.contains('on')); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  for (const a of links) { const s = rel.querySelector(a.getAttribute('href')); if (s) io.observe(s); }
-  const pdfBtn = rel.querySelector('[data-act=pdf]'); if (pdfBtn) pdfBtn.onclick = () => downloadPdf(reportCtx.file);
-  const cardBtn = rel.querySelector('[data-act=card]'); if (cardBtn) cardBtn.onclick = () => shareCard(reportCtx.card);
+  // abas que abrem e fecham (acordeão nativo, acessível por teclado e leitor de tela)
+  const navr = rel.querySelector('.navr'); if (navr) navr.remove();
+  const secs = [...rel.querySelectorAll(':scope > section')].filter(sec => !sec.classList.contains('endbar') && sec.querySelector('h2'));
+  secs.forEach((sec, i) => {
+    const h = sec.querySelector('h2'), g = sec.querySelector('.sec-g');
+    const d = document.createElement('details'); d.className = 'acc'; d.id = 'acc-' + sec.id; if (i === 0) d.open = true;
+    const sm = document.createElement('summary');
+    sm.innerHTML = `<span class="acc-g" aria-hidden="true">${g ? g.textContent : '✦'}</span><span class="acc-t">${h.textContent}</span><span class="acc-n">${i + 1} de ${secs.length}</span><span class="acc-i" aria-hidden="true"></span>`;
+    sec.before(d); d.append(sm, sec);
+    if (g) g.remove(); h.classList.add('acc-h');
+    const nxt = document.createElement('div'); nxt.className = 'acc-next';
+    if (i < secs.length - 1) nxt.innerHTML = `<button type="button" class="ghost acc-go">Próxima: ${secs[i + 1].querySelector('h2').textContent} ›</button>`;
+    sec.append(nxt);
+  });
+  rel.addEventListener('click', e => {
+    const b = e.target.closest('.acc-go'); if (!b) return;
+    const cur = b.closest('details'); const next = cur.nextElementSibling;
+    cur.open = false; if (next && next.tagName === 'DETAILS') { next.open = true; next.scrollIntoView({ behavior: 'smooth', block: 'start' }); next.querySelector('summary').focus({ preventScroll: true }); }
+  });
+  // barra fixa com PDF e cartão
+  if (!rel.querySelector('.dock')) rel.insertAdjacentHTML('beforeend', `<div class="dock" role="region" aria-label="Levar o relatório"><button class="cta" type="button" data-act="pdf">⇩ Baixar PDF</button><button class="ghost" type="button" data-act="card">Cartão para stories</button></div>`);
+  for (const b of rel.querySelectorAll('[data-act=pdf]')) b.onclick = () => downloadPdf(reportCtx.file, b);
+  for (const b of rel.querySelectorAll('[data-act=card]')) b.onclick = () => shareCard(reportCtx.card);
 }
 
 /* ---------- relatório: Onde o Sol renasce ---------- */
@@ -531,15 +546,16 @@ function loadPdfLib() {
 }
 function toast(msg, ms = 3000) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); return t; }
 /* Captura cada seção do relatório numa largura fixa de 900 px e monta um A4. */
-async function downloadPdf(filename) {
-  const btn = document.querySelector('#v-rel [data-act=pdf]'); const old = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando PDF…';
+async function downloadPdf(filename, btn) {
+  btn = btn || document.querySelector('#v-rel [data-act=pdf]'); const old = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando PDF…';
   const box = document.createElement('div');
   box.className = 'pdf'; box.style.cssText = 'position:absolute;left:-10000px;top:0;width:900px;background:#fff';
   try {
     await loadPdfLib(); await document.fonts.ready;
-    for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel > section:not(.endbar):not(#metodo):not(#mundo)')) {
+    for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel section:not(.endbar):not(#metodo):not(#mundo)')) {
       const cl = sec.cloneNode(true);
-      for (const t of cl.querySelectorAll('.postab')) t.remove();
+      for (const t of cl.querySelectorAll('.postab, .acc-next')) t.remove();
+      for (const t of cl.querySelectorAll('.acc-h')) t.classList.remove('acc-h');
       for (const w of cl.querySelectorAll('.wb-wheel')) w.classList.remove('hidden');
       box.appendChild(cl);
     }
