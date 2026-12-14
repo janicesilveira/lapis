@@ -270,7 +270,7 @@ let reportCtx = null;
 function bindReport() {
   const rel = $('#v-rel');
   for (const cv of $$('#v-rel canvas.stars')) stars(cv);
-  const SECG = { ano: '♃', cidades: '☉', casa: '⌂', mundo: '⊕', chaves: '✦', alma: '☉', ritual: '✶', metodo: '✧', tonica: '✦', triade: '☉', desenho: '☽', motores: '☌', caminho: '☊', mestres: '♄', sombra: '♇', vocacao: '♀', corpo: '♑', salas: '⌂', semente: '✿' };
+  const SECG = { ano: '♃', cidades: '☉', casa: '⌂', mundo: '⊕', chaves: '✦', alma: '☉', ritual: '✶', metodo: '✧', tonica: '✦', triade: '☉', desenho: '☽', motores: '☌', caminho: '☊', mestres: '♄', sombra: '♇', vocacao: '♀', corpo: '♑', salas: '⌂', semente: '✿', quadro: '☰', campos: '△', desafios: '☍', sintese: '✺' };
   for (const sec of rel.querySelectorAll('section[id], div[id]')) {
     const h = sec.querySelector('h2'); const g = SECG[sec.id];
     if (h && g && !(h.previousElementSibling && h.previousElementSibling.classList.contains('sec-g'))) h.insertAdjacentHTML('beforebegin', `<span class="sec-g" aria-hidden="true">${g}&#xFE0E;</span>`);

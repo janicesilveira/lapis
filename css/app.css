@@ -398,3 +398,23 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .pdf .four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pdf .salas{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pdf .t,.pdf .sala,.pdf .home,.pdf .summary .box{background:#f6f7fc}
+/* quadro resumo e tópicos */
+.qtab-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.qtab{width:100%;border-collapse:collapse;font-size:15.5px}
+.qtab th{text-align:left;font:600 14px var(--sans);color:var(--soft);white-space:nowrap;padding:14px 18px;width:1%;vertical-align:top;background:var(--card2)}
+.qtab td{padding:14px 18px;line-height:1.55}
+.qtab tr+tr th,.qtab tr+tr td{border-top:1px solid var(--line)}
+.qtab b{color:var(--ink)}
+.qg{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;background:var(--lapis);color:#fff;font:600 13px/1 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',var(--sans);vertical-align:middle}
+.asps{display:flex;flex-wrap:wrap;gap:6px 8px}
+.asps span{display:inline-flex;align-items:baseline;gap:4px;background:var(--card2);border-radius:999px;padding:4px 11px;font:15px 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',var(--sans);color:var(--accent)}
+.asps small{font:600 12px var(--sans);color:var(--soft)}
+.bul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.bul li{position:relative;padding:14px 18px 14px 44px;background:var(--card);border:1px solid var(--line);border-radius:14px;line-height:1.6}
+.bul li::before{content:"✦";position:absolute;left:16px;top:14px;color:var(--gold2)}
+.bul b{color:var(--ink)}
+.soul .bul li{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#e8ebfa}
+.soul .bul b{color:var(--gold-l)}
+.soul .bul li::before{color:var(--gold-l)}
+@media(max-width:600px){.qtab th{white-space:normal;width:34%}.qtab th,.qtab td{padding:12px}}
+.pdf .qtab-wrap{overflow:visible}

@@ -75,6 +75,8 @@
     const E = T.elemento;
     const parKey = [e1, e2].sort((a, c) => ELS.indexOf(a) - ELS.indexOf(c)).join('+');
     const tempNome = `${E[e1].temp}-${E[e2].temp.toLowerCase()}`;
+    const XA = root.LapisAlmaExtra, X = XA.analisar(r, L);
+    const xctx = { L, NOMES, T, T2, S, sS, sL, sA, glyph: k => C.vs(C.GL[k]) };
     const wheel = UI.wheelBlock(P, H, { aspects: r.asp.filter(x => x.tipo !== 'conj'), label: 'Mandala do mapa natal' });
     UI.setCtx({ planets: P, houses: H, rs: false, file: `Mapa da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`,
       card: { kicker: 'Mapa da Alma', nome: b.nome, title: `${S[sS].nome} · ${S[sL].nome}${H ? ' · ' + S[sA].nome : ''}`, sub: `Sol, Lua${H ? ' e Ascendente' : ''} · alma de ${E[e1].nome.toLowerCase()}`, seed: T.semente[sS], planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
@@ -134,8 +136,10 @@
  <div><h3>O que nutre você</h3><p>${esc(S[sL].lua)}</p></div>
  <div><h3>A pergunta da alma</h3><p>${esc(S[sS].pergunta)}</p></div>
 </div></div>
-<nav class="navr" aria-label="Seções"><a href="#tonica">Temperamento</a><a href="#triade">A tríade</a><a href="#desenho">O desenho</a><a href="#motores">Os motores</a><a href="#caminho">O caminho</a><a href="#mestres">Os mestres</a><a href="#sombra">A sombra</a><a href="#vocacao">Vocação e amor</a><a href="#corpo">O corpo</a><a href="#salas">As 12 salas</a><a href="#semente">Semente</a></nav>
+<nav class="navr" aria-label="Seções"><a href="#quadro">Resumo</a><a href="#tonica">Temperamento</a><a href="#triade">A tríade</a><a href="#desenho">O desenho</a><a href="#campos">Os campos</a><a href="#motores">Os motores</a><a href="#desafios">Desafios e dons</a><a href="#caminho">O caminho</a><a href="#mestres">Os mestres</a><a href="#sombra">A sombra</a><a href="#vocacao">Vocação e amor</a><a href="#corpo">O corpo</a><a href="#salas">As 12 salas</a><a href="#sintese">Síntese</a><a href="#semente">Semente</a></nav>
 ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a hora de nascimento, esta leitura não mostra Ascendente, casas e o caminho da alma por Bailey, e a Lua pode estar no signo vizinho.</p>' : ''}
+
+${XA.quadro(r, X, xctx)}
 
 <section class="band" id="tonica"><div class="in">
  <h2>A tônica e o seu temperamento</h2>
@@ -182,11 +186,15 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  ${r.dign.length ? `<h3 style="margin-top:28px">Planetas em casa e planetas em viagem</h3><p>A astrologia tradicional observa se cada planeta está num signo que o fortalece ou que o desafia.</p><div class="three">${r.dign.map(d => `<div class="t"><span class="g">${glyph(d.k)}</span><h3>${NOMES[d.k]} em ${L.SIGNS[sign(d.k)]}</h3><p class="tag">${{ dom: 'em domicílio', exa: 'em exaltação', exi: 'em exílio', que: 'em queda' }[d.t]} · ${PAPEL[d.k]}</p><p>${dignTxt(d)}</p></div>`).join('')}</div>` : ''}
 </div></section>
 
-<section class="band" id="motores" style="background:var(--card)"><div class="in">
+${XA.campos(r, X, xctx)}
+
+<section class="band" id="motores" ><div class="in">
  <h2>Os motores da carta</h2>
  <p>Os aspectos são as conversas entre os planetas. Os mais fortes funcionam como motores: mostram onde a vida te empurra, te testa e te dá presentes. Liz Greene ensinava que as tensões não são defeitos, e sim o lugar por onde a alma cresce.</p>
  <div class="three">${r.motores.map(m => `<div class="t"><span class="g">${glyph(m.p)} ${({ conjuncao: '☌', oposicao: '☍', quadratura: '□', trigono: '△', sextil: '⚹' })[m.key]}&#xFE0E; ${glyph(m.o)}</span><h3>${NOMES[m.p]} ${ASP[m.key]} ${NOMES[m.o]}</h3><p class="tag">${m.fam === 'harm' ? 'um presente' : m.fam === 'tens' ? 'uma prova que amadurece' : 'uma fusão'} · orbe de ${m.orb.toFixed(1).replace('.', ',')}°</p><p>${T2.par[m.p][m.o]} ${T2.familia[m.o][m.fam]}</p></div>`).join('') || '<div class="t"><p>O seu mapa não tem aspectos fortes entre os planetas pessoais e os lentos. É uma alma com mais liberdade de escolha e menos destino marcado.</p></div>'}</div>
 </div></section>
+
+${XA.desafiosDons(r, X, xctx)}
 
 <section class="band soul" id="caminho" style="background:var(--card)"><div class="in">
  <div>
@@ -244,7 +252,9 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <div class="salas">${salas}</div>
 </div></section>
 
-<section class="band soul" id="semente" style="padding-top:0"><div class="in">
+${XA.sintese(r, X, xctx)}
+
+<section class="band soul" id="semente"><div class="in">
  <div>
   <h2>Para levar no diário</h2>
   <ol class="perguntas"><li>${S[sS].pergunta}</li><li>${S[sL].pergunta}</li>${H ? `<li>${S[sA].pergunta}</li>` : ''}</ol>
