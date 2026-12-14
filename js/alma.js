@@ -110,8 +110,8 @@
       const n = i + 1;
       const dentro = ORDEM.filter(k => r.casa[k] === n);
       const porta = L.signOf(H.cusps[i]);
-      return `<div class="sala"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div><span class="door" title="Signo na porta: ${L.SIGNS[porta]}">${C.vs(C.SG[porta])}</span></div><p>${c.texto}</p><p class="tech">Signo na porta: ${L.SIGNS[porta]}</p>${dentro.length ? `<ul class="plist">${dentro.map(k => `<li><span class="pg">${glyph(k)}</span><span><b>${NOMES[k]} em ${L.SIGNS[sign(k)]}</b>: ${T.planetaPapel[k]} se vive aqui.</span></li>`).join('')}</ul>` : '<p class="small">Sala sem planetas: o tema é vivido pelo regente do signo na porta.</p>'}</div>`;
-    }).join('') : T.casa.slice(1).map((c, i) => `<div class="sala"><div class="sala-h"><b>${i + 1}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div><p>${c.texto}</p></div>`).join('');
+      return `<div class="sala"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div><span class="door" title="Signo na porta: ${L.SIGNS[porta]}">${C.vs(C.SG[porta])}</span></div>${dentro.length ? `<ul class="plist">${dentro.map(k => `<li><span class="pg">${glyph(k)}</span><span><b>${NOMES[k]} em ${L.SIGNS[sign(k)]}</b>: ${T.planetaPapel[k]} se vive aqui.</span></li>`).join('')}</ul>` : '<p class="small">Sem planetas: o tema segue o signo da porta.</p>'}</div>`;
+    }).join('') : T.casa.slice(1).map((c, i) => `<div class="sala"><div class="sala-h"><b>${i + 1}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div></div>`).join('');
 
     const ELG = { fogo: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 3L18 17H2Z" fill="none" stroke="#d2552c" stroke-width="2"/></svg>', terra: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 17L18 3H2Z M4.5 9H15.5" fill="none" stroke="#6f8a3a" stroke-width="2"/></svg>', ar: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 3L18 17H2Z M4.5 11H15.5" fill="none" stroke="#c9a227" stroke-width="2"/></svg>', agua: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 17L18 3H2Z" fill="none" stroke="#2f6fd0" stroke-width="2"/></svg>' };
     const bar = (lbl, v, max, cls = '') => `<div class="ebar"><span>${ELG[cls.replace('el-', '')] || ''}${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.round(v / max * 100)}%"></i></div><b>${Math.round(v / r.total * 100)}%</b></div>`;
@@ -136,7 +136,7 @@
  <div><h3>O que nutre você</h3><p>${esc(S[sL].lua)}</p></div>
  <div><h3>A pergunta da alma</h3><p>${esc(S[sS].pergunta)}</p></div>
 </div></div>
-<nav class="navr" aria-label="Seções"><a href="#quadro">Resumo</a><a href="#tonica">Temperamento</a><a href="#triade">A tríade</a><a href="#desenho">O desenho</a><a href="#campos">Os campos</a><a href="#motores">Os motores</a><a href="#desafios">Desafios e dons</a><a href="#caminho">O caminho</a><a href="#mestres">Os mestres</a><a href="#sombra">A sombra</a><a href="#vocacao">Vocação e amor</a><a href="#corpo">O corpo</a><a href="#salas">As 12 salas</a><a href="#sintese">Síntese</a><a href="#semente">Semente</a></nav>
+<nav class="navr" aria-label="Seções"><a href="#quadro">Resumo</a><a href="#tonica">Temperamento</a><a href="#triade">A tríade</a><a href="#desenho">O desenho</a><a href="#campos">Os campos</a><a href="#desafios">Desafios e dons</a><a href="#caminho">O caminho</a><a href="#mestres">Os mestres</a><a href="#sombra">A sombra</a><a href="#vocacao">Vocação e amor</a><a href="#corpo">O corpo</a><a href="#salas">As 12 salas</a><a href="#sintese">Síntese</a><a href="#semente">Semente</a></nav>
 ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a hora de nascimento, esta leitura não mostra Ascendente, casas e o caminho da alma por Bailey, e a Lua pode estar no signo vizinho.</p>' : ''}
 
 ${XA.quadro(r, X, xctx)}
@@ -161,9 +161,9 @@ ${XA.quadro(r, X, xctx)}
 <section class="band" id="triade" style="padding-top:0"><div class="in">
  <h2>A tríade: propósito, alma e porta</h2>
  <div class="three">
-  <div class="t"><span class="g">${glyph('sol')}</span><h3>O Sol em ${S[sS].nome}</h3><p class="tag">o propósito consciente${casaTxt('sol')}</p><p>${S[sS].sol}</p><p class="tech" style="margin-top:10px">Oferece ${S[sS].oferece}. Pede ${S[sS].pede}.</p></div>
-  <div class="t"><span class="g">${glyph('lua')}</span><h3>A Lua em ${S[sL].nome}</h3><p class="tag">a memória e o que nutre${casaTxt('lua')}</p><p>${S[sL].lua}</p><p class="tech" style="margin-top:10px">Oferece ${S[sL].oferece}. Pede ${S[sL].pede}.</p>${(P.lua.lon % 30 < 1.5 || P.lua.lon % 30 > 28.5) ? `<p class="small" style="margin-top:10px">A Lua está quase na troca de signo, perto de ${S[(P.lua.lon % 30 < 15 ? sL + 11 : sL + 1) % 12].nome}. Leia também esse signo: os dois falam de você.</p>` : ''}</div>
-  ${H ? `<div class="t"><span class="g" style="font:600 30px Cinzel,serif">AC</span><h3>O Ascendente em ${S[sA].nome}</h3><p class="tag">a porta de entrada</p><p>${S[sA].asc}</p><p class="tech" style="margin-top:10px">Oferece ${S[sA].oferece}. Pede ${S[sA].pede}.</p></div>` : ''}
+  <div class="t"><span class="g">${glyph('sol')}</span><h3>O Sol em ${S[sS].nome}</h3><p class="tag">o propósito consciente${casaTxt('sol')}</p><p>${S[sS].sol}</p></div>
+  <div class="t"><span class="g">${glyph('lua')}</span><h3>A Lua em ${S[sL].nome}</h3><p class="tag">a memória e o que nutre${casaTxt('lua')}</p><p>${S[sL].lua}</p>${(P.lua.lon % 30 < 1.5 || P.lua.lon % 30 > 28.5) ? `<p class="small" style="margin-top:10px">A Lua está quase na troca de signo, perto de ${S[(P.lua.lon % 30 < 15 ? sL + 11 : sL + 1) % 12].nome}. Leia também esse signo: os dois falam de você.</p>` : ''}</div>
+  ${H ? `<div class="t"><span class="g" style="font:600 30px Cinzel,serif">AC</span><h3>O Ascendente em ${S[sA].nome}</h3><p class="tag">a porta de entrada</p><p>${S[sA].asc}</p></div>` : ''}
  </div>
 </div></section>
 
@@ -179,20 +179,14 @@ ${XA.quadro(r, X, xctx)}
   </div>
   <div>
    ${H ? `<h3>${r.diurno ? 'Uma carta diurna' : 'Uma carta noturna'}</h3><p>${T2.seita[r.diurno ? 'dia' : 'noite']}</p>` : ''}
-   ${r.finais.length ? `<h3 style="margin-top:22px">Quem governa a carta</h3><p>${r.finais.map(k => T2.dispositor[k]).join(' ')}${r.finais.length > 1 ? ' Com mais de um governante, a vida oscila entre esses dois mundos, e a maturidade está em deixar que conversem.' : ''}</p>` : ''}
    ${r.fortuna ? `<h3 style="margin-top:22px">A Parte da Fortuna</h3><p>Em ${L.SIGNS[L.signOf(r.fortuna.lon)]}, na sala ${r.fortuna.casa}. ${T2.fortuna[r.fortuna.casa]}</p>` : ''}
   </div>
  </div>
- ${r.dign.length ? `<h3 style="margin-top:28px">Planetas em casa e planetas em viagem</h3><p>A astrologia tradicional observa se cada planeta está num signo que o fortalece ou que o desafia.</p><div class="three">${r.dign.map(d => `<div class="t"><span class="g">${glyph(d.k)}</span><h3>${NOMES[d.k]} em ${L.SIGNS[sign(d.k)]}</h3><p class="tag">${{ dom: 'em domicílio', exa: 'em exaltação', exi: 'em exílio', que: 'em queda' }[d.t]} · ${PAPEL[d.k]}</p><p>${dignTxt(d)}</p></div>`).join('')}</div>` : ''}
 </div></section>
 
 ${XA.campos(r, X, xctx)}
 
-<section class="band" id="motores" ><div class="in">
- <h2>Os motores da carta</h2>
- <p>Os aspectos são as conversas entre os planetas. Os mais fortes funcionam como motores: mostram onde a vida te empurra, te testa e te dá presentes. Liz Greene ensinava que as tensões não são defeitos, e sim o lugar por onde a alma cresce.</p>
- <div class="three">${r.motores.map(m => `<div class="t"><span class="g">${glyph(m.p)} ${({ conjuncao: '☌', oposicao: '☍', quadratura: '□', trigono: '△', sextil: '⚹' })[m.key]}&#xFE0E; ${glyph(m.o)}</span><h3>${NOMES[m.p]} ${ASP[m.key]} ${NOMES[m.o]}</h3><p class="tag">${m.fam === 'harm' ? 'um presente' : m.fam === 'tens' ? 'uma prova que amadurece' : 'uma fusão'} · orbe de ${m.orb.toFixed(1).replace('.', ',')}°</p><p>${T2.par[m.p][m.o]} ${T2.familia[m.o][m.fam]}</p></div>`).join('') || '<div class="t"><p>O seu mapa não tem aspectos fortes entre os planetas pessoais e os lentos. É uma alma com mais liberdade de escolha e menos destino marcado.</p></div>'}</div>
-</div></section>
+
 
 ${XA.desafiosDons(r, X, xctx)}
 
@@ -254,13 +248,12 @@ ${XA.desafiosDons(r, X, xctx)}
 
 ${XA.sintese(r, X, xctx)}
 
-<section class="band soul" id="semente"><div class="in">
+<section class="band soul" id="semente"><div class="in" style="display:block">
  <div>
   <h2>Para levar no diário</h2>
   <ol class="perguntas"><li>${S[sS].pergunta}</li><li>${S[sL].pergunta}</li>${H ? `<li>${S[sA].pergunta}</li>` : ''}</ol>
   <p class="small">A astrologia descreve tendências e convites. A alma escolhe o caminho.</p>
  </div>
- <blockquote>${esc(T.semente[sS])}<cite>Sua frase-semente</cite></blockquote>
 </div></section>
 
 <section class="band meth" id="metodo"><div class="in cols">

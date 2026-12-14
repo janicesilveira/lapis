@@ -418,3 +418,8 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .soul .bul li::before{color:var(--gold-l)}
 @media(max-width:600px){.qtab th{white-space:normal;width:34%}.qtab th,.qtab td{padding:12px}}
 .pdf .qtab-wrap{overflow:visible}
+
+.pdf .soul .bul li{background:#f6f7fc;border-color:#e2e3ee;color:#14183a}
+.pdf .soul .bul b{color:#14183a}
+.pdf .soul .bul li::before{color:#8a650c}
+.pdf .soul h2,.pdf .soul p,.pdf .soul li{color:#14183a}

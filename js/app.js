@@ -318,11 +318,11 @@ function renderSol(b) {
   const r = RS.report({ date: b.date, lat: b.lat, lon: b.lon, local: b.local }, CANDS, { year: +$('#ano').value, intencao: state.intencao, home: state.homeCity || b.city });
   const nome = b.nome ? esc(b.nome) : '';
   const userTz = (state.homeCity || b.city).tz;
-  const br = diverse(r.ranked.filter(x => x.city.br), x => x.city.region, 2, 8);
-  const mundo = diverse(r.ranked.filter(x => !x.city.br), x => x.city.region, 1, 8);
+  const br = diverse(r.ranked.filter(x => x.city.br), x => x.city.region, 2, 6);
+  const mundo = diverse(r.ranked.filter(x => !x.city.br), x => x.city.region, 1, 6);
   const best = br[0] && (!mundo[0] || br[0].score >= mundo[0].score - 6) ? br[0] : mundo[0];
   const second = br.filter(x => x !== best).slice(0, 2);
-  const evitar = r.ranked.filter(x => x.city.br && x.score < 54).slice(-4).reverse();
+  const evitar = r.ranked.filter(x => x.city.br && x.score < 54).slice(-3).reverse();
   const sunSign = L.signOf(r.natalP.sol.lon);
   const casaSol = best.casaSol;
   const tema = TR.solCasa[casaSol];
@@ -537,7 +537,7 @@ async function downloadPdf(filename) {
   box.className = 'pdf'; box.style.cssText = 'position:absolute;left:-10000px;top:0;width:900px;background:#fff';
   try {
     await loadPdfLib(); await document.fonts.ready;
-    for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel > section:not(.endbar)')) {
+    for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel > section:not(.endbar):not(#metodo):not(#mundo)')) {
       const cl = sec.cloneNode(true);
       for (const t of cl.querySelectorAll('.postab')) t.remove();
       for (const w of cl.querySelectorAll('.wb-wheel')) w.classList.remove('hidden');
@@ -566,7 +566,8 @@ async function downloadPdf(filename) {
       const h = sh * CW / src.width; pdf.addImage(c2.toDataURL('image/jpeg', 0.9), 'JPEG', M, y, CW, h); y += h + 4;
     };
     for (const sec of box.children) {
-      const cv = await window.html2canvas(sec, { scale: 2, backgroundColor: '#ffffff', windowWidth: 900, logging: false });
+      const area = sec.offsetWidth * sec.offsetHeight || 1;
+      const cv = await window.html2canvas(sec, { scale: Math.min(2, Math.sqrt(14e6 / area)), backgroundColor: '#ffffff', windowWidth: 900, width: 900, logging: false });
       const pxPerMm = cv.width / CW;
       let top = 0;
       while (top < cv.height) {
@@ -575,7 +576,7 @@ async function downloadPdf(filename) {
         const full = (BOT - TOP) * pxPerMm;
         if (room < full * 0.25) { newPage(); continue; }
         let cut = blankRow(cv, Math.floor(top + room), Math.floor(top + room * 0.35));
-        if (cut <= top + 20) { if (room < full * 0.98) { newPage(); continue; } cut = Math.floor(top + room); }
+        if (cut <= top + full * 0.2) { if (room < full * 0.98) { newPage(); continue; } if (cut <= top + 20) cut = Math.floor(top + room); }
         place(cv, top, cut - top); top = cut; newPage();
       }
     }
