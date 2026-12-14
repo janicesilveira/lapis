@@ -26,29 +26,33 @@
 <main id="v-inicio">
  <section class="hero sky" id="leituras">
   <canvas class="stars" aria-hidden="true"></canvas>
+  <div class="zring" id="zring" aria-hidden="true"></div>
   <div class="in simple">
+   <p class="kicker zk">✦ Astrologia para se conhecer ✦</p>
    <h1>O que você quer descobrir?</h1>
-   <p class="lead big">Toque em uma das duas opções abaixo.</p>
+   <p class="lead big">Escolha uma das duas leituras abaixo.</p>
    <div class="picks">
     <button class="pick pick-sol" type="button" data-kind="sol">
-     <span class="pick-g" aria-hidden="true">☉&#xFE0E;</span>
-     <span class="pick-t"><b>Onde passar meu aniversário</b><span>Mostra as melhores cidades para começar o seu novo ano de vida.</span></span>
-     <span class="pick-go" aria-hidden="true">›</span>
+     <span class="pick-art" data-art="sol" aria-hidden="true"></span>
+     <span class="pick-t"><small>Leitura 1</small><b>Onde passar meu aniversário</b><span>Mostra as melhores cidades para começar o seu novo ano de vida.</span></span>
+     <span class="pick-btn">Começar</span>
     </button>
     <button class="pick pick-alma" type="button" data-kind="alma">
-     <span class="pick-g" aria-hidden="true">☽&#xFE0E;</span>
-     <span class="pick-t"><b>Quem eu sou: meu Mapa da Alma</b><span>Explica o seu jeito de ser, os seus dons e os seus desafios.</span></span>
-     <span class="pick-go" aria-hidden="true">›</span>
+     <span class="pick-art" data-art="alma" aria-hidden="true"></span>
+     <span class="pick-t"><small>Leitura 2</small><b>Quem eu sou: meu Mapa da Alma</b><span>Explica o seu jeito de ser, os seus dons e os seus desafios.</span></span>
+     <span class="pick-btn">Começar</span>
     </button>
    </div>
    <ol class="steps3">
-    <li><b>1</b>Toque em uma opção</li>
+    <li><b>1</b>Escolha uma leitura</li>
     <li><b>2</b>Diga o dia, a hora e a cidade em que você nasceu</li>
-    <li><b>3</b>Leia o resultado na tela e, se quiser, baixe em PDF</li>
+    <li><b>3</b>Leia o resultado e, se quiser, baixe em PDF</li>
    </ol>
    <p class="fine center">É grátis. Não precisa criar conta. Leva uns dois minutos.</p>
   </div>
  </section>
+
+ <div class="zband" aria-label="Os doze signos" id="zband"></div>
 
  <section class="band" id="saiba">
   <div class="in">
@@ -170,6 +174,7 @@
 <script src="js/chart.js"></script>
 <script src="js/texts-rs.js"></script>
 <script src="js/texts-alma.js"></script>
+<script src="js/texts-alma2.js"></script>
 <script src="js/alma.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -32,12 +32,37 @@
     const pessoais = ['sol', 'lua', 'mercurio', 'venus', 'marte', 'asc'];
     const pesados = ['saturno', 'urano', 'netuno', 'plutao'];
     const tensao = asp.filter(x => x.tipo === 'tens' && ((pessoais.includes(x.p1) && pesados.includes(x.p2)) || (pessoais.includes(x.p2) && pesados.includes(x.p1)))).sort((a, c) => a.orb - c.orb)[0] || null;
-    return { P, H, sign, el, md, elOrd, falta, mdOrd, casa, asp, tensao, total };
+    // aprofundamento
+    const T2 = root.LapisTextosAlma2;
+    const ang = L.norm(P.lua.lon - P.sol.lon);
+    const fase = T2.fase.find(f => ang < f.ate);
+    const diurno = H ? [7, 8, 9, 10, 11, 12].includes(L.houseOf(P.sol.lon, H.cusps)) : null;
+    const motores = [];
+    const lentos = ['jupiter', 'saturno', 'urano', 'netuno', 'plutao', 'quiron'];
+    for (const p of ['sol', 'lua', 'mercurio', 'venus', 'marte']) for (const o of lentos) {
+      if (!P[o]) continue;
+      const a = L.aspect(P[p].lon, P[o].lon, 0.8);
+      if (!a || a.key === 'sextil' && a.orb > 3) continue;
+      const fam = ['trigono', 'sextil'].includes(a.key) ? 'harm' : a.key === 'conjuncao' ? 'conj' : 'tens';
+      const peso = (p === 'sol' || p === 'lua' ? 1.6 : 1) * (['saturno', 'plutao'].includes(o) ? 1.2 : 1) * (fam === 'tens' || fam === 'conj' ? 1.15 : 1) / (a.orb + 0.6);
+      motores.push({ p, o, key: a.key, orb: a.orb, fam, peso });
+    }
+    motores.sort((a, c) => c.peso - a.peso);
+    const sl = L.aspect(P.sol.lon, P.lua.lon, 0.8);
+    const dign = [];
+    for (const k of Object.keys(T2.dign)) { const s = sign(k), d = T2.dign[k]; for (const t of ['dom', 'exa', 'exi', 'que']) if (d[t].includes(s)) { dign.push({ k, t }); break; } }
+    // dispositor final: segue a cadeia de regentes
+    const disp = {};
+    for (const k of ['sol', 'lua', 'mercurio', 'venus', 'marte', 'jupiter', 'saturno']) { let x = k, seen = new Set(); while (!seen.has(x)) { seen.add(x); const nx = T2.regente[sign(x)]; if (nx === x) break; x = nx; } disp[k] = T2.regente[sign(x)] === x ? x : null; }
+    const finais = [...new Set(Object.values(disp).filter(Boolean))];
+    let fortuna = null;
+    if (H) { const lon = diurno ? L.norm(H.asc + P.lua.lon - P.sol.lon) : L.norm(H.asc + P.sol.lon - P.lua.lon); fortuna = { lon, casa: L.houseOf(lon, H.cusps) }; }
+    return { P, H, sign, el, md, elOrd, falta, mdOrd, casa, asp, tensao, total, fase, diurno, motores: motores.slice(0, 5), sl: sl && { key: sl.key, orb: sl.orb, fam: ['trigono', 'sextil'].includes(sl.key) ? 'harm' : sl.key === 'conjuncao' ? 'conj' : 'tens' }, dign, finais, fortuna };
   }
 
   function render(b, u) {
     const { $, esc, L, C } = u;
-    const T = root.LapisTextosAlma, UI = root.LapisUI;
+    const T = root.LapisTextosAlma, T2 = root.LapisTextosAlma2, UI = root.LapisUI;
     const r = compute(b);
     const { P, H, sign } = r;
     const sS = sign('sol'), sL = sign('lua'), sA = H ? sign('asc') : null, sM = H ? sign('mc') : null;
@@ -62,7 +87,7 @@
       if (eso.regente === 'vulcano') onde = 'Vulcano não é um planeta visível: trabalha escondido, junto do Sol, como o fogo da forja.';
       else if (eso.regente === 'terra') { const t = L.norm(P.sol.lon + 180); onde = `No seu mapa, a Terra está sempre oposta ao Sol: em ${L.SIGNS[L.signOf(t)]}, na sala ${L.houseOf(t, H.cusps)}.`; }
       else onde = `No seu mapa, ${NOMES[eso.regente]} está em ${L.SIGNS[sign(eso.regente)]}, na sala ${r.casa[eso.regente]}, ${T.casa[r.casa[eso.regente]].campo}. É ali que a alma pede para trabalhar.`;
-      esoTxt = `<p>Alice Bailey lê o Ascendente como a intenção da alma e o Sol como a personalidade. Para o Ascendente em ${L.SIGNS[sA]}, o regente esotérico é ${eso.texto}</p><p>${onde}</p>`;
+      esoTxt = `<p>${T2.lema[sA]}</p><p>Alice Bailey lê o Ascendente como a intenção da alma e o Sol como a personalidade. Para o Ascendente em ${L.SIGNS[sA]}, o regente esotérico é ${eso.texto}</p><p>${onde}</p>`;
     } else esoTxt = '<p>O caminho da alma, na leitura de Alice Bailey, parte do Ascendente, que depende da hora de nascimento. Com a hora, esta parte se completa.</p>';
 
     // nodos
@@ -71,6 +96,9 @@
 
     // sombra
     const na12 = H ? ORDEM.filter(k => r.casa[k] === 12 && k !== 'nodoNorte') : [];
+    const elRel = (a, c) => a === c ? 'igual' : ([a, c].sort().join() === 'ar,fogo' || [a, c].sort().join() === 'agua,terra') ? 'amigo' : 'tenso';
+    const PAPEL = T.planetaPapel;
+    const dignTxt = d => T2.dignTexto[d.t];
     const ASP = { conjuncao: 'em conjunção com', oposicao: 'em oposição a', quadratura: 'em quadratura com', trigono: 'em trígono com', sextil: 'em sextil com' };
 
     // salas
@@ -102,7 +130,7 @@
  <div><h3>O que nutre você</h3><p>${esc(S[sL].lua)}</p></div>
  <div><h3>A pergunta da alma</h3><p>${esc(S[sS].pergunta)}</p></div>
 </div></div>
-<nav class="navr" aria-label="Seções"><a href="#tonica">Temperamento</a><a href="#triade">A tríade</a><a href="#caminho">O caminho</a><a href="#mestres">Os mestres</a><a href="#sombra">A sombra</a><a href="#vocacao">Vocação e amor</a><a href="#corpo">O corpo</a><a href="#salas">As 12 salas</a><a href="#semente">Semente</a></nav>
+<nav class="navr" aria-label="Seções"><a href="#tonica">Temperamento</a><a href="#triade">A tríade</a><a href="#desenho">O desenho</a><a href="#motores">Os motores</a><a href="#caminho">O caminho</a><a href="#mestres">Os mestres</a><a href="#sombra">A sombra</a><a href="#vocacao">Vocação e amor</a><a href="#corpo">O corpo</a><a href="#salas">As 12 salas</a><a href="#semente">Semente</a></nav>
 ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a hora de nascimento, esta leitura não mostra Ascendente, casas e o caminho da alma por Bailey, e a Lua pode estar no signo vizinho.</p>' : ''}
 
 <section class="band" id="tonica"><div class="in">
@@ -129,6 +157,31 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
   <div class="t"><span class="g">${glyph('lua')}</span><h3>A Lua em ${S[sL].nome}</h3><p class="tag">a memória e o que nutre${casaTxt('lua')}</p><p>${S[sL].lua}</p><p class="tech" style="margin-top:10px">Oferece ${S[sL].oferece}. Pede ${S[sL].pede}.</p>${(P.lua.lon % 30 < 1.5 || P.lua.lon % 30 > 28.5) ? `<p class="small" style="margin-top:10px">A Lua está quase na troca de signo, perto de ${S[(P.lua.lon % 30 < 15 ? sL + 11 : sL + 1) % 12].nome}. Leia também esse signo: os dois falam de você.</p>` : ''}</div>
   ${H ? `<div class="t"><span class="g" style="font:600 30px Cinzel,serif">AC</span><h3>O Ascendente em ${S[sA].nome}</h3><p class="tag">a porta de entrada</p><p>${S[sA].asc}</p><p class="tech" style="margin-top:10px">Oferece ${S[sA].oferece}. Pede ${S[sA].pede}.</p></div>` : ''}
  </div>
+</div></section>
+
+<section class="band" id="desenho" style="padding-top:0"><div class="in">
+ <h2>O desenho da sua carta</h2>
+ <p>Antes dos detalhes, o conjunto. Assim como um rosto, a carta tem uma expressão geral que se percebe de longe.</p>
+ <div class="cols">
+  <div>
+   <h3>${r.fase.nome}</h3>
+   <p>${r.fase.texto}</p>
+   <h3 style="margin-top:22px">O casamento interior</h3>
+   <p>${T2.casamento[elRel(ELS[sS % 4], ELS[sL % 4])]}${r.sl ? ' ' + T2.solLua[r.sl.fam] : ''}</p>
+  </div>
+  <div>
+   ${H ? `<h3>${r.diurno ? 'Uma carta diurna' : 'Uma carta noturna'}</h3><p>${T2.seita[r.diurno ? 'dia' : 'noite']}</p>` : ''}
+   ${r.finais.length ? `<h3 style="margin-top:22px">Quem governa a carta</h3><p>${r.finais.map(k => T2.dispositor[k]).join(' ')}${r.finais.length > 1 ? ' Com mais de um governante, a vida oscila entre esses dois mundos, e a maturidade está em deixar que conversem.' : ''}</p>` : ''}
+   ${r.fortuna ? `<h3 style="margin-top:22px">A Parte da Fortuna</h3><p>Em ${L.SIGNS[L.signOf(r.fortuna.lon)]}, na sala ${r.fortuna.casa}. ${T2.fortuna[r.fortuna.casa]}</p>` : ''}
+  </div>
+ </div>
+ ${r.dign.length ? `<h3 style="margin-top:28px">Planetas em casa e planetas em viagem</h3><p>A astrologia tradicional observa se cada planeta está num signo que o fortalece ou que o desafia.</p><div class="three">${r.dign.map(d => `<div class="t"><span class="g">${glyph(d.k)}</span><h3>${NOMES[d.k]} em ${L.SIGNS[sign(d.k)]}</h3><p class="tag">${{ dom: 'em domicílio', exa: 'em exaltação', exi: 'em exílio', que: 'em queda' }[d.t]} · ${PAPEL[d.k]}</p><p>${dignTxt(d)}</p></div>`).join('')}</div>` : ''}
+</div></section>
+
+<section class="band" id="motores" style="background:var(--card)"><div class="in">
+ <h2>Os motores da carta</h2>
+ <p>Os aspectos são as conversas entre os planetas. Os mais fortes funcionam como motores: mostram onde a vida te empurra, te testa e te dá presentes. Liz Greene ensinava que as tensões não são defeitos, e sim o lugar por onde a alma cresce.</p>
+ <div class="three">${r.motores.map(m => `<div class="t"><span class="g">${glyph(m.p)} ${({ conjuncao: '☌', oposicao: '☍', quadratura: '□', trigono: '△', sextil: '⚹' })[m.key]}&#xFE0E; ${glyph(m.o)}</span><h3>${NOMES[m.p]} ${ASP[m.key]} ${NOMES[m.o]}</h3><p class="tag">${m.fam === 'harm' ? 'um presente' : m.fam === 'tens' ? 'uma prova que amadurece' : 'uma fusão'} · orbe de ${m.orb.toFixed(1).replace('.', ',')}°</p><p>${T2.par[m.p][m.o]} ${T2.familia[m.o][m.fam]}</p></div>`).join('') || '<div class="t"><p>O seu mapa não tem aspectos fortes entre os planetas pessoais e os lentos. É uma alma com mais liberdade de escolha e menos destino marcado.</p></div>'}</div>
 </div></section>
 
 <section class="band soul" id="caminho" style="background:var(--card)"><div class="in">

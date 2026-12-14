@@ -54,6 +54,28 @@ function show(id) {
 }
 const nowP = L.planets(new Date());
 const nowH = L.houses(new Date(), -23.55, -46.63);
+/* ornamentos do zodíaco */
+{
+  const vs = C.vs, SG = C.SG, NOMS = L.SIGNS;
+  const ring = (R, r1, fs) => {
+    let g = '';
+    for (let i = 0; i < 12; i++) {
+      const a = (i * 30 + 15 - 90) * Math.PI / 180, b = (i * 30 - 90) * Math.PI / 180;
+      g += `<text x="${(Math.cos(a) * r1).toFixed(1)}" y="${(Math.sin(a) * r1).toFixed(1)}" font-size="${fs}" text-anchor="middle" dominant-baseline="central" stroke="none">${vs(SG[i])}</text>`;
+      g += `<line x1="${(Math.cos(b) * (R - 2 * fs)).toFixed(1)}" y1="${(Math.sin(b) * (R - 2 * fs)).toFixed(1)}" x2="${(Math.cos(b) * R).toFixed(1)}" y2="${(Math.sin(b) * R).toFixed(1)}" stroke-width="1"/>`;
+    }
+    return g;
+  };
+  $('#zring').innerHTML = `<svg viewBox="-300 -300 600 600"><g fill="none" stroke="currentColor"><circle r="296" stroke-width="1.2"/><circle r="244" stroke-width="1"/><circle r="236" stroke-width=".6" stroke-dasharray="2 6"/><circle r="160" stroke-width=".6"/></g><g fill="currentColor" stroke="currentColor">${ring(296, 270, 28)}</g></svg>`;
+  const star = (x, y, r, op) => `<path d="M${x} ${y - r}L${x + r * .27} ${y - r * .27}L${x + r} ${y}L${x + r * .27} ${y + r * .27}L${x} ${y + r}L${x - r * .27} ${y + r * .27}L${x - r} ${y}L${x - r * .27} ${y - r * .27}Z" fill="#ffd56a" opacity="${op}"/>`;
+  const frame = col => `<circle r="96" fill="none" stroke="${col}" stroke-width="1.5"/><circle r="74" fill="none" stroke="${col}" stroke-width=".8" stroke-dasharray="1 4"/><g fill="${col}" stroke="${col}">${ring(96, 85, 14)}</g>`;
+  const art = kind => kind === 'sol'
+    ? `<svg viewBox="-100 -100 200 200"><defs><radialGradient id="gs"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#e0a92a"/></radialGradient></defs>${frame('#d9a521')}${Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, r2 = i % 2 ? 54 : 64; return `<line x1="${(Math.cos(a) * 34).toFixed(1)}" y1="${(Math.sin(a) * 34).toFixed(1)}" x2="${(Math.cos(a) * r2).toFixed(1)}" y2="${(Math.sin(a) * r2).toFixed(1)}" stroke="#ffd56a" stroke-width="${i % 2 ? 1.5 : 2.6}" stroke-linecap="round"/>`; }).join('')}<circle r="27" fill="url(#gs)"/><circle r="5" fill="#8a6410"/></svg>`
+    : `<svg viewBox="-100 -100 200 200"><defs><mask id="mm"><rect x="-100" y="-100" width="200" height="200" fill="#fff"/><circle cx="20" cy="-12" r="40" fill="#000"/></mask></defs>${frame('#b9adff')}<circle r="48" fill="#ece8ff" mask="url(#mm)"/>${star(30, -38, 7, .9)}${star(44, 18, 5, .7)}${star(-48, -30, 4, .6)}${star(20, 44, 4, .8)}</svg>`;
+  for (const el of $$('.pick-art')) el.innerHTML = art(el.dataset.art);
+  $('#zband').innerHTML = `<div class="zb-in">${SG.map((g, i) => `<span><i>${vs(g)}</i><small>${NOMS[i]}</small></span>`).join('')}</div>`;
+}
+
 $('#wait-wheel').innerHTML = C.mandala({ planets: nowP, houses: nowH, label: 'Mandala do céu' });
 for (const cv of $$('#v-inicio canvas.stars')) stars(cv);
 $('#home-link').onclick = e => { e.preventDefault(); show('v-inicio'); };

@@ -345,3 +345,39 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 @media(max-width:700px){.steps3{grid-template-columns:minmax(0,1fr)}.pick{padding:18px;gap:14px}.pick-g{width:48px;height:48px;font-size:26px}.pick-go{display:none}}
 .pick{text-align:left}
 .top #btn-start-top,.top #btn-new{margin-left:auto}
+/* página inicial com zodíaco */
+.hero{position:relative;overflow:hidden}
+.zring{position:absolute;left:50%;top:50%;width:min(1100px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);color:#d9a521;opacity:.22;pointer-events:none}
+.zring svg{width:100%;height:100%;animation:spin 300s linear infinite}
+@media(prefers-reduced-motion:reduce){.zring svg{animation:none}}
+.simple{position:relative;z-index:1}
+.zk{letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:860px;margin:0 auto}
+.simple{max-width:900px}
+.pick{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:30px 26px 26px;border-left:0;border-radius:26px;position:relative;
+ background:linear-gradient(180deg,#121c52 0%,#0b1236 100%);color:#fff;border:1px solid rgba(217,165,33,.55);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 0 0 6px #0b1236,inset 0 0 0 7px rgba(217,165,33,.35)}
+.pick-alma{border-color:rgba(185,173,255,.6);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 0 0 6px #0b1236,inset 0 0 0 7px rgba(185,173,255,.35)}
+.pick:hover,.pick:focus-visible{transform:translateY(-4px);box-shadow:0 40px 70px -30px rgba(0,0,0,.9),inset 0 0 0 6px #0b1236,inset 0 0 0 7px rgba(255,213,106,.7)}
+.pick-art{display:block;width:min(190px,60%);aspect-ratio:1}
+.pick-art svg{width:100%;height:100%;display:block}
+.pick-art text{font-family:'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif}
+.pick-t{align-items:center;text-align:center}
+.pick-t small{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l)}
+.pick-alma .pick-t small{color:#c9c0ff}
+.pick-t b{font:600 clamp(26px,2.8vw,32px)/1.15 var(--disp);color:#fff}
+.pick-t span{color:#cdd3f2;font-size:16.5px}
+.pick-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 34px;border-radius:999px;background:var(--gold);color:#1b1500;font:700 17px var(--sans);margin-top:4px}
+.pick-alma .pick-btn{background:#7b68ee;color:#fff}
+.steps3{max-width:860px;margin-inline:auto}
+/* faixa dos signos */
+.zband{background:var(--deep);border-top:1px solid rgba(217,165,33,.35);border-bottom:1px solid rgba(217,165,33,.35);overflow:hidden}
+.zb-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));max-width:1180px;margin:0 auto;padding:18px max(3vw,12px)}
+.zb-in span{display:flex;flex-direction:column;align-items:center;gap:4px;color:#e8ebfa}
+.zb-in i{font-style:normal;font-size:28px;line-height:1;color:var(--gold-l);font-family:'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif}
+.zb-in small{font-size:12px;color:#aeb7e3}
+@media(max-width:760px){
+ .picks{grid-template-columns:minmax(0,1fr)}
+ .pick{padding:24px 20px 22px}
+ .pick-art{width:150px}
+ .zb-in{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}
+}
