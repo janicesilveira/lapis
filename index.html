@@ -4,72 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lápis · astrologia da alma</title>
-<meta name="claude:search" content="Site de astrologia para autoconhecimento. A pessoa informa data, hora e cidade de nascimento e recebe o relatório Onde o Sol renasce, que ranqueia cidades para passar o aniversário pela técnica da Revolução Solar relocada, e o Mapa da Alma, com temperamento pelos quatro elementos, as doze casas como salas da vida e o caminho da alma. Visual em azul ultramarino e dourado, como um manuscrito astrológico.">
-<meta name="description" content="Descubra onde passar seu aniversário para receber o Sol a seu favor, e leia o mapa da sua alma. Astrologia para autoconhecimento.">
+<meta name="claude:search" content="Site de astrologia para autoconhecimento. A pessoa informa data, hora e cidade de nascimento e recebe o relatório Onde o Sol renasce, que ranqueia cidades para passar o aniversário pela técnica da Revolução Solar relocada, e o Mapa da Alma, com temperamento pelos quatro elementos, as doze casas como salas da vida e o caminho da alma.">
+<meta name="description" content="Descubra onde passar seu aniversário para receber o Sol a seu favor, e leia o mapa da sua alma. Astrologia para autoconhecimento, calculada com precisão astronômica.">
 <meta property="og:title" content="Lápis · astrologia da alma">
 <meta property="og:description" content="Onde o Sol renasce: o melhor lugar para o seu aniversário. Mapa da Alma: a leitura do seu mapa natal para autoconhecimento.">
-<meta name="theme-color" content="#142a78">
+<meta name="theme-color" content="#0c1640">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f3a9e'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23d9a521' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23d9a521'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<div class="top"><b id="home-link" role="link" tabindex="0">Lápis</b><span>astrologia da alma</span><div class="sp"></div><button id="btn-new" class="hidden" type="button">Nova leitura</button></div>
+<header class="top">
+ <a class="logo" href="#" id="home-link" aria-label="Lápis, página inicial"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="5.5" fill="none" stroke="#d9a521" stroke-width="2"/><circle cx="16" cy="16" r="1.6" fill="#d9a521"/></svg><span>Lápis</span></a>
+ <nav class="topnav" id="topnav"><a href="#leituras">Leituras</a><a href="#como">Como funciona</a><a href="#perguntas">Perguntas</a></nav>
+ <button id="btn-new" class="pill hidden" type="button">Nova leitura</button>
+ <button id="btn-start-top" class="pill gold" type="button">Começar</button>
+</header>
 
 <main id="v-inicio">
- <header class="band hero intro">
-  <div class="in">
-   <div>
-    <h1>O céu que você trouxe ao nascer</h1>
-    <p class="lead">Duas leituras para quem usa a astrologia como caminho de autoconhecimento. Você informa data, hora e cidade de nascimento, e o Lápis calcula o seu céu com precisão astronômica.</p>
-    <button class="cta" id="go-start" type="button">Começar</button>
-    <p class="small" style="color:#c9d0f0;margin-top:16px">Seus dados ficam só no seu aparelho. Nada é enviado.</p>
+ <section class="hero sky">
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <div class="in hero-grid">
+   <div class="hero-copy">
+    <p class="kicker">Astrologia da alma</p>
+    <h1>O céu que você trouxe ao nascer, lido com cuidado.</h1>
+    <p class="lead">Duas leituras para quem usa a astrologia como caminho de autoconhecimento, calculadas com precisão astronômica a partir da sua data, hora e cidade de nascimento.</p>
+    <div class="ctas"><button class="cta" type="button" data-kind="sol">Onde passar meu aniversário</button><button class="cta ghost-l" type="button" data-kind="alma">Ler meu Mapa da Alma</button></div>
+    <p class="fine">Gratuito, sem cadastro. Seus dados ficam só no seu aparelho.</p>
    </div>
-   <div id="intro-wheel"></div>
+   <figure class="hero-wheel"><div id="intro-wheel"></div><figcaption id="now-cap">O céu deste instante</figcaption></figure>
   </div>
- </header>
- <section class="band" id="escolha">
+ </section>
+
+ <section class="band" id="leituras">
   <div class="in">
-   <h2>Qual leitura você quer?</h2>
+   <h2>Duas leituras, dois momentos da alma</h2>
    <div class="choices">
-    <button class="choice" type="button" data-kind="sol"><span class="g">☉&#xFE0E;</span><h3>Onde o Sol renasce</h3><p>Em que cidade passar o seu aniversário para que o novo ano solar comece a seu favor. Técnica da Revolução Solar relocada.</p></button>
-    <button class="choice" type="button" data-kind="alma"><span class="g">☽&#xFE0E;</span><h3>Mapa da Alma</h3><p>A leitura do seu mapa natal: a tônica da sua carta, o caminho da alma, os mestres, a sombra e a ferida que cura.</p></button>
+    <article class="choice">
+     <div class="choice-art sol" aria-hidden="true"><span class="g">☉&#xFE0E;</span></div>
+     <div class="choice-body">
+      <p class="kicker">Revolução Solar relocada</p>
+      <h3>Onde o Sol renasce</h3>
+      <p>No instante exato em que o Sol volta ao grau do seu nascimento, o lugar onde você está decide em que área da vida o novo ano acontece.</p>
+      <ul class="ticks"><li>As melhores cidades no Brasil e no mundo</li><li>Os céus do ano e a alma do ano</li><li>O ritual do instante e o relatório em PDF</li></ul>
+      <button class="cta" type="button" data-kind="sol">Começar</button>
+     </div>
+    </article>
+    <article class="choice">
+     <div class="choice-art alma" aria-hidden="true"><span class="g">☽&#xFE0E;</span></div>
+     <div class="choice-body">
+      <p class="kicker">Mapa natal</p>
+      <h3>Mapa da Alma</h3>
+      <p>A leitura do seu mapa de nascimento na linha de Liz Greene, Arroyo, Sasportas e Alice Bailey: quem você é e o que a alma veio aprender.</p>
+      <ul class="ticks"><li>Seu temperamento pelos quatro elementos</li><li>O caminho da alma, os mestres e a sombra</li><li>As 12 salas da vida, uma a uma</li></ul>
+      <button class="cta" type="button" data-kind="alma">Começar</button>
+     </div>
+    </article>
    </div>
+  </div>
+ </section>
+
+ <section class="band soft" id="como">
+  <div class="in">
+   <h2>Como funciona</h2>
+   <ol class="how">
+    <li><b>1</b><h3>Conte quando e onde nasceu</h3><p>Data, hora e cidade, uma pergunta por vez. Se não souber a hora, o Mapa da Alma sai mesmo assim.</p></li>
+    <li><b>2</b><h3>O Lápis calcula o seu céu</h3><p>Planetas, casas e o retorno do Sol, com fusos e horários de verão históricos de cada cidade.</p></li>
+    <li><b>3</b><h3>Leia, guarde e compartilhe</h3><p>Um relatório para ler no celular, baixar em PDF e um cartão para mandar a quem você ama.</p></li>
+   </ol>
+   <div class="stats">
+    <div><b>&lt; 1′</b><span>de diferença para a Swiss Ephemeris, referência dos astrólogos</span></div>
+    <div><b>5.570</b><span>municípios brasileiros e 8.500 cidades do mundo</span></div>
+    <div><b>100%</b><span>calculado no seu aparelho, nada é enviado</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="perguntas">
+  <div class="in narrow">
+   <h2>Perguntas frequentes</h2>
+   <details><summary>Por que a hora de nascimento importa tanto?</summary><p>A cada quatro minutos o céu gira um grau. A hora define o Ascendente, as casas e, no Onde o Sol renasce, em que cidade o Sol fica no alto do mapa. Use a hora da certidão sempre que puder.</p></details>
+   <details><summary>O que é a Revolução Solar relocada?</summary><p>É o mapa do instante em que o Sol volta à posição exata do seu nascimento, todo ano perto do aniversário. Pela técnica de Volguine e Discepolo, estar em outra cidade nesse instante muda as casas do mapa e, com elas, o tom do ano.</p></details>
+   <details><summary>Preciso viajar para aproveitar?</summary><p>Não. O relatório mostra como fica o ano na cidade onde você mora e como viver bem esse céu. A viagem é uma escolha a mais, não uma obrigação.</p></details>
+   <details><summary>Que linha de astrologia o Lápis segue?</summary><p>A astrologia psicológica e esotérica: Liz Greene, Howard Sasportas, Stephen Arroyo, Alice Bailey, Annick de Souzenelle e Carl Gustav Jung. A astrologia descreve tendências e convites; as escolhas continuam sendo suas.</p></details>
+   <details><summary>Meus dados ficam guardados?</summary><p>Só no seu próprio aparelho, para você não precisar digitar de novo. Nada é enviado para servidor nenhum.</p></details>
   </div>
  </section>
 </main>
 
 <main id="v-form" class="hidden">
- <section class="band">
+ <section class="band form-band">
   <div class="narrow">
-   <div class="steps-bar" id="steps-bar"></div>
+   <div class="progress"><div class="progress-bar"><i id="prog-fill"></i></div><span id="prog-txt"></span></div>
    <form id="form" novalidate>
-    <div class="step" data-step="1">
-     <h2>Quando e onde você nasceu?</h2>
-     <label class="f" for="nome">Como podemos te chamar?</label>
+    <div class="q" data-q="nome">
+     <label class="qh" for="nome">Como podemos te chamar?</label>
+     <p class="qd">O seu nome aparece no relatório. Pode deixar em branco.</p>
      <input id="nome" autocomplete="given-name" placeholder="Seu primeiro nome">
-     <label class="f" for="data">Data de nascimento</label>
+    </div>
+    <div class="q" data-q="data">
+     <label class="qh" for="data">Em que dia você nasceu?</label>
+     <p class="qd">Dia, mês e ano.</p>
      <input id="data" type="date" min="1900-01-01" max="2100-12-31" required>
-     <label class="f" for="hora">Hora de nascimento</label>
+    </div>
+    <div class="q" data-q="hora">
+     <label class="qh" for="hora">E a que horas?</label>
+     <p class="qd">A hora da certidão, ou a que a família lembra. Ela define o Ascendente e as casas.</p>
      <input id="hora" type="time" required>
-     <small class="hint">A hora da certidão ou a que a família lembra. Ela define o Ascendente e as casas.</small>
      <label class="check"><input type="checkbox" id="semhora"> Não sei a hora</label>
-     <div class="note hidden" id="semhora-note">Sem a hora, o Mapa da Alma sai sem Ascendente, casas e com a Lua aproximada. Para o Onde o Sol renasce a hora é indispensável, porque é ela que decide a cidade.</div>
-     <label class="f" for="cidade">Cidade de nascimento</label>
-     <div class="ac"><input id="cidade" autocomplete="off" placeholder="Comece a digitar, ex.: Pelotas" role="combobox" aria-expanded="false" aria-controls="cidade-list"><ul id="cidade-list" role="listbox" class="hidden"></ul></div>
+     <div class="note hidden" id="semhora-note">Sem a hora, o Mapa da Alma sai sem Ascendente e casas, e a Lua fica aproximada. O Onde o Sol renasce precisa da hora, porque é ela que escolhe a cidade.</div>
+    </div>
+    <div class="q" data-q="cidade">
+     <label class="qh" for="cidade">Em que cidade você nasceu?</label>
+     <p class="qd">Comece a digitar e escolha na lista.</p>
+     <div class="ac"><input id="cidade" autocomplete="off" placeholder="Ex.: Pelotas" role="combobox" aria-expanded="false" aria-controls="cidade-list"><ul id="cidade-list" role="listbox" class="hidden"></ul></div>
      <small class="hint" id="cidade-info"></small>
     </div>
-    <div class="step hidden" data-step="2">
-     <h2>O seu próximo ano solar</h2>
+    <div class="q" data-q="intencao">
+     <p class="qh">O que você quer cultivar no próximo ano solar?</p>
+     <p class="qd">A cidade ideal muda conforme a intenção. Se não escolher nenhuma, o Lápis busca o equilíbrio.</p>
+     <div class="chips" id="intencoes"></div>
      <label class="f" for="ano">Aniversário de</label>
      <select id="ano"></select>
-     <label class="f">O que você quer cultivar neste ano?</label>
-     <div class="chips" id="intencoes"></div>
-     <small class="hint">A cidade ideal muda conforme a intenção. Se não escolher, o Lápis busca o equilíbrio.</small>
-     <label class="f" for="mora">Onde você mora hoje?</label>
-     <div class="ac"><input id="mora" autocomplete="off" placeholder="Para mostrar como fica se você não viajar" role="combobox" aria-expanded="false" aria-controls="mora-list"><ul id="mora-list" role="listbox" class="hidden"></ul></div>
+    </div>
+    <div class="q" data-q="mora">
+     <label class="qh" for="mora">Onde você mora hoje?</label>
+     <p class="qd">Para mostrar como fica o seu ano se você não viajar. É opcional.</p>
+     <div class="ac"><input id="mora" autocomplete="off" placeholder="Sua cidade atual" role="combobox" aria-expanded="false" aria-controls="mora-list"><ul id="mora-list" role="listbox" class="hidden"></ul></div>
+    </div>
+    <div class="q" data-q="revisao">
+     <p class="qh">Confira os seus dados</p>
+     <p class="qd">Um erro de uma hora muda o Ascendente. Vale olhar com calma.</p>
+     <dl class="review" id="review"></dl>
     </div>
     <p class="err" id="form-err" role="alert"></p>
     <div class="nav-btns"><button class="ghost" type="button" id="back">Voltar</button><button class="cta" type="submit" id="next">Continuar</button></div>
@@ -79,12 +147,14 @@
 </main>
 
 <main id="v-wait" class="hidden">
- <section class="wait"><div><div id="wait-wheel"></div><h2 style="margin-top:20px">Calculando o seu céu</h2><p id="wait-msg">Posicionando os planetas…</p></div></section>
+ <section class="wait sky"><canvas class="stars" aria-hidden="true"></canvas><div><div id="wait-wheel"></div><h2>Calculando o seu céu</h2><p id="wait-msg">Posicionando os planetas…</p></div></section>
 </main>
 
 <main id="v-rel" class="hidden"></main>
 
-<p class="foot">Lápis · astrologia da alma · cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a></p>
+<dialog id="info" aria-labelledby="info-h"><form method="dialog"><button class="x" aria-label="Fechar">×</button></form><div id="info-body"></div></dialog>
+
+<footer class="foot"><div class="in"><span class="logo-s">Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span></div></footer>
 
 <script src="js/vendor/astronomy.min.js"></script>
 <script src="js/astro.js"></script>

@@ -1,6 +1,7 @@
 /* Lápis — mandala astrológica em SVG. */
 (function (root) {
   const GL = { sol: '☉', lua: '☽', mercurio: '☿', venus: '♀', marte: '♂', jupiter: '♃', saturno: '♄', urano: '♅', netuno: '♆', plutao: '♇', quiron: '⚷', nodoNorte: '☊' };
+  const NM = { sol: 'Sol', lua: 'Lua', mercurio: 'Mercúrio', venus: 'Vênus', marte: 'Marte', jupiter: 'Júpiter', saturno: 'Saturno', urano: 'Urano', netuno: 'Netuno', plutao: 'Plutão', quiron: 'Quíron', nodoNorte: 'Nodo Norte' };
   const SG = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
   const EL = ['fogo', 'terra', 'ar', 'agua'];
   const vs = g => g + '︎';
@@ -50,7 +51,7 @@
       const [x0, y0] = P(p.lon, R3), [x1, y1] = P(p.lon, R3 - 8), [gx, gy] = P(p.pos, R3 - 30);
       const hi = o.highlight && o.highlight.includes(p.k) ? ' hi' : '';
       s += `<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" class="m-pt${hi}"/>`;
-      s += `<text x="${f(gx)}" y="${f(gy)}" class="g m-pl${hi}" dominant-baseline="central" text-anchor="middle">${vs(GL[p.k])}${o.planets[p.k].retro && !['nodoNorte', 'sol', 'lua'].includes(p.k) ? '<tspan class="m-r" dy="6">r</tspan>' : ''}</text>`;
+      s += `<g class="plbtn" data-k="${p.k}" tabindex="0" role="button" aria-label="${NM[p.k]}"><circle cx="${f(gx)}" cy="${f(gy)}" r="17" fill="transparent"/><text x="${f(gx)}" y="${f(gy)}" class="g m-pl${hi}" dominant-baseline="central" text-anchor="middle">${vs(GL[p.k])}${o.planets[p.k].retro && !['nodoNorte', 'sol', 'lua'].includes(p.k) ? '<tspan class="m-r" dy="6">r</tspan>' : ''}</text></g>`;
     }
     // aspectos no centro
     if (o.aspects) {
@@ -62,6 +63,6 @@
     return s + '</svg>';
   }
 
-  const api = { mandala, GL, SG, vs };
+  const api = { mandala, GL, SG, NM, vs };
   if (typeof module !== 'undefined') module.exports = api; else root.LapisChart = api;
 })(typeof window !== 'undefined' ? window : globalThis);

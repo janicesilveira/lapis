@@ -50,7 +50,9 @@
     const E = T.elemento;
     const parKey = [e1, e2].sort((a, c) => ELS.indexOf(a) - ELS.indexOf(c)).join('+');
     const tempNome = `${E[e1].temp}-${E[e2].temp.toLowerCase()}`;
-    const wheel = C.mandala({ planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) }, aspects: r.asp.filter(x => x.tipo !== 'conj'), label: 'Mandala do mapa natal' });
+    const wheel = UI.wheelBlock(P, H, { aspects: r.asp.filter(x => x.tipo !== 'conj'), label: 'Mandala do mapa natal' });
+    UI.setCtx({ planets: P, houses: H, rs: false, file: `Mapa da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`,
+      card: { kicker: 'Mapa da Alma', nome: b.nome, title: `${S[sS].nome} · ${S[sL].nome}${H ? ' · ' + S[sA].nome : ''}`, sub: `Sol, Lua${H ? ' e Ascendente' : ''} · alma de ${E[e1].nome.toLowerCase()}`, seed: T.semente[sS], planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
 
     // caminho da alma (Bailey)
     let esoTxt = '';
@@ -83,17 +85,23 @@
     const corpoIdx = [...new Set([sS, sA].filter(x => x !== null))];
 
     $('#v-rel').innerHTML = `
-<header class="band hero" id="topo">
- <div class="in">
+<header class="rhero sky" id="topo"><canvas class="stars" aria-hidden="true"></canvas>
+ <div class="in hero-grid">
   <div>
-   <p class="small" style="color:#c9d0f0;margin:0 0 6px">Mapa da Alma${nome ? ' · ' + nome : ''}</p>
+   <p class="kicker">Mapa da Alma${nome ? ' · ' + nome : ''}</p>
    <h1>${esc(S[sS].nome)} no Sol, ${esc(S[sL].nome)} na Lua${H ? `, ${esc(S[sA].nome)} na porta` : ''}</h1>
-   <p class="lead">Você é ${esc(tempNome.toLowerCase())}: uma alma de <strong>${E[e1].nome.toLowerCase()}</strong> com traço de <strong>${E[e2].nome.toLowerCase()}</strong>. ${esc(S[sS].sol)}</p>
-   <p class="small" style="color:#c9d0f0">Nascimento em ${String(b.local.d).padStart(2, '0')}/${String(b.local.m).padStart(2, '0')}/${b.local.y}${b.semhora ? ', hora desconhecida' : `, ${String(b.local.hh).padStart(2, '0')}h${String(b.local.mm).padStart(2, '0')}`}, ${esc(b.city.name)}.${H ? ` Ascendente ${L.fmt(H.asc)}, Meio do Céu ${L.fmt(H.mc)}.` : ''}</p>
+   <p class="lead">Você é ${esc(tempNome.toLowerCase())}: uma alma de <strong>${E[e1].nome.toLowerCase()}</strong> com traço de <strong>${E[e2].nome.toLowerCase()}</strong>.</p>
+   <div class="big3">${['sol', 'lua'].map(k => `<button type="button" data-k="${k}"><span class="g">${C.vs(C.GL[k])}</span>${NOMES[k]} em ${esc(S[sign(k)].nome)}</button>`).join('')}${H ? `<span class="chip"><b>AC</b> Ascendente em ${esc(S[sA].nome)}</span>` : ''}</div>
+   <p class="meta">Nascimento em ${String(b.local.d).padStart(2, '0')}/${String(b.local.m).padStart(2, '0')}/${b.local.y}${b.semhora ? ', hora desconhecida' : `, ${String(b.local.hh).padStart(2, '0')}h${String(b.local.mm).padStart(2, '0')}`}, ${esc(b.city.name)}.${H ? ` Ascendente ${L.fmt(H.asc)}, Meio do Céu ${L.fmt(H.mc)}.` : ''}</p>
   </div>
-  <div>${wheel}</div>
+  ${wheel}
  </div>
 </header>
+<div class="summary"><div class="box">
+ <div><h3>Quem você é</h3><p>${esc(S[sS].sol)}</p></div>
+ <div><h3>O que nutre você</h3><p>${esc(S[sL].lua)}</p></div>
+ <div><h3>A pergunta da alma</h3><p>${esc(S[sS].pergunta)}</p></div>
+</div></div>
 <nav class="navr" aria-label="Seções"><a href="#tonica">Temperamento</a><a href="#triade">A tríade</a><a href="#caminho">O caminho</a><a href="#mestres">Os mestres</a><a href="#sombra">A sombra</a><a href="#vocacao">Vocação e amor</a><a href="#corpo">O corpo</a><a href="#salas">As 12 salas</a><a href="#semente">Semente</a></nav>
 ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a hora de nascimento, esta leitura não mostra Ascendente, casas e o caminho da alma por Bailey, e a Lua pode estar no signo vizinho.</p>' : ''}
 
@@ -191,13 +199,12 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <div><h2>Leituras para ir além</h2><ul><li>Liz Greene, <em>Saturno</em></li><li>Howard Sasportas, <em>As doze casas</em></li><li>Stephen Arroyo, <em>Astrologia, psicologia e os quatro elementos</em></li><li>Alice Bailey, <em>Astrologia esotérica</em></li><li>Annick de Souzenelle, <em>O simbolismo do corpo humano</em></li><li>C. G. Jung, <em>O homem e seus símbolos</em></li></ul></div>
 </div></section>
 
-<section class="band endbar"><div class="in">
+<section class="band endbar sky"><canvas class="stars" aria-hidden="true"></canvas><div class="in">
  <h2>Leve com você</h2>
- <p>Baixe o seu Mapa da Alma em PDF para guardar, reler e compartilhar.</p>
- <div class="btns"><button class="cta" type="button">Baixar PDF</button><button class="ghost" type="button" id="to-sol">Onde passar meu aniversário</button></div>
+ <p>Baixe o seu Mapa da Alma em PDF para guardar e reler, ou compartilhe o cartão da sua alma.</p>
+ <div class="btns"><button class="cta" type="button" data-act="pdf">Baixar PDF</button><button class="ghost" type="button" data-act="card">Cartão para stories</button><button class="ghost" type="button" id="to-sol">Onde passar meu aniversário</button></div>
 </div></section>`;
-    document.querySelector('#v-rel .endbar .cta').onclick = () => UI.downloadPdf(`Mapa da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`);
-    document.querySelector('#to-sol').onclick = () => document.querySelector('[data-kind=sol]').click();
+    document.querySelector('#to-sol').onclick = () => UI.startForm('sol');
   }
 
   root.LapisAlma = { render, compute };

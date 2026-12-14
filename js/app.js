@@ -1,13 +1,15 @@
 /* Lápis — interface. */
 {
-const L = window.LapisAstro, RS = window.LapisRS, C = window.LapisChart, TR = window.LapisTextosRS;
+const L = window.LapisAstro, RS = window.LapisRS, C = window.LapisChart, TR = window.LapisTextosRS, TA = window.LapisTextosAlma;
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’`-]/g, '').toLowerCase();
 const regionNames = (() => { try { return new Intl.DisplayNames(['pt-BR'], { type: 'region' }); } catch { return { of: x => x }; } })();
+const pad = n => String(n).padStart(2, '0');
 
-let DATA = null, CITIES = [], CANDS = [];
-const state = { kind: 'sol', step: 1, birthCity: null, homeCity: null, intencao: null };
+let CITIES = [], CANDS = [];
+const state = { kind: 'sol', i: 0, birthCity: null, homeCity: null, intencao: null, last: null };
 const STORE = 'lapis.v1';
 
 /* ---------- dados ---------- */
@@ -15,7 +17,6 @@ const ready = Promise.all([
   fetch('data/cities.json').then(r => r.json()),
   fetch('data/chiron.json').then(r => r.json())
 ]).then(([cities, chiron]) => {
-  DATA = cities;
   L.setChironTable(chiron);
   CITIES = cities.cities.map(c => {
     const br = !!(c[5] & 2);
@@ -24,26 +25,50 @@ const ready = Promise.all([
   CANDS = CITIES.filter(c => c.cand);
 });
 
+/* ---------- céu estrelado ---------- */
+function stars(cv) {
+  const draw = () => {
+    const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+    if (!w || !h) return;
+    cv.width = w * d; cv.height = h * d;
+    const g = cv.getContext('2d'); g.scale(d, d);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const n = Math.round(w * h / 2600);
+    for (let i = 0; i < n; i++) {
+      const r = rnd() < .92 ? rnd() * .9 + .2 : rnd() * 1.4 + .9;
+      g.globalAlpha = .25 + rnd() * .7; g.fillStyle = rnd() < .12 ? '#ffe3a1' : '#ffffff';
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, r, 0, 7); g.fill();
+    }
+  };
+  draw(); new ResizeObserver(draw).observe(cv);
+}
+
 /* ---------- vistas ---------- */
 function show(id) {
   for (const v of ['v-inicio', 'v-form', 'v-wait', 'v-rel']) $('#' + v).classList.toggle('hidden', v !== id);
   $('#btn-new').classList.toggle('hidden', id === 'v-inicio');
-  window.scrollTo(0, 0);
+  $('#btn-start-top').classList.toggle('hidden', id !== 'v-inicio');
+  $('#topnav').classList.toggle('hidden', id !== 'v-inicio');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  for (const cv of $$('#' + id + ' canvas.stars')) stars(cv);
 }
-$('#intro-wheel').innerHTML = introWheel();
-$('#wait-wheel').innerHTML = introWheel();
-function introWheel() {
-  const t = new Date(); const p = L.planets(t);
-  return C.mandala({ planets: p, houses: L.houses(t, -23.55, -46.63), label: 'Mandala com o céu deste momento' });
-}
-$('#go-start').onclick = () => $('#escolha').scrollIntoView({ behavior: 'smooth' });
-$('#home-link').onclick = () => show('v-inicio');
-$('#home-link').onkeydown = e => { if (e.key === 'Enter') show('v-inicio'); };
-$('#btn-new').onclick = () => show('v-inicio');
-for (const b of document.querySelectorAll('.choice')) b.onclick = () => startForm(b.dataset.kind);
+const nowP = L.planets(new Date());
+const nowH = L.houses(new Date(), -23.55, -46.63);
+$('#intro-wheel').innerHTML = C.mandala({ planets: nowP, houses: nowH, label: 'Mandala com o céu deste instante sobre São Paulo' });
+$('#wait-wheel').innerHTML = $('#intro-wheel').innerHTML;
+$('#now-cap').textContent = `O céu deste instante sobre São Paulo · Sol em ${L.SIGNS[L.signOf(nowP.sol.lon)]}, Lua em ${L.SIGNS[L.signOf(nowP.lua.lon)]}`;
+for (const cv of $$('#v-inicio canvas.stars')) stars(cv);
+$('#home-link').onclick = e => { e.preventDefault(); show('v-inicio'); };
+$('#btn-new').onclick = () => { show('v-inicio'); setTimeout(() => $('#leituras').scrollIntoView(), 50); };
+$('#btn-start-top').onclick = () => $('#leituras').scrollIntoView();
+document.addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b && !b.closest('#v-rel')) startForm(b.dataset.kind); });
 
-/* ---------- formulário ---------- */
+/* ---------- formulário: uma pergunta por tela ---------- */
+const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: ['nome', 'data', 'hora', 'cidade', 'revisao'] };
+const flow = () => FLOW[state.kind];
 const yearNow = new Date().getFullYear();
+let anoTocado = false;
+$('#ano').onchange = () => { anoTocado = true; };
 $('#ano').innerHTML = [yearNow, yearNow + 1, yearNow + 2].map(y => `<option>${y}</option>`).join('');
 $('#intencoes').innerHTML = Object.entries(RS.INTENCOES).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="false">${v.nome}</button>`).join('');
 $('#intencoes').onclick = e => {
@@ -58,34 +83,51 @@ $('#semhora').onchange = () => {
   $('#hora').disabled = s; $('#semhora-note').classList.toggle('hidden', !s);
 };
 
-function steps() { return state.kind === 'sol' ? 2 : 1; }
-function startForm(kind) {
-  state.kind = kind; state.step = 1;
-  restore();
-  show('v-form'); renderStep();
+async function startForm(kind) {
+  state.kind = kind; state.i = 0;
+  show('v-form');
+  await restore();
+  renderQ();
 }
-function renderStep() {
-  for (const s of document.querySelectorAll('.step')) s.classList.toggle('hidden', +s.dataset.step !== state.step);
-  $('#steps-bar').innerHTML = Array.from({ length: steps() }, (_, i) => `<i class="${i < state.step ? 'on' : ''}"></i>`).join('');
-  $('#next').textContent = state.step < steps() ? 'Continuar' : 'Ver minha leitura';
+function renderQ() {
+  const q = flow()[state.i];
+  for (const d of $$('.q')) d.classList.toggle('hidden', d.dataset.q !== q);
+  const n = flow().length;
+  $('#prog-fill').style.width = `${(state.i + 1) / n * 100}%`;
+  $('#prog-txt').textContent = q === 'revisao' ? 'Último passo' : `Passo ${state.i + 1} de ${n}`;
+  $('#next').textContent = q === 'revisao' ? 'Ver minha leitura' : (q === 'nome' && !$('#nome').value ? 'Pular' : 'Continuar');
   $('#form-err').textContent = '';
+  if (q === 'revisao') renderReview();
+  const inp = $(`.q[data-q="${q}"] input:not([type=checkbox])`);
+  if (inp && matchMedia('(pointer:fine)').matches) setTimeout(() => inp.focus(), 60);
 }
-$('#back').onclick = () => { if (state.step > 1) { state.step--; renderStep(); } else show('v-inicio'); };
+$('#nome').oninput = () => { if (flow()[state.i] === 'nome') $('#next').textContent = $('#nome').value ? 'Continuar' : 'Pular'; };
+function renderReview() {
+  const d = $('#data').value ? $('#data').value.split('-').reverse().join('/') : '';
+  const rows = [['nome', 'Nome', $('#nome').value || 'Sem nome'], ['data', 'Nascimento', d], ['hora', 'Hora', $('#semhora').checked ? 'Não sei' : $('#hora').value.replace(':', 'h')], ['cidade', 'Cidade', state.birthCity ? `${state.birthCity.name}, ${state.birthCity.label}` : '']];
+  if (state.kind === 'sol') rows.push(['intencao', 'Intenção', state.intencao ? RS.INTENCOES[state.intencao].nome : 'Equilíbrio'], ['intencao', 'Aniversário de', $('#ano').value], ['mora', 'Mora em', state.homeCity ? state.homeCity.name : 'Mesma de nascimento']);
+  $('#review').innerHTML = rows.map(([q, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd><dd class="ed"><button type="button" data-go="${q}">Editar</button></dd>`).join('');
+}
+$('#review').onclick = e => { const b = e.target.closest('[data-go]'); if (b) { state.i = flow().indexOf(b.dataset.go); renderQ(); } };
+$('#back').onclick = () => { if (state.i > 0) { state.i--; renderQ(); } else show('v-inicio'); };
 $('#form').onsubmit = e => {
   e.preventDefault();
-  const err = validate();
+  const err = validate(flow()[state.i]);
   if (err) { $('#form-err').textContent = err; return; }
-  if (state.step < steps()) { state.step++; renderStep(); return; }
+  if (state.i < flow().length - 1) { state.i++; renderQ(); return; }
   save(); compute();
 };
-function validate() {
-  if (state.step === 1) {
+function validate(q) {
+  if (q === 'data') {
     if (!$('#data').value) return 'Informe a data de nascimento.';
     const y = +$('#data').value.slice(0, 4); if (y < 1900 || y > 2100) return 'A data precisa estar entre 1900 e 2100.';
-    if (!$('#semhora').checked && !$('#hora').value) return 'Informe a hora ou marque "Não sei a hora".';
-    if (state.kind === 'sol' && $('#semhora').checked) return 'Para o Onde o Sol renasce a hora é indispensável. Se não souber, comece pelo Mapa da Alma.';
-    if (!state.birthCity) return 'Escolha a cidade de nascimento na lista que aparece ao digitar.';
+    if (!anoTocado) { const now = new Date(), md = $('#data').value.slice(5); const passed = md < `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`; $('#ano').value = String(yearNow + (passed ? 1 : 0)); }
   }
+  if (q === 'hora') {
+    if (!$('#semhora').checked && !$('#hora').value) return 'Informe a hora ou marque "Não sei a hora".';
+    if (state.kind === 'sol' && $('#semhora').checked) return 'O Onde o Sol renasce precisa da hora. Se não souber, comece pelo Mapa da Alma.';
+  }
+  if (q === 'cidade' && !state.birthCity) return 'Escolha a cidade na lista que aparece ao digitar.';
   return '';
 }
 
@@ -96,16 +138,18 @@ function autocomplete(input, list, onPick) {
   const draw = () => {
     list.innerHTML = items.map((c, i) => `<li role="option" id="${list.id}-${i}" aria-selected="${i === sel}" data-i="${i}">${esc(c.name)}<small>${esc(c.label)}</small></li>`).join('');
     list.classList.toggle('hidden', !items.length); input.setAttribute('aria-expanded', String(!!items.length));
+    if (sel >= 0) input.setAttribute('aria-activedescendant', `${list.id}-${sel}`); else input.removeAttribute('aria-activedescendant');
   };
   input.addEventListener('input', async () => {
     onPick(null);
     await ready;
-    const q = fold(input.value.trim()); sel = -1;
+    const q = fold(input.value.split(',')[0].trim()); sel = -1;
     if (q.length < 2) { items = []; draw(); return; }
     const starts = [], has = [];
     for (const c of CITIES) { if (c.key.startsWith(q)) starts.push(c); else if (c.key.includes(q)) has.push(c); if (starts.length > 40) break; }
     const rank = c => (c.br ? 0 : 1) + (c.cand ? 0 : 0.5);
     items = starts.sort((a, b) => rank(a) - rank(b) || a.name.length - b.name.length).concat(has.sort((a, b) => rank(a) - rank(b))).slice(0, 8);
+    if (items.length) sel = 0;
     draw();
   });
   input.addEventListener('keydown', e => {
@@ -130,7 +174,9 @@ function save() {
     localStorage.setItem(STORE, JSON.stringify({ nome: $('#nome').value, data: $('#data').value, hora: $('#hora').value, semhora: $('#semhora').checked, cidade: state.birthCity && [state.birthCity.name, state.birthCity.region], mora: state.homeCity && [state.homeCity.name, state.homeCity.region], intencao: state.intencao }));
   } catch { }
 }
+let restored = false;
 async function restore() {
+  if (restored) return; restored = true;
   let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch { }
   if (!s) return;
   await ready;
@@ -152,20 +198,75 @@ function birthInput() {
 }
 async function compute() {
   show('v-wait');
-  const msgs = ['Posicionando os planetas…', 'Calculando as casas…', 'Procurando o instante do retorno do Sol…', 'Visitando as cidades…'];
-  let i = 0; const timer = setInterval(() => { $('#wait-msg').textContent = msgs[++i % msgs.length]; }, 700);
+  const msgs = ['Posicionando os planetas…', 'Calculando as casas…', state.kind === 'sol' ? 'Procurando o instante do retorno do Sol…' : 'Contando os elementos…', state.kind === 'sol' ? 'Visitando as cidades…' : 'Abrindo as 12 salas…'];
+  let i = 0; $('#wait-msg').textContent = msgs[0];
+  const timer = setInterval(() => { $('#wait-msg').textContent = msgs[++i % msgs.length]; }, 700);
   await ready;
-  await new Promise(r => setTimeout(r, 1400));
+  await new Promise(r => setTimeout(r, 1500));
   try {
     const b = birthInput();
     if (state.kind === 'sol') renderSol(b);
-    else if (window.LapisAlma) window.LapisAlma.render(b, { $, esc, L, C, show });
-    else $('#v-rel').innerHTML = `<section class="band"><div class="narrow"><h2>Mapa da Alma</h2><p>Esta leitura está sendo escrita e chega em breve. Enquanto isso, experimente o Onde o Sol renasce.</p><button class="cta" type="button" onclick="document.querySelector('[data-kind=sol]').click()">Onde o Sol renasce</button></div></section>`;
+    else window.LapisAlma.render(b, { $, esc, L, C, show });
     show('v-rel');
+    bindReport();
   } catch (e) {
     console.error(e);
     show('v-form'); $('#form-err').textContent = 'Não consegui calcular com esses dados. Confira a data, a hora e a cidade.';
   } finally { clearInterval(timer); }
+}
+
+/* ---------- peças comuns do relatório ---------- */
+const NOMES = C.NM;
+const PAPEL = { asc: 'a porta de entrada', mc: 'a vocação e o lugar no mundo', ...(TA ? TA.planetaPapel : {}) };
+/* Mandala com alternância para a tabela de posições (como na CHANI). */
+function wheelBlock(planets, houses, opts = {}) {
+  const rows = Object.keys(C.GL).filter(k => planets[k]).map(k => {
+    const p = planets[k];
+    return `<tr><td><button type="button" data-k="${k}"><span class="g">${C.vs(C.GL[k])}</span>${NOMES[k]}</button></td><td>${L.fmt(p.lon)}${p.retro && !['nodoNorte', 'sol', 'lua'].includes(k) ? ' r' : ''}</td>${houses ? `<td>${L.houseOf(p.lon, houses.cusps)}</td>` : ''}</tr>`;
+  }).join('');
+  const angles = houses ? `<tr><td>Ascendente</td><td>${L.fmt(houses.asc)}</td><td>1</td></tr><tr><td>Meio do Céu</td><td>${L.fmt(houses.mc)}</td><td>10</td></tr>` : '';
+  return `<div class="wheelbox">
+   <div class="wb-wheel">${C.mandala({ planets, houses: houses || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) }, ...opts })}</div>
+   <table class="postab hidden"><thead><tr><th>Ponto</th><th>Posição</th>${houses ? '<th>Casa</th>' : ''}</tr></thead><tbody>${rows}${angles}</tbody></table>
+   <div class="viewtog" role="group" aria-label="Ver como"><button type="button" aria-pressed="true" data-v="m">Mandala</button><button type="button" aria-pressed="false" data-v="t">Tabela</button></div>
+   <p class="meta" style="margin:10px auto 0">Toque num planeta para ler o que ele significa.</p>
+  </div>`;
+}
+/* Explicação de um planeta (abre em diálogo). */
+function planetInfo(k, ctx) {
+  const p = ctx.planets[k]; const sg = L.signOf(p.lon); const S = TA.signo[sg];
+  const casa = ctx.houses ? L.houseOf(p.lon, ctx.houses.cusps) : null;
+  let txt = k === 'sol' ? S.sol : k === 'lua' ? S.lua : `${NOMES[k]} em ${S.nome} oferece ${S.oferece} e pede ${S.pede}.`;
+  if (k === 'nodoNorte') txt = TA.nodo[sg];
+  const sala = casa ? `<p><b>Sala ${casa}, ${TA.casa[casa].nome.toLowerCase()}:</b> ${TA.casa[casa].campo}. ${ctx.rs ? 'Neste ano, é aqui que se move' : 'É aqui que se vive'} ${PAPEL[k] || NOMES[k]}.</p>` : '';
+  return `<span class="g">${C.vs(C.GL[k])}</span><h3 id="info-h">${NOMES[k]} em ${S.nome}</h3><p class="tag">${L.fmt(p.lon)}${p.retro && !['nodoNorte', 'sol', 'lua'].includes(k) ? ' · retrógrado, voltado para dentro' : ''} · ${PAPEL[k] || ''}</p><p>${txt}</p>${sala}`;
+}
+function openInfo(html) { $('#info-body').innerHTML = html; const d = $('#info'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+$('#info').addEventListener('click', e => { if (e.target === $('#info')) $('#info').close(); });
+
+let reportCtx = null;
+function bindReport() {
+  const rel = $('#v-rel');
+  for (const cv of $$('#v-rel canvas.stars')) stars(cv);
+  for (const box of rel.querySelectorAll('.wheelbox')) {
+    box.querySelector('.viewtog').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      for (const x of box.querySelectorAll('.viewtog button')) x.setAttribute('aria-pressed', String(x === b));
+      box.querySelector('.wb-wheel').classList.toggle('hidden', b.dataset.v !== 'm');
+      box.querySelector('.postab').classList.toggle('hidden', b.dataset.v !== 't');
+    };
+  }
+  const openK = k => { if (reportCtx && reportCtx.planets[k]) openInfo(planetInfo(k, reportCtx)); };
+  rel.onclick = e => { const t = e.target.closest('[data-k]'); if (t && !t.closest('#intencoes')) openK(t.dataset.k); };
+  rel.onkeydown = e => { const t = e.target.closest('.plbtn'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openK(t.dataset.k); } };
+  // navegação com seção ativa
+  const links = [...rel.querySelectorAll('.navr a')];
+  const io = new IntersectionObserver(es => {
+    for (const en of es) if (en.isIntersecting) { for (const a of links) a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); const on = links.find(a => a.classList.contains('on')); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (const a of links) { const s = rel.querySelector(a.getAttribute('href')); if (s) io.observe(s); }
+  const pdfBtn = rel.querySelector('[data-act=pdf]'); if (pdfBtn) pdfBtn.onclick = () => downloadPdf(reportCtx.file);
+  const cardBtn = rel.querySelector('[data-act=card]'); if (cardBtn) cardBtn.onclick = () => shareCard(reportCtx.card);
 }
 
 /* ---------- relatório: Onde o Sol renasce ---------- */
@@ -173,6 +274,7 @@ const PONTO_CURTO = { sol: 'o seu Sol', lua: 'a sua Lua', mercurio: 'o seu Merc�
 const PONTO_GL = { sol: '☉', lua: '☽', mercurio: '☿', venus: '♀', marte: '♂', asc: 'AC', mc: 'MC' };
 const fmtDate = (d, tz, o) => new Intl.DateTimeFormat('pt-BR', { timeZone: tz, ...o }).format(d);
 const tzName = tz => tz === 'America/Sao_Paulo' ? 'horário de Brasília' : 'hora local de ' + tz.split('/').pop().replace(/_/g, ' ');
+const hm = (d, tz) => fmtDate(d, tz, { hour: '2-digit', minute: '2-digit' }).replace(':', 'h');
 
 function diverse(list, key, max, n) {
   const cnt = {}, out = [];
@@ -182,7 +284,7 @@ function diverse(list, key, max, n) {
 function cityLine(x, i) {
   const bad = x.score < 54;
   const why = (bad ? x.neg : x.pos).slice(0, 2).map(p => p.txt).join('. ');
-  return `<div class="rrow"><span class="n">${i + 1}</span><span class="nm">${esc(x.city.name)}<small>${esc(x.city.label)}</small></span><div class="bar" role="img" aria-label="${x.score} de 100"><i style="width:${x.score}%"></i></div><span class="why">${x.score}/100<span class="lvl${bad ? ' bad' : ''}">${x.nivel}</span> · ${esc(why)}.</span></div>`;
+  return `<div class="rrow"><span class="n">${i + 1}</span><span class="nm">${esc(x.city.name)}<small>${esc(x.city.label)}</small></span><div class="bar" role="img" aria-label="${x.score} de 100"><i style="width:${x.score}%"></i></div><span class="why"><b>${x.score}</b>/100<span class="lvl${bad ? ' bad' : ''}">${x.nivel}</span> · ${esc(why)}.</span></div>`;
 }
 
 function renderSol(b) {
@@ -195,39 +297,47 @@ function renderSol(b) {
   const second = br.filter(x => x !== best).slice(0, 2);
   const evitar = r.ranked.filter(x => x.city.br && x.score < 54).slice(-4).reverse();
   const sunSign = L.signOf(r.natalP.sol.lon);
-  const hl = ['sol', 'jupiter'];
-  const wheel = C.mandala({ planets: r.rsP, houses: best.houses, highlight: hl, label: `Mandala da Revolução Solar em ${best.city.name}` });
   const casaSol = best.casaSol;
   const tema = TR.solCasa[casaSol];
   const ascSign = L.signOf(best.houses.asc);
   const el = TR.elemento[ascSign];
   const intent = state.intencao ? RS.INTENCOES[state.intencao].nome.toLowerCase() : null;
+  const ano = r.when.getUTCFullYear();
+  const dataTxt = fmtDate(r.when, userTz, { day: 'numeric', month: 'short', year: 'numeric' }).replace(/ de /g, ' ').replace('.', '');
+  reportCtx = { planets: r.rsP, houses: best.houses, rs: true, file: `Onde o Sol renasce ${ano}${b.nome ? ' - ' + b.nome : ''}.pdf`,
+    card: { kicker: `Onde o Sol renasce · ${ano}`, nome: b.nome, title: best.city.name, sub: `${dataTxt}, ${hm(r.when, best.city.tz)} no horário local`, seed: tema.semente, planets: r.rsP, houses: best.houses } };
 
   const trans = r.transitos.map(t => {
     const tx = TR.transito[t.planeta];
     const fam = t.aspecto === 'conjuncao' ? 'conj' : t.aspecto === 'trigono' ? 'harm' : 'tens';
-    return `<div class="t"><span class="g">${C.vs(C.GL[t.planeta])}${TR.aspGlifo[t.aspecto]}${PONTO_GL[t.ponto].length > 1 ? `<small style="font:600 22px Cinzel,serif">${PONTO_GL[t.ponto]}</small>` : C.vs(PONTO_GL[t.ponto])}</span><h3>${RS.NOMES[t.planeta]} ${TR.aspNome[t.aspecto]} ${PONTO_CURTO[t.ponto]}</h3><p class="tag">${tx.titulo}</p><p>${tx[fam]}, tocando ${TR.ponto[t.ponto]}.</p></div>`;
+    return `<div class="t"><span class="g">${C.vs(C.GL[t.planeta])} ${TR.aspGlifo[t.aspecto]} ${PONTO_GL[t.ponto].length > 1 ? `<small style="font:700 20px var(--sans)">${PONTO_GL[t.ponto]}</small>` : C.vs(PONTO_GL[t.ponto])}</span><h3>${RS.NOMES[t.planeta]} ${TR.aspNome[t.aspecto]} ${PONTO_CURTO[t.ponto]}</h3><p class="tag">${tx.titulo}</p><p>${tx[fam]}, tocando ${TR.ponto[t.ponto]}.</p></div>`;
   }).join('') || `<div class="t"><h3>Um ano sem grandes trânsitos</h3><p>Nenhum planeta lento toca com força os pontos principais do seu mapa neste retorno. É um ano para consolidar e escolher com liberdade.</p></div>`;
 
   const home = r.home;
   const homeBad = home.score < 54;
+  const firstT = r.transitos[0];
 
   $('#v-rel').innerHTML = `
-<header class="band hero" id="topo">
- <div class="in">
+<header class="rhero sky" id="topo"><canvas class="stars" aria-hidden="true"></canvas>
+ <div class="in hero-grid">
   <div>
-   <p class="small" style="color:#c9d0f0;margin:0 0 6px">Onde o Sol renasce · ${r.when.getUTCFullYear()}${nome ? ' · ' + nome : ''}</p>
+   <p class="kicker">Onde o Sol renasce · ${ano}${nome ? ' · ' + nome : ''}</p>
    <h1>${casaSol === 10 ? 'Seu Sol ao meio‑dia' : esc(tema.tema)}</h1>
    <p class="lead">Para o seu ano solar começar com ${casaSol === 10 ? 'o Sol no alto do mapa' : 'o melhor céu possível'}, esteja em <strong>${esc(best.city.name)}</strong>${second.length ? ` ou em <strong>${second.map(x => esc(x.city.name)).join('</strong> ou <strong>')}</strong>` : ''} no instante em que o Sol volta ao seu grau natal.</p>
    <div class="when">
-    <div><b>${fmtDate(r.when, userTz, { day: 'numeric', month: 'short', year: 'numeric' }).replace(/ de /g, ' ').replace('.', '')}</b><span>${fmtDate(r.when, userTz, { weekday: 'long' })}, o seu aniversário solar</span></div>
-    <div><b>${fmtDate(r.when, userTz, { hour: '2-digit', minute: '2-digit' }).replace(':', 'h')}</b><span>${tzName(userTz)} (${fmtDate(r.when, 'UTC', { hour: '2-digit', minute: '2-digit' })} UTC)</span></div>
+    <div><b>${dataTxt}</b><span>${fmtDate(r.when, userTz, { weekday: 'long' })}, o seu aniversário solar</span></div>
+    <div><b>${hm(r.when, userTz)}</b><span>${tzName(userTz)} (${fmtDate(r.when, 'UTC', { hour: '2-digit', minute: '2-digit' })} UTC)</span></div>
    </div>
-   <p class="small" style="color:#c9d0f0">Sol natal a ${L.fmt(r.natalP.sol.lon)} · nascimento em ${String(b.local.d).padStart(2, '0')}/${String(b.local.m).padStart(2, '0')}/${b.local.y}, ${String(b.local.hh).padStart(2, '0')}h${String(b.local.mm).padStart(2, '0')}, ${esc(b.city.name)}.</p>
+   <p class="meta">Sol natal a ${L.fmt(r.natalP.sol.lon)} · nascimento em ${pad(b.local.d)}/${pad(b.local.m)}/${b.local.y}, ${pad(b.local.hh)}h${pad(b.local.mm)}, ${esc(b.city.name)}.</p>
   </div>
-  <div>${wheel}</div>
+  ${wheelBlock(r.rsP, best.houses, { highlight: ['sol', 'jupiter'], label: `Mandala da Revolução Solar em ${best.city.name}` })}
  </div>
 </header>
+<div class="summary"><div class="box">
+ <div><h3>Onde estar</h3><p><b>${esc(best.city.name)}</b>, nota ${best.score} de 100. ${esc((best.pos[0] || { txt: '' }).txt)}.</p></div>
+ <div><h3>O tema do ano</h3><p>${esc(tema.tema)}. Ascendente do ano em ${L.SIGNS[ascSign]}.</p></div>
+ <div><h3>O céu que vem junto</h3><p>${firstT ? `${RS.NOMES[firstT.planeta]} ${TR.aspNome[firstT.aspecto]} ${PONTO_CURTO[firstT.ponto]}: ${TR.transito[firstT.planeta].titulo}.` : 'Um ano sem grandes trânsitos, livre para construir.'}</p></div>
+</div></div>
 <nav class="navr" aria-label="Seções"><a href="#ano">O ano</a><a href="#cidades">Cidades</a><a href="#casa">Se ficar em casa</a><a href="#mundo">No mundo</a><a href="#alma">A alma do ano</a><a href="#ritual">O ritual</a><a href="#metodo">Método</a></nav>
 
 <section class="band" id="ano"><div class="in">
@@ -238,12 +348,12 @@ function renderSol(b) {
 
 <section class="band" id="cidades" style="padding-top:0"><div class="in">
  <h2>As melhores cidades${intent ? ' para ' + esc(intent) : ''}</h2>
- <p>Cada cidade recebe uma nota de 0 a 100 conforme as regras da Revolução Solar relocada: onde caem o Sol, Júpiter e Vênus, onde ficam Marte e Saturno, e em que casa do seu mapa natal cai o Ascendente do ano.</p>
+ <p>Cada cidade recebe uma nota de 0 a 100 pelas regras da Revolução Solar relocada: onde caem o Sol, Júpiter e Vênus, onde ficam Marte e Saturno, e em que casa do seu mapa natal cai o Ascendente do ano.</p>
  <div class="cols">
   <div><h3>No Brasil</h3><div class="rank">${br.map(cityLine).join('')}</div></div>
   <div><h3>No mundo</h3><div class="rank">${mundo.map(cityLine).join('')}</div></div>
  </div>
- ${evitar.length ? `<h3 style="margin-top:32px">Pontos de atenção</h3><p>Lugares que a tradição pede para evitar neste aniversário. Não é proibição: é um céu mais exigente.</p><div class="rank">${evitar.map((x, i) => cityLine(x, i)).join('').replace(/class="n">\d+/g, 'class="n">·')}</div>` : ''}
+ ${evitar.length ? `<h3 style="margin-top:36px">Pontos de atenção</h3><p>Lugares que a tradição pede para evitar neste aniversário. Não é proibição: é um céu mais exigente.</p><div class="rank">${evitar.map((x, i) => cityLine(x, i)).join('').replace(/class="n">\d+/g, 'class="n">·')}</div>` : ''}
 </div></section>
 
 <section class="band" id="casa" style="padding-top:0"><div class="in">
@@ -277,7 +387,7 @@ function renderSol(b) {
 
 <section class="band" id="ritual" style="padding-top:0"><div class="in">
  <h2>O ritual do instante</h2>
- <p>O Ascendente do seu ano em ${esc(best.city.name)} é ${L.SIGNS[ascSign]}, signo de ${el === 'agua' ? 'água' : el}. Por isso o ritual usa ${el === 'fogo' ? 'a chama' : el === 'terra' ? 'a terra' : el === 'ar' ? 'a palavra e o sopro' : 'a água'}. Faça-o às ${fmtDate(r.when, best.city.tz, { hour: '2-digit', minute: '2-digit' }).replace(':', 'h')} no horário local.</p>
+ <p>O Ascendente do seu ano em ${esc(best.city.name)} é ${L.SIGNS[ascSign]}, signo de ${el === 'agua' ? 'água' : el}. Por isso o ritual usa ${el === 'fogo' ? 'a chama' : el === 'terra' ? 'a terra' : el === 'ar' ? 'a palavra e o sopro' : 'a água'}. Faça-o às ${hm(r.when, best.city.tz)} no horário local.</p>
  <div class="rit">${TR.ritual[el].map((t, i) => `<div><b>${i + 1}</b><p>${esc(t)}</p></div>`).join('')}</div>
 </div></section>
 
@@ -294,7 +404,7 @@ function renderSol(b) {
  <div>
   <h2>Leituras para ir além</h2>
   <ul>
-   <li>Liz Greene, <em>Saturno</em> e <em>Os astros e o amor</em></li>
+   <li>Liz Greene, <em>Saturno</em></li>
    <li>Stephen Arroyo, <em>Astrologia, psicologia e os quatro elementos</em></li>
    <li>Howard Sasportas, <em>As doze casas</em></li>
    <li>Alice Bailey, <em>Astrologia esotérica</em></li>
@@ -304,13 +414,12 @@ function renderSol(b) {
  </div>
 </div></section>
 
-<section class="band endbar"><div class="in">
+<section class="band endbar sky"><canvas class="stars" aria-hidden="true"></canvas><div class="in">
  <h2>Leve com você</h2>
- <p>Baixe o relatório completo em PDF para guardar, imprimir ou mandar para quem você ama.</p>
- <div class="btns"><button class="cta" type="button" id="pdf">Baixar PDF</button><button class="ghost" type="button" id="to-alma">Fazer meu Mapa da Alma</button></div>
+ <p>Baixe o relatório completo em PDF, ou compartilhe o cartão do seu ano com quem você ama.</p>
+ <div class="btns"><button class="cta" type="button" data-act="pdf">Baixar PDF</button><button class="ghost" type="button" data-act="card">Cartão para stories</button><button class="ghost" type="button" data-kind-rel="alma">Fazer meu Mapa da Alma</button></div>
 </div></section>`;
-  document.querySelector('#v-rel .endbar .cta').onclick = () => downloadPdf(`Onde o Sol renasce ${r.when.getUTCFullYear()}${b.nome ? ' - ' + b.nome : ''}.pdf`);
-  $('#to-alma').onclick = () => { state.kind = 'alma'; compute(); };
+  $('[data-kind-rel=alma]').onclick = () => { state.kind = 'alma'; compute(); };
 }
 
 function worldDots(ranked) {
@@ -320,13 +429,46 @@ function worldDots(ranked) {
   for (let la = -60; la <= 75; la += 15) s += `<line x1="0" x2="1000" y1="${Y(la).toFixed(1)}" y2="${Y(la).toFixed(1)}"/>`;
   for (let lo = -180; lo <= 180; lo += 30) s += `<line y1="0" y2="470" x1="${X(lo).toFixed(1)}" x2="${X(lo).toFixed(1)}"/>`;
   s += '</g>';
-  const dots = [...ranked].reverse();
-  for (const x of dots) s += `<circle cx="${X(x.city.lon).toFixed(1)}" cy="${Y(x.city.lat).toFixed(1)}" r="${x.score >= 68 ? 5 : 3.6}" fill="${col(x.score)}"><title>${esc(x.city.name)}: ${x.score}</title></circle>`;
+  for (const x of [...ranked].reverse()) s += `<circle cx="${X(x.city.lon).toFixed(1)}" cy="${Y(x.city.lat).toFixed(1)}" r="${x.score >= 68 ? 5 : 3.6}" fill="${col(x.score)}"><title>${esc(x.city.name)}: ${x.score}</title></circle>`;
   const top = [];
   for (const x of ranked) { if (top.length >= 5) break; if (top.every(t => Math.hypot(X(t.city.lon) - X(x.city.lon), Y(t.city.lat) - Y(x.city.lat)) > 70)) top.push(x); }
-  for (const x of top) s += `<circle cx="${X(x.city.lon).toFixed(1)}" cy="${Y(x.city.lat).toFixed(1)}" r="7" fill="none" stroke="#fff" stroke-width="1.5"/>`;
-  for (const x of top) s += `<text x="${(X(x.city.lon) + 8).toFixed(1)}" y="${(Y(x.city.lat) + 4).toFixed(1)}" fill="#fff" font-size="15" font-family="EB Garamond, serif">${esc(x.city.name)}</text>`;
+  for (const x of top) s += `<circle cx="${X(x.city.lon).toFixed(1)}" cy="${Y(x.city.lat).toFixed(1)}" r="7" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${(X(x.city.lon) + 10).toFixed(1)}" y="${(Y(x.city.lat) + 5).toFixed(1)}" fill="#fff" font-size="15" font-weight="600" font-family="Manrope, sans-serif">${esc(x.city.name)}</text>`;
   return s;
+}
+
+/* ---------- cartão para stories (1080 × 1920) ---------- */
+async function shareCard(c) {
+  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const grd = g.createRadialGradient(W * .75, H * .12, 40, W * .5, H * .5, H * .9);
+  grd.addColorStop(0, '#2d4fc4'); grd.addColorStop(.35, '#1f3a9e'); grd.addColorStop(.7, '#0b1236'); grd.addColorStop(1, '#070c26');
+  g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 700; i++) { g.globalAlpha = .2 + rnd() * .7; g.fillStyle = rnd() < .1 ? '#ffe3a1' : '#fff'; g.beginPath(); g.arc(rnd() * W, rnd() * H, rnd() * 1.8 + .4, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+  // mandala
+  let svg = C.mandala({ planets: c.planets, houses: c.houses, highlight: ['sol'], label: '' });
+  svg = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" ').replace(/(<svg[^>]*>)/, `$1<style>*{color:#e8ebfa}.m-out,.m-ring,.m-in{fill:none;stroke:#e8ebfa}.m-ring{opacity:.5}.m-in{opacity:.35}.m-tick,.m-deg{stroke:#e8ebfa;opacity:.45}.m-cusp{stroke:#e8ebfa;opacity:.25}.m-axis{stroke:#d9a521;stroke-width:2}.m-sign,.m-pl{fill:#e8ebfa;font-family:'Noto Sans Symbols','Apple Symbols','Segoe UI Symbol',sans-serif}.m-sign{font-size:26px}.m-pl{font-size:27px}.m-pl.hi{fill:#ffd56a}.m-hn{fill:#e8ebfa;opacity:.55;font:13px sans-serif}.m-lab{fill:#d9a521;font:700 14px sans-serif}.m-pt{stroke:#e8ebfa;stroke-width:1.5}.m-pt.hi{stroke:#ffd56a}.m-asp.harm{stroke:#6f9bff}.m-asp.tens{stroke:#e0614a}.m-r{font:12px sans-serif}</style>`).replace(/currentColor/g, '#e8ebfa');
+  const img = new Image();
+  await new Promise(res => { img.onload = res; img.onerror = res; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  try { g.drawImage(img, 90, 560, 900, 900); } catch { }
+  await document.fonts.ready;
+  const center = (t, y, font, color) => { g.font = font; g.fillStyle = color; g.textAlign = 'center'; g.fillText(t, W / 2, y); };
+  const wrap = (t, y, font, color, maxW, lh) => { g.font = font; const words = t.split(' '); let line = '', lines = []; for (const w of words) { const tr = line ? line + ' ' + w : w; if (g.measureText(tr).width > maxW) { lines.push(line); line = w; } else line = tr; } lines.push(line); lines.forEach((l, i) => center(l, y + i * lh, font, color)); return y + lines.length * lh; };
+  center('LÁPIS', 150, '600 44px Cinzel, serif', '#ffffff');
+  center(c.kicker, 230, '600 34px Manrope, sans-serif', '#ffd56a');
+  let y = wrap(c.title, 340, '600 104px "Cormorant Garamond", serif', '#ffffff', 920, 104);
+  wrap(c.sub, y + 10, '500 36px Manrope, sans-serif', '#dfe3f7', 900, 48);
+  wrap(`“${c.seed}”`, 1560, 'italic 500 62px "Cormorant Garamond", serif', '#ffffff', 900, 72);
+  center(c.nome ? `${c.nome} · astrologia da alma` : 'astrologia da alma', 1840, '500 30px Manrope, sans-serif', '#aeb7e3');
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  const file = new File([blob], 'lapis-cartao.png', { type: 'image/png' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Lápis' }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'lapis-cartao.png'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Cartão salvo nas suas imagens.');
 }
 
 /* ---------- PDF ---------- */
@@ -339,12 +481,17 @@ function loadPdfLib() {
 function toast(msg, ms = 3000) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); return t; }
 /* Captura cada seção do relatório numa largura fixa de 900 px e monta um A4. */
 async function downloadPdf(filename) {
-  const btn = document.querySelector('#v-rel .endbar .cta'); const old = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando PDF…';
+  const btn = document.querySelector('#v-rel [data-act=pdf]'); const old = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando PDF…';
   const box = document.createElement('div');
   box.className = 'pdf'; box.style.cssText = 'position:absolute;left:-10000px;top:0;width:900px;background:#fff';
   try {
     await loadPdfLib(); await document.fonts.ready;
-    for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > section')) box.appendChild(sec.cloneNode(true));
+    for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel > section:not(.endbar)')) {
+      const cl = sec.cloneNode(true);
+      for (const t of cl.querySelectorAll('.postab')) t.remove();
+      for (const w of cl.querySelectorAll('.wb-wheel')) w.classList.remove('hidden');
+      box.appendChild(cl);
+    }
     document.body.appendChild(box);
     const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
     const PW = 210, PH = 297; let y = 0, first = true;
@@ -354,7 +501,7 @@ async function downloadPdf(filename) {
       if (hmm <= PH) {
         if (!first && y + hmm > PH) { pdf.addPage(); y = 0; }
         pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, y, PW, hmm); y += hmm; first = false;
-      } else { // seção mais alta que a página: fatia
+      } else {
         if (!first) { pdf.addPage(); y = 0; }
         const slice = Math.floor(cv.width * PH / PW);
         for (let top = 0; top < cv.height; top += slice) {
@@ -370,5 +517,5 @@ async function downloadPdf(filename) {
   } catch (e) { console.error(e); toast('Não consegui gerar o PDF. Tente de novo em um computador.'); }
   finally { box.remove(); btn.disabled = false; btn.textContent = old; }
 }
-window.LapisUI = { downloadPdf, esc, show, state, toast };
+window.LapisUI = { startForm, downloadPdf, shareCard, esc, show, state, toast, wheelBlock, setCtx: c => { reportCtx = c; } };
 }
