@@ -85,7 +85,7 @@ async function startForm(kind) {
   state.kind = kind; state.i = 0;
   show('v-form');
   $('#toolbadge').className = 'toolbadge ' + kind;
-  $('#toolbadge').innerHTML = kind === 'sol' ? '<span class="g">☉&#xFE0E;</span> Ferramenta 1 · Onde o Sol renasce' : '<span class="g">☽&#xFE0E;</span> Ferramenta 2 · Mapa da Alma';
+  $('#toolbadge').innerHTML = kind === 'sol' ? '<span class="g">☉&#xFE0E;</span> Leitura: onde passar meu aniversário' : '<span class="g">☽&#xFE0E;</span> Leitura: quem eu sou, meu Mapa da Alma';
   await restore();
   renderQ();
 }
@@ -321,7 +321,7 @@ function renderSol(b) {
 <header class="rhero sky" id="topo"><canvas class="stars" aria-hidden="true"></canvas>
  <div class="in hero-grid">
   <div>
-   <p class="kicker">Ferramenta 1 · Onde o Sol renasce · ${ano}${nome ? ' · ' + nome : ''}</p>
+   <p class="kicker">Onde passar meu aniversário · ${ano}${nome ? ' · ' + nome : ''}</p>
    <h1>${casaSol === 10 ? 'Seu Sol ao meio‑dia' : esc(tema.tema)}</h1>
    <p class="lead">Para o seu ano solar começar com ${casaSol === 10 ? 'o Sol no alto do mapa' : 'o melhor céu possível'}, esteja em <strong>${esc(best.city.name)}</strong>${second.length ? ` ou em <strong>${second.map(x => esc(x.city.name)).join('</strong> ou <strong>')}</strong>` : ''} no instante em que o Sol volta ao seu grau natal.</p>
    <div class="when">
@@ -457,9 +457,9 @@ async function shareCard(c) {
   const wrap = (t, y, font, color, maxW, lh) => { g.font = font; const words = t.split(' '); let line = '', lines = []; for (const w of words) { const tr = line ? line + ' ' + w : w; if (g.measureText(tr).width > maxW) { lines.push(line); line = w; } else line = tr; } lines.push(line); lines.forEach((l, i) => center(l, y + i * lh, font, color)); return y + lines.length * lh; };
   center('LÁPIS', 150, '600 44px Cinzel, serif', '#ffffff');
   center(c.kicker, 230, '600 34px Manrope, sans-serif', '#ffd56a');
-  let y = wrap(c.title, 340, '600 104px "Cormorant Garamond", serif', '#ffffff', 920, 104);
+  let y = wrap(c.title, 340, '600 104px "EB Garamond", serif', '#ffffff', 920, 104);
   wrap(c.sub, y + 10, '500 36px Manrope, sans-serif', '#dfe3f7', 900, 48);
-  wrap(`“${c.seed}”`, 1560, 'italic 500 62px "Cormorant Garamond", serif', '#ffffff', 900, 72);
+  wrap(`“${c.seed}”`, 1560, 'italic 500 62px "EB Garamond", serif', '#ffffff', 900, 72);
   center(c.nome ? `${c.nome} · astrologia da alma` : 'astrologia da alma', 1840, '500 30px Manrope, sans-serif', '#aeb7e3');
   const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
   const file = new File([blob], 'lapis-cartao.png', { type: 'image/png' });
