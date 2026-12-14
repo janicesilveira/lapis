@@ -452,3 +452,10 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0b1236}
 @media print{.dock{display:none}}
 .acc>summary::after{display:none!important;content:none}
+
+.ch-pick{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin:18px 0 4px}
+.ch-pick label{font:600 14px var(--sans);color:var(--soft)}
+.ch-pick select,.ch-pick input{width:100%;min-height:50px}
+.ch-city{margin:4px 0 0;color:var(--soft)}
+@media(max-width:700px){.ch-pick{grid-template-columns:minmax(0,1fr)}}
+.pdf .ch-pick{display:none}

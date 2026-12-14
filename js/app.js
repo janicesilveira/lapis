@@ -270,7 +270,7 @@ let reportCtx = null;
 function bindReport() {
   const rel = $('#v-rel');
   for (const cv of $$('#v-rel canvas.stars')) stars(cv);
-  const SECG = { ano: '♃', cidades: '☉', casa: '⌂', mundo: '⊕', chaves: '✦', alma: '☉', ritual: '✶', metodo: '✧', tonica: '✦', triade: '☉', desenho: '☽', motores: '☌', caminho: '☊', mestres: '♄', sombra: '♇', vocacao: '♀', corpo: '♑', salas: '⌂', semente: '✿', quadro: '☰', campos: '△', desafios: '☍', sintese: '✺' };
+  const SECG = { ano: '♃', cidades: '☉', casa: '⌂', mundo: '⊕', chaves: '✦', alma: '☉', metodo: '✧', tonica: '✦', triade: '☉', desenho: '☽', motores: '☌', caminho: '☊', mestres: '♄', sombra: '♇', vocacao: '♀', corpo: '♑', salas: '⌂', semente: '✿', quadro: '☰', campos: '△', desafios: '☍', sintese: '✺' };
   for (const sec of rel.querySelectorAll('section[id], div[id]')) {
     const h = sec.querySelector('h2'); const g = SECG[sec.id];
     if (h && g && !(h.previousElementSibling && h.previousElementSibling.classList.contains('sec-g'))) h.insertAdjacentHTML('beforebegin', `<span class="sec-g" aria-hidden="true">${g}&#xFE0E;</span>`);
@@ -380,7 +380,7 @@ function renderSol(b) {
  <div><h3>O tema do ano</h3><p>${esc(tema.tema)}. Ascendente do ano em ${L.SIGNS[ascSign]}.</p></div>
  <div><h3>O céu que vem junto</h3><p>${firstT ? `${RS.NOMES[firstT.planeta]} ${TR.aspNome[firstT.aspecto]} ${PONTO_CURTO[firstT.ponto]}: ${TR.transito[firstT.planeta].titulo}.` : 'Um ano sem grandes trânsitos, livre para construir.'}</p></div>
 </div></div>
-<nav class="navr" aria-label="Seções"><a href="#ano">O ano</a><a href="#cidades">Cidades</a><a href="#casa">Se ficar em casa</a><a href="#mundo">No mundo</a><a href="#chaves">As 4 chaves</a><a href="#alma">A alma do ano</a><a href="#ritual">O ritual</a><a href="#metodo">Método</a></nav>
+<nav class="navr" aria-label="Seções"><a href="#ano">O ano</a><a href="#cidades">Cidades</a><a href="#casa">Se ficar em casa</a><a href="#mundo">No mundo</a><a href="#chaves">As 4 chaves</a><a href="#alma">A alma do ano</a><a href="#metodo">Método</a></nav>
 
 <section class="band" id="ano"><div class="in">
  <h2>Os céus do ano que vão com você a qualquer lugar</h2>
@@ -419,8 +419,13 @@ function renderSol(b) {
 
 <section class="band" id="chaves" style="padding-top:0"><div class="in">
  <h2>O mapa do ano em quatro chaves</h2>
- <p>Em ${esc(best.city.name)}, cada planeta do ano cai numa sala da vida. Estas quatro mostram onde o ano pede o seu coração, a sua energia, o seu esforço e onde ele abre portas.</p>
- <div class="four">${chaves(r.rsP, best.houses).map(c => `<div class="t"><span class="g">${C.vs(C.GL[c.k])}</span><h3>${c.titulo}</h3><p class="tag">${c.tag}</p><p>${c.texto}</p></div>`).join('')}</div>
+ <p>Em cada cidade, os planetas do ano caem em salas diferentes da vida. Escolha a cidade e veja onde o ano pede o seu coração, a sua energia, o seu esforço e onde ele abre portas.</p>
+ <div class="ch-pick">
+  <label for="ch-sel">Cidade</label>
+  <select id="ch-sel">${[best, ...br.slice(0, 6), ...mundo.slice(0, 6), r.home].filter((x, i, a) => x && a.findIndex(y => y.city === x.city) === i).map(x => `<option value="${esc(x.city.name)}|${esc(x.city.region)}">${esc(x.city.name)}, ${esc(x.city.label)} · nota ${x.score}</option>`).join('')}</select>
+  <div class="ac"><input id="ch-city" autocomplete="off" placeholder="Ou digite outra cidade" role="combobox" aria-expanded="false" aria-controls="ch-list" aria-label="Buscar outra cidade"><ul id="ch-list" role="listbox" class="hidden"></ul></div>
+ </div>
+ <div class="four" id="ch-cards" aria-live="polite">${chavesHtml(r.rsP, best.houses, best.city.name)}</div>
 </div></section>
 
 <section class="band soul" id="alma"><div class="in">
@@ -431,12 +436,6 @@ function renderSol(b) {
   <p>${esc(TR.almaAno[TR.elemento[sunSign]])}</p>
  </div>
  <blockquote>${esc(tema.semente)}<cite>Frase-semente para guardar durante o ano</cite></blockquote>
-</div></section>
-
-<section class="band" id="ritual" style="padding-top:0"><div class="in">
- <h2>O ritual do instante</h2>
- <p>O Ascendente do seu ano em ${esc(best.city.name)} é ${L.SIGNS[ascSign]}, signo de ${el === 'agua' ? 'água' : el}. Por isso o ritual usa ${el === 'fogo' ? 'a chama' : el === 'terra' ? 'a terra' : el === 'ar' ? 'a palavra e o sopro' : 'a água'}. Faça-o às ${hm(r.when, best.city.tz)} no horário local.</p>
- <div class="rit">${TR.ritual[el].map((t, i) => `<div><b>${i + 1}</b><p>${esc(t)}</p></div>`).join('')}</div>
 </div></section>
 
 <section class="band meth" id="metodo"><div class="in cols">
@@ -468,6 +467,7 @@ function renderSol(b) {
  <div class="btns"><button class="cta" type="button" data-act="pdf">Baixar PDF</button><button class="ghost" type="button" data-act="card">Cartão para stories</button><button class="ghost" type="button" data-kind-rel="alma">Fazer meu Mapa da Alma</button></div>
 </div></section>`;
   $('[data-kind-rel=alma]').onclick = () => { state.kind = 'alma'; compute(); };
+  bindChaves(r.rsP, r.when);
 }
 
 
@@ -486,6 +486,16 @@ function chaves(P, H) {
     { k: 'saturno', titulo: 'Onde o ano pede esforço', tag: sala(nS) + (reg === 'saturno' ? ' · regente do Ascendente do ano' : ''), texto: `Saturno mostra onde o ano cobra paciência e responsabilidade: ${campo(nS)}. Como ensina Liz Greene, é também onde você amadurece e constrói algo que fica.` },
     { k: 'jupiter', titulo: 'Onde o ano abre portas', tag: sala(nJ) + (reg === 'jupiter' ? ' · regente do Ascendente do ano' : ''), texto: `Júpiter mostra onde a vida se expande e a sorte ajuda: ${campo(nJ)}. Diga sim às oportunidades que vierem por aqui.` }
   ];
+}
+
+function chavesHtml(P, H, nome) {
+  return `<p class="ch-city" style="grid-column:1/-1">Chaves do ano em <b>${esc(nome)}</b></p>` + chaves(P, H).map(c => `<div class="t"><span class="g">${C.vs(C.GL[c.k])}</span><h3>${c.titulo}</h3><p class="tag">${c.tag}</p><p>${c.texto}</p></div>`).join('');
+}
+function bindChaves(rsP, when) {
+  const sel = $('#ch-sel'), inp = $('#ch-city'); if (!sel) return;
+  const show = c => { if (!c) return; const H = L.houses(when, c.lat, c.lon); $('#ch-cards').innerHTML = chavesHtml(rsP, H, `${c.name}, ${c.label}`); };
+  sel.onchange = () => { const [n, rg] = sel.value.split('|'); show(CITIES.find(c => c.name === n && c.region === rg)); inp.value = ''; };
+  autocomplete(inp, $('#ch-list'), c => { if (c) show(c); });
 }
 
 function worldDots(ranked) {
