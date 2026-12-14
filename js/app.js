@@ -326,7 +326,7 @@ function diverse(list, key, max, n) {
 function cityLine(x, i) {
   const bad = x.score < 54;
   const why = (bad ? x.neg : x.pos).slice(0, 2).map(p => p.txt).join('. ');
-  return `<div class="rrow"><span class="n">${i + 1}</span><span class="nm">${esc(x.city.name)}<small>${esc(x.city.label)}</small></span><div class="bar" role="img" aria-label="${x.score} de 100"><i style="width:${x.score}%"></i></div><span class="why"><b>${x.score}</b>/100<span class="lvl${bad ? ' bad' : ''}">${x.nivel}</span> · ${esc(why)}.</span></div>`;
+  return `<div class="rrow"><span class="n">${i + 1}</span><span class="nm">${esc(x.city.name)}<small>${esc(x.city.label)}</small></span><div class="bar" role="img" aria-label="${x.score} de 100"><i class="${x.score >= 68 ? "nv-a" : x.score >= 54 ? "nv-b" : x.score >= 38 ? "nv-c" : "nv-d"}" style="width:${x.score}%"></i></div><span class="why"><b>${x.score}</b>/100<span class="lvl${bad ? ' bad' : ''}">${x.nivel}</span> · ${esc(why)}.</span></div>`;
 }
 
 function renderSol(b) {
@@ -414,7 +414,7 @@ function renderSol(b) {
  <h2>O mapa do mundo para o seu aniversário</h2>
  <p>Cada ponto é uma cidade. Quanto mais dourado, melhor o céu do seu retorno solar ali.</p>
  <svg id="mapa" viewBox="0 0 1000 470" role="img" aria-label="Mapa-múndi de pontos com a nota de cada cidade">${worldDots(r.ranked)}</svg>
- <div class="legend"><span style="--c:#ffd56a">Excelente e muito bom</span><span style="--c:#8fa8ff">Bom</span><span style="--c:#4a5a9a">Com ressalvas</span><span style="--c:#e0614a">Evitar</span></div>
+ <div class="legend"><span style="--c:#ffd56a">Excelente e muito bom</span><span style="--c:#8fa8ff">Bom</span><span style="--c:#d99a4e">Com ressalvas</span><span style="--c:#e0614a">Evitar</span></div>
 </div></section>
 
 <section class="band" id="chaves" style="padding-top:0"><div class="in">
@@ -500,7 +500,7 @@ function bindChaves(rsP, when) {
 
 function worldDots(ranked) {
   const X = lon => (lon + 180) / 360 * 1000, Y = lat => (75 - lat) / 135 * 470;
-  const col = s => s >= 68 ? '#ffd56a' : s >= 54 ? '#8fa8ff' : s >= 38 ? '#4a5a9a' : '#e0614a';
+  const col = s => s >= 68 ? '#ffd56a' : s >= 54 ? '#8fa8ff' : s >= 38 ? '#d99a4e' : '#e0614a';
   let s = '<g opacity=".25" stroke="#8fa8ff" stroke-width=".6">';
   for (let la = -60; la <= 75; la += 15) s += `<line x1="0" x2="1000" y1="${Y(la).toFixed(1)}" y2="${Y(la).toFixed(1)}"/>`;
   for (let lo = -180; lo <= 180; lo += 30) s += `<line y1="0" y2="470" x1="${X(lo).toFixed(1)}" x2="${X(lo).toFixed(1)}"/>`;
