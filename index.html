@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1797262738">
+<link rel="stylesheet" href="css/app.css?v=1797285004">
 </head>
 <body>
 <header class="top">
@@ -87,7 +87,7 @@
    <h2>Feito com cuidado</h2>
    <div class="stats">
     <div><b>&lt; 1′</b><span>de diferença para a Swiss Ephemeris, referência dos astrólogos</span></div>
-    <div><b>5.570</b><span>municípios brasileiros e 8.500 cidades do mundo</span></div>
+    <div><b>5.570</b><span>municípios brasileiros e 13 mil cidades do mundo</span></div>
     <div><b>100%</b><span>calculado no seu aparelho, nada é enviado</span></div>
    </div>
   </div>
@@ -133,6 +133,18 @@
      <p class="qd">Comece a digitar e escolha na lista.</p>
      <div class="ac"><input id="cidade" autocomplete="off" placeholder="Ex.: Pelotas" role="combobox" aria-expanded="false" aria-controls="cidade-list"><ul id="cidade-list" role="listbox" class="hidden"></ul></div>
      <small class="hint" id="cidade-info"></small>
+     <button type="button" class="linkb" id="man-open" aria-expanded="false" aria-controls="man">Minha cidade não está na lista</button>
+     <div class="man hidden" id="man">
+      <p class="qd">Sem problema. Informe as coordenadas do lugar. Para achar, abra o Google Maps, toque e segure sobre a cidade: os dois números aparecem no alto da tela.</p>
+      <div class="man-g">
+       <label>Nome do lugar <span>(opcional)</span><input id="man-nome" placeholder="Ex.: Mercedes, Uruguai"></label>
+       <label>Latitude<input id="man-lat" inputmode="text" placeholder="Ex.: -33,25"></label>
+       <label>Longitude<input id="man-lon" inputmode="text" placeholder="Ex.: -58,03"></label>
+       <label>Fuso horário<select id="man-tz"></select></label>
+      </div>
+      <small class="hint">Também vale o formato 33°15'S e 58°02'O. Ao sul do Equador a latitude é negativa; a oeste de Greenwich a longitude é negativa.</small>
+      <div class="man-a"><button type="button" class="ghost" id="man-ok">Usar este lugar</button><span class="err" id="man-err" role="alert"></span></div>
+     </div>
     </div>
     <div class="q" data-q="intencao">
      <p class="qh">O que você quer cultivar no próximo ano solar?</p>
@@ -168,15 +180,15 @@
 
 <footer class="foot"><div class="in"><span class="logo-s">Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span></div></footer>
 
-<script src="js/vendor/astronomy.min.js?v=1797262738"></script>
-<script src="js/astro.js?v=1797262738"></script>
-<script src="js/rs.js?v=1797262738"></script>
-<script src="js/chart.js?v=1797262738"></script>
-<script src="js/texts-rs.js?v=1797262738"></script>
-<script src="js/texts-alma.js?v=1797262738"></script>
-<script src="js/texts-alma2.js?v=1797262738"></script>
-<script src="js/alma-extra.js?v=1797262738"></script>
-<script src="js/alma.js?v=1797262738"></script>
-<script src="js/app.js?v=1797262738"></script>
+<script src="js/vendor/astronomy.min.js?v=1797285004"></script>
+<script src="js/astro.js?v=1797285004"></script>
+<script src="js/rs.js?v=1797285004"></script>
+<script src="js/chart.js?v=1797285004"></script>
+<script src="js/texts-rs.js?v=1797285004"></script>
+<script src="js/texts-alma.js?v=1797285004"></script>
+<script src="js/texts-alma2.js?v=1797285004"></script>
+<script src="js/alma-extra.js?v=1797285004"></script>
+<script src="js/alma.js?v=1797285004"></script>
+<script src="js/app.js?v=1797285004"></script>
 </body>
 </html>

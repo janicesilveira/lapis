@@ -465,3 +465,19 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .bar i.nv-d{background:linear-gradient(90deg,#b8322a,#e0614a)}
 .pdf .cols{grid-template-columns:minmax(0,1fr)}
 .pdf .soul .in{grid-template-columns:minmax(0,1fr)}
+
+/* cidade fora da lista */
+.linkb{background:none;border:0;padding:10px 0 0;color:var(--soft);font:500 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
+.linkb:hover{color:inherit}
+.man{margin-top:10px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card2)}
+.man .qd{margin-top:0}
+.man-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.man-g label{display:flex;flex-direction:column;gap:6px;font:600 14px var(--sans)}
+.man-g label:first-child{grid-column:1/-1}
+.man-g label span{font-weight:400;color:var(--soft)}
+.man-g input,.man-g select{font:16px var(--sans);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;min-height:48px;width:100%;box-sizing:border-box}
+.man-g label:last-child{grid-column:1/-1}
+.man-a{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.man-a .err{color:#e0614a;font-size:14.5px}
+.ac li.none{color:var(--soft);font-weight:400}
+@media (max-width:520px){.man-g{grid-template-columns:1fr}}

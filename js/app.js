@@ -14,7 +14,7 @@ const STORE = 'lapis.v1';
 
 /* ---------- dados ---------- */
 const ready = Promise.all([
-  fetch('data/cities.json').then(r => r.json()),
+  fetch('data/cities.json?v=2').then(r => r.json()),
   fetch('data/chiron.json').then(r => r.json())
 ]).then(([cities, chiron]) => {
   L.setChironTable(chiron);
@@ -126,7 +126,7 @@ function renderQ() {
 $('#nome').oninput = () => { if (flow()[state.i] === 'nome') $('#next').textContent = $('#nome').value ? 'Continuar' : 'Pular'; };
 function renderReview() {
   const d = $('#data').value ? $('#data').value.split('-').reverse().join('/') : '';
-  const rows = [['nome', 'Nome', $('#nome').value || 'Sem nome'], ['data', 'Nascimento', d], ['hora', 'Hora', $('#semhora').checked ? 'Não sei' : $('#hora').value.replace(':', 'h')], ['cidade', 'Cidade', state.birthCity ? `${state.birthCity.name}, ${state.birthCity.label}` : '']];
+  const rows = [['nome', 'Nome', $('#nome').value || 'Sem nome'], ['data', 'Nascimento', d], ['hora', 'Hora', $('#semhora').checked ? 'Não sei' : $('#hora').value.replace(':', 'h')], ['cidade', 'Cidade', state.birthCity ? (state.birthCity.manual ? `${state.birthCity.name} (${state.birthCity.lat.toFixed(2)}°, ${state.birthCity.lon.toFixed(2)}°)` : `${state.birthCity.name}, ${state.birthCity.label}`) : '']];
   if (state.kind === 'sol') rows.push(['intencao', 'Intenção', state.intencao ? RS.INTENCOES[state.intencao].nome : 'Equilíbrio'], ['intencao', 'Aniversário de', $('#ano').value], ['mora', 'Mora em', state.homeCity ? state.homeCity.name : 'Mesma de nascimento']);
   $('#review').innerHTML = rows.map(([q, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd><dd class="ed"><button type="button" data-go="${q}">Editar</button></dd>`).join('');
 }
@@ -173,6 +173,7 @@ function autocomplete(input, list, onPick) {
     items = starts.sort((a, b) => rank(a) - rank(b) || a.name.length - b.name.length).concat(has.sort((a, b) => rank(a) - rank(b))).slice(0, 8);
     if (items.length) sel = 0;
     draw();
+    if (!items.length && list.id === 'cidade-list' && q.length >= 4) { list.innerHTML = '<li class="none" data-none="1">Não encontrei essa cidade. Toque aqui para informar as coordenadas.</li>'; list.classList.remove('hidden'); }
   });
   input.addEventListener('keydown', e => {
     if (list.classList.contains('hidden')) return;
@@ -181,19 +182,80 @@ function autocomplete(input, list, onPick) {
     else if (e.key === 'Enter' && sel >= 0) { pick(items[sel]); e.preventDefault(); }
     else if (e.key === 'Escape') close();
   });
-  list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { pick(items[+li.dataset.i]); e.preventDefault(); } });
+  list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li && li.dataset.none) { close(); openManual(input.value); e.preventDefault(); return; } if (li) { pick(items[+li.dataset.i]); e.preventDefault(); } });
   input.addEventListener('blur', () => setTimeout(close, 150));
   function pick(c) { input.value = `${c.name}, ${c.label}`; onPick(c); close(); }
 }
 autocomplete($('#cidade'), $('#cidade-list'), c => {
   state.birthCity = c;
   $('#cidade-info').textContent = c ? `Latitude ${c.lat.toFixed(2)}°, longitude ${c.lon.toFixed(2)}°, fuso ${c.tz.replace(/_/g, ' ')}` : '';
+  if (c) $('#man').classList.add('hidden');
 });
 autocomplete($('#mora'), $('#mora-list'), c => { state.homeCity = c; });
 
+/* cidade fora da lista: coordenadas à mão */
+function parseCoord(str, isLat) {
+  let t = String(str || '').trim().toUpperCase().replace(/,/g, '.').replace(/[−–]/g, '-');
+  if (!t) return NaN;
+  let sign = 1;
+  if (/[SWO]\s*$/.test(t) || /^[SWO]/.test(t)) sign = -1;
+  if (/^-/.test(t)) sign = -1;
+  const nums = t.match(/\d+(?:\.\d+)?/g);
+  if (!nums) return NaN;
+  const [d, m = 0, sec = 0] = nums.map(Number);
+  const v = sign * (d + m / 60 + sec / 3600);
+  return Math.abs(v) <= (isLat ? 90 : 180) ? v : NaN;
+}
+function nearestCity(lat, lon) {
+  let best = null, bd = Infinity;
+  const k = Math.cos(lat * Math.PI / 180);
+  for (const c of CITIES) { const dy = c.lat - lat, dx = (c.lon - lon) * k, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = c; } }
+  return best;
+}
+(() => {
+  const sel = $('#man-tz');
+  const opts = ['<option value="auto">Automático (pelo lugar, com horário de verão)</option>'];
+  for (let h = -12; h <= 14; h++) {
+    const z = h === 0 ? 'Etc/GMT' : `Etc/GMT${h < 0 ? '+' : '-'}${Math.abs(h)}`;
+    opts.push(`<option value="${z}">UTC${h < 0 ? '−' : '+'}${String(Math.abs(h)).padStart(2, '0')}:00${h === -3 ? ' (Brasília)' : ''}</option>`);
+  }
+  sel.innerHTML = opts.join('');
+  $('#man-open').onclick = () => openManual();
+  $('#man-ok').onclick = useManual;
+})();
+function openManual(txt) {
+  const box = $('#man'); box.classList.remove('hidden'); $('#man-open').setAttribute('aria-expanded', 'true');
+  if (txt && !$('#man-nome').value) $('#man-nome').value = txt;
+  $('#man-lat').focus();
+}
+async function useManual() {
+  await ready;
+  const lat = parseCoord($('#man-lat').value, true), lon = parseCoord($('#man-lon').value, false);
+  const err = $('#man-err');
+  if (isNaN(lat)) { err.textContent = 'Confira a latitude (ex.: -33,25).'; return; }
+  if (isNaN(lon)) { err.textContent = 'Confira a longitude (ex.: -58,03).'; return; }
+  err.textContent = '';
+  const near = nearestCity(lat, lon);
+  const z = $('#man-tz').value === 'auto' ? near.tz : $('#man-tz').value;
+  const nome = $('#man-nome').value.trim() || `${Math.abs(lat).toFixed(2)}°${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(2)}°${lon < 0 ? 'O' : 'L'}`;
+  setManualCity({ name: nome, region: '~', label: 'coordenadas', lat, lon, tz: z, near: near && near.name, manual: true, cand: false, br: false, key: fold(nome) });
+}
+function tzLabel(c) {
+  if (/^Etc\/GMT/.test(c.tz)) { const m = c.tz.match(/GMT([+-]\d+)?/); const h = m[1] ? -Number(m[1]) : 0; return `UTC${h < 0 ? '−' : '+'}${Math.abs(h)} fixo`; }
+  return c.tz.replace(/_/g, ' ') + (c.manual && c.near ? ` (como em ${c.near})` : '');
+}
+function setManualCity(c) {
+  state.birthCity = c;
+  $('#cidade').value = c.name;
+  $('#cidade-info').textContent = `Latitude ${c.lat.toFixed(2)}°, longitude ${c.lon.toFixed(2)}°, fuso ${tzLabel(c)}`;
+  $('#man').classList.add('hidden'); $('#man-open').setAttribute('aria-expanded', 'false');
+  $('#form-err') && ($('#form-err').textContent = '');
+  save();
+}
+
 function save() {
   try {
-    localStorage.setItem(STORE, JSON.stringify({ nome: $('#nome').value, data: $('#data').value, hora: $('#hora').value, semhora: $('#semhora').checked, cidade: state.birthCity && [state.birthCity.name, state.birthCity.region], mora: state.homeCity && [state.homeCity.name, state.homeCity.region], intencao: state.intencao }));
+    localStorage.setItem(STORE, JSON.stringify({ nome: $('#nome').value, data: $('#data').value, hora: $('#hora').value, semhora: $('#semhora').checked, cidade: state.birthCity && (state.birthCity.manual ? { m: 1, name: state.birthCity.name, lat: state.birthCity.lat, lon: state.birthCity.lon, tz: state.birthCity.tz, near: state.birthCity.near } : [state.birthCity.name, state.birthCity.region]), mora: state.homeCity && [state.homeCity.name, state.homeCity.region], intencao: state.intencao }));
   } catch { }
 }
 let restored = false;
@@ -205,7 +267,8 @@ async function restore() {
   const find = a => a && CITIES.find(c => c.name === a[0] && c.region === a[1]);
   $('#nome').value = s.nome || ''; $('#data').value = s.data || ''; $('#hora').value = s.hora || '';
   $('#semhora').checked = !!s.semhora; $('#semhora').onchange();
-  const bc = find(s.cidade); if (bc) { state.birthCity = bc; $('#cidade').value = `${bc.name}, ${bc.label}`; }
+  if (s.cidade && s.cidade.m) { const m = s.cidade; setManualCity({ name: m.name, region: '~', label: 'coordenadas', lat: m.lat, lon: m.lon, tz: m.tz, near: m.near, manual: true, cand: false, br: false, key: fold(m.name) }); }
+  const bc = !(s.cidade && s.cidade.m) && find(s.cidade); if (bc) { state.birthCity = bc; $('#cidade').value = `${bc.name}, ${bc.label}`; }
   const hc = find(s.mora); if (hc) { state.homeCity = hc; $('#mora').value = `${hc.name}, ${hc.label}`; }
   if (s.intencao) { state.intencao = s.intencao; for (const x of $('#intencoes').children) x.setAttribute('aria-pressed', String(x.dataset.k === s.intencao)); }
 }
