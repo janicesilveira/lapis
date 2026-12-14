@@ -1,0 +1,204 @@
+/* Lápis — relatório Mapa da Alma. */
+(function (root) {
+  const ELS = ['fogo', 'terra', 'ar', 'agua'], MODS = ['cardinal', 'fixo', 'mutavel'];
+  const PESO = { sol: 3, lua: 3, asc: 3, mercurio: 2, venus: 2, marte: 2, jupiter: 1, saturno: 1, mc: 1 };
+  const NOMES = { sol: 'Sol', lua: 'Lua', mercurio: 'Mercúrio', venus: 'Vênus', marte: 'Marte', jupiter: 'Júpiter', saturno: 'Saturno', urano: 'Urano', netuno: 'Netuno', plutao: 'Plutão', quiron: 'Quíron', nodoNorte: 'Nodo Norte', asc: 'Ascendente', mc: 'Meio do Céu' };
+  const ORDEM = ['sol', 'lua', 'mercurio', 'venus', 'marte', 'jupiter', 'saturno', 'urano', 'netuno', 'plutao', 'quiron', 'nodoNorte'];
+
+  function compute(b) {
+    const L = root.LapisAstro;
+    const P = L.planets(b.date);
+    const H = b.semhora ? null : L.houses(b.date, b.lat, b.lon);
+    const sign = k => L.signOf(k === 'asc' ? H.asc : k === 'mc' ? H.mc : P[k].lon);
+    // elementos e ritmos
+    const el = { fogo: 0, terra: 0, ar: 0, agua: 0 }, md = { cardinal: 0, fixo: 0, mutavel: 0 };
+    for (const k in PESO) { if ((k === 'asc' || k === 'mc') && !H) continue; const s = sign(k); el[ELS[s % 4]] += PESO[k]; md[MODS[s % 3]] += PESO[k]; }
+    const elOrd = ELS.slice().sort((a, c) => el[c] - el[a]);
+    const total = Object.values(el).reduce((a, c) => a + c, 0);
+    const falta = ELS.filter(e => el[e] / total < 0.12);
+    const mdOrd = MODS.slice().sort((a, c) => md[c] - md[a]);
+    // casas dos planetas
+    const casa = {};
+    if (H) for (const k of ORDEM) if (P[k]) casa[k] = L.houseOf(P[k].lon, H.cusps);
+    // aspectos
+    const pts = ORDEM.filter(k => k !== 'nodoNorte' && k !== 'quiron').map(k => [k, P[k].lon]);
+    if (H) { pts.push(['asc', H.asc]); pts.push(['mc', H.mc]); }
+    const asp = [];
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      if ((pts[i][0] === 'asc' && pts[j][0] === 'mc')) continue;
+      const a = L.aspect(pts[i][1], pts[j][1], 0.85);
+      if (a) asp.push({ a: pts[i][1], b: pts[j][1], p1: pts[i][0], p2: pts[j][0], key: a.key, orb: a.orb, tipo: ['trigono', 'sextil'].includes(a.key) ? 'harm' : a.key === 'conjuncao' ? 'conj' : 'tens' });
+    }
+    const pessoais = ['sol', 'lua', 'mercurio', 'venus', 'marte', 'asc'];
+    const pesados = ['saturno', 'urano', 'netuno', 'plutao'];
+    const tensao = asp.filter(x => x.tipo === 'tens' && ((pessoais.includes(x.p1) && pesados.includes(x.p2)) || (pessoais.includes(x.p2) && pesados.includes(x.p1)))).sort((a, c) => a.orb - c.orb)[0] || null;
+    return { P, H, sign, el, md, elOrd, falta, mdOrd, casa, asp, tensao, total };
+  }
+
+  function render(b, u) {
+    const { $, esc, L, C } = u;
+    const T = root.LapisTextosAlma, UI = root.LapisUI;
+    const r = compute(b);
+    const { P, H, sign } = r;
+    const sS = sign('sol'), sL = sign('lua'), sA = H ? sign('asc') : null, sM = H ? sign('mc') : null;
+    const S = T.signo;
+    const nome = b.nome ? esc(b.nome) : '';
+    const casaTxt = k => H ? `, na sala ${r.casa[k]} (${T.casa[r.casa[k]].nome.toLowerCase()})` : '';
+    const posTxt = k => `${NOMES[k]} em ${L.SIGNS[sign(k)]}${casaTxt(k)}`;
+    const glyph = k => C.vs(C.GL[k]);
+    const e1 = r.elOrd[0], e2 = r.elOrd[1];
+    const E = T.elemento;
+    const parKey = [e1, e2].sort((a, c) => ELS.indexOf(a) - ELS.indexOf(c)).join('+');
+    const tempNome = `${E[e1].temp}-${E[e2].temp.toLowerCase()}`;
+    const wheel = C.mandala({ planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) }, aspects: r.asp.filter(x => x.tipo !== 'conj'), label: 'Mandala do mapa natal' });
+
+    // caminho da alma (Bailey)
+    let esoTxt = '';
+    if (H) {
+      const eso = T.esoterico[sA];
+      let onde = '';
+      if (eso.regente === 'vulcano') onde = 'Vulcano não é um planeta visível: trabalha escondido, junto do Sol, como o fogo da forja.';
+      else if (eso.regente === 'terra') { const t = L.norm(P.sol.lon + 180); onde = `No seu mapa, a Terra está sempre oposta ao Sol: em ${L.SIGNS[L.signOf(t)]}, na sala ${L.houseOf(t, H.cusps)}.`; }
+      else onde = `No seu mapa, ${NOMES[eso.regente]} está em ${L.SIGNS[sign(eso.regente)]}, na sala ${r.casa[eso.regente]}, ${T.casa[r.casa[eso.regente]].campo}. É ali que a alma pede para trabalhar.`;
+      esoTxt = `<p>Alice Bailey lê o Ascendente como a intenção da alma e o Sol como a personalidade. Para o Ascendente em ${L.SIGNS[sA]}, o regente esotérico é ${eso.texto}</p><p>${onde}</p>`;
+    } else esoTxt = '<p>O caminho da alma, na leitura de Alice Bailey, parte do Ascendente, que depende da hora de nascimento. Com a hora, esta parte se completa.</p>';
+
+    // nodos
+    const nn = sign('nodoNorte');
+    const eixo = H ? (() => { const h = r.casa.nodoNorte, o = (h + 5) % 12 + 1, a = Math.min(h, o), c = Math.max(h, o); return T.eixoNodal[`${a}-${c}`] + ` O Nodo Norte está na sala ${h}, ${T.casa[h].campo}; o Nodo Sul, na sala ${o}.`; })() : '';
+
+    // sombra
+    const na12 = H ? ORDEM.filter(k => r.casa[k] === 12 && k !== 'nodoNorte') : [];
+    const ASP = { conjuncao: 'em conjunção com', oposicao: 'em oposição a', quadratura: 'em quadratura com', trigono: 'em trígono com', sextil: 'em sextil com' };
+
+    // salas
+    const salas = H ? T.casa.slice(1).map((c, i) => {
+      const n = i + 1;
+      const dentro = ORDEM.filter(k => r.casa[k] === n);
+      return `<div class="sala"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div><p>${c.texto}</p><p class="tech">Signo na porta: ${L.SIGNS[L.signOf(H.cusps[i])]}</p>${dentro.length ? `<ul>${dentro.map(k => `<li><span class="g">${glyph(k)}</span> ${NOMES[k]} em ${L.SIGNS[sign(k)]}: ${T.planetaPapel[k]} se vive aqui.</li>`).join('')}</ul>` : '<p class="small">Sala sem planetas: o tema é vivido pelo regente do signo na porta.</p>'}</div>`;
+    }).join('') : T.casa.slice(1).map((c, i) => `<div class="sala"><div class="sala-h"><b>${i + 1}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div><p>${c.texto}</p></div>`).join('');
+
+    const bar = (lbl, v, max, cls = '') => `<div class="ebar"><span>${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.round(v / max * 100)}%"></i></div><b>${Math.round(v / r.total * 100)}%</b></div>`;
+    const maxEl = Math.max(...Object.values(r.el)), maxMd = Math.max(...Object.values(r.md));
+    const corpoIdx = [...new Set([sS, sA].filter(x => x !== null))];
+
+    $('#v-rel').innerHTML = `
+<header class="band hero" id="topo">
+ <div class="in">
+  <div>
+   <p class="small" style="color:#c9d0f0;margin:0 0 6px">Mapa da Alma${nome ? ' · ' + nome : ''}</p>
+   <h1>${esc(S[sS].nome)} no Sol, ${esc(S[sL].nome)} na Lua${H ? `, ${esc(S[sA].nome)} na porta` : ''}</h1>
+   <p class="lead">Você é ${esc(tempNome.toLowerCase())}: uma alma de <strong>${E[e1].nome.toLowerCase()}</strong> com traço de <strong>${E[e2].nome.toLowerCase()}</strong>. ${esc(S[sS].sol)}</p>
+   <p class="small" style="color:#c9d0f0">Nascimento em ${String(b.local.d).padStart(2, '0')}/${String(b.local.m).padStart(2, '0')}/${b.local.y}${b.semhora ? ', hora desconhecida' : `, ${String(b.local.hh).padStart(2, '0')}h${String(b.local.mm).padStart(2, '0')}`}, ${esc(b.city.name)}.${H ? ` Ascendente ${L.fmt(H.asc)}, Meio do Céu ${L.fmt(H.mc)}.` : ''}</p>
+  </div>
+  <div>${wheel}</div>
+ </div>
+</header>
+<nav class="navr" aria-label="Seções"><a href="#tonica">Temperamento</a><a href="#triade">A tríade</a><a href="#caminho">O caminho</a><a href="#mestres">Os mestres</a><a href="#sombra">A sombra</a><a href="#vocacao">Vocação e amor</a><a href="#corpo">O corpo</a><a href="#salas">As 12 salas</a><a href="#semente">Semente</a></nav>
+${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a hora de nascimento, esta leitura não mostra Ascendente, casas e o caminho da alma por Bailey, e a Lua pode estar no signo vizinho.</p>' : ''}
+
+<section class="band" id="tonica"><div class="in">
+ <h2>A tônica e o seu temperamento</h2>
+ <p>Os quatro elementos são as quatro energias da vida, como ensina Stephen Arroyo: o <b>fogo</b> é ${E.fogo.funcao}; a <b>terra</b>, ${E.terra.funcao}; o <b>ar</b>, ${E.ar.funcao}; a <b>água</b>, ${E.agua.funcao}. A medicina antiga ligou cada um a um temperamento. A contagem abaixo pesa mais o Sol, a Lua e o Ascendente.</p>
+ <div class="cols">
+  <div>
+   <h3>Os elementos</h3>
+   ${bar('Fogo · colérico', r.el.fogo, maxEl, 'el-fogo')}${bar('Terra · melancólico', r.el.terra, maxEl, 'el-terra')}${bar('Ar · sanguíneo', r.el.ar, maxEl, 'el-ar')}${bar('Água · fleumático', r.el.agua, maxEl, 'el-agua')}
+   <h3 style="margin-top:22px">Os ritmos</h3>
+   ${bar('Cardinal', r.md.cardinal, maxMd)}${bar('Fixo', r.md.fixo, maxMd)}${bar('Mutável', r.md.mutavel, maxMd)}
+   <p class="small" style="margin-top:8px">${T.modalidade[r.mdOrd[0]].texto}</p>
+  </div>
+  <div>
+   <div class="t"><span class="tag">Seu temperamento</span><h3 style="font-size:26px">${esc(tempNome)}</h3><p>${E[e1].tempTexto}</p><p style="margin-top:10px">${T.mistura[parKey]}</p>${r.falta.map(f => `<p style="margin-top:10px"><b>O elemento que pede atenção: ${E[f].nome.toLowerCase()}.</b> ${E[f].falta}</p>`).join('')}</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="triade" style="padding-top:0"><div class="in">
+ <h2>A tríade: propósito, alma e porta</h2>
+ <div class="three">
+  <div class="t"><span class="g">${glyph('sol')}</span><h3>O Sol em ${S[sS].nome}</h3><p class="tag">o propósito consciente${casaTxt('sol')}</p><p>${S[sS].sol}</p><p class="tech" style="margin-top:10px">Oferece ${S[sS].oferece}. Pede ${S[sS].pede}.</p></div>
+  <div class="t"><span class="g">${glyph('lua')}</span><h3>A Lua em ${S[sL].nome}</h3><p class="tag">a memória e o que nutre${casaTxt('lua')}</p><p>${S[sL].lua}</p><p class="tech" style="margin-top:10px">Oferece ${S[sL].oferece}. Pede ${S[sL].pede}.</p>${(P.lua.lon % 30 < 1.5 || P.lua.lon % 30 > 28.5) ? `<p class="small" style="margin-top:10px">A Lua está quase na troca de signo, perto de ${S[(P.lua.lon % 30 < 15 ? sL + 11 : sL + 1) % 12].nome}. Leia também esse signo: os dois falam de você.</p>` : ''}</div>
+  ${H ? `<div class="t"><span class="g" style="font:600 30px Cinzel,serif">AC</span><h3>O Ascendente em ${S[sA].nome}</h3><p class="tag">a porta de entrada</p><p>${S[sA].asc}</p><p class="tech" style="margin-top:10px">Oferece ${S[sA].oferece}. Pede ${S[sA].pede}.</p></div>` : ''}
+ </div>
+</div></section>
+
+<section class="band soul" id="caminho" style="background:var(--card)"><div class="in">
+ <div>
+  <h2>O caminho da alma</h2>
+  ${esoTxt}
+  <h3 style="margin-top:24px">O que a alma já sabe e para onde caminha</h3>
+  <p>O Nodo Sul, em ${L.SIGNS[(nn + 6) % 12]}, é a bagagem: talentos que você já traz e que, por serem fáceis, podem prender. O Nodo Norte, em ${L.SIGNS[nn]}, é a direção do crescimento.</p>
+  <p>${T.nodo[nn]}</p>
+  ${eixo ? `<p>${eixo}</p>` : ''}
+ </div>
+ <blockquote>${esc(T.semente[sS])}<cite>Frase-semente do seu Sol em ${S[sS].nome}</cite></blockquote>
+</div></section>
+
+<section class="band" id="mestres"><div class="in cols">
+ <div>
+  <h2>Os mestres</h2>
+  <p>Liz Greene mostrou que Saturno não é o planeta do castigo, e sim do mestre que inicia. Onde ele está, a vida é mais lenta e mais exigente, e é ali que se forma a sua verdadeira autoridade.</p>
+  <p><b>${posTxt('saturno')}.</b> ${T.saturno[sign('saturno')]}${H ? ' ' + T.saturnoCasa.replace('{campo}', T.casa[r.casa.saturno].campo) : ''}</p>
+  <p class="tech">Os planetas lentos falam mais da sua geração do que de você: ${['urano', 'netuno', 'plutao'].map(posTxt).join('; ')}.</p>
+ </div>
+ <div id="sombra">
+  <h2>A sombra e a ferida que cura</h2>
+  <p>${T.sombraIntro}</p>
+  ${H ? `<p><b>${posTxt('plutao')}.</b> ${T.plutaoCasa[r.casa.plutao]}</p>` : ''}
+  ${na12.length ? `<p>No santuário, a sala 12, moram ${na12.map(k => NOMES[k]).join(', ')}. São forças que você sente mas nem sempre mostra, e que pedem tempo de silêncio para se revelarem.</p>` : ''}
+  ${r.tensao ? `<p>A tensão mais forte do seu mapa é ${NOMES[r.tensao.p1]} ${ASP[r.tensao.key]} ${NOMES[r.tensao.p2]}. É um nó que acompanha a vida inteira e que, trabalhado, vira força.</p>` : ''}
+  ${P.quiron ? `<p><b>${posTxt('quiron')}.</b> ${H ? T.quiron[r.casa.quiron] : 'Quíron mostra a ferida que se torna sabedoria. Com a hora de nascimento, a leitura indica em que área da vida ela se manifesta.'}</p>` : ''}
+ </div>
+</div></section>
+
+<section class="band" id="vocacao" style="padding-top:0"><div class="in cols">
+ <div>
+  <h2>Vocação e trabalho</h2>
+  ${H ? `<p>${T.mc[sM]}</p>${ORDEM.filter(k => r.casa[k] === 10).length ? `<p>No alto da torre estão ${ORDEM.filter(k => r.casa[k] === 10).map(k => NOMES[k]).join(', ')}: ${ORDEM.filter(k => r.casa[k] === 10).map(k => T.planetaPapel[k]).join(', ')} se mostram na vida pública.</p>` : ''}<p>A oficina diária, a sala 6, tem ${L.SIGNS[L.signOf(H.cusps[5])]} na porta: o seu jeito de trabalhar pede ${S[L.signOf(H.cusps[5])].oferece}.</p>` : '<p>A vocação se lê no Meio do Céu, que depende da hora de nascimento.</p>'}
+  <p>Howard Sasportas lembrava que a vocação não é só profissão: é o ponto em que o que você faz e quem você é passam a ser a mesma coisa.</p>
+ </div>
+ <div>
+  <h2>Amor e encontro</h2>
+  <p>${T.venus[sign('venus')]} ${T.marte[sign('marte')]}</p>
+  ${H ? `<p>O Descendente, a porta da sala de encontro, está em ${L.SIGNS[(sA + 6) % 12]}. Você tende a buscar no outro ${S[(sA + 6) % 12].oferece}, qualidades que também são suas e esperam ser reconhecidas.</p>` : ''}
+ </div>
+</div></section>
+
+<section class="band" id="corpo" style="background:var(--card)"><div class="in">
+ <h2>O corpo que fala</h2>
+ <p>Annick de Souzenelle ensina que o corpo humano é um texto sagrado, em que cada parte guarda um sentido. Os signos mais fortes do seu mapa apontam onde o seu corpo fala mais alto.</p>
+ <div class="three">${corpoIdx.map(i => `<div class="t"><span class="g">${C.vs(C.SG[i])}</span><h3>${S[i].nome}: ${T.corpo[i].parte}</h3><p>${T.corpo[i].texto}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="band" id="salas"><div class="in">
+ <h2>As 12 salas da vida</h2>
+ <p>As casas do mapa são como as salas de uma casa: cada uma é um campo de experiência. O signo na porta mostra o clima da sala, e os planetas que moram nela mostram que forças agem ali.</p>
+ <div class="salas">${salas}</div>
+</div></section>
+
+<section class="band soul" id="semente" style="padding-top:0"><div class="in">
+ <div>
+  <h2>Para levar no diário</h2>
+  <ol class="perguntas"><li>${S[sS].pergunta}</li><li>${S[sL].pergunta}</li>${H ? `<li>${S[sA].pergunta}</li>` : ''}</ol>
+  <p class="small">A astrologia descreve tendências e convites. A alma escolhe o caminho.</p>
+ </div>
+ <blockquote>${esc(T.semente[sS])}<cite>Sua frase-semente</cite></blockquote>
+</div></section>
+
+<section class="band meth" id="metodo"><div class="in cols">
+ <div><h2>Método</h2><ul><li>Posições pelo Astronomy Engine, conferidas contra a Swiss Ephemeris com diferença menor que um minuto de arco.</li><li>Casas de Plácido, zodíaco tropical, Nodo verdadeiro, Quíron pela Swiss Ephemeris.</li><li>Temperamento: Sol, Lua e Ascendente valem 3 pontos; Mercúrio, Vênus e Marte, 2; Júpiter, Saturno e Meio do Céu, 1.</li><li>Regentes esotéricos segundo Alice Bailey, <em>Astrologia Esotérica</em>.</li></ul></div>
+ <div><h2>Leituras para ir além</h2><ul><li>Liz Greene, <em>Saturno</em></li><li>Howard Sasportas, <em>As doze casas</em></li><li>Stephen Arroyo, <em>Astrologia, psicologia e os quatro elementos</em></li><li>Alice Bailey, <em>Astrologia esotérica</em></li><li>Annick de Souzenelle, <em>O simbolismo do corpo humano</em></li><li>C. G. Jung, <em>O homem e seus símbolos</em></li></ul></div>
+</div></section>
+
+<section class="band endbar"><div class="in">
+ <h2>Leve com você</h2>
+ <p>Baixe o seu Mapa da Alma em PDF para guardar, reler e compartilhar.</p>
+ <div class="btns"><button class="cta" type="button">Baixar PDF</button><button class="ghost" type="button" id="to-sol">Onde passar meu aniversário</button></div>
+</div></section>`;
+    document.querySelector('#v-rel .endbar .cta').onclick = () => UI.downloadPdf(`Mapa da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`);
+    document.querySelector('#to-sol').onclick = () => document.querySelector('[data-kind=sol]').click();
+  }
+
+  root.LapisAlma = { render, compute };
+})(window);

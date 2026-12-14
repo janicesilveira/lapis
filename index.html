@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lápis · astrologia da alma</title>
+<meta name="claude:search" content="Site de astrologia para autoconhecimento. A pessoa informa data, hora e cidade de nascimento e recebe o relatório Onde o Sol renasce, que ranqueia cidades para passar o aniversário pela técnica da Revolução Solar relocada, com mandala, mapa-múndi de pontos, temas do ano e ritual. Visual em azul ultramarino e dourado, como um manuscrito astrológico.">
+<meta name="description" content="Descubra onde passar seu aniversário para receber o Sol a seu favor, e leia o mapa da sua alma. Astrologia para autoconhecimento.">
+<meta property="og:title" content="Lápis · astrologia da alma">
+<meta property="og:description" content="Onde o Sol renasce: o melhor lugar para o seu aniversário. Mapa da Alma: a leitura do seu mapa natal para autoconhecimento.">
+<meta name="theme-color" content="#142a78">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f3a9e'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23d9a521' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23d9a521'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="top"><b id="home-link" role="link" tabindex="0">Lápis</b><span>astrologia da alma</span><div class="sp"></div><button id="btn-new" class="hidden" type="button">Nova leitura</button></div>
+
+<main id="v-inicio">
+ <header class="band hero intro">
+  <div class="in">
+   <div>
+    <h1>O céu que você trouxe ao nascer</h1>
+    <p class="lead">Duas leituras para quem usa a astrologia como caminho de autoconhecimento. Você informa data, hora e cidade de nascimento, e o Lápis calcula o seu céu com precisão astronômica.</p>
+    <button class="cta" id="go-start" type="button">Começar</button>
+    <p class="small" style="color:#c9d0f0;margin-top:16px">Seus dados ficam só no seu aparelho. Nada é enviado.</p>
+   </div>
+   <div id="intro-wheel"></div>
+  </div>
+ </header>
+ <section class="band" id="escolha">
+  <div class="in">
+   <h2>Qual leitura você quer?</h2>
+   <div class="choices">
+    <button class="choice" type="button" data-kind="sol"><span class="g">☉&#xFE0E;</span><h3>Onde o Sol renasce</h3><p>Em que cidade passar o seu aniversário para que o novo ano solar comece a seu favor. Técnica da Revolução Solar relocada.</p></button>
+    <button class="choice" type="button" data-kind="alma"><span class="g">☽&#xFE0E;</span><h3>Mapa da Alma</h3><p>A leitura do seu mapa natal: a tônica da sua carta, o caminho da alma, os mestres, a sombra e a ferida que cura.</p></button>
+   </div>
+  </div>
+ </section>
+</main>
+
+<main id="v-form" class="hidden">
+ <section class="band">
+  <div class="narrow">
+   <div class="steps-bar" id="steps-bar"></div>
+   <form id="form" novalidate>
+    <div class="step" data-step="1">
+     <h2>Quando e onde você nasceu?</h2>
+     <label class="f" for="nome">Como podemos te chamar?</label>
+     <input id="nome" autocomplete="given-name" placeholder="Seu primeiro nome">
+     <label class="f" for="data">Data de nascimento</label>
+     <input id="data" type="date" min="1900-01-01" max="2100-12-31" required>
+     <label class="f" for="hora">Hora de nascimento</label>
+     <input id="hora" type="time" required>
+     <small class="hint">A hora da certidão ou a que a família lembra. Ela define o Ascendente e as casas.</small>
+     <label class="check"><input type="checkbox" id="semhora"> Não sei a hora</label>
+     <div class="note hidden" id="semhora-note">Sem a hora, o Mapa da Alma sai sem Ascendente, casas e com a Lua aproximada. Para o Onde o Sol renasce a hora é indispensável, porque é ela que decide a cidade.</div>
+     <label class="f" for="cidade">Cidade de nascimento</label>
+     <div class="ac"><input id="cidade" autocomplete="off" placeholder="Comece a digitar, ex.: Pelotas" role="combobox" aria-expanded="false" aria-controls="cidade-list"><ul id="cidade-list" role="listbox" class="hidden"></ul></div>
+     <small class="hint" id="cidade-info"></small>
+    </div>
+    <div class="step hidden" data-step="2">
+     <h2>O seu próximo ano solar</h2>
+     <label class="f" for="ano">Aniversário de</label>
+     <select id="ano"></select>
+     <label class="f">O que você quer cultivar neste ano?</label>
+     <div class="chips" id="intencoes"></div>
+     <small class="hint">A cidade ideal muda conforme a intenção. Se não escolher, o Lápis busca o equilíbrio.</small>
+     <label class="f" for="mora">Onde você mora hoje?</label>
+     <div class="ac"><input id="mora" autocomplete="off" placeholder="Para mostrar como fica se você não viajar" role="combobox" aria-expanded="false" aria-controls="mora-list"><ul id="mora-list" role="listbox" class="hidden"></ul></div>
+    </div>
+    <p class="err" id="form-err" role="alert"></p>
+    <div class="nav-btns"><button class="ghost" type="button" id="back">Voltar</button><button class="cta" type="submit" id="next">Continuar</button></div>
+   </form>
+  </div>
+ </section>
+</main>
+
+<main id="v-wait" class="hidden">
+ <section class="wait"><div><div id="wait-wheel"></div><h2 style="margin-top:20px">Calculando o seu céu</h2><p id="wait-msg">Posicionando os planetas…</p></div></section>
+</main>
+
+<main id="v-rel" class="hidden"></main>
+
+<p class="foot">Lápis · astrologia da alma · cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a></p>
+
+<script src="js/vendor/astronomy.min.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/rs.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/texts-rs.js"></script>
+<script src="js/texts-alma.js"></script>
+<script src="js/alma.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
