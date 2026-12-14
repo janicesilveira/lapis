@@ -148,5 +148,16 @@
     'A sua fortuna está no silêncio: no retiro, no cuidado com quem sofre e na vida interior.'
   ];
 
+
+  /* Astrologia esotérica: as três cruzes (Bailey; grupo LOGOS de astrologia esotérica). */
+  T.cruz = {
+    cardinal: { nome: 'Cruz Cardinal', texto: 'a cruz do espírito e da vida: a energia que inicia, abre caminhos e põe o propósito em movimento' },
+    fixo: { nome: 'Cruz Fixa', texto: 'a cruz da alma e da consciência: a grande mediadora, que ilumina ao mesmo tempo a personalidade e o espírito, e que se firma pela persistência' },
+    mutavel: { nome: 'Cruz Mutável', texto: 'a cruz da personalidade e da aparência: a energia que se adapta, experimenta e aprende pela variedade da vida' }
+  };
+  T.possivel = 'Na leitura esotérica, o Sol é o sol da probabilidade: o que você tende a ser, o caminho já conhecido. O Ascendente é o sol da possibilidade: o que você pode vir a ser, se responder ao chamado da alma. O possível nem sempre é o provável, e é nessa distância que mora o trabalho espiritual.';
+  T.complementar = 'A personalidade ganha expressão espiritual quando o signo do Sol se integra ao seu signo complementar, o oposto no zodíaco. Para você, isso significa unir {sol} e {oposto}: {oferece}, junto com {ofereceOposto}.';
+  T.casa12 = 'Para a astrologia esotérica, a sala 12 guarda o que a alma já foi, e a sala 1 aponta o que ela está se tornando. Os planetas no santuário são memórias antigas: talentos e medos que você já traz prontos e que pedem para ser trazidos à luz com delicadeza.';
+
   root.LapisTextosAlma2 = T;
 })(typeof window !== 'undefined' ? window : globalThis);

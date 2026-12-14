@@ -360,7 +360,7 @@ function renderSol(b) {
  <div><h3>O tema do ano</h3><p>${esc(tema.tema)}. Ascendente do ano em ${L.SIGNS[ascSign]}.</p></div>
  <div><h3>O céu que vem junto</h3><p>${firstT ? `${RS.NOMES[firstT.planeta]} ${TR.aspNome[firstT.aspecto]} ${PONTO_CURTO[firstT.ponto]}: ${TR.transito[firstT.planeta].titulo}.` : 'Um ano sem grandes trânsitos, livre para construir.'}</p></div>
 </div></div>
-<nav class="navr" aria-label="Seções"><a href="#ano">O ano</a><a href="#cidades">Cidades</a><a href="#casa">Se ficar em casa</a><a href="#mundo">No mundo</a><a href="#alma">A alma do ano</a><a href="#ritual">O ritual</a><a href="#metodo">Método</a></nav>
+<nav class="navr" aria-label="Seções"><a href="#ano">O ano</a><a href="#cidades">Cidades</a><a href="#casa">Se ficar em casa</a><a href="#mundo">No mundo</a><a href="#chaves">As 4 chaves</a><a href="#alma">A alma do ano</a><a href="#ritual">O ritual</a><a href="#metodo">Método</a></nav>
 
 <section class="band" id="ano"><div class="in">
  <h2>Os céus do ano que vão com você a qualquer lugar</h2>
@@ -395,6 +395,12 @@ function renderSol(b) {
  <p>Cada ponto é uma cidade. Quanto mais dourado, melhor o céu do seu retorno solar ali.</p>
  <svg id="mapa" viewBox="0 0 1000 470" role="img" aria-label="Mapa-múndi de pontos com a nota de cada cidade">${worldDots(r.ranked)}</svg>
  <div class="legend"><span style="--c:#ffd56a">Excelente e muito bom</span><span style="--c:#8fa8ff">Bom</span><span style="--c:#4a5a9a">Com ressalvas</span><span style="--c:#e0614a">Evitar</span></div>
+</div></section>
+
+<section class="band" id="chaves" style="padding-top:0"><div class="in">
+ <h2>O mapa do ano em quatro chaves</h2>
+ <p>Em ${esc(best.city.name)}, cada planeta do ano cai numa sala da vida. Estas quatro mostram onde o ano pede o seu coração, a sua energia, o seu esforço e onde ele abre portas.</p>
+ <div class="four">${chaves(r.rsP, best.houses).map(c => `<div class="t"><span class="g">${C.vs(C.GL[c.k])}</span><h3>${c.titulo}</h3><p class="tag">${c.tag}</p><p>${c.texto}</p></div>`).join('')}</div>
 </div></section>
 
 <section class="band soul" id="alma"><div class="in">
@@ -442,6 +448,24 @@ function renderSol(b) {
  <div class="btns"><button class="cta" type="button" data-act="pdf">Baixar PDF</button><button class="ghost" type="button" data-act="card">Cartão para stories</button><button class="ghost" type="button" data-kind-rel="alma">Fazer meu Mapa da Alma</button></div>
 </div></section>`;
   $('[data-kind-rel=alma]').onclick = () => { state.kind = 'alma'; compute(); };
+}
+
+
+/* Quatro chaves do mapa da Revolução Solar (Lua, regente do Ascendente, Saturno e Júpiter). */
+function chaves(P, H) {
+  const casa = k => L.houseOf(P[k].lon, H.cusps);
+  const campo = n => TA.casa[n].campo;
+  const sala = n => `Sala ${n}, ${TA.casa[n].nome.toLowerCase()}`;
+  const reg = TA && window.LapisTextosAlma2 ? window.LapisTextosAlma2.regente[L.signOf(H.asc)] : 'sol';
+  const nL = casa('lua'), nR = casa(reg), nS = casa('saturno'), nJ = casa('jupiter');
+  return [
+    { k: 'lua', titulo: 'Onde mora o coração', tag: sala(nL), texto: `A Lua do ano mostra o que vai pedir cuidado e emoção: ${campo(nL)}. É aqui que você vai sentir mais, e onde vale se nutrir.` },
+    ['jupiter', 'saturno'].includes(reg)
+      ? { k: 'sol', titulo: 'Onde você brilha', tag: sala(casa('sol')), texto: `O Sol do ano mostra onde está o centro da sua vida nestes doze meses: ${campo(casa('sol'))}. É aqui que você vai se reconhecer.` }
+      : { k: reg, titulo: 'Para onde vai a energia', tag: `${NOMES[reg]}, regente do Ascendente · ${sala(nR)}`, texto: `O regente do Ascendente do ano aponta o destino da sua energia: ${campo(nR)}. Os acontecimentos importantes tendem a passar por aqui.` },
+    { k: 'saturno', titulo: 'Onde o ano pede esforço', tag: sala(nS) + (reg === 'saturno' ? ' · regente do Ascendente do ano' : ''), texto: `Saturno mostra onde o ano cobra paciência e responsabilidade: ${campo(nS)}. Como ensina Liz Greene, é também onde você amadurece e constrói algo que fica.` },
+    { k: 'jupiter', titulo: 'Onde o ano abre portas', tag: sala(nJ) + (reg === 'jupiter' ? ' · regente do Ascendente do ano' : ''), texto: `Júpiter mostra onde a vida se expande e a sorte ajuda: ${campo(nJ)}. Diga sim às oportunidades que vierem por aqui.` }
+  ];
 }
 
 function worldDots(ranked) {
