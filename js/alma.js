@@ -107,10 +107,12 @@
     const salas = H ? T.casa.slice(1).map((c, i) => {
       const n = i + 1;
       const dentro = ORDEM.filter(k => r.casa[k] === n);
-      return `<div class="sala"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div><p>${c.texto}</p><p class="tech">Signo na porta: ${L.SIGNS[L.signOf(H.cusps[i])]}</p>${dentro.length ? `<ul>${dentro.map(k => `<li><span class="g">${glyph(k)}</span> ${NOMES[k]} em ${L.SIGNS[sign(k)]}: ${T.planetaPapel[k]} se vive aqui.</li>`).join('')}</ul>` : '<p class="small">Sala sem planetas: o tema é vivido pelo regente do signo na porta.</p>'}</div>`;
+      const porta = L.signOf(H.cusps[i]);
+      return `<div class="sala"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div><span class="door" title="Signo na porta: ${L.SIGNS[porta]}">${C.vs(C.SG[porta])}</span></div><p>${c.texto}</p><p class="tech">Signo na porta: ${L.SIGNS[porta]}</p>${dentro.length ? `<ul class="plist">${dentro.map(k => `<li><span class="pg">${glyph(k)}</span><span><b>${NOMES[k]} em ${L.SIGNS[sign(k)]}</b>: ${T.planetaPapel[k]} se vive aqui.</span></li>`).join('')}</ul>` : '<p class="small">Sala sem planetas: o tema é vivido pelo regente do signo na porta.</p>'}</div>`;
     }).join('') : T.casa.slice(1).map((c, i) => `<div class="sala"><div class="sala-h"><b>${i + 1}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div><p>${c.texto}</p></div>`).join('');
 
-    const bar = (lbl, v, max, cls = '') => `<div class="ebar"><span>${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.round(v / max * 100)}%"></i></div><b>${Math.round(v / r.total * 100)}%</b></div>`;
+    const ELG = { fogo: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 3L18 17H2Z" fill="none" stroke="#d2552c" stroke-width="2"/></svg>', terra: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 17L18 3H2Z M4.5 9H15.5" fill="none" stroke="#6f8a3a" stroke-width="2"/></svg>', ar: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 3L18 17H2Z M4.5 11H15.5" fill="none" stroke="#c9a227" stroke-width="2"/></svg>', agua: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 17L18 3H2Z" fill="none" stroke="#2f6fd0" stroke-width="2"/></svg>' };
+    const bar = (lbl, v, max, cls = '') => `<div class="ebar"><span>${ELG[cls.replace('el-', '')] || ''}${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.round(v / max * 100)}%"></i></div><b>${Math.round(v / r.total * 100)}%</b></div>`;
     const maxEl = Math.max(...Object.values(r.el)), maxMd = Math.max(...Object.values(r.md));
     const corpoIdx = [...new Set([sS, sA].filter(x => x !== null))];
 

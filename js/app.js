@@ -270,6 +270,11 @@ let reportCtx = null;
 function bindReport() {
   const rel = $('#v-rel');
   for (const cv of $$('#v-rel canvas.stars')) stars(cv);
+  const SECG = { ano: '♃', cidades: '☉', casa: '⌂', mundo: '⊕', chaves: '✦', alma: '☉', ritual: '✶', metodo: '✧', tonica: '✦', triade: '☉', desenho: '☽', motores: '☌', caminho: '☊', mestres: '♄', sombra: '♇', vocacao: '♀', corpo: '♑', salas: '⌂', semente: '✿' };
+  for (const sec of rel.querySelectorAll('section[id], div[id]')) {
+    const h = sec.querySelector('h2'); const g = SECG[sec.id];
+    if (h && g && !(h.previousElementSibling && h.previousElementSibling.classList.contains('sec-g'))) h.insertAdjacentHTML('beforebegin', `<span class="sec-g" aria-hidden="true">${g}&#xFE0E;</span>`);
+  }
   for (const box of rel.querySelectorAll('.wheelbox')) {
     box.querySelector('.viewtog').onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -345,7 +350,7 @@ function renderSol(b) {
   <div>
    <p class="kicker">Onde passar meu aniversário · ${ano}${nome ? ' · ' + nome : ''}</p>
    <h1>${casaSol === 10 ? 'Seu Sol ao meio‑dia' : esc(tema.tema)}</h1>
-   <p class="lead">Para o seu ano solar começar com ${casaSol === 10 ? 'o Sol no alto do mapa' : 'o melhor céu possível'}, esteja em <strong>${esc(best.city.name)}</strong>${second.length ? ` ou em <strong>${second.map(x => esc(x.city.name)).join('</strong> ou <strong>')}</strong>` : ''} no instante em que o Sol volta ao seu grau natal.</p>
+   <p class="lead">${best.score < 54 ? 'Este é um ano de céu exigente em quase todo lugar. A opção menos difícil é estar em' : `Para o seu ano solar começar com ${casaSol === 10 ? 'o Sol no alto do mapa' : 'o melhor céu possível'}, esteja em`} <strong>${esc(best.city.name)}</strong>${second.length ? ` ou em <strong>${second.map(x => esc(x.city.name)).join('</strong> ou <strong>')}</strong>` : ''} no instante em que o Sol volta ao seu grau natal.</p>
    <div class="when">
     <div><b>${dataTxt}</b><span>${fmtDate(r.when, userTz, { weekday: 'long' })}, o seu aniversário solar</span></div>
     <div><b>${hm(r.when, userTz)}</b><span>${tzName(userTz)} (${fmtDate(r.when, 'UTC', { hour: '2-digit', minute: '2-digit' })} UTC)</span></div>
@@ -372,7 +377,7 @@ function renderSol(b) {
  <h2>As melhores cidades${intent ? ' para ' + esc(intent) : ''}</h2>
  <p>Cada cidade recebe uma nota de 0 a 100 pelas regras da Revolução Solar relocada: onde caem o Sol, Júpiter e Vênus, onde ficam Marte e Saturno, e em que casa do seu mapa natal cai o Ascendente do ano.</p>
  <div class="cols">
-  <div><h3>No Brasil</h3><div class="rank">${br.map(cityLine).join('')}</div></div>
+  <div><h3>No Brasil</h3>${br[0] && br[0].score < 54 ? `<p class="note">Neste aniversário, nenhuma cidade brasileira chega a uma nota boa: o mesmo céu desfavorável se repete em todo o país. As cidades abaixo são as menos difíceis. Se puder viajar, veja as opções no mundo.</p>` : ''}<div class="rank">${br.map(cityLine).join('')}</div></div>
   <div><h3>No mundo</h3><div class="rank">${mundo.map(cityLine).join('')}</div></div>
  </div>
  ${evitar.length ? `<h3 style="margin-top:36px">Pontos de atenção</h3><p>Lugares que a tradição pede para evitar neste aniversário. Não é proibição: é um céu mais exigente.</p><div class="rank">${evitar.map((x, i) => cityLine(x, i)).join('').replace(/class="n">\d+/g, 'class="n">·')}</div>` : ''}
@@ -540,25 +545,41 @@ async function downloadPdf(filename) {
     }
     document.body.appendChild(box);
     const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
-    const PW = 210, PH = 297; let y = 0, first = true;
+    const PW = 210, PH = 297, M = 12, TOP = 12, BOT = PH - 16, CW = PW - 2 * M;
+    let y = TOP, page = 1;
+    const footer = () => { pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8); pdf.setTextColor(120, 126, 160); pdf.text('Lápis · astrologia da alma', M, PH - 8); pdf.text(String(page), PW - M, PH - 8, { align: 'right' }); };
+    const newPage = () => { footer(); pdf.addPage(); page++; y = TOP; };
+    /* procura uma linha em branco perto do corte, para não partir texto ao meio */
+    const blankRow = (cv, want, minY) => {
+      const g = cv.getContext('2d', { willReadFrequently: true }), w = cv.width, h0 = Math.max(1, want - minY);
+      const d = g.getImageData(0, minY, w, h0).data;
+      for (let r = h0 - 1; r >= 0; r -= 2) {
+        const o = r * w * 4, r0 = d[o], g0 = d[o + 1], b0 = d[o + 2]; let ok = true;
+        for (let i = o; i < o + w * 4; i += 24) if (Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0) > 18) { ok = false; break; }
+        if (ok) return minY + r;
+      }
+      return -1;
+    };
+    const place = (src, sy, sh) => {
+      const c2 = document.createElement('canvas'); c2.width = src.width; c2.height = sh;
+      const g = c2.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c2.width, sh); g.drawImage(src, 0, -sy);
+      const h = sh * CW / src.width; pdf.addImage(c2.toDataURL('image/jpeg', 0.9), 'JPEG', M, y, CW, h); y += h + 4;
+    };
     for (const sec of box.children) {
       const cv = await window.html2canvas(sec, { scale: 2, backgroundColor: '#ffffff', windowWidth: 900, logging: false });
-      const hmm = cv.height * PW / cv.width;
-      if (hmm <= PH) {
-        if (!first && y + hmm > PH) { pdf.addPage(); y = 0; }
-        pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, y, PW, hmm); y += hmm; first = false;
-      } else {
-        if (!first) { pdf.addPage(); y = 0; }
-        const slice = Math.floor(cv.width * PH / PW);
-        for (let top = 0; top < cv.height; top += slice) {
-          const c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = Math.min(slice, cv.height - top);
-          const g = c2.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c2.width, c2.height); g.drawImage(cv, 0, -top);
-          if (top > 0) pdf.addPage();
-          const h = c2.height * PW / c2.width; pdf.addImage(c2.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, PW, h); y = h;
-        }
-        first = false;
+      const pxPerMm = cv.width / CW;
+      let top = 0;
+      while (top < cv.height) {
+        const room = (BOT - y) * pxPerMm, rest = cv.height - top;
+        if (rest <= room) { place(cv, top, rest); break; }
+        const full = (BOT - TOP) * pxPerMm;
+        if (room < full * 0.25) { newPage(); continue; }
+        let cut = blankRow(cv, Math.floor(top + room), Math.floor(top + room * 0.35));
+        if (cut <= top + 20) { if (room < full * 0.98) { newPage(); continue; } cut = Math.floor(top + room); }
+        place(cv, top, cut - top); top = cut; newPage();
       }
     }
+    footer();
     pdf.save(filename);
   } catch (e) { console.error(e); toast('Não consegui gerar o PDF. Tente de novo em um computador.'); }
   finally { box.remove(); btn.disabled = false; btn.textContent = old; }

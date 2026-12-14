@@ -382,3 +382,19 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
  .zb-in{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}
 }
 .four{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:24px}
+/* símbolos e diagramação dos itens */
+.sec-g{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(217,165,33,.6);color:var(--gold2);font:24px/1 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif;margin:0 0 14px}
+.soul .sec-g,.world .sec-g{border-color:rgba(255,213,106,.6);color:var(--gold-l)}
+.t{position:relative;border-top:3px solid rgba(217,165,33,.7)}
+.t .g{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:56px;height:56px;padding:0 14px;border-radius:28px;background:var(--card2);color:var(--accent);font-size:26px;margin-bottom:14px}
+.t .tag{display:inline-block;font:600 12.5px var(--sans);letter-spacing:.03em;color:var(--gold2);background:rgba(217,165,33,.13);border-radius:999px;padding:4px 10px;margin:4px 0 10px}
+.sala-h{align-items:center}
+.sala-h>div{flex:1}
+.door{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card2);color:var(--accent);font:22px/1 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif}
+.plist{list-style:none;padding:0!important;display:grid;gap:8px}
+.plist li{display:flex;gap:10px;align-items:flex-start}
+.pg{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lapis);color:#fff;font:16px/1 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif}
+.elg{width:16px;height:16px;vertical-align:-2px;margin-right:8px}
+.pdf .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pdf .salas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pdf .t,.pdf .sala,.pdf .home,.pdf .summary .box{background:#f6f7fc}
