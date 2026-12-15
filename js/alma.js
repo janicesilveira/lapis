@@ -140,138 +140,89 @@
 </div></div>
 ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a hora de nascimento, esta leitura não mostra Ascendente, casas e o caminho da alma por Bailey, e a Lua pode estar no signo vizinho.</p>' : ''}
 
-${XA.quadro(r, X, xctx)}
-
-<section class="band" id="desenho"><div class="in">
- <h2>O desenho da sua carta</h2>
+<section class="band" id="retrato"><div class="in">
+ <h2>O retrato da carta</h2>
  <p>Antes dos detalhes, o conjunto. Como um rosto, a carta tem uma expressão geral que se percebe de longe: onde os planetas se juntam, onde deixam espaço vazio, de que lado do céu está a maior parte deles.</p>
- <div class="dgrid">
+ ${XA.quadro(r, X, xctx, true)}
+ <div class="dgrid" style="margin-top:26px">
   <figure class="dfig">${XA.desenhoSvg(r, X, xctx)}<figcaption><b>${X.padrao.nome}</b>. O arco dourado mostra onde estão os planetas; o tracejado, o espaço vazio.${X.tq.length ? ' O triângulo vermelho é a T-quadrada.' : ''}${H ? ' As linhas cruzadas são o horizonte (AC–DC) e o meridiano (MC–FC).' : ''}</figcaption></figure>
-  <div>${XA.desenhoItens(r, X, xctx)}</div>
+  <div>${XA.retratoTexto(r, X, xctx)}</div>
  </div>
 </div></section>
 
 <section class="band" id="tonica" style="background:var(--card)"><div class="in">
- <h2>O temperamento e o modo de perceber</h2>
- <p>Os quatro elementos são as quatro energias da vida, como ensina Stephen Arroyo: o <b>fogo</b> é ${E.fogo.funcao}; a <b>terra</b>, ${E.terra.funcao}; o <b>ar</b>, ${E.ar.funcao}; a <b>água</b>, ${E.agua.funcao}. A medicina antiga ligou cada um a um temperamento, e Jung, a uma forma de perceber o mundo.</p>
+ <h2>O temperamento</h2>
+ <p>Os quatro elementos são as quatro energias da vida, como ensina Stephen Arroyo: o <b>fogo</b> é ${E.fogo.funcao}; a <b>terra</b>, ${E.terra.funcao}; o <b>ar</b>, ${E.ar.funcao}; a <b>água</b>, ${E.agua.funcao}. A medicina antiga ligou cada um a um temperamento. A contagem abaixo pesa mais o Sol, a Lua e o Ascendente.</p>
  <div class="cols">
   <div>
-   <h3>Os elementos</h3>
    ${bar('Fogo · colérico', r.el.fogo, maxEl, 'el-fogo')}${bar('Terra · melancólico', r.el.terra, maxEl, 'el-terra')}${bar('Ar · sanguíneo', r.el.ar, maxEl, 'el-ar')}${bar('Água · fleumático', r.el.agua, maxEl, 'el-agua')}
-   <h3 style="margin-top:22px">Os ritmos</h3>
-   ${bar('Cardinal', r.md.cardinal, maxMd)}${bar('Fixo', r.md.fixo, maxMd)}${bar('Mutável', r.md.mutavel, maxMd)}
+   <div style="margin-top:14px">${bar('Cardinal', r.md.cardinal, maxMd)}${bar('Fixo', r.md.fixo, maxMd)}${bar('Mutável', r.md.mutavel, maxMd)}</div>
    <p class="small" style="margin-top:8px">${T.modalidade[r.mdOrd[0]].texto}</p>
   </div>
-  <div>
-   <div class="t"><span class="tag">Seu temperamento</span><h3 style="font-size:26px">${esc(tempNome)}</h3><p>${E[e1].tempTexto}</p><p style="margin-top:10px">${T.mistura[parKey]}</p>${r.falta.map(f => `<p style="margin-top:10px"><b>O elemento que pede atenção: ${E[f].nome.toLowerCase()}.</b> ${E[f].falta}</p>`).join('')}</div>
-  </div>
+  <div class="t"><span class="tag">Seu temperamento</span><h3 style="font-size:26px">${esc(tempNome)}</h3><p>${E[e1].tempTexto}</p><p style="margin-top:10px">${T.mistura[parKey]}</p></div>
  </div>
- <div class="amb">
-  <h3>Os quatro temperamentos, segundo Ambelain</h3>
-  <p>${T2.ambelain.intro}</p>
-  <div class="qtab-wrap"><table class="qtab amb-t"><thead><tr><th scope="col">Temperamento</th><th scope="col">Elemento e humor</th><th scope="col">Dons</th><th scope="col">No excesso</th></tr></thead><tbody>
-  ${ELS.map(k => { const a = T2.ambelain[k]; const on = k === e1 || k === e2; return `<tr class="${on ? 'on' : ''}"><th scope="row">${ELG[k]}${a.nome}${a.outro ? ` <small>(${a.outro})</small>` : ''}${k === e1 ? ' <span class="hot">o seu</span>' : k === e2 ? ' <span class="hot">traço</span>' : ''}</th><td data-l="Elemento e humor">${E[k].nome}, ${a.humor}<br><small>${a.q}</small></td><td data-l="Dons">${a.dons}</td><td data-l="No excesso">${a.excesso}</td></tr>`; }).join('')}
-  </tbody></table></div>
-  <p><b>Para você:</b> o seu temperamento dominante é ${T2.ambelain[e1].nome.toLowerCase()}, ${T2.ambelain[e1].q}. O que equilibra o excesso é cultivar as qualidades do ${T2.ambelain[T2.ambelain.oposto[e1]].nome.toLowerCase()} (${T2.ambelain[T2.ambelain.oposto[e1]].q}): ${T2.ambelain[T2.ambelain.oposto[e1]].dons}.</p>
-  <p class="small">${T2.ambelain.equilibrio}</p>
+ <p style="margin-top:22px">${(() => { const a = T2.ambelain[e1], o = T2.ambelain[T2.ambelain.oposto[e1]]; return `Robert Ambelain, no <em>Scala Philosophorum</em>, liga o ${a.nome.toLowerCase()} ao humor da ${a.humor}, ${a.q}. Os seus dons são ${a.dons}; no excesso, aparecem ${a.excesso}. O que equilibra é cultivar as qualidades do temperamento oposto, o ${o.nome.toLowerCase()}: ${o.dons}.`; })()}${r.falta.map(f => ` E há um elemento quase ausente, ${E[f].nome.toLowerCase()}: ${E[f].falta.charAt(0).toLowerCase() + E[f].falta.slice(1)}`).join('')}</p>
+ ${XA.perceberTexto(r, X)}
+ <div class="com">
+  <div class="t"><h3>Para se expressar melhor</h3><p>${T2.comunica[e1].fala}</p></div>
+  <div class="t"><h3>Como chegar até você</h3><p>${T2.comunica[e1].ouvir}</p></div>
  </div>
- ${XA.perceber(r, X)}
 </div></section>
 
 <section class="band" id="triade"><div class="in">
- <h2>A tríade: propósito, alma e porta</h2>
+ <h2>Propósito, alma e porta</h2>
  <div class="three">
   <div class="t"><span class="g">${glyph('sol')}</span><h3>O Sol em ${S[sS].nome}</h3><p class="tag">o propósito consciente${casaTxt('sol')}</p><p>${S[sS].sol}</p></div>
   <div class="t"><span class="g">${glyph('lua')}</span><h3>A Lua em ${S[sL].nome}</h3><p class="tag">a memória e o que nutre${casaTxt('lua')}</p><p>${S[sL].lua}</p>${(P.lua.lon % 30 < 1.5 || P.lua.lon % 30 > 28.5) ? `<p class="small" style="margin-top:10px">A Lua está quase na troca de signo, perto de ${S[(P.lua.lon % 30 < 15 ? sL + 11 : sL + 1) % 12].nome}. Leia também esse signo: os dois falam de você.</p>` : ''}</div>
   ${H ? `<div class="t"><span class="g" style="font:600 30px Cinzel,serif">AC</span><h3>O Ascendente em ${S[sA].nome}</h3><p class="tag">a porta de entrada</p><p>${S[sA].asc}</p></div>` : ''}
  </div>
- <h3 style="margin-top:28px">O casamento interior</h3>
- <p>${T2.casamento[elRel(ELS[sS % 4], ELS[sL % 4])]}${r.sl ? ' ' + T2.solLua[r.sl.fam] : ''}</p>
-</div></section>
-
-<section class="band" id="mito"><div class="in">
- <h2>O mito da sua alma</h2>
- <p>${MI.intro}</p>
- <h3>${MI.heroi[sS].mito}</h3>
- <p>${MI.heroi[sS].txt}</p>
- <h3>Ítaca, a casa da alma</h3>
- <p>${MI.itacaIntro.replace('{signo}', S[sL].nome)} ${MI.itaca[sL]}</p>
- <h3>As duas portas do céu</h3>
- <p>${MI.portas}${(() => { const q = [[sS, 'o Sol'], [sL, 'a Lua']].concat(H ? [[sA, 'o Ascendente']] : []); const em = n => q.filter(x => x[0] === n).map(x => x[1]); const c = em(3), k = em(9); let t = ''; if (c.length) t += ' ' + MI.portaLuminar[3].replace('{quem}', lista2(c)); if (k.length) t += ' ' + MI.portaLuminar[9].replace('{quem}', lista2(k)); if ((sS === 3 && sL === 9) || (sS === 9 && sL === 3)) t += ' ' + MI.duasPortas; return t; })()}</p>
- ${H ? `<p>${(() => { const d = L.houseOf(90, H.cusps), u = L.houseOf(270, H.cusps); return MI.portaCasa.replace('{d}', d).replace('{cd}', T.casa[d].campo).replace('{s}', u).replace('{cs}', T.casa[u].campo); })()}</p>` : ''}
- <h3>Os dons das sete esferas</h3>
- <p>${MI.esferasIntro}</p>
- ${XA.hb(['saturno', 'jupiter', 'marte', 'sol', 'venus', 'mercurio', 'lua'].map(k => [glyph(k) + sgG(k), `${NOMES[k]} em ${L.SIGNS[sign(k)]}:`, `${MI.esfera[k]}, com o tom de ${S[sign(k)].oferece}.`]))}
- ${H && X.regAsc ? `<h3>O deus que governa a sua carta</h3><p>${NOMES[X.regAsc]} rege o seu Ascendente em ${S[sA].nome}. ${MI.deus[X.regAsc]}</p>` : ''}
+ <p style="margin-top:24px"><b>O casamento interior.</b> ${T2.casamento[elRel(ELS[sS % 4], ELS[sL % 4])]}${r.sl ? ' ' + T2.solLua[r.sl.fam] : ''}</p>
+ <p><b>A imagem mítica.</b> ${MI.heroi[sS].txt.replace('O seu Sol encena', `É o mito de ${MI.heroi[sS].mito}, e o seu Sol encena`)} E toda viagem tem a sua Ítaca, como na <i>Odisseia</i>: na sua carta, a casa para onde a alma volta é a Lua em ${S[sL].nome}. ${MI.itaca[sL]}</p>
 </div></section>
 
 <section class="band" id="desafios" style="background:var(--card)"><div class="in">
- <h2>Os desafios e os mestres</h2>
- <p>${T.sombraIntro} Liz Greene mostrou que Saturno não é o planeta do castigo, e sim do mestre que inicia: onde a vida é mais lenta e exigente, forma-se a verdadeira autoridade.</p>
+ <h2>Desafios e dons</h2>
+ <p>Liz Greene mostrou que Saturno não é o planeta do castigo, e sim do mestre que inicia: onde a vida é mais lenta e exigente, forma-se a verdadeira autoridade. Os pontos de tensão são o lugar desse aprendizado, e os dons são os recursos para atravessá-lo.</p>
+ <h3>Os desafios</h3>
  ${XA.hb([
-  ...TS.desaf,
+  ...TS.desaf.slice(0, 2),
   [glyph('saturno') + sgG('saturno'), `${posTxt('saturno')}, o mestre:`, `${T.saturno[sign('saturno')]}${H ? ' ' + T.saturnoCasa.replace('{campo}', T.casa[r.casa.saturno].campo) : ''}${(() => { const d = X.fracos.find(d => d.k === 'saturno'); return d ? ` Aqui ele está ${d.t === 'exi' ? 'em exílio, longe de casa' : 'em queda'}, e o aprendizado é mais lento, porém mais profundo.` : ''; })()}`],
-  H ? [glyph('plutao') + sgG('plutao'), `${posTxt('plutao')}, a sombra:`, T.plutaoCasa[r.casa.plutao]] : null,
-  P.quiron ? [glyph('quiron') + sgG('quiron'), `${posTxt('quiron')}, a ferida que cura:`, H ? T.quiron[r.casa.quiron] : 'Quíron mostra a ferida que se torna sabedoria. Com a hora de nascimento, a leitura indica em que área da vida ela se manifesta.'] : null,
-  na12.length ? ['12', 'O santuário:', `na sala 12 moram ${na12.map(k => NOMES[k]).join(', ')}. São forças que você sente mas nem sempre mostra, e que pedem tempo de silêncio para se revelarem.`] : null
+  H && !X.tq.some(t => [t.a, t.b, t.apice].includes('plutao')) ? [glyph('plutao') + sgG('plutao'), `${posTxt('plutao')}, a sombra:`, T.plutaoCasa[r.casa.plutao]] : null,
+  P.quiron ? [glyph('quiron') + sgG('quiron'), `${posTxt('quiron')}, a ferida que cura:`, H ? T.quiron[r.casa.quiron] : 'Quíron mostra a ferida que se torna sabedoria. Com a hora de nascimento, a leitura indica em que área da vida ela se manifesta.'] : null
  ])}
- <p class="tech">Os planetas lentos falam mais da sua geração do que de você: ${['urano', 'netuno', 'plutao'].map(k => `${NOMES[k]} em ${L.SIGNS[sign(k)]}`).join('; ')}.</p>
+ <h3 style="margin-top:26px">Os dons</h3>
+ ${TS.dons.length ? XA.hb(TS.dons.slice(0, 3)) : '<p>Os dons desta carta vêm menos de posições fortes e mais do que você constrói com escolhas e prática.</p>'}
 </div></section>
 
-<section class="band" id="dons"><div class="in">
- <h2>Os dons</h2>
- <p>O que já funciona com naturalidade em você: recursos para atravessar os desafios.</p>
- ${TS.dons.length ? XA.hb(TS.dons) : '<p>Os dons desta carta vêm menos de posições fortes e mais do que você constrói com escolhas e prática.</p>'}
-</div></section>
-
-<section class="band" id="salas" style="background:var(--card)"><div class="in">
- <h2>As 12 salas da vida</h2>
- <p>As casas do mapa são como as salas de uma casa: cada uma é um campo de experiência. O signo na porta mostra o clima da sala, e os planetas que moram nela mostram que forças agem ali.${X.hemi && X.hemi.cheias.length ? ' As salas com mais de um planeta aparecem em destaque.' : ''}</p>
+<section class="band" id="vida"><div class="in">
+ <h2>As áreas da vida</h2>
+ <p>As casas do mapa são como as salas de uma casa, cada uma um campo de experiência, como ensina Howard Sasportas. O signo na porta mostra o clima da sala, e os planetas que moram nela mostram que forças agem ali.</p>
  ${XA.salasIntro(r, X)}
- <div class="salas">${salas}</div>
+ <div class="salas compact">${salas}</div>
+ <h3 style="margin-top:28px">Vocação e trabalho</h3>
+ ${H ? `<p>${T.mc[sM]}${ORDEM.filter(k => r.casa[k] === 10).length ? ` No alto da torre, a sala 10, estão ${ORDEM.filter(k => r.casa[k] === 10).map(k => NOMES[k]).join(', ')}: ${ORDEM.filter(k => r.casa[k] === 10).map(k => T.planetaPapel[k]).join(', ')} se mostram na vida pública.` : ''} No dia a dia, a sala 6 tem ${L.SIGNS[L.signOf(H.cusps[5])]} na porta: o seu jeito de trabalhar pede ${S[L.signOf(H.cusps[5])].oferece}. Sasportas lembrava que a vocação não é só profissão: é o ponto em que o que você faz e quem você é passam a ser a mesma coisa.</p>` : '<p>A vocação se lê no Meio do Céu, que depende da hora de nascimento.</p>'}
+ <h3>Amor e encontro</h3>
+ <p>${T.venus[sign('venus')]} ${T.marte[sign('marte')]}${H ? ` O Descendente, a porta da sala do encontro, está em ${L.SIGNS[(sA + 6) % 12]}: você tende a buscar no outro ${S[(sA + 6) % 12].oferece}, qualidades que também são suas e esperam ser reconhecidas.` : ''}</p>
+ <h3>O corpo que fala</h3>
+ <p>Para Annick de Souzenelle, o corpo é um texto sagrado em que cada parte guarda um sentido. ${corpoIdx.map(i => `<b>${S[i].nome}, ${T.corpo[i].parte}.</b> ${T.corpo[i].texto}`).join(' ')}</p>
 </div></section>
 
-<section class="band" id="vocacao"><div class="in">
- <h2>Vocação e trabalho</h2>
- ${H ? `<p>${T.mc[sM]}</p>${ORDEM.filter(k => r.casa[k] === 10).length ? `<p>No alto da torre estão ${ORDEM.filter(k => r.casa[k] === 10).map(k => NOMES[k]).join(', ')}: ${ORDEM.filter(k => r.casa[k] === 10).map(k => T.planetaPapel[k]).join(', ')} se mostram na vida pública.</p>` : ''}<p>A oficina diária, a sala 6, tem ${L.SIGNS[L.signOf(H.cusps[5])]} na porta: o seu jeito de trabalhar pede ${S[L.signOf(H.cusps[5])].oferece}.</p>` : '<p>A vocação se lê no Meio do Céu, que depende da hora de nascimento.</p>'}
- <p>Howard Sasportas lembrava que a vocação não é só profissão: é o ponto em que o que você faz e quem você é passam a ser a mesma coisa.</p>
+<section class="band soul" id="caminho"><div class="in" style="display:block">
+ <h2>O caminho da alma</h2>
+ ${esoTxt}
+ ${(() => { const q = [[sS, 'o Sol'], [sL, 'a Lua']].concat(H ? [[sA, 'o Ascendente']] : []); const em = n => q.filter(x => x[0] === n).map(x => x[1]); const c = em(3), k = em(9); if (!c.length && !k.length) return ''; let t = MI.portas; if (c.length) t += ' ' + MI.portaLuminar[3].replace('{quem}', lista2(c)); if (k.length) t += ' ' + MI.portaLuminar[9].replace('{quem}', lista2(k)); if ((sS === 3 && sL === 9) || (sS === 9 && sL === 3)) t += ' ' + MI.duasPortas; return `<p>${t}</p>`; })()}
+ <h3 style="margin-top:24px">O que a alma já sabe e para onde caminha</h3>
+ <p>O Nodo Sul, em ${L.SIGNS[(nn + 6) % 12]}, é a bagagem: talentos que você já traz e que, por serem fáceis, podem prender. O Nodo Norte, em ${L.SIGNS[nn]}, é a direção do crescimento. ${T.nodo[nn]}${eixo ? ' ' + eixo : ''}</p>
+ <p>${T2.complementar.replace('{sol}', S[sS].nome).replace('{oposto}', S[(sS + 6) % 12].nome).replace('{oferece}', S[sS].oferece).replace('{ofereceOposto}', S[(sS + 6) % 12].oferece)}${na12.length ? ` ${T2.casa12} Na sua sala 12 moram ${lista2(na12.map(k => NOMES[k]))}.` : ''}</p>
 </div></section>
 
-<section class="band" id="amor" style="background:var(--card)"><div class="in">
- <h2>Amor e encontro</h2>
- <p>${T.venus[sign('venus')]} ${T.marte[sign('marte')]}</p>
- ${H ? `<p>O Descendente, a porta da sala de encontro, está em ${L.SIGNS[(sA + 6) % 12]}. Você tende a buscar no outro ${S[(sA + 6) % 12].oferece}, qualidades que também são suas e esperam ser reconhecidas.</p>` : ''}
-</div></section>
-
-<section class="band" id="corpo"><div class="in">
- <h2>O corpo que fala</h2>
- <p>Annick de Souzenelle ensina que o corpo humano é um texto sagrado, em que cada parte guarda um sentido. Os signos mais fortes do seu mapa apontam onde o seu corpo fala mais alto.</p>
- <div class="three">${corpoIdx.map(i => `<div class="t"><span class="g">${C.vs(C.SG[i])}</span><h3>${S[i].nome}: ${T.corpo[i].parte}</h3><p>${T.corpo[i].texto}</p></div>`).join('')}</div>
-</div></section>
-
-<section class="band soul" id="caminho" style="background:var(--card)"><div class="in">
- <div>
-  <h2>O caminho da alma</h2>
-  ${esoTxt}
-  <h3 style="margin-top:24px">O que a alma já sabe e para onde caminha</h3>
-  <p>O Nodo Sul, em ${L.SIGNS[(nn + 6) % 12]}, é a bagagem: talentos que você já traz e que, por serem fáceis, podem prender. O Nodo Norte, em ${L.SIGNS[nn]}, é a direção do crescimento.</p>
-  <p>${T.nodo[nn]}</p>
-  <p>${T2.complementar.replace('{sol}', S[sS].nome).replace('{oposto}', S[(sS + 6) % 12].nome).replace('{oferece}', S[sS].oferece).replace('{ofereceOposto}', S[(sS + 6) % 12].oferece)}</p>
-  ${na12.length ? `<p>${T2.casa12}</p>` : ''}
-  ${eixo ? `<p>${eixo}</p>` : ''}
- </div>
+<section class="band soul" id="sintese"><div class="in" style="display:block">
+ <h2>Síntese e perguntas para crescer</h2>
+ ${XA.sintese(r, X, xctx, true)}
+ <h3 style="margin-top:28px">Perguntas chave para crescer</h3>
+ <ol class="perguntas"><li><b>${glyph('sol')} Sol em ${S[sS].nome}.</b> ${S[sS].pergunta}</li><li><b>${glyph('lua')} Lua em ${S[sL].nome}.</b> ${S[sL].pergunta}</li>${H ? `<li><b>AC em ${S[sA].nome}.</b> ${S[sA].pergunta}</li>` : ''}${nn !== sS && nn !== sL && nn !== sA ? `<li><b>${glyph('nodoNorte')} Nodo Norte em ${S[nn].nome}.</b> ${S[nn].pergunta}</li>` : ''}</ol>
  <blockquote>${esc(T.semente[sS])}<cite>Frase-semente do seu Sol em ${S[sS].nome}</cite></blockquote>
-</div></section>
-
-${XA.sintese(r, X, xctx)}
-
-<section class="band soul" id="semente"><div class="in" style="display:block">
- <div>
-  <h2>Perguntas chave para crescer</h2>
-  <p>Para reler com calma, escrever e voltar a elas ao longo do ano.</p>
-  <ol class="perguntas"><li><b>${glyph('sol')} Sol em ${S[sS].nome}.</b> ${S[sS].pergunta}</li><li><b>${glyph('lua')} Lua em ${S[sL].nome}.</b> ${S[sL].pergunta}</li>${H ? `<li><b>AC em ${S[sA].nome}.</b> ${S[sA].pergunta}</li>` : ''}${nn !== sS && nn !== sL && nn !== sA ? `<li><b>${glyph('nodoNorte')} Nodo Norte em ${S[nn].nome}.</b> ${S[nn].pergunta}</li>` : ''}</ol>
-  <p class="small">A astrologia descreve tendências e convites. A alma escolhe o caminho.</p>
- </div>
+ <p class="small">A astrologia descreve tendências e convites. A alma escolhe o caminho.</p>
 </div></section>
 
 <section class="band endbar sky"><canvas class="stars" aria-hidden="true"></canvas><div class="in">

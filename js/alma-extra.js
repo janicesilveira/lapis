@@ -79,7 +79,7 @@
     return { el: pct(el, 10), elc: elc && pct(elc, 10), md: pct(md, 10), yang: yang * 10, hemi, padrao, asp: asp.slice(0, 12), tq, fortes, fracos, harm, regAsc };
   }
 
-  function quadro(r, X, ctx) {
+  function quadro(r, X, ctx, soTab) {
     const { L, NOMES, T2 } = ctx; const { P, H, sign } = r;
     const g = k => ctx.glyph(k);
     const nomeP = k => k === 'asc' ? 'Ascendente' : k === 'mc' ? 'Meio do Céu' : NOMES[k];
@@ -89,10 +89,7 @@
     const casaDe = k => H ? ` · sala ${r.casa[k]}` : '';
     const lunar = r.fase ? ` · ${r.fase.nome}` : '';
     const dig = [...X.fortes.map(d => `${nomeP(d.k)} em ${L.SIGNS[sign(d.k)]} <b>${d.t === 'dom' ? 'em domicílio' : (['lua', 'venus'].includes(d.k) ? 'exaltada' : 'exaltado')}</b>`), ...X.fracos.map(d => `${nomeP(d.k)} em ${L.SIGNS[sign(d.k)]} <b>${d.t === 'exi' ? 'em exílio' : 'em queda'}</b>`)].join(' · ') || 'Nenhum planeta pessoal em domicílio, exaltação, exílio ou queda';
-    return `<section class="band" id="quadro"><div class="in">
- <h2>Quadro resumo do mapa</h2>
- <p>Os dados essenciais da sua carta, num só lugar. A leitura de cada um vem nas seções seguintes.</p>
- <div class="qtab-wrap"><table class="qtab">
+    const tab = `<div class="qtab-wrap"><table class="qtab">
   ${linha(`<span class="qg">${g('sol')}</span>Sol`, `<b>${L.fmt(P.sol.lon)}</b>${casaDe('sol')}`)}
   ${linha(`<span class="qg">${g('lua')}</span>Lua`, `<b>${L.fmt(P.lua.lon)}</b>${casaDe('lua')}${lunar}`)}
   ${H ? linha('<span class="qg">AC</span>Ascendente', `<b>${L.fmt(H.asc)}</b>${X.regAsc ? ` · regente: ${NOMES[X.regAsc]}` : ''}`) : ''}
@@ -104,7 +101,12 @@
   ${linha('<span class="qg">♛</span>Dignidades', dig)}
   ${linha('<span class="qg">◔</span>Configuração', `<b>${X.padrao.nome}</b>: ${X.padrao.txt}.${X.padrao.nome !== 'Respingo' ? ` O espaço vazio fica ${/^entre /.test(X.padrao.vazio) ? X.padrao.vazio : 'em ' + X.padrao.vazio}.` : ''}${X.tq.length ? ` Há ${X.tq.length === 1 ? 'uma T-quadrada' : X.tq.length + ' T-quadradas'}.` : ''}`)}
   ${linha('<span class="qg">☌</span>Aspectos de maior peso', `<span class="asps">${X.asp.slice(0, 10).map(a => `<span>${gP(a.a)} ${GLA[a.key]}&#xFE0E; ${gP(a.b)} <small>${(() => { const m = Math.round(a.orb * 60); return Math.floor(m / 60) + '°' + String(m % 60).padStart(2, '0') + "'"; })()}</small></span>`).join('')}</span>`)}
- </table></div>
+ </table></div>`;
+    if (soTab) return tab;
+    return `<section class="band" id="quadro"><div class="in">
+ <h2>Quadro resumo do mapa</h2>
+ <p>Os dados essenciais da sua carta, num só lugar.</p>
+ ${tab}
 </div></section>`;
   }
 
@@ -261,7 +263,37 @@
     return { desaf, dons };
   }
 
-  function sintese(r, X, ctx) {
+
+  /* Retrato: o desenho da carta contado em parágrafos (Jones, Rudhyar, a tradição helenística). */
+  function retratoTexto(r, X, ctx) {
+    const { L, T2 } = ctx; const pd = X.padrao;
+    const ps = [];
+    let p1 = `O desenho da sua carta é uma <b>${pd.nome}</b>: ${pd.txt}.`;
+    if (pd.nome !== 'Respingo') p1 += ` O vazio fica ${/^entre /.test(pd.vazio) ? pd.vazio : 'em ' + pd.vazio}, e é para lá que a vida convida você a crescer.`;
+    p1 += ' Marc Edmund Jones, que deu nome a esses desenhos, via neles a assinatura de uma vida antes de qualquer detalhe.';
+    if (X.hemi) {
+      const h = X.hemi;
+      const lo = h.leste >= 6 ? `${h.leste} dos 10 planetas estão do lado do Ascendente, sinal de quem se autodetermina e abre o próprio caminho` : h.oeste >= 6 ? `${h.oeste} dos 10 planetas estão do lado do Descendente, sinal de que a vida se faz no encontro e na resposta aos outros` : 'os planetas se dividem entre o lado do eu e o lado do outro, em equilíbrio entre autonomia e encontro';
+      const ab = h.acima >= 6 ? `e ${h.acima} estão acima do horizonte, pedindo presença no mundo` : h.abaixo >= 6 ? `e ${h.abaixo} estão abaixo do horizonte, numa vida que se constrói por dentro antes de aparecer` : 'e a vida interior e a pública pesam quase o mesmo';
+      p1 += ` Além disso, ${lo}, ${ab}.`;
+    }
+    ps.push(p1);
+    if (r.fase) ps.push(`<b>${r.fase.nome}.</b> ${r.fase.texto}`);
+    let p3 = '';
+    if (r.H) p3 += `<b>${r.diurno ? 'Uma carta diurna.' : 'Uma carta noturna.'}</b> ${T2.seita[r.diurno ? 'dia' : 'noite']}`;
+    if (r.fortuna) p3 += ` A <b>Parte da Fortuna</b>, o ponto que os antigos calculavam unindo Sol, Lua e Ascendente, cai em ${L.SIGNS[L.signOf(r.fortuna.lon)]}, na sala ${r.fortuna.casa}. ${T2.fortuna[r.fortuna.casa]}`;
+    if (p3) ps.push(p3.trim());
+    return ps.map(p => `<p>${p}</p>`).join('');
+  }
+
+  /* Modo de perceber (Jung) e polaridade em um parágrafo. */
+  function perceberTexto(r, X) {
+    const e1 = ordem(X.el)[0], e4 = ordem(X.el)[3];
+    const pol = X.yang >= 60 ? `Com ${X.yang}% de signos Yang, a energia sai para fora: agir, falar, iniciar.` : X.yang <= 40 ? `Com ${100 - X.yang}% de signos Yin, a energia circula primeiro por dentro: sentir, guardar, consolidar.` : 'Yin e Yang estão em equilíbrio, entre agir e receber.';
+    return `<p>Jung chamaria isso de modo de perceber. Contando os dez planetas, você conhece o mundo primeiro ${PELA[e1]} <b>${FUNC[e1]}</b> (${ELN[e1].toLowerCase()}, ${X.el[e1]}%), a função em que mais confia. ${ART[e4] === 'a' ? 'A' : 'O'} <b>${FUNC[e4]}</b> (${ELN[e4].toLowerCase()}, ${X.el[e4]}%) é a que pede esforço: a porta da sombra e também do crescimento. ${pol}</p>`;
+  }
+
+  function sintese(r, X, ctx, soLista) {
     const { L, NOMES, T, T2, S, sS, sL, sA } = ctx;
     const e1 = ordem(X.el)[0];
     const tq = X.tq[0], m = r.motores.find(x => x.fam === 'tens'), d = X.fortes[0] || r.motores.find(x => x.fam === 'harm');
@@ -272,13 +304,14 @@
       ['O que sustenta:', d ? (d.k ? `${NOMES[d.k]} em ${L.SIGNS[r.sign(d.k)]}, onde a força já está pronta.` : `${NOMES[d.p]} em ${NOMEASP[d.key]} com ${NOMES[d.o]}.`) : 'a própria capacidade de escolher e construir.'],
       root.LapisMito ? ['O mito:', `${root.LapisMito.heroi[sS].mito}. A jornada volta sempre para Ítaca, a Lua em ${S[sL].nome}.`] : null,
       ['Para onde vai:', `do Nodo Sul em ${L.SIGNS[(r.sign('nodoNorte') + 6) % 12]} para o Nodo Norte em ${L.SIGNS[r.sign('nodoNorte')]}.`],
-      ['A frase da alma:', `«${T.semente[sS]}»`]
+      soLista ? null : ['A frase da alma:', `«${T.semente[sS]}»`]
     ];
+    if (soLista) return bul(itens);
     return `<section class="band soul" id="sintese"><div class="in" style="display:block">
  <h2>Síntese integradora</h2>
  ${bul(itens)}
 </div></section>`;
   }
 
-  root.LapisAlmaExtra = { analisar, quadro, campos, desafiosDons, sintese, desenhoSvg, desenhoItens, perceber, salasIntro, tensoes, hb };
+  root.LapisAlmaExtra = { analisar, quadro, campos, desafiosDons, sintese, desenhoSvg, desenhoItens, perceber, salasIntro, tensoes, hb, retratoTexto, perceberTexto };
 })(typeof window !== 'undefined' ? window : globalThis);

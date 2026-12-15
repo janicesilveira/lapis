@@ -172,5 +172,14 @@
     equilibrio: 'Ambelain lembra que o melancólico é o oposto do sanguíneo; pela mesma lógica das qualidades, o colérico é o oposto do fleumático. Na tradição dos humores, o excesso de um temperamento se equilibra cultivando as qualidades do seu oposto.'
   };
 
+
+  /* Comunicação por temperamento: como se expressar e como os outros chegam até a pessoa. */
+  T.comunica = {
+    fogo: { fala: 'Diga o essencial sem atropelar o outro. Antes de decidir por todos, pergunte. Quando a pressa virar irritação, baixe o tom: a sua força convence mais quando chega com calor e menos com pressão.', ouvir: 'Quem fala com você deve ir direto ao ponto, trazer propostas e reconhecer a sua competência. Rodeios, lentidão sem motivo e drama demais fazem você perder a paciência. Desafios honestos despertam o seu melhor.' },
+    ar: { fala: 'Escute até o fim antes de responder, cumpra o que promete e escolha um tema para ir fundo. A sua leveza ganha peso quando vem com constância.', ouvir: 'Quem fala com você deve chegar com calor, conversa e um elogio sincero. Frieza, críticas secas e excesso de regras apagam a sua luz. Você responde melhor a quem compartilha entusiasmo e deixa espaço para a troca.' },
+    terra: { fala: 'Diga o que sente antes de remoer sozinho, e aceite que o bom já basta, sem esperar a perfeição para falar. Compartilhar o processo, e não só o resultado, aproxima as pessoas de você.', ouvir: 'Quem fala com você deve chegar com tempo, sinceridade e coerência entre o que diz e o que faz. Improviso, promessas vagas e críticas em público ferem a sua confiança. Respeitar o seu silêncio é um modo de ganhar a sua porta.' },
+    agua: { fala: 'Diga não quando precisar e dê a sua opinião antes que os outros decidam por você. A sua calma vira presença quando você se coloca, e não só quando acolhe.', ouvir: 'Quem fala com você deve chegar com gentileza, sem gritos nem pressão, e dar tempo para você responder. Cobranças bruscas fazem você se fechar. Você se abre para quem valoriza a paz que você traz.' }
+  };
+
   root.LapisTextosAlma2 = T;
 })(typeof window !== 'undefined' ? window : globalThis);

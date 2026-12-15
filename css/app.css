@@ -543,3 +543,17 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .pdf .band.soul{background:#fff!important;color:#14183a}
 .pdf .band.soul h2,.pdf .band.soul h3,.pdf .band.soul p,.pdf .band.soul li{color:#14183a}
 .pdf .band.soul blockquote,.pdf .band.soul blockquote cite{color:#fff}
+
+/* 7 seções */
+.com{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.com h3{margin-top:0}
+@media(max-width:700px){.com{grid-template-columns:1fr}}
+.salas.compact{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.salas.compact .sala{padding:14px 16px}
+.salas.compact .sala-h b{font-size:32px}
+.salas.compact .sala h3{font-size:18px;margin:0}
+.salas.compact .tag{font-size:13px}
+.salas.compact .plist{margin-top:8px}
+.salas.compact .small{margin:6px 0 0;font-size:13.5px}
+#caminho .in,#sintese .in{max-width:860px}
+.pdf .salas.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
