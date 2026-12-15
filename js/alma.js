@@ -152,7 +152,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
 
 <section class="band" id="tonica" style="background:var(--card)"><div class="in">
  <h2>O temperamento</h2>
- <p>Os quatro elementos são as quatro energias da vida, como ensina Stephen Arroyo: o <b>fogo</b> é ${E.fogo.funcao}; a <b>terra</b>, ${E.terra.funcao}; o <b>ar</b>, ${E.ar.funcao}; a <b>água</b>, ${E.agua.funcao}. A medicina antiga ligou cada um a um temperamento. A contagem abaixo pesa mais o Sol, a Lua e o Ascendente.</p>
+ <p>Os quatro elementos são as quatro energias da vida, como ensina Stephen Arroyo: o <b>fogo</b> é ${E.fogo.funcao}; a <b>terra</b>, ${E.terra.funcao}; o <b>ar</b>, ${E.ar.funcao}; a <b>água</b>, ${E.agua.funcao}. Hipócrates descreveu os quatro humores do corpo, e Galeno, séculos depois, os quatro temperamentos que nascem deles. A contagem abaixo pesa mais o Sol, a Lua e o Ascendente.</p>
  <div class="cols">
   <div>
    ${bar('Fogo · colérico', r.el.fogo, maxEl, 'el-fogo')}${bar('Terra · melancólico', r.el.terra, maxEl, 'el-terra')}${bar('Ar · sanguíneo', r.el.ar, maxEl, 'el-ar')}${bar('Água · fleumático', r.el.agua, maxEl, 'el-agua')}
@@ -168,7 +168,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
   <div class="t"><h3>Como chegar até você</h3><p>${T2.comunica[e1].ouvir}</p></div>
   <div class="t"><h3>O seu jeito de cuidar</h3><p>${T2.comunica[e1].cuida}</p></div>
  </div>
- <p class="small">Dicas de convivência inspiradas no trabalho de Luís e Ruth Gomes (Temperamentando).</p>
+ <p class="small">A doutrina dos temperamentos vem de Hipócrates e Galeno, passou pela medicina medieval e pela tradição hermética (Ambelain) e foi popularizada no século XX por Tim LaHaye, em <em>Temperamentos transformados</em>. As dicas de convivência são inspiradas no trabalho de Luís e Ruth Gomes (Temperamentando).</p>
 </div></section>
 
 <section class="band" id="triade"><div class="in">
