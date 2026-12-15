@@ -168,7 +168,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
   <div class="t"><h3>Como chegar até você</h3><p>${T2.comunica[e1].ouvir}</p></div>
   <div class="t"><h3>O seu jeito de cuidar</h3><p>${T2.comunica[e1].cuida}</p></div>
  </div>
- <p class="small">A doutrina dos temperamentos vem de Hipócrates e Galeno, passou pela medicina medieval e pela tradição hermética (Ambelain) e foi popularizada no século XX por Tim LaHaye, em <em>Temperamentos transformados</em>. As dicas de convivência são inspiradas no trabalho de Luís e Ruth Gomes (Temperamentando).</p>
+ <p class="small">A doutrina dos temperamentos vem de Hipócrates e Galeno, passou pela medicina medieval e pela tradição hermética (Ambelain) e foi popularizada no século XX por Tim LaHaye, em <em>Temperamentos transformados</em>.</p>
 </div></section>
 
 <section class="band" id="triade"><div class="in">
