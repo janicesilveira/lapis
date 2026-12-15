@@ -77,6 +77,7 @@
     const tempNome = `${E[e1].temp}-${E[e2].temp.toLowerCase()}`;
     const XA = root.LapisAlmaExtra, X = XA.analisar(r, L);
     const xctx = { L, NOMES, T, T2, S, sS, sL, sA, glyph: k => C.vs(C.GL[k]), sg: i => C.vs(C.SG[i]) };
+    const MI = root.LapisMito; const lista2 = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
     const TS = XA.tensoes(r, X, xctx); const sgG = k => C.vs(C.SG[sign(k)]);
     const wheel = UI.wheelBlock(P, H, { aspects: r.asp.filter(x => x.tipo !== 'conj'), label: 'Mandala do mapa natal' });
     UI.setCtx({ planets: P, houses: H, rs: false, file: `Mapa da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`,
@@ -186,6 +187,22 @@ ${XA.quadro(r, X, xctx)}
  </div>
  <h3 style="margin-top:28px">O casamento interior</h3>
  <p>${T2.casamento[elRel(ELS[sS % 4], ELS[sL % 4])]}${r.sl ? ' ' + T2.solLua[r.sl.fam] : ''}</p>
+</div></section>
+
+<section class="band" id="mito"><div class="in">
+ <h2>O mito da sua alma</h2>
+ <p>${MI.intro}</p>
+ <h3>${MI.heroi[sS].mito}</h3>
+ <p>${MI.heroi[sS].txt}</p>
+ <h3>Ítaca, a casa da alma</h3>
+ <p>${MI.itacaIntro.replace('{signo}', S[sL].nome)} ${MI.itaca[sL]}</p>
+ <h3>As duas portas do céu</h3>
+ <p>${MI.portas}${(() => { const q = [[sS, 'o Sol'], [sL, 'a Lua']].concat(H ? [[sA, 'o Ascendente']] : []); const em = n => q.filter(x => x[0] === n).map(x => x[1]); const c = em(3), k = em(9); let t = ''; if (c.length) t += ' ' + MI.portaLuminar[3].replace('{quem}', lista2(c)); if (k.length) t += ' ' + MI.portaLuminar[9].replace('{quem}', lista2(k)); if ((sS === 3 && sL === 9) || (sS === 9 && sL === 3)) t += ' ' + MI.duasPortas; return t; })()}</p>
+ ${H ? `<p>${(() => { const d = L.houseOf(90, H.cusps), u = L.houseOf(270, H.cusps); return MI.portaCasa.replace('{d}', d).replace('{cd}', T.casa[d].campo).replace('{s}', u).replace('{cs}', T.casa[u].campo); })()}</p>` : ''}
+ <h3>Os dons das sete esferas</h3>
+ <p>${MI.esferasIntro}</p>
+ ${XA.hb(['saturno', 'jupiter', 'marte', 'sol', 'venus', 'mercurio', 'lua'].map(k => [glyph(k) + sgG(k), `${NOMES[k]} em ${L.SIGNS[sign(k)]}:`, `${MI.esfera[k]}, com o tom de ${S[sign(k)].oferece}.`]))}
+ ${H && X.regAsc ? `<h3>O deus que governa a sua carta</h3><p>${NOMES[X.regAsc]} rege o seu Ascendente em ${S[sA].nome}. ${MI.deus[X.regAsc]}</p>` : ''}
 </div></section>
 
 <section class="band" id="desafios" style="background:var(--card)"><div class="in">

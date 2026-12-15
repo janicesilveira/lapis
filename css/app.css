@@ -532,3 +532,14 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .amb-t .hot{display:inline-block;margin-left:4px;font:600 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8a650c;background:rgba(217,165,33,.18);padding:2px 7px;border-radius:999px}
 @media(max-width:700px){.amb-t thead{display:none}.amb-t tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.amb-t th,.amb-t td{display:block;width:auto;padding:4px 12px;border:0}}
 @media(max-width:700px){.amb-t td::before{content:attr(data-l);display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}}
+/* seções da alma: fundo azul profundo sempre, para o texto claro ser legível */
+.band.soul{background:linear-gradient(160deg,#142a78 0%,#0b1236 100%)!important;color:#e8ebfa}
+.band.soul h2,.band.soul h3{color:#fff}
+.band.soul p,.band.soul li{color:#e8ebfa}
+.band.soul .small,.band.soul .tech{color:#c3c9ea}
+.band.soul blockquote{color:#ffe9b0}
+.band.soul .perguntas b{color:var(--gold-l)}
+.acc>section.soul{border-color:var(--gold)}
+.pdf .band.soul{background:#fff!important;color:#14183a}
+.pdf .band.soul h2,.pdf .band.soul h3,.pdf .band.soul p,.pdf .band.soul li{color:#14183a}
+.pdf .band.soul blockquote,.pdf .band.soul blockquote cite{color:#fff}

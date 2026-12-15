@@ -267,9 +267,10 @@
     const tq = X.tq[0], m = r.motores.find(x => x.fam === 'tens'), d = X.fortes[0] || r.motores.find(x => x.fam === 'harm');
     const itens = [
       ['Quem é:', `uma alma de ${ELN[e1].toLowerCase()}, com o Sol em ${S[sS].nome}${sA !== null ? ` e o Ascendente em ${S[sA].nome}` : ''}. ${S[sS].oferece[0].toUpperCase() + S[sS].oferece.slice(1)}.`],
-      ['O que sente:', `a Lua em ${S[sL].nome} pede ${S[sL].pede}.${r.fase ? ` Nasceu na ${r.fase.nome}.` : ''}`],
+      ['O que sente:', `a Lua em ${S[sL].nome} pede ${S[sL].pede}.${r.fase ? ` Fase da Lua ao nascer: ${r.fase.nome}.` : ''}`],
       ['O que pesa:', tq ? `a cruz formada por ${NOMES[tq.a]}, ${NOMES[tq.b]} e ${NOMES[tq.apice]}.` : m ? `${NOMES[m.p]} em ${NOMEASP[m.key]} com ${NOMES[m.o]}.` : 'poucas tensões fortes: a vida dá liberdade de escolha.'],
       ['O que sustenta:', d ? (d.k ? `${NOMES[d.k]} em ${L.SIGNS[r.sign(d.k)]}, onde a força já está pronta.` : `${NOMES[d.p]} em ${NOMEASP[d.key]} com ${NOMES[d.o]}.`) : 'a própria capacidade de escolher e construir.'],
+      root.LapisMito ? ['O mito:', `${root.LapisMito.heroi[sS].mito}. A jornada volta sempre para Ítaca, a Lua em ${S[sL].nome}.`] : null,
       ['Para onde vai:', `do Nodo Sul em ${L.SIGNS[(r.sign('nodoNorte') + 6) % 12]} para o Nodo Norte em ${L.SIGNS[r.sign('nodoNorte')]}.`],
       ['A frase da alma:', `«${T.semente[sS]}»`]
     ];

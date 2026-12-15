@@ -347,6 +347,7 @@ function bindReport() {
     triade: ic('<circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M10.8 7.7 6.7 15.3M13.2 7.7l4.1 7.6M8 17.5h8"/>'),
     desafios: ic('<path d="M2.5 20 9 9l4 6 3-4 5.5 9Z"/><path d="M9 9V3.5l4 1.6-4 1.6"/>'),
     dons: ic('<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-4-6-4.5-6-2s4 2 6 2c2 0 6 .5 6-2s-4.5-2-6 2"/>'),
+    mito: ic('<path d="M4 20V9a8 8 0 0 1 16 0v11"/><path d="M8 20v-9a4 4 0 0 1 8 0v9M2.5 20h19"/>'),
     salas: ic('<path d="M3.5 10 12 3.5l8.5 6.5V20h-17Z"/><path d="M3.5 14.5h17M12 10v10"/>'),
     vocacao: ic('<path d="M4 21V9l8-5.5L20 9v12"/><path d="M9 21v-6h6v6M12 3.5V1.5"/><path d="M12 1.5h3.5l-1 1.2 1 1.2H12"/>'),
     amor: ic('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>'),
