@@ -166,7 +166,9 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <div class="com">
   <div class="t"><h3>Para se expressar melhor</h3><p>${T2.comunica[e1].fala}</p></div>
   <div class="t"><h3>Como chegar até você</h3><p>${T2.comunica[e1].ouvir}</p></div>
+  <div class="t"><h3>O seu jeito de cuidar</h3><p>${T2.comunica[e1].cuida}</p></div>
  </div>
+ <p class="small">Dicas de convivência inspiradas no trabalho de Luís e Ruth Gomes (Temperamentando).</p>
 </div></section>
 
 <section class="band" id="triade"><div class="in">
