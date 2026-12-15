@@ -9,6 +9,7 @@
   const NOMEASP = { conjuncao: 'conjunção', oposicao: 'oposição', quadratura: 'quadratura', trigono: 'trígono', sextil: 'sextil' };
   /* Funções psicológicas de Jung por elemento (como em Liz Greene e Stephen Arroyo). */
   const FUNC = { fogo: 'intuição', terra: 'sensação', ar: 'pensamento', agua: 'sentimento' };
+  const PELA = { fogo: 'pela', terra: 'pela', ar: 'pelo', agua: 'pelo' }, ART = { fogo: 'a', terra: 'a', ar: 'o', agua: 'o' };
   const pct = (o, tot) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v / tot * 100)]));
   const ordem = o => Object.keys(o).sort((a, b) => o[b] - o[a]);
 
@@ -220,8 +221,8 @@
   function perceber(r, X) {
     const e1 = ordem(X.el)[0], e4 = ordem(X.el)[3];
     return bul([
-      ['Por onde você percebe primeiro:', `pela ${FUNC[e1]} (${ELN[e1].toLowerCase()}, ${X.el[e1]}% dos planetas). Na linguagem de Jung, é a função em que você mais confia.`],
-      ['O que pede esforço:', `a ${FUNC[e4]} (${ELN[e4].toLowerCase()}, ${X.el[e4]}%). É a porta da sombra e também do crescimento: o que não vem por natureza amadurece com o tempo.`],
+      ['Por onde você percebe primeiro:', `${PELA[e1]} ${FUNC[e1]} (${ELN[e1].toLowerCase()}, ${X.el[e1]}% dos planetas). Na linguagem de Jung, é a função em que você mais confia.`],
+      ['O que pede esforço:', `${ART[e4]} ${FUNC[e4]} (${ELN[e4].toLowerCase()}, ${X.el[e4]}%). É a porta da sombra e também do crescimento: o que não vem por natureza amadurece com o tempo.`],
       ['Polaridade:', X.yang >= 60 ? `${X.yang}% Yang. A energia sai para fora: agir, falar, iniciar.` : X.yang <= 40 ? `${100 - X.yang}% Yin. A energia circula primeiro por dentro: sentir, guardar, consolidar.` : 'equilíbrio entre Yin e Yang, entre agir e receber.']
     ]);
   }

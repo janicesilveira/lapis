@@ -165,6 +165,15 @@ ${XA.quadro(r, X, xctx)}
    <div class="t"><span class="tag">Seu temperamento</span><h3 style="font-size:26px">${esc(tempNome)}</h3><p>${E[e1].tempTexto}</p><p style="margin-top:10px">${T.mistura[parKey]}</p>${r.falta.map(f => `<p style="margin-top:10px"><b>O elemento que pede atenção: ${E[f].nome.toLowerCase()}.</b> ${E[f].falta}</p>`).join('')}</div>
   </div>
  </div>
+ <div class="amb">
+  <h3>Os quatro temperamentos, segundo Ambelain</h3>
+  <p>${T2.ambelain.intro}</p>
+  <div class="qtab-wrap"><table class="qtab amb-t"><thead><tr><th scope="col">Temperamento</th><th scope="col">Elemento e humor</th><th scope="col">Dons</th><th scope="col">No excesso</th></tr></thead><tbody>
+  ${ELS.map(k => { const a = T2.ambelain[k]; const on = k === e1 || k === e2; return `<tr class="${on ? 'on' : ''}"><th scope="row">${ELG[k]}${a.nome}${a.outro ? ` <small>(${a.outro})</small>` : ''}${k === e1 ? ' <span class="hot">o seu</span>' : k === e2 ? ' <span class="hot">traço</span>' : ''}</th><td data-l="Elemento e humor">${E[k].nome}, ${a.humor}<br><small>${a.q}</small></td><td data-l="Dons">${a.dons}</td><td data-l="No excesso">${a.excesso}</td></tr>`; }).join('')}
+  </tbody></table></div>
+  <p><b>Para você:</b> o seu temperamento dominante é ${T2.ambelain[e1].nome.toLowerCase()}, ${T2.ambelain[e1].q}. O que equilibra o excesso é cultivar as qualidades do ${T2.ambelain[T2.ambelain.oposto[e1]].nome.toLowerCase()} (${T2.ambelain[T2.ambelain.oposto[e1]].q}): ${T2.ambelain[T2.ambelain.oposto[e1]].dons}.</p>
+  <p class="small">${T2.ambelain.equilibrio}</p>
+ </div>
  ${XA.perceber(r, X)}
 </div></section>
 

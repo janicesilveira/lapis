@@ -159,5 +159,18 @@
   T.complementar = 'A personalidade ganha expressão espiritual quando o signo do Sol se integra ao seu signo complementar, o oposto no zodíaco. Para você, isso significa unir {sol} e {oposto}: {oferece}, junto com {ofereceOposto}.';
   T.casa12 = 'Para a astrologia esotérica, a sala 12 guarda o que a alma já foi, e a sala 1 aponta o que ela está se tornando. Os planetas no santuário são memórias antigas: talentos e medos que você já traz prontos e que pedem para ser trazidos à luz com delicadeza.';
 
+
+  /* Os quatro temperamentos na leitura de Robert Ambelain, Scala Philosophorum,
+     capítulo "Da Alquimia à Androquimia" (paráfrase; só a parte dos temperamentos). */
+  T.ambelain = {
+    intro: 'Robert Ambelain, no <em>Scala Philosophorum</em>, lê o ser humano como um pequeno universo, feito dos mesmos quatro elementos do mundo. Cada elemento corresponde a um humor do corpo e a um temperamento, com seus dons e com o risco do excesso.',
+    fogo: { nome: 'Colérico', outro: 'bilioso', humor: 'bile amarela', q: 'quente e seco', dons: 'coragem, ambição, ousadia, entusiasmo e dedicação', excesso: 'irritação, orgulho, impaciência, impulsividade e vontade de dominar' },
+    ar: { nome: 'Sanguíneo', outro: '', humor: 'sangue', q: 'quente e úmido', dons: 'generosidade, simpatia, vivacidade, sagacidade e altruísmo', excesso: 'inconstância, exagero nos prazeres e uma inteligência mais brilhante do que profunda' },
+    terra: { nome: 'Melancólico', outro: 'nervoso', humor: 'bile negra', q: 'frio e seco', dons: 'reflexão, prudência, gosto pelo estudo, modéstia e invenção', excesso: 'desconfiança, tristeza, isolamento e inércia' },
+    agua: { nome: 'Fleumático', outro: 'linfático', humor: 'linfa', q: 'frio e úmido', dons: 'sensibilidade, flexibilidade, paz e receptividade', excesso: 'indecisão, vontade frouxa, preguiça e timidez' },
+    oposto: { fogo: 'agua', agua: 'fogo', ar: 'terra', terra: 'ar' },
+    equilibrio: 'Ambelain lembra que o melancólico é o oposto do sanguíneo; pela mesma lógica das qualidades, o colérico é o oposto do fleumático. Na tradição dos humores, o excesso de um temperamento se equilibra cultivando as qualidades do seu oposto.'
+  };
+
   root.LapisTextosAlma2 = T;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -522,3 +522,13 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .sala .hot{display:inline-block;margin-top:6px;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8a650c;background:rgba(217,165,33,.16);padding:3px 9px;border-radius:999px}
 .perguntas b{color:var(--gold-l)}
 .pdf .perguntas b{color:#8a650c}
+
+/* temperamentos de Ambelain */
+.amb{margin-top:30px}
+.amb-t thead th{font:600 12.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--soft);text-align:left}
+.amb-t th[scope=row]{white-space:normal}
+.amb-t th[scope=row] .elg{width:16px;height:16px;vertical-align:-2px;margin-right:6px}
+.amb-t tr.on{background:rgba(217,165,33,.10)}
+.amb-t .hot{display:inline-block;margin-left:4px;font:600 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8a650c;background:rgba(217,165,33,.18);padding:2px 7px;border-radius:999px}
+@media(max-width:700px){.amb-t thead{display:none}.amb-t tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.amb-t th,.amb-t td{display:block;width:auto;padding:4px 12px;border:0}}
+@media(max-width:700px){.amb-t td::before{content:attr(data-l);display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}}
