@@ -112,7 +112,7 @@
     'Em Aquário, o mestre ensina a pertencer sem perder a individualidade e a dar forma às ideias.',
     'Em Peixes, o mestre ensina a dar contorno à sensibilidade e a transformar medo difuso em fé.'
   ];
-  T.saturnoCasa = 'Na sala de {campo}, Saturno pede tempo, esforço e maturidade. É ali que a vida testa e é ali que você amadurece e ganha maestria.';
+  T.saturnoCasa = 'Nesta sala ({campo}), Saturno pede tempo, esforço e maturidade: a vida testa, e é justamente aí que você ganha maestria.';
 
   /* A sombra: Plutão por casa. */
   T.plutaoCasa = [null,

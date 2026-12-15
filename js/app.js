@@ -333,10 +333,31 @@ let reportCtx = null;
 function bindReport() {
   const rel = $('#v-rel');
   for (const cv of $$('#v-rel canvas.stars')) stars(cv);
-  const SECG = { ano: '♃', cidades: '☉', casa: '⌂', mundo: '⊕', chaves: '✦', alma: '☉', metodo: '✧', tonica: '✦', triade: '☉', desenho: '☽', motores: '☌', caminho: '☊', mestres: '♄', sombra: '♇', vocacao: '♀', corpo: '♑', salas: '⌂', semente: '✿', quadro: '☰', campos: '△', desafios: '☍', sintese: '✺' };
+  const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const SECG = {
+    ano: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/>'),
+    cidades: ic('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>'),
+    casa: ic('<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'),
+    mundo: ic('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'),
+    chaves: ic('<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>'),
+    alma: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
+    quadro: ic('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>'),
+    desenho: ic('<circle cx="12" cy="12" r="8.5" stroke-dasharray="2 2.4"/><path d="M5 7.5A8.5 8.5 0 0 1 20 9.5"/><circle cx="6.2" cy="7" r="1.3" fill="currentColor"/><circle cx="11" cy="3.6" r="1.3" fill="currentColor"/><circle cx="17" cy="5.2" r="1.3" fill="currentColor"/><circle cx="20.2" cy="10" r="1.3" fill="currentColor"/>'),
+    tonica: ic('<path d="M12 3 20.5 19h-17Z"/><path d="M7.7 11h8.6"/>'),
+    triade: ic('<circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M10.8 7.7 6.7 15.3M13.2 7.7l4.1 7.6M8 17.5h8"/>'),
+    desafios: ic('<path d="M2.5 20 9 9l4 6 3-4 5.5 9Z"/><path d="M9 9V3.5l4 1.6-4 1.6"/>'),
+    dons: ic('<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-4-6-4.5-6-2s4 2 6 2c2 0 6 .5 6-2s-4.5-2-6 2"/>'),
+    salas: ic('<path d="M3.5 10 12 3.5l8.5 6.5V20h-17Z"/><path d="M3.5 14.5h17M12 10v10"/>'),
+    vocacao: ic('<path d="M4 21V9l8-5.5L20 9v12"/><path d="M9 21v-6h6v6M12 3.5V1.5"/><path d="M12 1.5h3.5l-1 1.2 1 1.2H12"/>'),
+    amor: ic('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>'),
+    corpo: ic('<circle cx="12" cy="4.5" r="2.2"/><path d="M5 8.5h14M12 8.5v6.5M12 15l-3.5 6M12 15l3.5 6"/>'),
+    caminho: ic('<path d="M6 21c0-4 12-3 12-7s-12-2.5-12-6.5S13 3 13 3"/><circle cx="13" cy="3" r="1" fill="currentColor"/>'),
+    sintese: ic('<circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17M3.5 12c3-3 14-3 17 0M3.5 12c3 3 14 3 17 0"/>'),
+    semente: ic('<path d="M12 21v-8"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z"/><path d="M12 15c0-3-2.2-5-5.5-5 0 3 2.2 5 5.5 5Z"/>')
+  };
   for (const sec of rel.querySelectorAll('section[id], div[id]')) {
     const h = sec.querySelector('h2'); const g = SECG[sec.id];
-    if (h && g && !(h.previousElementSibling && h.previousElementSibling.classList.contains('sec-g'))) h.insertAdjacentHTML('beforebegin', `<span class="sec-g" aria-hidden="true">${g}&#xFE0E;</span>`);
+    if (h && g && !(h.previousElementSibling && h.previousElementSibling.classList.contains('sec-g'))) h.insertAdjacentHTML('beforebegin', `<span class="sec-g" aria-hidden="true">${g}</span>`);
   }
   for (const box of rel.querySelectorAll('.wheelbox')) {
     box.querySelector('.viewtog').onclick = e => {
@@ -356,7 +377,7 @@ function bindReport() {
     const h = sec.querySelector('h2'), g = sec.querySelector('.sec-g');
     const d = document.createElement('details'); d.className = 'acc'; d.id = 'acc-' + sec.id; if (i === 0) d.open = true;
     const sm = document.createElement('summary');
-    sm.innerHTML = `<span class="acc-g" aria-hidden="true">${g ? g.textContent : '✦'}</span><span class="acc-t">${h.textContent}</span><span class="acc-n">${i + 1} de ${secs.length}</span><span class="acc-i" aria-hidden="true"></span>`;
+    sm.innerHTML = `<span class="acc-g" aria-hidden="true">${g ? g.innerHTML : '✦'}</span><span class="acc-t">${h.textContent}</span><span class="acc-n">${i + 1} de ${secs.length}</span><span class="acc-i" aria-hidden="true"></span>`;
     sec.before(d); d.append(sm, sec);
     if (g) g.remove(); h.classList.add('acc-h');
     const nxt = document.createElement('div'); nxt.className = 'acc-next';
@@ -501,28 +522,7 @@ function renderSol(b) {
  <blockquote>${esc(tema.semente)}<cite>Frase-semente para guardar durante o ano</cite></blockquote>
 </div></section>
 
-<section class="band meth" id="metodo"><div class="in cols">
- <div>
-  <h2>Método</h2>
-  <ul>
-   <li>Revolução Solar relocada: o mapa do instante exato em que o Sol volta ao grau do seu nascimento, calculado para cada cidade.</li>
-   <li>Regras de escolha de Alexandre Volguine e Ciro Discepolo, usadas no Brasil por Maricy Vogel: evitar Ascendente do ano nas casas 1, 6 e 12 natais, evitar Sol, Marte e Saturno nas casas 1, 6 e 12, buscar Sol e Júpiter nos ângulos.</li>
-   <li>Posições planetárias pelo Astronomy Engine (teorias VSOP87 e ELP), conferidas contra a Swiss Ephemeris com diferença menor que um minuto de arco.</li>
-   <li>Casas de Plácido, zodíaco tropical, Nodo verdadeiro. Fusos e horários de verão históricos da base oficial do seu navegador.</li>
-  </ul>
- </div>
- <div>
-  <h2>Leituras para ir além</h2>
-  <ul>
-   <li>Liz Greene, <em>Saturno</em></li>
-   <li>Stephen Arroyo, <em>Astrologia, psicologia e os quatro elementos</em></li>
-   <li>Howard Sasportas, <em>As doze casas</em></li>
-   <li>Alice Bailey, <em>Astrologia esotérica</em></li>
-   <li>Ciro Discepolo, <em>Tratado prático de Revoluções Solares</em></li>
-  </ul>
-  <p class="small">A astrologia descreve tendências e convites. As escolhas continuam sendo suas.</p>
- </div>
-</div></section>
+
 
 <section class="band endbar sky"><canvas class="stars" aria-hidden="true"></canvas><div class="in">
  <h2>Leve com você</h2>

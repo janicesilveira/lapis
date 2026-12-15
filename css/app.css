@@ -481,3 +481,44 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .man-a .err{color:#e0614a;font-size:14.5px}
 .ac li.none{color:var(--soft);font-weight:400}
 @media (max-width:520px){.man-g{grid-template-columns:1fr}}
+
+/* método na página inicial */
+#metodo .lead2{max-width:760px;color:var(--soft)}
+.meth3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.meth3>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.meth3 h3{margin-top:0}
+.meth3 ul{padding-left:18px;margin:0}.meth3 li{margin:6px 0}
+.books{columns:2;padding-left:18px}.books li{margin:4px 0;break-inside:avoid}
+@media(max-width:820px){.meth3{grid-template-columns:1fr}.books{columns:1}}
+/* ícones das seções em desenho */
+.sec-g svg,.acc-g svg{width:24px;height:24px;display:block}
+/* desenho da carta */
+.dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:18px}
+.dfig{margin:0;text-align:center}
+.dfig figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.dsvg{width:100%;max-width:420px;height:auto}
+.dsvg .d-c{fill:none;stroke:var(--line);stroke-width:1.5}
+.dsvg .d-tk{stroke:var(--line);stroke-width:1}
+.dsvg .d-sg{font:15px 'Noto Sans Symbols','Noto Sans Symbols 2',sans-serif;fill:var(--soft)}
+.dsvg .d-oc{fill:none;stroke:#d9a521;stroke-width:9;stroke-linecap:round}
+.dsvg .d-vz{fill:none;stroke:var(--soft);stroke-width:2;stroke-dasharray:4 5;opacity:.7}
+.dsvg .d-vt{font:italic 14px var(--disp);fill:var(--soft)}
+.dsvg .d-ax{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:6 4;opacity:.7}
+.dsvg .d-lb{font:600 12px Cinzel,serif;fill:var(--accent)}
+.dsvg .d-tq{fill:rgba(184,50,42,.08);stroke:#b8322a;stroke-width:1.8}
+.dsvg .d-pt{fill:#1f3a9e;stroke:#fff;stroke-width:1.2}
+.dsvg .d-pl{font:18px 'Noto Sans Symbols','Noto Sans Symbols 2',sans-serif;fill:var(--ink)}
+.dsvg .d-nm{font:600 20px Cinzel,serif;fill:var(--ink)}
+.dsvg .d-sm{font:12.5px var(--sans);fill:var(--soft)}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr}}
+.pdf .dgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+/* tópicos com selo de símbolos */
+.bul.hb li{display:flex;gap:14px;padding-left:14px;align-items:flex-start}
+.bul.hb li::before{display:none}
+.bul.hb .ab{flex:none;min-width:58px;padding:6px 8px;border-radius:12px;background:rgba(31,58,158,.08);color:var(--accent);font:18px/1.25 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif;text-align:center;letter-spacing:1px}
+.soul .bul.hb .ab{background:rgba(255,255,255,.1);color:var(--gold-l)}
+/* salas em destaque */
+.sala.cheia{border-color:rgba(217,165,33,.7);box-shadow:0 0 0 1px rgba(217,165,33,.35),var(--shadow)}
+.sala .hot{display:inline-block;margin-top:6px;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8a650c;background:rgba(217,165,33,.16);padding:3px 9px;border-radius:999px}
+.perguntas b{color:var(--gold-l)}
+.pdf .perguntas b{color:#8a650c}
