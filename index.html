@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1797298903">
+<link rel="stylesheet" href="css/app.css?v=1797715323">
 </head>
 <body>
 <header class="top">
@@ -193,6 +193,16 @@
      <label class="qh" for="mora">Onde você mora hoje?</label>
      <p class="qd">Para mostrar como fica o seu ano se você não viajar. É opcional.</p>
      <div class="ac"><input id="mora" autocomplete="off" placeholder="Sua cidade atual" role="combobox" aria-expanded="false" aria-controls="mora-list"><ul id="mora-list" role="listbox" class="hidden"></ul></div>
+     <button type="button" class="linkb" id="mora-man-open" aria-expanded="false" aria-controls="mora-man">Minha cidade não está na lista</button>
+     <div class="man hidden" id="mora-man">
+      <p class="qd">Informe as coordenadas do lugar. No Google Maps, toque e segure sobre a cidade: os dois números aparecem no alto da tela.</p>
+      <div class="man-g">
+       <label>Nome do lugar <span>(opcional)</span><input id="mora-man-nome" placeholder="Ex.: Mercedes, Uruguai"></label>
+       <label>Latitude<input id="mora-man-lat" placeholder="Ex.: -33,25"></label>
+       <label>Longitude<input id="mora-man-lon" placeholder="Ex.: -58,03"></label>
+      </div>
+      <div class="man-a"><button type="button" class="ghost" id="mora-man-ok">Usar este lugar</button><span class="err" id="mora-man-err" role="alert"></span></div>
+     </div>
     </div>
     <div class="q" data-q="revisao">
      <p class="qh">Confira os seus dados</p>
@@ -216,15 +226,15 @@
 
 <footer class="foot"><div class="in"><span class="logo-s">Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span></div></footer>
 
-<script src="js/vendor/astronomy.min.js?v=1797298903"></script>
-<script src="js/astro.js?v=1797298903"></script>
-<script src="js/rs.js?v=1797298903"></script>
-<script src="js/chart.js?v=1797298903"></script>
-<script src="js/texts-rs.js?v=1797298903"></script>
-<script src="js/texts-alma.js?v=1797298903"></script>
-<script src="js/texts-alma2.js?v=1797298903"></script>
-<script src="js/alma-extra.js?v=1797298903"></script>
-<script src="js/texts-mito.js?v=1797298903"></script><script src="js/alma.js?v=1797298903"></script>
-<script src="js/app.js?v=1797298903"></script>
+<script src="js/vendor/astronomy.min.js?v=1797715323"></script>
+<script src="js/astro.js?v=1797715323"></script>
+<script src="js/rs.js?v=1797715323"></script>
+<script src="js/chart.js?v=1797715323"></script>
+<script src="js/texts-rs.js?v=1797715323"></script>
+<script src="js/texts-alma.js?v=1797715323"></script>
+<script src="js/texts-alma2.js?v=1797715323"></script>
+<script src="js/alma-extra.js?v=1797715323"></script>
+<script src="js/texts-mito.js?v=1797715323"></script><script src="js/alma.js?v=1797715323"></script>
+<script src="js/app.js?v=1797715323"></script>
 </body>
 </html>

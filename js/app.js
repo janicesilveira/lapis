@@ -192,6 +192,21 @@ autocomplete($('#cidade'), $('#cidade-list'), c => {
   if (c) $('#man').classList.add('hidden');
 });
 autocomplete($('#mora'), $('#mora-list'), c => { state.homeCity = c; });
+(() => {
+  const box = $('#mora-man'); if (!box) return;
+  $('#mora-man-open').onclick = () => { box.classList.toggle('hidden'); $('#mora-man-open').setAttribute('aria-expanded', String(!box.classList.contains('hidden'))); if (!box.classList.contains('hidden')) $('#mora-man-lat').focus(); };
+  $('#mora-man-ok').onclick = async () => {
+    await ready;
+    const lat = parseCoord($('#mora-man-lat').value, true), lon = parseCoord($('#mora-man-lon').value, false), err = $('#mora-man-err');
+    if (isNaN(lat)) { err.textContent = 'Confira a latitude (ex.: -33,25).'; return; }
+    if (isNaN(lon)) { err.textContent = 'Confira a longitude (ex.: -58,03).'; return; }
+    err.textContent = '';
+    const nome = $('#mora-man-nome').value.trim() || `${Math.abs(lat).toFixed(2)}°${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(2)}°${lon < 0 ? 'O' : 'L'}`;
+    const near = nearestCity(lat, lon);
+    state.homeCity = { name: nome, region: '~', label: 'coordenadas', lat, lon, tz: near.tz, near: near.name, manual: true, cand: false, br: false, key: fold(nome) };
+    $('#mora').value = nome; box.classList.add('hidden'); save();
+  };
+})();
 
 /* cidade fora da lista: coordenadas à mão */
 function parseCoord(str, isLat) {
@@ -255,7 +270,7 @@ function setManualCity(c) {
 
 function save() {
   try {
-    localStorage.setItem(STORE, JSON.stringify({ nome: $('#nome').value, data: $('#data').value, hora: $('#hora').value, semhora: $('#semhora').checked, cidade: state.birthCity && (state.birthCity.manual ? { m: 1, name: state.birthCity.name, lat: state.birthCity.lat, lon: state.birthCity.lon, tz: state.birthCity.tz, near: state.birthCity.near } : [state.birthCity.name, state.birthCity.region]), mora: state.homeCity && [state.homeCity.name, state.homeCity.region], intencao: state.intencao }));
+    localStorage.setItem(STORE, JSON.stringify({ nome: $('#nome').value, data: $('#data').value, hora: $('#hora').value, semhora: $('#semhora').checked, cidade: state.birthCity && (state.birthCity.manual ? { m: 1, name: state.birthCity.name, lat: state.birthCity.lat, lon: state.birthCity.lon, tz: state.birthCity.tz, near: state.birthCity.near } : [state.birthCity.name, state.birthCity.region]), mora: state.homeCity && (state.homeCity.manual ? { m: 1, name: state.homeCity.name, lat: state.homeCity.lat, lon: state.homeCity.lon, tz: state.homeCity.tz, near: state.homeCity.near } : [state.homeCity.name, state.homeCity.region]), intencao: state.intencao }));
   } catch { }
 }
 let restored = false;
@@ -269,7 +284,8 @@ async function restore() {
   $('#semhora').checked = !!s.semhora; $('#semhora').onchange();
   if (s.cidade && s.cidade.m) { const m = s.cidade; setManualCity({ name: m.name, region: '~', label: 'coordenadas', lat: m.lat, lon: m.lon, tz: m.tz, near: m.near, manual: true, cand: false, br: false, key: fold(m.name) }); }
   const bc = !(s.cidade && s.cidade.m) && find(s.cidade); if (bc) { state.birthCity = bc; $('#cidade').value = `${bc.name}, ${bc.label}`; }
-  const hc = find(s.mora); if (hc) { state.homeCity = hc; $('#mora').value = `${hc.name}, ${hc.label}`; }
+  if (s.mora && s.mora.m) { const m = s.mora; state.homeCity = { name: m.name, region: '~', label: 'coordenadas', lat: m.lat, lon: m.lon, tz: m.tz, near: m.near, manual: true, cand: false, br: false, key: fold(m.name) }; $('#mora').value = m.name; }
+  const hc = !(s.mora && s.mora.m) && find(s.mora); if (hc) { state.homeCity = hc; $('#mora').value = `${hc.name}, ${hc.label}`; }
   if (s.intencao) { state.intencao = s.intencao; for (const x of $('#intencoes').children) x.setAttribute('aria-pressed', String(x.dataset.k === s.intencao)); }
 }
 
@@ -423,6 +439,7 @@ function renderSol(b) {
   const br = diverse(r.ranked.filter(x => x.city.br), x => x.city.region, 2, 6);
   const mundo = diverse(r.ranked.filter(x => !x.city.br), x => x.city.region, 1, 6);
   const best = br[0] && (!mundo[0] || br[0].score >= mundo[0].score - 6) ? br[0] : mundo[0];
+  const chOpts = [best, ...br.slice(0, 6), ...mundo.slice(0, 6), r.home].filter((x, i, a) => x && a.findIndex(y => y.city === x.city) === i);
   const second = br.filter(x => x !== best).slice(0, 2);
   const evitar = r.ranked.filter(x => x.city.br && x.score < 54).slice(-3).reverse();
   const sunSign = L.signOf(r.natalP.sol.lon);
@@ -509,9 +526,19 @@ function renderSol(b) {
  <p>Em cada cidade, os planetas do ano caem em salas diferentes da vida. Escolha a cidade e veja onde o ano pede o seu coração, a sua energia, o seu esforço e onde ele abre portas.</p>
  <div class="ch-pick">
   <label for="ch-sel">Cidade</label>
-  <select id="ch-sel">${[best, ...br.slice(0, 6), ...mundo.slice(0, 6), r.home].filter((x, i, a) => x && a.findIndex(y => y.city === x.city) === i).map(x => `<option value="${esc(x.city.name)}|${esc(x.city.region)}">${esc(x.city.name)}, ${esc(x.city.label)} · nota ${x.score}</option>`).join('')}</select>
+  <select id="ch-sel">${chOpts.map((x, i) => `<option value="${i}">${esc(x.city.name)}${x.city.manual ? '' : ', ' + esc(x.city.label)} · nota ${x.score}</option>`).join('')}</select>
   <div class="ac"><input id="ch-city" autocomplete="off" placeholder="Ou digite outra cidade" role="combobox" aria-expanded="false" aria-controls="ch-list" aria-label="Buscar outra cidade"><ul id="ch-list" role="listbox" class="hidden"></ul></div>
  </div>
+ <button type="button" class="linkb" id="ch-man-open" aria-expanded="false" aria-controls="ch-man">A cidade não está na lista? Informe as coordenadas</button>
+ <div class="man hidden" id="ch-man">
+  <div class="man-g">
+   <label>Nome do lugar <span>(opcional)</span><input id="ch-man-nome" placeholder="Ex.: Mercedes, Uruguai"></label>
+   <label>Latitude<input id="ch-man-lat" placeholder="Ex.: -33,25"></label>
+   <label>Longitude<input id="ch-man-lon" placeholder="Ex.: -58,03"></label>
+  </div>
+  <div class="man-a"><button type="button" class="ghost" id="ch-man-ok">Ver a nota e as chaves</button><span class="err" id="ch-man-err" role="alert"></span></div>
+ </div>
+ <div id="ch-nota" aria-live="polite">${notaHtml(best)}</div>
  <div class="four" id="ch-cards" aria-live="polite">${chavesHtml(r.rsP, best.houses, best.city.name)}</div>
 </div></section>
 
@@ -533,7 +560,7 @@ function renderSol(b) {
  <div class="btns"><button class="cta" type="button" data-act="pdf">Baixar PDF</button><button class="ghost" type="button" data-act="card">Cartão para stories</button><button class="ghost" type="button" data-kind-rel="alma">Fazer meu Mapa da Alma</button></div>
 </div></section>`;
   $('[data-kind-rel=alma]').onclick = () => { state.kind = 'alma'; compute(); };
-  bindChaves(r.rsP, r.when);
+  bindChaves(r, chOpts);
 }
 
 
@@ -557,11 +584,40 @@ function chaves(P, H) {
 function chavesHtml(P, H, nome) {
   return `<p class="ch-city" style="grid-column:1/-1">Chaves do ano em <b>${esc(nome)}</b></p>` + chaves(P, H).map(c => `<div class="t"><span class="g">${C.vs(C.GL[c.k])}</span><h3>${c.titulo}</h3><p class="tag">${c.tag}</p><p>${c.texto}</p></div>`).join('');
 }
-function bindChaves(rsP, when) {
+/* Nota de uma cidade (mesmas regras do ranking). */
+function notaHtml(x) {
+  const cls = x.score >= 68 ? 'nv-a' : x.score >= 54 ? 'nv-b' : x.score >= 38 ? 'nv-c' : 'nv-d';
+  const motivos = [...(x.pos || []).slice(0, 2).map(p => `<li class="ok">${esc(p.txt)}.</li>`), ...(x.neg || []).slice(0, 2).map(p => `<li class="no">${esc(p.txt)}.</li>`)].join('');
+  return `<div class="ch-nota"><div class="score">${x.score}<small>${esc(x.nivel)}</small></div><div><p><b>Nota em ${esc(x.city.name)}:</b> ${x.score} de 100, ${esc(x.nivel.toLowerCase())}.</p><div class="bar"><i class="${cls}" style="width:${x.score}%"></i></div>${motivos ? `<ul>${motivos}</ul>` : ''}</div></div>`;
+}
+function bindChaves(r, opts) {
   const sel = $('#ch-sel'), inp = $('#ch-city'); if (!sel) return;
-  const show = c => { if (!c) return; const H = L.houses(when, c.lat, c.lon); $('#ch-cards').innerHTML = chavesHtml(rsP, H, `${c.name}, ${c.label}`); };
-  sel.onchange = () => { const [n, rg] = sel.value.split('|'); show(CITIES.find(c => c.name === n && c.region === rg)); inp.value = ''; };
+  const avalia = c => {
+    const known = opts.find(x => x.city === c); if (known) return known;
+    const h = L.houses(r.when, c.lat, c.lon);
+    const sc = RS.scoreCity(r.rsP, h, r.natalH.cusps, state.intencao);
+    return { city: c, houses: h, ...sc, nivel: RS.nivel(sc.score) };
+  };
+  const show = c => {
+    if (!c) return; const x = avalia(c);
+    $('#ch-nota').innerHTML = notaHtml(x);
+    $('#ch-cards').innerHTML = chavesHtml(r.rsP, x.houses, c.manual ? c.name : `${c.name}, ${c.label}`);
+  };
+  sel.onchange = () => { show(opts[+sel.value].city); inp.value = ''; };
   autocomplete(inp, $('#ch-list'), c => { if (c) show(c); });
+  const box = $('#ch-man');
+  $('#ch-man-open').onclick = () => { box.classList.toggle('hidden'); $('#ch-man-open').setAttribute('aria-expanded', String(!box.classList.contains('hidden'))); if (!box.classList.contains('hidden')) $('#ch-man-lat').focus(); };
+  $('#ch-man-ok').onclick = () => {
+    const lat = parseCoord($('#ch-man-lat').value, true), lon = parseCoord($('#ch-man-lon').value, false), err = $('#ch-man-err');
+    if (isNaN(lat)) { err.textContent = 'Confira a latitude (ex.: -33,25).'; return; }
+    if (isNaN(lon)) { err.textContent = 'Confira a longitude (ex.: -58,03).'; return; }
+    err.textContent = '';
+    const nome = $('#ch-man-nome').value.trim() || `${Math.abs(lat).toFixed(2)}°${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(2)}°${lon < 0 ? 'O' : 'L'}`;
+    const near = nearestCity(lat, lon);
+    show({ name: nome, region: '~', label: 'coordenadas', lat, lon, tz: near.tz, manual: true, cand: false, br: false, key: fold(nome) });
+    inp.value = nome;
+    box.classList.add('hidden'); $('#ch-man-open').setAttribute('aria-expanded', 'false');
+  };
 }
 
 function worldDots(ranked) {
