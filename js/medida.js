@@ -2,7 +2,7 @@
    Google Analytics 4 e Microsoft Clarity só carregam depois que a pessoa aceita.
    Nunca enviamos nome, data, hora ou cidade de nascimento: só o tipo de leitura e as seções. */
 (function (root) {
-  const GA_ID = '';       // ex.: 'G-ABC123XYZ'  (Google Analytics)
+  const GA_ID = 'G-H39K6BEBG1';       // ex.: 'G-ABC123XYZ'  (Google Analytics)
   const CLARITY_ID = '';  // ex.: 'abcd1234ef'   (Microsoft Clarity)
   const KEY = 'lapis-consent';
   const ativo = !!(GA_ID || CLARITY_ID);
@@ -37,7 +37,7 @@
   function banner() {
     if (document.getElementById('consent')) return;
     document.body.insertAdjacentHTML('beforeend', `<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
- <p><b>Podemos contar as visitas?</b> Usamos cookies do Google Analytics e do Microsoft Clarity para saber quantas leituras são feitas e quais partes são mais lidas, e assim melhorar o Lápis. <b>Os seus dados de nascimento nunca saem do seu aparelho.</b></p>
+ <p><b>Podemos contar as visitas?</b> Usamos cookies ${[GA_ID && 'do Google Analytics', CLARITY_ID && 'do Microsoft Clarity'].filter(Boolean).join(' e ')} para saber quantas leituras são feitas e quais partes são mais lidas, e assim melhorar o Lápis. <b>Os seus dados de nascimento nunca saem do seu aparelho.</b></p>
  <div class="consent-b"><button type="button" class="cta" data-c="sim">Aceitar</button><button type="button" class="ghost" data-c="nao">Recusar</button></div>
 </div>`);
     document.getElementById('consent').onclick = e => {
