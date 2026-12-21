@@ -700,3 +700,18 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .pdf .lendo{background:none;box-shadow:none}
 @media print{.leitor{display:none}}
 @media(max-width:600px){.dock .lg{display:none}.dock button{white-space:nowrap}}
+.ouvir-sec{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;background:transparent;border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:8px 16px 8px 12px;font:600 14.5px var(--sans);cursor:pointer}
+.ouvir-sec svg{width:18px;height:18px}
+.ouvir-sec:hover{background:rgba(217,165,33,.12)}
+.band.soul .ouvir-sec{color:#ffd56a}
+.ouvir-dica{position:fixed;z-index:42;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));width:min(420px,92vw);background:#fff;color:#14183a;border-radius:18px;padding:16px 18px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);border:2px solid var(--gold)}
+.ouvir-dica::after{content:'';position:absolute;bottom:-11px;left:calc(50% - 150px);width:18px;height:18px;background:#fff;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
+.ouvir-dica>b{display:block;font:600 19px var(--disp);margin-bottom:8px;color:#14183a}
+.ouvir-dica ol{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.ouvir-dica li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.od-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1b1500;font-weight:700;display:grid;place-items:center;font-size:13px}
+.od-b{display:inline-flex;align-items:center;gap:4px;background:#0b1236;color:#fff;border-radius:999px;padding:1px 9px;font-weight:600;font-size:13px;white-space:nowrap}
+.od-b svg{width:14px;height:14px}
+.od-ok{display:block;margin-left:auto;background:var(--gold);color:#1b1500;border:0;border-radius:999px;padding:8px 18px;font:700 14px var(--sans);cursor:pointer}
+.leitor-on~.ouvir-dica,.leitor:not(.hidden)~.ouvir-dica{display:none}
+@media(min-width:601px){.ouvir-dica::after{left:calc(50% - 175px)}}

@@ -7,13 +7,14 @@
   const SKIP = '.dock, .leitor, .acc-next, .postab, .viewtog, .endbar, .btns, svg, button, .big3, .wb-wheel, .tl-svg, .ch-pick, #ch-man, .meta';
   let blocks = [], idx = 0, parts = [], pi = 0, playing = false, rate = 1, voice = null, ui = null, rel = null, token = 0;
 
+  /* Vozes em português, das mais humanas para as mais robóticas. */
+  const nota = v => (/natural|neural|online|premium|enhanced|aprimorad|plus/i.test(v.name) ? 50 : 0) + (/Francisca|Thalita|Antonio|Luciana|Fernanda|Felipe|Google/i.test(v.name) ? 20 : 0) + (/pt[-_]BR/i.test(v.lang) ? 10 : 0) - (/compact|espeak|eloquence|Grandma|Grandpa|Rocko|Shelley|Sandy|Reed|Flo|Eddy/i.test(v.name) ? 40 : 0);
+  function vozes() { return synth.getVoices().filter(v => /^pt/i.test(v.lang)).sort((a, b) => nota(b) - nota(a)); }
   function pickVoice() {
-    const vs = synth.getVoices().filter(v => /^pt/i.test(v.lang));
-    const br = vs.filter(v => /pt[-_]BR/i.test(v.lang));
-    const pref = [/Francisca|Thalita|Antonio.*Online|Natural/i, /Google/i, /Luciana|Felipe/i];
-    for (const re of pref) { const v = br.find(x => re.test(x.name)); if (v) return v; }
-    return br[0] || vs[0] || null;
+    const vs = vozes(); let salva = null; try { salva = localStorage.getItem('lapis-voz'); } catch { }
+    return vs.find(v => v.name === salva) || vs[0] || null;
   }
+  const nomeVoz = v => v ? v.name.replace(/Microsoft |Google |\(.*?\)| Online| - .*$/g, '').replace(/português do Brasil|Portuguese \(Brazil\)/i, 'Brasil').trim() : 'padrão';
   if (ok) { voice = pickVoice(); synth.onvoiceschanged = () => { voice = pickVoice(); }; root.addEventListener('pagehide', () => synth.cancel()); }
 
   /* Texto falado: sem glifos, com as siglas por extenso. */
@@ -26,7 +27,7 @@
   function trechos(t) {
     const out = [];
     for (const s of t.match(/[^.!?;:]+[.!?;:]*\s*/g) || [t]) {
-      if (out.length && (out[out.length - 1] + s).length < 180) out[out.length - 1] += s; else out.push(s);
+      if (out.length && (out[out.length - 1] + s).length < 220) out[out.length - 1] += s; else out.push(s);
     }
     return out.map(s => s.trim()).filter(s => /[a-zà-ú0-9]/i.test(s));
   }
@@ -85,15 +86,33 @@
   <button type="button" class="lt-pp" aria-label="Pausar"></button>
   <button type="button" class="lt-next" aria-label="Avançar um trecho"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5l10 7-10 7Z" fill="currentColor"/></svg></button>
   <button type="button" class="lt-vel" aria-label="Velocidade">1×</button>
+  <button type="button" class="lt-voz" aria-label="Trocar a voz" title="Trocar a voz"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <button type="button" class="lt-x" aria-label="Fechar a leitura">×</button>
  </div></div>`);
     ui = rel.querySelector('.leitor');
-    const abrir = () => { ui.classList.remove('hidden'); rel.classList.add('leitor-on'); idx = doTopo(); parts = []; tocar(); };
+    const abrir = () => { dica(false); ui.classList.remove('hidden'); rel.classList.add('leitor-on'); idx = doTopo(); parts = []; tocar(); };
     rel.querySelector('[data-act=ouvir]').onclick = () => { if (ui.classList.contains('hidden')) abrir(); else if (playing) pausar(); else tocar(); };
     ui.querySelector('.lt-pp').onclick = () => playing ? pausar() : tocar();
     ui.querySelector('.lt-prev').onclick = () => ir(idx - 1);
     ui.querySelector('.lt-next').onclick = () => ir(idx + 1);
     ui.querySelector('.lt-x').onclick = parar;
+    ui.querySelector('.lt-voz').onclick = () => {
+      const vs = vozes(); if (vs.length < 2) { aviso('Este aparelho tem só uma voz em português.'); return; }
+      voice = vs[(vs.indexOf(voice) + 1) % vs.length]; try { localStorage.setItem('lapis-voz', voice.name); } catch { }
+      aviso('Voz: ' + nomeVoz(voice)); if (playing) { parts = parts.slice(pi); pi = 0; tocar(); }
+    };
+    // ouvir uma seção inteira
+    for (const d of rel.querySelectorAll('details.acc')) {
+      const sec = d.querySelector('section'); if (!sec || sec.querySelector('.ouvir-sec')) continue;
+      sec.querySelector('.in').insertAdjacentHTML('afterbegin', '<button type="button" class="ouvir-sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z" fill="currentColor"/></svg>Ouvir esta parte</button>');
+      sec.querySelector('.ouvir-sec').onclick = () => {
+        ui.classList.remove('hidden'); rel.classList.add('leitor-on'); blocks = coletar();
+        const i = blocks.findIndex(b => sec.contains(b)); idx = i < 0 ? 0 : i; parts = []; tocar(); dica(false);
+      };
+    }
+    // dica visual na primeira vez
+    let vista = false; try { vista = localStorage.getItem('lapis-dica-ouvir') === '1'; } catch { }
+    if (!vista) dica(true);
     ui.querySelector('.lt-vel').onclick = e => { const v = [1, 1.25, 1.5, 0.85]; rate = v[(v.indexOf(rate) + 1) % v.length]; e.currentTarget.textContent = String(rate).replace('.', ',') + '×'; if (playing) { parts = parts.slice(pi); pi = 0; tocar(); } };
     // tocar num parágrafo: ouvir a partir dali
     blocks = []; idx = 0; parts = []; playing = false;
@@ -105,6 +124,19 @@
       if (i < 0) i = blocks.findIndex(b => b.contains(el) || el.contains(b));
       if (i >= 0) { idx = i; parts = []; tocar(); }
     });
+  }
+  function aviso(t) { const a = ui.querySelector('.lt-s'); const old = a.textContent; a.textContent = t; setTimeout(() => { if (a.textContent === t) marcarTitulo(); }, 2500); }
+  function marcarTitulo() { const el = blocks[idx]; const d = el && el.closest('details'); const t = d && d.querySelector('.acc-t'); ui.querySelector('.lt-s').textContent = t ? t.textContent : 'Início'; }
+  function dica(on) {
+    let c = rel.querySelector('.ouvir-dica');
+    if (!on) { if (c) c.remove(); try { localStorage.setItem('lapis-dica-ouvir', '1'); } catch { } return; }
+    if (c) return;
+    rel.insertAdjacentHTML('beforeend', `<div class="ouvir-dica" role="note"><b>Novo: ouça a sua leitura</b>
+ <ol><li><span class="od-n">1</span><span>Toque em <span class="od-b"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/></svg> Ouvir</span>, aqui embaixo.</span></li>
+ <li><span class="od-n">2</span><span>Quer ouvir outro trecho? <b>Toque no parágrafo</b>, e a leitura segue dali.</span></li>
+ <li><span class="od-n">3</span><span>Em cada parte há o botão <span class="od-b"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z" fill="currentColor"/></svg> Ouvir esta parte</span>.</span></li></ol>
+ <button type="button" class="od-ok">Entendi</button></div>`);
+    rel.querySelector('.od-ok').onclick = () => dica(false);
   }
   function stop() { if (ok) { token++; playing = false; synth.cancel(); } }
 

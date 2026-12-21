@@ -763,7 +763,7 @@ async function downloadPdf(filename, btn) {
     await loadPdfLib(); await document.fonts.ready;
     for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel section:not(.endbar):not(#metodo):not(#mundo)')) {
       const cl = sec.cloneNode(true);
-      for (const t of cl.querySelectorAll('.postab, .acc-next')) t.remove();
+      for (const t of cl.querySelectorAll('.postab, .acc-next, .ouvir-sec')) t.remove();
       for (const t of cl.querySelectorAll('.lendo')) t.classList.remove('lendo');
       for (const t of cl.querySelectorAll('.acc-h')) t.classList.remove('acc-h');
       for (const w of cl.querySelectorAll('.wb-wheel')) w.classList.remove('hidden');
