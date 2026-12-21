@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1797819369">
+<link rel="stylesheet" href="css/app.css?v=1797819880">
 </head>
 <body>
 <header class="top">
@@ -61,6 +61,7 @@
     <button class="mini" type="button" data-kind="ano"><span class="mini-g" aria-hidden="true">♃&#xFE0E;</span><span class="mini-t"><b>Ano pessoal</b><span>O que os próximos 12 meses trazem para você: o tema do ano, os grandes trânsitos, os eclipses, mês a mês.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
     <button class="mini" type="button" data-kind="vocacao"><span class="mini-g" aria-hidden="true">♑&#xFE0E;</span><span class="mini-t"><b>Vocação da Alma</b><span>Um guia para o caminho profissional e espiritual: o seu chamado, onde ele floresce, quando agir e como se transformar.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
     <button class="mini" type="button" data-kind="kids"><span class="mini-g" aria-hidden="true">☆</span><span class="mini-t"><b>Astro Kids</b><span>O mapa da criança, escrito para os pais: o jeito de ser, do que ela precisa, como aprende e os seus dons. Sem rótulos.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
+    <button class="mini" type="button" data-kind="par"><span class="mini-g" aria-hidden="true">♀&#xFE0E;</span><span class="mini-t"><b>Encontro de almas</b><span>Dois mapas lado a lado: o que cada um desperta no outro e o propósito da relação. Para casais, amigos, família e sócios.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
    </div>
   </div>
  </section>
@@ -228,6 +229,17 @@
       <div class="man-a"><button type="button" class="ghost" id="mora-man-ok">Usar este lugar</button><span class="err" id="mora-man-err" role="alert"></span></div>
      </div>
     </div>
+    <div class="q" data-q="outro">
+     <p class="qh">E a outra pessoa?</p>
+     <p class="qd">Os dados de nascimento de quem você quer ler junto: par, amigo, filho, sócio. Nada sai do seu aparelho.</p>
+     <div class="outro-g">
+      <label><b>Nome <span>(opcional)</span></b><input id="nome2" placeholder="Primeiro nome"></label>
+      <label>Dia em que nasceu<input id="data2" type="date" min="1900-01-01" max="2100-12-31"></label>
+      <label>Hora<input id="hora2" type="time"></label>
+      <label class="check"><input type="checkbox" id="semhora2"> Não sei a hora</label>
+      <div class="wide lbl"><label for="cidade2">Cidade em que nasceu</label><div class="ac"><input id="cidade2" autocomplete="off" placeholder="Comece a digitar" role="combobox" aria-expanded="false" aria-controls="cidade2-list"><ul id="cidade2-list" role="listbox" class="hidden"></ul></div></div>
+     </div>
+    </div>
     <div class="q" data-q="revisao">
      <p class="qh">Confira os seus dados</p>
      <p class="qd">Um erro de uma hora muda o Ascendente. Vale olhar com calma.</p>
@@ -250,24 +262,26 @@
 
 <footer class="foot"><div class="in"><span class="logo-s"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzr)"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg>Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span></div></footer>
 
-<script src="js/vendor/astronomy.min.js?v=1797819369"></script>
-<script src="js/astro.js?v=1797819369"></script>
-<script src="js/rs.js?v=1797819369"></script>
-<script src="js/chart.js?v=1797819369"></script>
-<script src="js/texts-rs.js?v=1797819369"></script>
-<script src="js/texts-alma.js?v=1797819369"></script>
-<script src="js/texts-alma2.js?v=1797819369"></script>
-<script src="js/alma-extra.js?v=1797819369"></script>
-<script src="js/texts-mito.js?v=1797819369"></script>
-<script src="js/texts-ciclos.js?v=1797819369"></script>
-<script src="js/ciclos.js?v=1797819369"></script>
-<script src="js/texts-ano.js?v=1797819369"></script>
-<script src="js/ano.js?v=1797819369"></script>
-<script src="js/texts-vocacao.js?v=1797819369"></script>
-<script src="js/vocacao.js?v=1797819369"></script>
-<script src="js/texts-kids.js?v=1797819369"></script>
-<script src="js/kids.js?v=1797819369"></script>
-<script src="js/alma.js?v=1797819369"></script>
-<script src="js/app.js?v=1797819369"></script>
+<script src="js/vendor/astronomy.min.js?v=1797819880"></script>
+<script src="js/astro.js?v=1797819880"></script>
+<script src="js/rs.js?v=1797819880"></script>
+<script src="js/chart.js?v=1797819880"></script>
+<script src="js/texts-rs.js?v=1797819880"></script>
+<script src="js/texts-alma.js?v=1797819880"></script>
+<script src="js/texts-alma2.js?v=1797819880"></script>
+<script src="js/alma-extra.js?v=1797819880"></script>
+<script src="js/texts-mito.js?v=1797819880"></script>
+<script src="js/texts-ciclos.js?v=1797819880"></script>
+<script src="js/ciclos.js?v=1797819880"></script>
+<script src="js/texts-ano.js?v=1797819880"></script>
+<script src="js/ano.js?v=1797819880"></script>
+<script src="js/texts-vocacao.js?v=1797819880"></script>
+<script src="js/vocacao.js?v=1797819880"></script>
+<script src="js/texts-kids.js?v=1797819880"></script>
+<script src="js/kids.js?v=1797819880"></script>
+<script src="js/texts-par.js?v=1797819880"></script>
+<script src="js/par.js?v=1797819880"></script>
+<script src="js/alma.js?v=1797819880"></script>
+<script src="js/app.js?v=1797819880"></script>
 </body>
 </html>

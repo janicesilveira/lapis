@@ -86,7 +86,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-kind
 
 /* ---------- formulário: uma pergunta por tela ---------- */
 const BASE = ['nome', 'data', 'hora', 'cidade', 'revisao'];
-const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: BASE, vocacao: BASE, kids: BASE };
+const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: BASE, vocacao: BASE, kids: BASE, par: ['nome', 'data', 'hora', 'cidade', 'outro', 'revisao'] };
 /* leituras extras: glifo, título no formulário, módulo que desenha o relatório e mensagens de espera */
 const KINDS = {
   sol: { g: '☉', t: 'Leitura: onde passar meu aniversário' },
@@ -94,6 +94,7 @@ const KINDS = {
   ano: { g: '♃', t: 'Leitura: o meu ano pessoal', mod: 'LapisAno', msgs: ['Posicionando os planetas de hoje…', 'Contando a profecção do seu ano…', 'Procurando os trânsitos exatos…', 'Calculando os eclipses…'] },
   vocacao: { g: '♑', t: 'Leitura: a vocação da minha alma', mod: 'LapisVocacao', hora: true, msgs: ['Posicionando os planetas…', 'Subindo ao Meio do Céu…', 'Visitando as cidades onde a vocação floresce…', 'Procurando as janelas dos próximos anos…'] },
   kids: { g: '☽', t: 'Leitura: Astro Kids, o mapa da criança', mod: 'LapisKids', crianca: true, msgs: ['Posicionando os planetas…', 'Ouvindo a Lua da criança…', 'Procurando os dons…', 'Marcando as passagens da infância…'] },
+  par: { g: '♀', t: 'Leitura: encontro de almas', mod: 'LapisPar', msgs: ['Posicionando os dois céus…', 'Comparando os elementos…', 'Procurando o que um desperta no outro…', 'Desenhando o mapa da relação…'] },
   ciclos: { g: '♄', t: 'Leitura: os ciclos da minha vida', mod: 'LapisCiclos', msgs: ['Posicionando os planetas…', 'Seguindo Saturno pelas décadas…', 'Procurando as datas exatas…', 'Marcando os ritos de passagem…'] }
 };
 const flow = () => FLOW[state.kind];
@@ -162,6 +163,7 @@ $('#nome').oninput = () => { if (flow()[state.i] === 'nome') $('#next').textCont
 function renderReview() {
   const d = $('#data').value ? $('#data').value.split('-').reverse().join('/') : '';
   const rows = [['nome', 'Nome', $('#nome').value || 'Sem nome'], ['data', 'Nascimento', d], ['hora', 'Hora', $('#semhora').checked ? 'Não sei' : $('#hora').value.replace(':', 'h')], ['cidade', 'Cidade', state.birthCity ? (state.birthCity.manual ? `${state.birthCity.name} (${state.birthCity.lat.toFixed(2)}°, ${state.birthCity.lon.toFixed(2)}°)` : `${state.birthCity.name}, ${state.birthCity.label}`) : '']];
+  if (state.kind === 'par') rows.push(['outro', 'Outra pessoa', `${$('#nome2').value || 'Sem nome'}, ${$('#data2').value.split('-').reverse().join('/')}, ${$('#semhora2').checked ? 'hora desconhecida' : $('#hora2').value.replace(':', 'h')}, ${state.city2 ? state.city2.name : ''}`]);
   if (state.kind === 'sol') rows.push(['intencao', 'Intenção', state.intencao ? RS.INTENCOES[state.intencao].nome : 'Equilíbrio'], ['intencao', 'Aniversário de', $('#ano').value], ['mora', 'Mora em', state.homeCity ? state.homeCity.name : 'Mesma de nascimento']);
   $('#review').innerHTML = rows.map(([q, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd><dd class="ed"><button type="button" data-go="${q}">Editar</button></dd>`).join('');
 }
@@ -186,6 +188,12 @@ function validate(q) {
     if (KINDS[state.kind].hora && $('#semhora').checked) return 'Esta leitura precisa da hora, porque a vocação se lê no Meio do Céu. Se não souber, comece pelo Mapa da Alma.';
   }
   if (q === 'cidade' && !state.birthCity) return 'Escolha a cidade na lista que aparece ao digitar.';
+  if (q === 'outro') {
+    if (!$('#data2').value) return 'Informe o dia em que a outra pessoa nasceu.';
+    const y2 = +$('#data2').value.slice(0, 4); if (y2 < 1900 || y2 > 2100) return 'A data precisa estar entre 1900 e 2100.';
+    if (!$('#semhora2').checked && !$('#hora2').value) return 'Informe a hora ou marque "Não sei a hora".';
+    if (!state.city2) return 'Escolha a cidade da outra pessoa na lista que aparece ao digitar.';
+  }
   return '';
 }
 
@@ -228,6 +236,15 @@ autocomplete($('#cidade'), $('#cidade-list'), c => {
   if (c) $('#man').classList.add('hidden');
 });
 autocomplete($('#mora'), $('#mora-list'), c => { state.homeCity = c; });
+autocomplete($('#cidade2'), $('#cidade2-list'), c => { state.city2 = c; });
+$('#semhora2').onchange = () => { $('#hora2').disabled = $('#semhora2').checked; };
+function birthInput2() {
+  const [y, m, d] = $('#data2').value.split('-').map(Number);
+  const semhora = $('#semhora2').checked;
+  const [hh, mm] = semhora ? [12, 0] : $('#hora2').value.split(':').map(Number);
+  const c = state.city2;
+  return { nome: $('#nome2').value.trim(), local: { y, m, d, hh, mm }, semhora, city: c, lat: c.lat, lon: c.lon, date: L.zonedToUtc(y, m, d, hh, mm, c.tz) };
+}
 (() => {
   const box = $('#mora-man'); if (!box) return;
   $('#mora-man-open').onclick = () => { box.classList.toggle('hidden'); $('#mora-man-open').setAttribute('aria-expanded', String(!box.classList.contains('hidden'))); if (!box.classList.contains('hidden')) $('#mora-man-lat').focus(); };
@@ -344,7 +361,7 @@ async function compute() {
   try {
     const b = birthInput();
     if (state.kind === 'sol') renderSol(b);
-    else if (KINDS[state.kind].mod) window[KINDS[state.kind].mod].render(b, { $, esc, L, C, show, cands: CANDS });
+    else if (KINDS[state.kind].mod) window[KINDS[state.kind].mod].render(b, { $, esc, L, C, show, cands: CANDS, b2: state.kind === 'par' ? birthInput2() : null });
     else window.LapisAlma.render(b, { $, esc, L, C, show });
     show('v-rel');
     bindReport();
@@ -426,6 +443,10 @@ function bindReport() {
     precisa: ic('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/><path d="M9 11h6M12 8v6"/>'),
     cuidado: ic('<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6Z"/>'),
     passagens: ic('<path d="M3 12h18"/><circle cx="6" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="2.6"/><circle cx="18" cy="12" r="1.8" fill="currentColor"/>'),
+    encontro: ic('<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>'),
+    desperta: ic('<path d="M4 12h5M15 12h5"/><path d="M9 12l3-4 3 4-3 4Z"/>'),
+    casas2: ic('<path d="M3.5 10 12 3.5l8.5 6.5V20h-17Z"/><circle cx="12" cy="14" r="2.2"/>'),
+    proposito: ic('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="5"/>'),
     semente: ic('<path d="M12 21v-8"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z"/><path d="M12 15c0-3-2.2-5-5.5-5 0 3 2.2 5 5.5 5Z"/>')
   };
   for (const sec of rel.querySelectorAll('section[id], div[id]')) {

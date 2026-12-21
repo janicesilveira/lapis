@@ -1,0 +1,65 @@
+/* Lápis — textos do relatório Encontro de almas (sinastria e mapa composto). */
+(function (root) {
+  const T = {};
+
+  T.intro = 'Quando duas pessoas se encontram, dois céus se sobrepõem. Liz Greene, nos seus estudos sobre os relacionamentos, mostrou que o outro desperta em nós aquilo que ainda não vivemos por conta própria: por isso há encontros que curam, que provocam e que fazem crescer. No Banquete de Platão, Aristófanes conta que as almas procuram a metade perdida; a astrologia psicológica prefere dizer que procuramos no outro uma parte de nós mesmos. Esta leitura vale para casais, amigos, família e sócios.';
+
+  T.el = {
+    igual: 'Vocês têm o mesmo elemento dominante. Falam a mesma língua e se entendem sem esforço, mas podem reforçar juntos o mesmo excesso.',
+    amigo: 'Os elementos de vocês se alimentam, como o fogo e o ar ou a terra e a água. Há uma ajuda natural: um dá ao outro o que falta.',
+    tenso: 'Os elementos de vocês são diferentes no fundo, como o fogo e a água. Isso pede tradução, e é justamente aí que cada um aprende o que não sabia.'
+  };
+
+  /* Pares de planetas (chave em ordem alfabética). */
+  T.par = {
+    'lua-sol': { harm: 'É um dos laços mais clássicos: um ilumina, o outro acolhe. Há uma sensação de casa, de complemento natural.', tens: 'O que um quer e o que o outro precisa nem sempre coincidem. Com escuta, a diferença vira parceria; sem ela, vira cobrança.' },
+    'sol-sol': { harm: 'Os propósitos de vocês caminham na mesma direção. Há respeito e incentivo mútuo.', tens: 'Duas vontades fortes em direções diferentes. Cada um precisa de espaço para brilhar sem apagar o outro.' },
+    'lua-lua': { harm: 'Vocês se sentem em casa um com o outro. As necessidades emocionais se parecem.', tens: 'Vocês se acalmam de jeitos diferentes. Aprender o "idioma emocional" do outro é a chave.' },
+    'sol-venus': { harm: 'Há admiração e carinho: um enxerga beleza no outro, e o outro se sente valorizado.', tens: 'O afeto existe, mas os gostos e os valores pedem acordos. Pequenas gentilezas fazem muita diferença.' },
+    'lua-venus': { harm: 'Ternura e conforto. É um laço doce, de cuidado mútuo e de prazer em estar junto.', tens: 'O carinho é real, mas um pode sentir que dá mais do que recebe. Falem do que cada um precisa.' },
+    'marte-venus': { harm: 'É a faísca da atração: desejo e encanto se encontram. Há química e vontade de estar perto.', tens: 'Atração forte com atrito: a paixão pode virar briga e voltar a ser paixão. Canalizem essa energia em projetos juntos.' },
+    'venus-venus': { harm: 'Vocês gostam das mesmas coisas e amam de um jeito parecido. A convivência é leve.', tens: 'Os jeitos de amar e de gastar são diferentes. Bom motivo para aprender a gostar do que o outro gosta.' },
+    'marte-marte': { harm: 'Vocês agem bem juntos: fazem, constroem, se movem no mesmo ritmo.', tens: 'Duas forças que se chocam. A competição pode ser saudável se houver um objetivo comum.' },
+    'marte-sol': { harm: 'Um dá energia e coragem ao outro. Juntos, vocês tiram ideias do papel.', tens: 'Há disputa de liderança. Combinar quem decide o quê evita guerras pequenas.' },
+    'lua-marte': { harm: 'Um protege o outro com coragem. Há calor e iniciativa no cuidado.', tens: 'Um pode ferir sem querer a sensibilidade do outro. Pausar antes de reagir salva muitas noites.' },
+    'mercurio-mercurio': { harm: 'Vocês pensam parecido e conversam fácil: as ideias fluem, o humor também.', tens: 'Vocês raciocinam de jeitos diferentes. Perguntar "o que você quis dizer?" evita mal-entendidos.' },
+    'mercurio-sol': { harm: 'Um entende o outro com clareza e sabe pôr em palavras o que o outro é.', tens: 'As palavras às vezes ferem a identidade do outro. Cuidado com a crítica.' },
+    'lua-mercurio': { harm: 'Dá para falar de sentimentos sem medo. Um ajuda o outro a entender o que sente.', tens: 'Um responde com a cabeça quando o outro fala com o coração. Ouvir antes de explicar.' },
+    'mercurio-venus': { harm: 'Palavras doces, conversas agradáveis, gosto parecido por arte e beleza.', tens: 'Diferenças de gosto viram assunto, não briga, se houver leveza.' },
+    'saturno-sol': { harm: 'Há compromisso e lealdade: Saturno dá estrutura ao propósito do outro. Um laço que dura.', tens: 'Um pode sentir o outro como peso ou cobrança. É um laço de aprendizado sério, que pede paciência dos dois.' },
+    'lua-saturno': { harm: 'Há segurança e responsabilidade afetiva. Um sustenta o outro nas fases difíceis.', tens: 'Um pode se sentir frio para o outro, ou o outro pode se sentir controlado. Calor e limites, juntos.' },
+    'saturno-venus': { harm: 'Um amor que amadurece com o tempo: fidelidade, constância, construção a dois.', tens: 'O afeto encontra medo ou reserva. O tempo e a palavra dada desfazem as defesas.' },
+    'marte-saturno': { harm: 'Disciplina e força juntas: excelente para trabalhar e construir algo concreto.', tens: 'Um freia o outro. Frustração acumulada precisa de saída, como esporte, trabalho ou conversa franca.' },
+    'jupiter-sol': { harm: 'Um faz o outro crescer, acreditar mais em si e ver mais longe.', tens: 'Generosidade com exagero: promessas grandes demais. Bom para sonhar junto, com pé no chão.' },
+    'jupiter-lua': { harm: 'Há alegria e generosidade emocional. Juntos, vocês se sentem maiores.', tens: 'Um pode prometer mais apoio do que consegue dar. Melhor pouco e certo.' },
+    'asc-sol': { harm: 'Um reconhece o outro logo de cara: há uma simpatia imediata, como se já se conhecessem.', tens: 'A presença de um mexe com a identidade do outro. Há fascínio e choque, e os dois se veem com mais clareza.' },
+    'asc-lua': { harm: 'Um se sente à vontade com o jeito do outro. É fácil relaxar juntos.', tens: 'O jeito de um toca a sensibilidade do outro. Delicadeza no trato faz toda a diferença.' },
+    'asc-venus': { harm: 'Um acha o outro bonito, agradável, fácil de gostar. Há charme no encontro.', tens: 'Atração com diferença de gosto: o charme existe, mas pede acordos.' },
+    'asc-marte': { harm: 'Um dá ânimo e coragem ao outro. Juntos, vocês se movem.', tens: 'A energia de um pode parecer invasiva para o outro. Bom combinar ritmos e espaços.' },
+    'asc-jupiter': { harm: 'Um faz o outro se sentir maior, mais confiante, mais otimista. Uma presença de sorte.', tens: 'Entusiasmo com excesso: um pode prometer ou esperar demais do outro.' },
+    'asc-saturno': { harm: 'Há seriedade e confiança: um dá chão ao outro, e o laço tende a durar.', tens: 'Um pode se sentir julgado ou contido pelo outro. Com o tempo, o respeito transforma o peso em segurança.' },
+    'asc-mercurio': { harm: 'A conversa flui desde o primeiro dia. Um entende o jeito do outro.', tens: 'As palavras de um podem soar críticas ao outro. Leveza ajuda.' },
+    'jupiter-venus': { harm: 'Afeto generoso, prazer, viagens, celebração. Um laço de sorte.', tens: 'Exagero no prazer ou nos gastos. A alegria pede medida.' }
+  };
+  T.generico = {
+    harm: 'Aqui os dois se apoiam com naturalidade.',
+    tens: 'Aqui os dois se provocam, e é nesse atrito que vocês crescem.'
+  };
+  T.asp = { conjuncao: 'em conjunção com', sextil: 'em sextil com', quadratura: 'em quadratura com', trigono: 'em trígono com', oposicao: 'em oposição a' };
+
+  /* Casas: onde os planetas de um caem nas salas do outro. */
+  T.casaPl = { sol: 'ilumina', lua: 'aquece', venus: 'embeleza', marte: 'agita', saturno: 'estrutura e testa', jupiter: 'expande' };
+
+  T.nodo = 'Quando o Nodo de uma pessoa toca um planeta pessoal da outra, a astrologia esotérica fala em laço de alma: um encontro que parece marcado. O Nodo Norte aponta para o que a relação veio construir; o Nodo Sul, para uma familiaridade antiga, como se vocês já se conhecessem.';
+  T.compostoIntro = 'O mapa composto junta os dois céus num só, pelo ponto médio de cada planeta. Ele não descreve nenhum de vocês: descreve a relação, como um terceiro ser com vida própria. O Sol composto mostra o propósito do encontro.';
+  T.perguntas = [
+    'O que eu admiro no outro que também existe em mim, esperando para ser vivido?',
+    'O que me irrita no outro, e que parte minha isso revela?',
+    'O que esta relação veio construir que nenhum de nós faria sozinho?',
+    'Como posso dar ao outro aquilo que ele precisa, e não só o que eu daria?'
+  ];
+  T.semente = 'Quando duas almas se encontram de verdade, as duas se transformam.';
+  T.jung = 'Jung comparava o encontro de duas pessoas ao contato de duas substâncias químicas: se há reação, as duas saem transformadas.';
+
+  root.LapisTextosPar = T;
+})(window);
