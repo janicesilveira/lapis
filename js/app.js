@@ -86,12 +86,13 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-kind
 
 /* ---------- formulário: uma pergunta por tela ---------- */
 const BASE = ['nome', 'data', 'hora', 'cidade', 'revisao'];
-const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: BASE };
+const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: BASE, vocacao: BASE };
 /* leituras extras: glifo, título no formulário, módulo que desenha o relatório e mensagens de espera */
 const KINDS = {
   sol: { g: '☉', t: 'Leitura: onde passar meu aniversário' },
   alma: { g: '☽', t: 'Leitura: quem eu sou, meu Mapa da Alma' },
   ano: { g: '♃', t: 'Leitura: o meu ano pessoal', mod: 'LapisAno', msgs: ['Posicionando os planetas de hoje…', 'Contando a profecção do seu ano…', 'Procurando os trânsitos exatos…', 'Calculando os eclipses…'] },
+  vocacao: { g: '♑', t: 'Leitura: a vocação da minha alma', mod: 'LapisVocacao', hora: true, msgs: ['Posicionando os planetas…', 'Subindo ao Meio do Céu…', 'Visitando as cidades onde a vocação floresce…', 'Procurando as janelas dos próximos anos…'] },
   ciclos: { g: '♄', t: 'Leitura: os ciclos da minha vida', mod: 'LapisCiclos', msgs: ['Posicionando os planetas…', 'Seguindo Saturno pelas décadas…', 'Procurando as datas exatas…', 'Marcando os ritos de passagem…'] }
 };
 const flow = () => FLOW[state.kind];
@@ -157,6 +158,7 @@ function validate(q) {
   if (q === 'hora') {
     if (!$('#semhora').checked && !$('#hora').value) return 'Informe a hora ou marque "Não sei a hora".';
     if (state.kind === 'sol' && $('#semhora').checked) return 'O Onde o Sol renasce precisa da hora. Se não souber, comece pelo Mapa da Alma.';
+    if (KINDS[state.kind].hora && $('#semhora').checked) return 'Esta leitura precisa da hora, porque a vocação se lê no Meio do Céu. Se não souber, comece pelo Mapa da Alma.';
   }
   if (q === 'cidade' && !state.birthCity) return 'Escolha a cidade na lista que aparece ao digitar.';
   return '';
@@ -316,7 +318,7 @@ async function compute() {
   try {
     const b = birthInput();
     if (state.kind === 'sol') renderSol(b);
-    else if (KINDS[state.kind].mod) window[KINDS[state.kind].mod].render(b, { $, esc, L, C, show });
+    else if (KINDS[state.kind].mod) window[KINDS[state.kind].mod].render(b, { $, esc, L, C, show, cands: CANDS });
     else window.LapisAlma.render(b, { $, esc, L, C, show });
     show('v-rel');
     bindReport();
@@ -390,6 +392,10 @@ function bindReport() {
     transitos: ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="7" r="1.8" fill="currentColor"/>'),
     meses: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>'),
     eclipses: ic('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16 5.5 5.5 0 0 1 0-16Z" fill="currentColor"/>'),
+    chamado: ic('<path d="M12 3v3M12 3l-2 2M12 3l2 2"/><path d="M4 21l8-13 8 13Z"/><path d="M9 16h6"/>'),
+    talentos: ic('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/>'),
+    onde: ic('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>'),
+    quando: ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2.5h6"/>'),
     semente: ic('<path d="M12 21v-8"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z"/><path d="M12 15c0-3-2.2-5-5.5-5 0 3 2.2 5 5.5 5Z"/>')
   };
   for (const sec of rel.querySelectorAll('section[id], div[id]')) {

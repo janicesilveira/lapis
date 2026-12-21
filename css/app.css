@@ -661,3 +661,8 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .mes-g{flex:none;width:18px;color:var(--gold2);font-family:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;text-align:center}
 .ecl-b{color:#d2552c}
 .pdf .meses{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* vocação */
+.campos{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:14px 0}
+.campos li{background:var(--card);border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:10px}
+.cidades-v{margin-top:8px}

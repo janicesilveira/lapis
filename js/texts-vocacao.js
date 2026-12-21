@@ -1,0 +1,107 @@
+/* Lápis — textos do relatório Vocação da Alma. */
+(function (root) {
+  const T = {};
+
+  T.intro = 'Vocação vem do latim vocare, chamar. Não é só o que você faz para viver: é aquilo que a vida chama você a ser e a oferecer. No mapa, o chamado aparece no alto do céu, no Meio do Céu e na sala 10; o trabalho de cada dia mora na sala 6; os talentos e o valor que você dá a eles, na sala 2. E por trás de tudo está a pergunta que Alice Bailey fazia: a que serviço a alma veio?';
+
+  /* Campos de trabalho por signo (para MC, Sol e regente do MC). */
+  T.campos = [
+    ['empreender e liderar', 'esporte e movimento', 'cirurgia, emergência e resgate', 'começar projetos e negócios'],
+    ['finanças e patrimônio', 'gastronomia, agricultura e natureza', 'arte, música e design', 'construção, artesanato e beleza'],
+    ['comunicação e jornalismo', 'ensino e escrita', 'comércio e vendas', 'tecnologia, redes e tradução'],
+    ['cuidado e acolhimento', 'educação infantil e família', 'nutrição, hotelaria e casa', 'história, memória e patrimônio'],
+    ['artes cênicas e criação', 'direção e liderança visível', 'trabalho com crianças e juventude', 'moda, entretenimento e cultura'],
+    ['saúde e terapias', 'análise, pesquisa e organização', 'serviço, qualidade e ofícios minuciosos', 'nutrição, ecologia e cuidado com o corpo'],
+    ['direito, mediação e diplomacia', 'arte, estética e design', 'relações públicas e parcerias', 'aconselhamento e consultoria'],
+    ['psicologia e psicanálise', 'investigação e pesquisa', 'finanças, heranças e crises', 'medicina, cura e transformação'],
+    ['ensino superior e filosofia', 'viagens, turismo e culturas', 'direito, ética e espiritualidade', 'editoras e grandes ideias'],
+    ['gestão e administração', 'política e instituições', 'engenharia e arquitetura', 'carreiras de longo prazo e autoridade'],
+    ['tecnologia e inovação', 'ciência e pesquisa de ponta', 'causas sociais e coletivos', 'astrologia e saberes de vanguarda'],
+    ['artes, música e cinema', 'terapias, cura e espiritualidade', 'trabalho social e voluntariado', 'oceano, fotografia e imaginação']
+  ];
+
+  /* Regente do Meio do Céu nas casas. */
+  T.regCasa = [null,
+    'O regente do seu Meio do Céu está na sala 1: a vocação passa pela sua própria pessoa. Você é a sua obra; o seu jeito de ser é o seu cartão de visita.',
+    'O regente do seu Meio do Céu está na sala 2: a vocação se realiza ao dar forma e valor aos seus talentos, e o trabalho tende a ter ligação direta com recursos e dinheiro.',
+    'O regente do seu Meio do Céu está na sala 3: a vocação passa pela palavra, pelo ensino, pela troca e pelo movimento.',
+    'O regente do seu Meio do Céu está na sala 4: a vocação tem raiz na casa, na família ou na origem. Trabalhar em casa ou com o que é seu pode ser o caminho.',
+    'O regente do seu Meio do Céu está na sala 5: a vocação pede criação, alegria e expressão pessoal. Trabalho sem coração não serve.',
+    'O regente do seu Meio do Céu está na sala 6: a vocação se cumpre no serviço, no ofício bem feito e na arte do cuidado diário.',
+    'O regente do seu Meio do Céu está na sala 7: a vocação acontece com o outro: sociedades, clientes, parcerias e atendimento.',
+    'O regente do seu Meio do Céu está na sala 8: a vocação mexe com o que é profundo: crises, recursos alheios, psicologia e transformação.',
+    'O regente do seu Meio do Céu está na sala 9: a vocação pede horizonte: ensinar, viajar, publicar, buscar sentido.',
+    'O regente do seu Meio do Céu está na própria sala 10: a vocação é forte e clara, e pede visibilidade e responsabilidade pública.',
+    'O regente do seu Meio do Céu está na sala 11: a vocação se cumpre em grupo, em redes e em projetos que servem ao futuro coletivo.',
+    'O regente do seu Meio do Céu está na sala 12: a vocação tem algo de oculto ou espiritual. Hospitais, retiros, arte silenciosa e serviço aos que sofrem.'
+  ];
+
+  /* Planetas na sala 10. */
+  T.na10 = {
+    sol: 'O Sol na sala 10 pede que você brilhe em público: a carreira é parte da sua identidade.',
+    lua: 'A Lua na sala 10 traz uma vocação de cuidado e contato com o público, e uma carreira que muda por fases.',
+    mercurio: 'Mercúrio na sala 10 faz da palavra e da inteligência o seu instrumento de trabalho.',
+    venus: 'Vênus na sala 10 traz graça, diplomacia e talento para a beleza no trabalho.',
+    marte: 'Marte na sala 10 dá ambição e coragem: você precisa conquistar o seu lugar com as próprias mãos.',
+    jupiter: 'Júpiter na sala 10 abre portas e traz reconhecimento: a vocação tem a ver com ensinar, orientar e ampliar.',
+    saturno: 'Saturno na sala 10 constrói devagar uma autoridade sólida. O sucesso vem com o tempo, e dura.',
+    urano: 'Urano na sala 10 pede uma carreira livre e original. Mudanças de rumo fazem parte do caminho.',
+    netuno: 'Netuno na sala 10 traz uma vocação de inspiração, arte ou serviço espiritual. O cuidado é não se perder em ilusões.',
+    plutao: 'Plutão na sala 10 dá força de transformação e poder. A vocação passa por crises que renovam.',
+    quiron: 'Quíron na sala 10 transforma uma ferida ligada ao reconhecimento em vocação de cura e ensino.',
+    nodoNorte: 'O Nodo Norte na sala 10 diz que a alma veio para assumir um lugar no mundo, com responsabilidade.'
+  };
+
+  /* Elemento dominante: o modo de trabalhar. */
+  T.modo = {
+    fogo: 'Com fogo forte, você trabalha por entusiasmo. Precisa de desafio, autonomia e sentido; a rotina sem propósito apaga a sua chama.',
+    terra: 'Com terra forte, você trabalha por construção. Precisa de resultados concretos, método e tempo para fazer bem feito.',
+    ar: 'Com ar forte, você trabalha por ideias e contatos. Precisa de troca, variedade e espaço para pensar e comunicar.',
+    agua: 'Com água forte, você trabalha por vínculo. Precisa sentir que o que faz cuida de alguém e tem alma.'
+  };
+
+  /* Signo na porta da sala 6: o trabalho de cada dia. */
+  T.casa6 = [
+    'Com Áries na porta da sala 6, o dia a dia pede ritmo rápido, iniciativa e tarefas que tenham começo e fim.',
+    'Com Touro na porta da sala 6, o dia a dia pede constância, conforto e tempo: você rende melhor sem pressa.',
+    'Com Gêmeos na porta da sala 6, o dia a dia pede variedade, conversa e várias tarefas ao mesmo tempo.',
+    'Com Câncer na porta da sala 6, o dia a dia pede um ambiente acolhedor, quase familiar, para render.',
+    'Com Leão na porta da sala 6, o dia a dia pede reconhecimento e espaço para pôr o seu toque pessoal no que faz.',
+    'Com Virgem na porta da sala 6, o ofício é um caminho de aperfeiçoamento: método, cuidado e utilidade.',
+    'Com Libra na porta da sala 6, o dia a dia pede harmonia, beleza no ambiente e trabalho em parceria.',
+    'Com Escorpião na porta da sala 6, o dia a dia pede profundidade e foco total; tarefas superficiais cansam.',
+    'Com Sagitário na porta da sala 6, o dia a dia pede liberdade, movimento e um sentido maior para cada tarefa.',
+    'Com Capricórnio na porta da sala 6, o dia a dia pede estrutura, metas claras e responsabilidade.',
+    'Com Aquário na porta da sala 6, o dia a dia pede autonomia, horários flexíveis e espaço para inovar.',
+    'Com Peixes na porta da sala 6, o dia a dia pede um trabalho com alma, sensível, e pausas para recarregar.'
+  ];
+
+  /* Signo na porta da sala 2: talentos e dinheiro, pelo elemento. */
+  T.casa2 = {
+    fogo: 'O dinheiro vem pela iniciativa e pela coragem de se lançar. O seu talento maior é inspirar.',
+    terra: 'O dinheiro vem pelo trabalho paciente e pelo que é concreto. O seu talento maior é construir valor que dura.',
+    ar: 'O dinheiro vem pelas ideias, pela palavra e pelas conexões. O seu talento maior é ligar pessoas e saberes.',
+    agua: 'O dinheiro vem pelo cuidado, pela intuição e pela confiança. O seu talento maior é perceber o que o outro precisa.'
+  };
+
+  T.ondeIntro = 'O mesmo céu do seu nascimento, visto de outra cidade, muda de lugar nas casas. Na relocação, procuramos as cidades onde os planetas de sucesso e de sentido ficam no alto do céu, perto do Meio do Céu ou dentro da sala 10. Ali a sua vocação tende a ganhar mais visibilidade.';
+  T.ondePl = { sol: 'o Sol, o brilho próprio', jupiter: 'Júpiter, a expansão', venus: 'Vênus, o talento e o prazer', mercurio: 'Mercúrio, a palavra', lua: 'a Lua, o público', saturno: 'Saturno, a autoridade', marte: 'Marte, a força de conquista' };
+  T.quandoIntro = 'O tempo da vocação também tem estações. Júpiter abre as portas, Saturno consolida, Urano muda o rumo. Estes são os momentos dos próximos cinco anos em que o céu toca o seu Meio do Céu, o regente dele e o seu Sol.';
+  T.quando = {
+    jupiter: { harm: 'janela de oportunidade', tens: 'crescimento com excesso', conj: 'grande abertura de portas' },
+    saturno: { harm: 'consolidação e reconhecimento', tens: 'prova e ajuste de rumo', conj: 'colheita do esforço e nova responsabilidade' },
+    urano: { harm: 'mudança bem-vinda', tens: 'virada de carreira', conj: 'despertar vocacional' },
+    netuno: { harm: 'inspiração no trabalho', tens: 'névoa: não decida às pressas', conj: 'chamado espiritual ou artístico' },
+    plutao: { harm: 'poder de regeneração', tens: 'morte e renascimento profissional', conj: 'transformação profunda da vocação' }
+  };
+  T.transformar = 'Para Bailey, a vocação da alma não é um cargo, é uma qualidade de serviço. Ela aparece quando o que você faz bem (os talentos), o que o mundo precisa (o Meio do Céu) e o que a alma veio aprender (o Nodo Norte) se encontram.';
+  T.perguntas = [
+    'O que eu faço que me faz perder a noção do tempo?',
+    'Que dor do mundo me toca tanto que eu gostaria de ajudar a curar?',
+    'Se o dinheiro não fosse problema, o que eu estaria fazendo daqui a cinco anos?',
+    'Que primeiro passo pequeno eu posso dar neste mês?'
+  ];
+  T.semente = 'O trabalho é o amor tornado visível. (Khalil Gibran)';
+
+  root.LapisTextosVocacao = T;
+})(window);
