@@ -86,11 +86,12 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-kind
 
 /* ---------- formulário: uma pergunta por tela ---------- */
 const BASE = ['nome', 'data', 'hora', 'cidade', 'revisao'];
-const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE };
+const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: BASE };
 /* leituras extras: glifo, título no formulário, módulo que desenha o relatório e mensagens de espera */
 const KINDS = {
   sol: { g: '☉', t: 'Leitura: onde passar meu aniversário' },
   alma: { g: '☽', t: 'Leitura: quem eu sou, meu Mapa da Alma' },
+  ano: { g: '♃', t: 'Leitura: o meu ano pessoal', mod: 'LapisAno', msgs: ['Posicionando os planetas de hoje…', 'Contando a profecção do seu ano…', 'Procurando os trânsitos exatos…', 'Calculando os eclipses…'] },
   ciclos: { g: '♄', t: 'Leitura: os ciclos da minha vida', mod: 'LapisCiclos', msgs: ['Posicionando os planetas…', 'Seguindo Saturno pelas décadas…', 'Procurando as datas exatas…', 'Marcando os ritos de passagem…'] }
 };
 const flow = () => FLOW[state.kind];
@@ -385,6 +386,10 @@ function bindReport() {
     agora: ic('<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>'),
     linha: ic('<path d="M3 12h18"/><circle cx="6" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="2.6"/><circle cx="18" cy="12" r="1.8" fill="currentColor"/><path d="M12 5v4M12 15v4"/>'),
     ritos: ic('<path d="M5 21V9a7 7 0 0 1 14 0v12"/><path d="M3 21h18M9 21v-7a3 3 0 0 1 6 0v7"/>'),
+    tema: ic('<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>'),
+    transitos: ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="7" r="1.8" fill="currentColor"/>'),
+    meses: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>'),
+    eclipses: ic('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16 5.5 5.5 0 0 1 0-16Z" fill="currentColor"/>'),
     semente: ic('<path d="M12 21v-8"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z"/><path d="M12 15c0-3-2.2-5-5.5-5 0 3 2.2 5 5.5 5Z"/>')
   };
   for (const sec of rel.querySelectorAll('section[id], div[id]')) {

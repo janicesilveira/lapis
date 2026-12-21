@@ -645,3 +645,19 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .tl-d.breve{fill:var(--card);stroke:#d2552c;stroke-width:2.6}
 .rito.breve{border-top-color:#d2552c}
 .chip-g,.tl-gl,.rito-g,.set-g,.mini-g,.tl-g,.relogio text.rg{font-family:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif}
+/* ano pessoal */
+.rito.tr-harm{border-top-color:#6f8a3a}
+.rito.tr-tens{border-top-color:#d2552c}
+.ecl-g{font-size:20px}
+.meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.mes{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mes.agora{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,165,33,.3)}
+.mes h3{font-size:20px;margin:0 0 8px}.mes h3 span{color:var(--soft);font-size:15px;font-family:var(--sans)}
+.mes ul{list-style:none;margin:0;padding:0}
+.mes li{display:flex;gap:8px;align-items:baseline;font-size:14.5px;line-height:1.4;padding:4px 0;border-top:1px dashed var(--line)}
+.mes li:first-child{border-top:0}
+.mes li.forte b{color:var(--gold2)}
+.mes-d{flex:none;width:22px;font-weight:700;color:var(--soft);text-align:right}
+.mes-g{flex:none;width:18px;color:var(--gold2);font-family:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;text-align:center}
+.ecl-b{color:#d2552c}
+.pdf .meses{grid-template-columns:repeat(3,minmax(0,1fr))}
