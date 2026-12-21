@@ -2,7 +2,7 @@
 (function (root) {
   const T = {};
 
-  T.intro = 'Quando duas pessoas se encontram, dois céus se sobrepõem. Liz Greene, nos seus estudos sobre os relacionamentos, mostrou que o outro desperta em nós aquilo que ainda não vivemos por conta própria: por isso há encontros que curam, que provocam e que fazem crescer. No Banquete de Platão, Aristófanes conta que as almas procuram a metade perdida; a astrologia psicológica prefere dizer que procuramos no outro uma parte de nós mesmos. Esta leitura vale para casais, amigos, família e sócios.';
+  T.intro = 'Quando duas pessoas se encontram, dois céus se sobrepõem. Liz Greene, em <em>Relating</em>, o seu livro sobre os relacionamentos, mostrou que o outro desperta em nós aquilo que ainda não vivemos por conta própria: por isso há encontros que curam, que provocam e que fazem crescer. No Banquete de Platão, Aristófanes conta que as almas procuram a metade perdida; a astrologia psicológica prefere dizer que procuramos no outro uma parte de nós mesmos. Esta leitura vale para casais, amigos, família e sócios.';
 
   T.el = {
     igual: 'Vocês têm o mesmo elemento dominante. Falam a mesma língua e se entendem sem esforço, mas podem reforçar juntos o mesmo excesso.',

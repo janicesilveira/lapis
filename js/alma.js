@@ -79,6 +79,7 @@
     const xctx = { L, NOMES, T, T2, S, sS, sL, sA, glyph: k => C.vs(C.GL[k]), sg: i => C.vs(C.SG[i]) };
     const MI = root.LapisMito; const lista2 = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
     const TS = XA.tensoes(r, X, xctx); const sgG = k => C.vs(C.SG[sign(k)]);
+    const R0 = r; const DOM = root.LapisDom.calc(L, R0, root.LapisTextosAlma2), domCtx = { L, NM: C.NM, gl: k => C.vs(C.GL[k]), TA: root.LapisTextosAlma };
     const wheel = UI.wheelBlock(P, H, { aspects: r.asp.filter(x => x.tipo !== 'conj'), label: 'Mandala do mapa natal' });
     UI.setCtx({ planets: P, houses: H, rs: false, file: `Mapa da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`,
       card: { kicker: 'Mapa da Alma', nome: b.nome, title: `${S[sS].nome} · ${S[sL].nome}${H ? ' · ' + S[sA].nome : ''}`, sub: `Sol, Lua${H ? ' e Ascendente' : ''} · alma de ${E[e1].nome.toLowerCase()}`, seed: T.semente[sS], planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
@@ -148,6 +149,9 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
   <figure class="dfig">${XA.desenhoSvg(r, X, xctx)}<figcaption><b>${X.padrao.nome}</b>. O arco dourado mostra onde estão os planetas; o tracejado, o espaço vazio.${X.tq.length ? ' O triângulo vermelho é a T-quadrada.' : ''}${H ? ' As linhas cruzadas são o horizonte (AC–DC) e o meridiano (MC–FC).' : ''}</figcaption></figure>
   <div>${XA.retratoTexto(r, X, xctx)}</div>
  </div>
+ <h3 style="margin-top:28px">O planeta que domina a carta</h3>
+ <p>${root.LapisDom.INTRO}</p>
+ ${root.LapisDom.bloco(DOM, r, domCtx)}
 </div></section>
 
 <section class="band" id="tonica" style="background:var(--card)"><div class="in">
@@ -178,7 +182,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
   <div class="t"><span class="g">${glyph('lua')}</span><h3>A Lua em ${S[sL].nome}</h3><p class="tag">a memória e o que nutre${casaTxt('lua')}</p><p>${S[sL].lua}</p>${(P.lua.lon % 30 < 1.5 || P.lua.lon % 30 > 28.5) ? `<p class="small" style="margin-top:10px">A Lua está quase na troca de signo, perto de ${S[(P.lua.lon % 30 < 15 ? sL + 11 : sL + 1) % 12].nome}. Leia também esse signo: os dois falam de você.</p>` : ''}</div>
   ${H ? `<div class="t"><span class="g" style="font:600 30px Cinzel,serif">AC</span><h3>O Ascendente em ${S[sA].nome}</h3><p class="tag">a porta de entrada</p><p>${S[sA].asc}</p></div>` : ''}
  </div>
- <p style="margin-top:24px"><b>O casamento interior.</b> ${T2.casamento[elRel(ELS[sS % 4], ELS[sL % 4])]}${r.sl ? ' ' + T2.solLua[r.sl.fam] : ''}</p>
+ <p style="margin-top:24px"><b>O casamento interior.</b> Liz Greene e Howard Sasportas dedicaram um livro inteiro, <em>The Luminaries</em>, ao diálogo entre o Sol e a Lua dentro de cada pessoa. ${T2.casamento[elRel(ELS[sS % 4], ELS[sL % 4])]}${r.sl ? ' ' + T2.solLua[r.sl.fam] : ''}</p>
  <p><b>A imagem mítica.</b> ${MI.heroi[sS].txt.replace('O seu Sol encena', `É o mito de ${MI.heroi[sS].mito}, e o seu Sol encena`)} E toda viagem tem a sua Ítaca, como na <i>Odisseia</i>: na sua carta, a casa para onde a alma volta é a Lua em ${S[sL].nome}. ${MI.itaca[sL]}</p>
 </div></section>
 
@@ -214,6 +218,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  ${esoTxt}
  ${(() => { const q = [[sS, 'o Sol'], [sL, 'a Lua']].concat(H ? [[sA, 'o Ascendente']] : []); const em = n => q.filter(x => x[0] === n).map(x => x[1]); const c = em(3), k = em(9); if (!c.length && !k.length) return ''; let t = MI.portas; if (c.length) t += ' ' + MI.portaLuminar[3].replace('{quem}', lista2(c)); if (k.length) t += ' ' + MI.portaLuminar[9].replace('{quem}', lista2(k)); if ((sS === 3 && sL === 9) || (sS === 9 && sL === 3)) t += ' ' + MI.duasPortas; return `<p>${t}</p>`; })()}
  <h3 style="margin-top:24px">O que a alma já sabe e para onde caminha</h3>
+ <p>Liz Greene, em <em>A astrologia do destino</em>, lembra que o destino não é uma sentença: é um padrão que se repete até ser compreendido, e que se transforma quando ganha consciência.</p>
  <p>O Nodo Sul, em ${L.SIGNS[(nn + 6) % 12]}, é a bagagem: talentos que você já traz e que, por serem fáceis, podem prender. O Nodo Norte, em ${L.SIGNS[nn]}, é a direção do crescimento. ${T.nodo[nn]}${eixo ? ' ' + eixo : ''}</p>
  <p>${T2.complementar.replace('{sol}', S[sS].nome).replace('{oposto}', S[(sS + 6) % 12].nome).replace('{oferece}', S[sS].oferece).replace('{ofereceOposto}', S[(sS + 6) % 12].oferece)}${na12.length ? ` ${T2.casa12} Na sua sala 12 moram ${lista2(na12.map(k => NOMES[k]))}.` : ''}</p>
 </div></section>

@@ -34,6 +34,7 @@
     const passList = ev.map(e => { const st = e.last.getTime() + 0.5 * YEAR < now ? 'passado' : e.first.getTime() - YEAR > now ? '' : 'agora'; return `<li class="${st}${['sat90', 'sat180', 'sat270'].includes(e.k) ? ' maior' : ''}"><span class="tl-age">${Math.floor(e.age)}</span><span class="tl-gl">${gl(e.pl)}</span><div><b>${e.first.getUTCFullYear()}</b> <span class="tl-q">${e.passes > 1 && e.last - e.first > 40 * 864e5 ? `de ${mesAno(e.first)} a ${mesAno(e.last)}` : mesAno(e.first)}</span><br><span class="small">${PASS[e.k]}</span></div></li>`; }).join('');
 
     const idade = (now - b.date) / YEAR;
+    const DOM = root.LapisDom.calc(L, r, root.LapisTextosAlma2), d1 = DOM.d1, d2 = DOM.d2, D1 = T.dom[d1], D2 = T.dom[d2], domPorque = DOM.porque;
     const wheel = UI.wheelBlock(P, H, { label: 'Mandala do mapa da criança' });
     UI.setCtx({ planets: P, houses: H, rs: false, file: `Astro Kids${b.nome ? ' - ' + b.nome : ''}.pdf`,
       card: { kicker: 'Astro Kids', nome: b.nome, title: `${S[sS].nome} · ${S[sL].nome}${H ? ' · ' + S[sA].nome : ''}`, sub: `Uma alma de ${T.el[e1].nome}`, seed: T.semente[sS], planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
@@ -47,7 +48,7 @@
    <p class="kicker">Astro Kids${b.nome ? ' · ' + esc(b.nome) : ''}</p>
    <h1>Uma alma de ${T.el[e1].nome} chegou</h1>
    <p class="lead">${T.sol[sS]}</p>
-   <div class="big3">${['sol', 'lua'].map(k => `<button type="button" data-k="${k}"><span class="g">${gl(k)}</span>${NM[k]} em ${esc(S[sign(k)].nome)}</button>`).join('')}${H ? `<span class="chip"><b>AC</b> Ascendente em ${esc(S[sA].nome)}</span>` : ''}</div>
+   <div class="big3">${['sol', 'lua'].map(k => `<button type="button" data-k="${k}"><span class="g">${gl(k)}</span>${NM[k]} em ${esc(S[sign(k)].nome)}</button>`).join('')}${H ? `<span class="chip"><b>AC</b> Ascendente em ${esc(S[sA].nome)}</span>` : ''}<span class="chip"><b class="chip-g">${gl(d1)}</b> criança ${D1.adj}</span></div>
    <p class="meta">Nascimento em ${String(b.local.d).padStart(2, '0')}/${String(b.local.m).padStart(2, '0')}/${b.local.y}${b.semhora ? ', hora desconhecida' : `, ${String(b.local.hh).padStart(2, '0')}h${String(b.local.mm).padStart(2, '0')}`}, ${esc(b.city.name)}.</p>
   </div>
   ${wheel}
@@ -70,6 +71,21 @@
  <h3 style="margin-top:26px">Os quatro elementos</h3>
  <div class="cols"><div>${bar('Fogo · entusiasmo', 'fogo')}${bar('Terra · constância', 'terra')}${bar('Ar · curiosidade', 'ar')}${bar('Água · sensibilidade', 'agua')}</div>
  <div><p>O elemento mais forte é ${ART[e1]} <b>${T.el[e1].nome}</b>, seguido ${ART[r.elOrd[1]] === 'a' ? 'da' : 'do'} ${T.el[r.elOrd[1]].nome}. Os antigos, de Hipócrates a Galeno, ligavam os elementos aos temperamentos; aqui eles servem só para entender o ritmo natural de ${nm}, nunca para rotular.${r.falta.length ? ` Pouco ${r.falta.map(e => T.el[e].nome).join(' e ')}: vale oferecer, sem forçar, experiências desse elemento.` : ''}</p></div></div>
+</div></section>
+
+<section class="band" id="dominante" style="background:var(--card)"><div class="in">
+ <h2>O planeta que dá o tom</h2>
+ <p>${T.domIntro}</p>
+ <div class="dom-box"><span class="dom-g">${gl(d1)}</span><div>
+  <h3>${NM[d1]}: uma criança ${D1.adj}</h3>
+  <p class="tag">${NM[d1]} em ${L.SIGNS[sign(d1)]}${H ? `, na sala ${r.casa[d1]}` : ''} · ${NM[d1]} ${domPorque}</p>
+  <p>${D1.txt}</p>
+  <p><b>Do que precisa.</b> ${D1.precisa}</p>
+  <p><b>Um cuidado.</b> ${D1.cuidado}</p>
+ </div></div>
+ <p style="margin-top:18px"><b>A segunda voz: ${NM[d2]}.</b> ${D2.txt.replace(/^Uma criança \S+ /, `Logo depois vem ${NM[d2]}, que acrescenta um traço ${D2.adj.replace(/a$/, 'o').replace('solaro', 'solar').replace('lunaro', 'lunar').replace('mercurialo', 'mercurial')}: `)}</p>
+ ${H ? `<p>Na sala ${r.casa[d1]}, ${TA.casa[r.casa[d1]].campo}, é onde essa força mais aparece na vida dela.</p>` : ''}
+ ${DOM.alto ? `<p><b>No alto do céu: ${NM[DOM.alto.k]}.</b> O planeta mais alto do mapa, perto do Meio do Céu, é aquele que os outros vão notar primeiro nela, e que tende a guiar o que ela vai querer ser quando crescer. ${DOM.alto.k === d1 ? 'É o mesmo planeta que dá o tom à carta: uma marca forte.' : `Ele traz um traço ${T.dom[DOM.alto.k].adj.replace(/a$/, 'o').replace(/^(solar|lunar|mercurial)o$/, '$1')}: ${T.dom[DOM.alto.k].txt.replace(/^Uma criança \S+ /, '').replace(/^(é|tem) /, m => m)}`}</p>` : ''}
 </div></section>
 
 <section class="band" id="precisa" style="background:var(--card)"><div class="in">

@@ -60,5 +60,34 @@
   ];
   T.semente = 'O céu propõe. Você escolhe o que plantar em cada estação.';
 
+  /* Mês a mês: como cada evento costuma aparecer na vida. */
+  T.pratica = {
+    jupiter: { harm: 'costumam chegar convites, ajudas e boas notícias', tens: 'a vontade de crescer pode passar da conta, com promessas, gastos ou expectativas altas demais', conj: 'começa um ciclo de crescimento, e vale plantar algo grande' },
+    saturno: { harm: 'o esforço é reconhecido e dá para firmar compromissos', tens: 'pode haver cobrança, cansaço, atraso ou um limite que pede maturidade', conj: 'chega uma responsabilidade nova, e o que você construir agora é para durar' },
+    urano: { harm: 'surgem novidades bem-vindas e a chance de mudar com leveza', tens: 'imprevistos e mudanças bruscas sacodem a rotina', conj: 'algo desperta e pede liberdade imediata' },
+    netuno: { harm: 'a intuição e a inspiração ficam mais fortes', tens: 'pode haver confusão, idealização ou desânimo, e não é hora de decidir no escuro', conj: 'um chamado sensível ou espiritual pede espaço' },
+    plutao: { harm: 'há força para transformar algo de dentro para fora', tens: 'uma crise traz à tona o que precisa morrer para a vida seguir', conj: 'acontece uma transformação profunda, como trocar de pele' },
+    quiron: { harm: 'uma cura chega por alguém, por um estudo ou por um gesto de cuidado', tens: 'uma ferida antiga é tocada e pede acolhimento', conj: 'a ferida e o dom se encontram, e você pode ensinar o que aprendeu com a dor' }
+  };
+  T.vida = {
+    sol: 'na sua vitalidade, nos seus projetos pessoais e na forma como você se afirma',
+    lua: 'na casa, na família, nas emoções, no sono e na relação com a mãe',
+    mercurio: 'nos estudos, nas conversas, nos documentos, nos contratos e nas viagens curtas',
+    venus: 'no amor, nas amizades, no prazer, na autoestima e no dinheiro',
+    marte: 'na energia do corpo, nas iniciativas, no desejo e nos conflitos',
+    jupiter: 'na fé, nos estudos, nas viagens e na sua visão de futuro',
+    saturno: 'nas responsabilidades, no trabalho de longo prazo, nas estruturas e com as pessoas mais velhas',
+    asc: 'no corpo, na aparência e no modo como você começa as coisas',
+    mc: 'na carreira, na reputação, nas metas e no seu lugar no mundo'
+  };
+  T.dica = {
+    harm: 'Aproveite: diga sim e dê o passo.',
+    tens: 'Respire antes de reagir: é um ajuste, não um castigo.',
+    conj: 'Marque esse começo com uma intenção clara.'
+  };
+  T.repete = 'É a {n}ª passagem: o tema volta para ser revisto e amadurecido.';
+  T.eclMes = { solar: 'Lua nova de eclipse: bom momento para começar algo novo ligado a {campo}.', lunar: 'Lua cheia de eclipse: algo ligado a {campo} se completa, se revela ou chega ao fim.' };
+  T.ingMes = { jupiter: 'Júpiter abre portas em {campo} pelos próximos meses.', saturno: 'Saturno começa a pedir trabalho e verdade em {campo}.', jupiterRet: 'Júpiter recua e revisita {campo}: tempo de terminar o que ficou aberto.', saturnoRet: 'Saturno recua e revisita {campo}: uma última revisão antes de seguir.' };
+
   root.LapisTextosAno = T;
 })(window);

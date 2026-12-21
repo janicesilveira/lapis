@@ -77,6 +77,7 @@
       return ja ? `${NM[pl]} já está passando pela sua sala 10 agora.` : inn.length ? `${NM[pl]} entra na sua sala 10 em ${mesAno(inn[0])}.` : '';
     }).filter(Boolean).join(' ');
 
+    const R0 = r; const DOM = root.LapisDom.calc(L, R0, root.LapisTextosAlma2), domCtx = { L, NM: C.NM, gl: k => C.vs(C.GL[k]), TA: root.LapisTextosAlma };
     const wheel = UI.wheelBlock(P, H, { aspects: r.asp.filter(x => x.tipo !== 'conj'), label: 'Mandala do mapa natal' });
     UI.setCtx({ planets: P, houses: H, rs: false, file: `Vocação da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`,
       card: { kicker: 'Vocação da Alma', nome: b.nome, title: `Meio do Céu em ${S[sM].nome}`, sub: camposSet.slice(0, 2).join(' · '), seed: T.semente.replace(/ \(.*\)$/, ''), planets: P, houses: H } });
@@ -105,6 +106,9 @@
  <p>${T.intro}</p>
  <p>${TA.mc[sM]} ${T.regCasa[casaReg]} No seu mapa, o regente é ${NM[reg]}, em ${L.SIGNS[sign(reg)]}: ${S[sign(reg)].oferece} são as qualidades que ele traz para o seu trabalho.</p>
  ${na10.length ? `<p>${na10.map(k => T.na10[k]).filter(Boolean).join(' ')}</p>` : `<p>A sua sala 10 está vazia de planetas, o que não é falta: o chamado fala pelo signo na porta e pelo regente, e a carreira tem mais liberdade para ser construída do seu jeito.</p>`}
+ <h3 style="margin-top:24px">O planeta que domina e o mais alto do céu</h3>
+ <p>Na astrologia de vocação, o planeta mais alto do céu, perto do Meio do Céu, mostra o que o mundo vê em você; o planeta que domina a carta mostra a força que você leva para qualquer trabalho.</p>
+ ${root.LapisDom.bloco(DOM, r, domCtx)}
  <p>O Sol, na sala ${r.casa.sol}, mostra onde você precisa brilhar para sentir a vida pulsar por dentro: ${TA.casa[r.casa.sol].campo}. ${S[sS].sol}</p>
  <h3 style="margin-top:24px">Caminhos possíveis</h3>
  <p>Somando o Meio do Céu, o Sol, o regente e os planetas do alto do céu, estes são os campos onde a sua vocação tende a se reconhecer:</p>

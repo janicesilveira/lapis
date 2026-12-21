@@ -536,6 +536,14 @@ function renderSol(b) {
     return `<div class="t"><span class="g">${C.vs(C.GL[t.planeta])} ${TR.aspGlifo[t.aspecto]} ${PONTO_GL[t.ponto].length > 1 ? `<small style="font:700 20px var(--sans)">${PONTO_GL[t.ponto]}</small>` : C.vs(PONTO_GL[t.ponto])}</span><h3>${RS.NOMES[t.planeta]} ${TR.aspNome[t.aspecto]} ${PONTO_CURTO[t.ponto]}</h3><p class="tag">${tx.titulo}</p><p>${tx[fam]}, tocando ${TR.ponto[t.ponto]}.</p></div>`;
   }).join('') || `<div class="t"><h3>Um ano sem grandes trânsitos</h3><p>Nenhum planeta lento toca com força os pontos principais do seu mapa neste retorno. É um ano para consolidar e escolher com liberdade.</p></div>`;
 
+  const domRS = (() => {
+    if (!window.LapisDom) return '';
+    const H = best.houses, P = r.rsP, sign = k => L.signOf(P[k].lon), casa = {};
+    for (const k in P) casa[k] = L.houseOf(P[k].lon, H.cusps);
+    const R0 = { P, H, sign, casa, finais: [] };
+    const D = LapisDom.calc(L, R0, window.LapisTextosAlma2);
+    return `<h3 style="margin-top:28px">O planeta que domina o seu ano</h3><p>O mapa da Revolução Solar também tem um planeta que fala mais alto. Em ${esc(best.city.name)}, ele colore o ano inteiro.</p>${LapisDom.bloco(D, R0, { L, NM: C.NM, gl: k => C.vs(C.GL[k]), TA }).replace(/A carta é \S+: /, 'O ano tem esse tom: ').replace(/domina a carta/, 'domina o mapa do ano').replace(/ que domina a carta/, ' que domina o ano')}`;
+  })();
   const home = r.home;
   const homeBad = home.score < 54;
   const firstT = r.transitos[0];
@@ -567,6 +575,7 @@ function renderSol(b) {
  <h2>Os céus do ano que vão com você a qualquer lugar</h2>
  <p>O lugar escolhe a casa onde cada tema acontece. Os temas em si chegam de todo modo.</p>
  <div class="three">${trans}</div>
+ ${domRS}
 </div></section>
 
 <section class="band" id="cidades" style="padding-top:0"><div class="in">

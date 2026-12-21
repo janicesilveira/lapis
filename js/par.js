@@ -63,6 +63,8 @@
     const sc = L.signOf(cSol), lc = L.signOf(cLua), vc = L.signOf(cVen);
 
     const elA = A.elOrd[0], elB = B.elOrd[0];
+    const T2x = root.LapisTextosAlma2, domCtx = { L, NM, gl, TA }, DA = root.LapisDom.calc(L, A, T2x), DB = root.LapisDom.calc(L, B, T2x);
+    const domRel = DA.d1 === DB.d1 ? `Os dois têm ${NM[DA.d1]} dominando a carta: vocês vibram no mesmo tom, para o bem e para o excesso.` : (() => { const asp = L.aspect(A.P[DA.d1].lon, B.P[DB.d1].lon, 0.8); return `O planeta que domina a carta de ${nA === 'Você' ? 'você' : nA} é ${NM[DA.d1]}, e o de ${nB}, ${NM[DB.d1]}.${asp ? ` Eles se tocam ${({ conjuncao: "em conjunção", oposicao: "em oposição", quadratura: "em quadratura", trigono: "em trígono", sextil: "em sextil" })[asp.key]} entre os mapas: ${['trigono', 'sextil'].includes(asp.key) ? 'as duas forças centrais se ajudam' : asp.key === 'conjuncao' ? 'as duas forças centrais se fundem' : 'as duas forças centrais se provocam e se lapidam'}.` : ' Cada um traz ao encontro um tom diferente.'}`; })();
     const E = TA.elemento;
     const wheelA = UI.wheelBlock(A.P, A.H, { label: 'Mapa de ' + nA });
     UI.setCtx({ planets: A.P, houses: A.H, rs: false, file: `Encontro de almas${b.nome || b2.nome ? ' - ' + [b.nome, b2.nome].filter(Boolean).join(' e ') : ''}.pdf`,
@@ -94,6 +96,8 @@
  <p>${T.intro}</p>
  <div class="duo">${pessoa(A, b, nA)}${pessoa(B, b2, nB)}</div>
  <p style="margin-top:20px"><b>Os elementos.</b> ${nA.replace(/^./, c => c.toUpperCase())} ${b.nome ? 'tem' : 'tem'} uma alma de ${E[elA].nome.toLowerCase()}, e ${nB}, de ${E[elB].nome.toLowerCase()}. ${T.el[elRel(elA, elB)]}</p>
+ <p><b>O planeta que domina cada carta.</b> ${domRel}</p>
+ <div class="duo">${root.LapisDom.bloco(DA, A, domCtx, { quem: nA === 'Você' ? 'Você' : nA, semAlto: true })}${root.LapisDom.bloco(DB, B, domCtx, { quem: NB, semAlto: true })}</div>
  <p><b>O casamento interior.</b> Na tradição de Jung, o Sol é o princípio que age e a Lua, o que acolhe. ${elRel(EL[sA('sol') % 4], EL[sB('lua') % 4]) !== 'tenso' ? `O Sol de ${nA === 'Você' ? 'você' : nA} combina com a Lua de ${nB}` : `O Sol de ${nA === 'Você' ? 'você' : nA} e a Lua de ${nB} falam línguas diferentes`}, e ${elRel(EL[sB('sol') % 4], EL[sA('lua') % 4]) !== 'tenso' ? `o Sol de ${nB} combina com a Lua de ${nA === 'Você' ? 'você' : nA}` : `o Sol de ${nB} pede tradução para a Lua de ${nA === 'Você' ? 'você' : nA}`}.</p>
 </div></section>
 

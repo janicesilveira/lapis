@@ -62,6 +62,7 @@
     const senhor = T2.regente[signoAno];
     const NM = C.NM;
 
+    const R0 = root.LapisAlma.compute(b); const DOM = root.LapisDom.calc(L, R0, root.LapisTextosAlma2), domCtx = { L, NM: C.NM, gl: k => C.vs(C.GL[k]), TA: root.LapisTextosAlma };
     const tr = transitos(L, P, H, start, end);
     const grandes = tr.filter(t => t.datas.some(d => d >= start - 60 * DAY)).slice().sort((a, c) => c.w - a.w).slice(0, 8).sort((a, c) => a.datas[0] - c.datas[0]);
     const ecl = eclipses(A, L, start, end);
@@ -84,12 +85,12 @@
     const titulo = t => t.pl === t.pt && t.key === 'conjuncao' ? `Retorno de ${T.pl[t.pl].nome}` : `${T.pl[t.pl].nome} ${T.asp[t.key]} ${T.pt[t.pt].nome}`.replace(' a o ', ' ao ').replace(' a a ', ' à ');
     const trCard = t => {
       const p = T.pl[t.pl], q = T.pt[t.pt], cs = t.pt === 'asc' ? 1 : t.pt === 'mc' ? 10 : sala(P[t.pt].lon);
-      const lord = senhor === t.pt || senhor === t.pl;
+      const lord = senhor === t.pt || senhor === t.pl, domTr = t.pt === DOM.d1;
       return `<article class="rito tr-${fam(t.key)}">
   <div class="rito-h"><span class="rito-g">${gl(t.pl)}</span><div><h3>${titulo(t)}</h3><p class="tag">${datasTxt(t)}</p></div></div>
   <p>${p.nome} traz ${p.tema} para ${q.area}. ${p[fam(t.key)]}</p>
   ${cs && !['asc', 'mc'].includes(t.pt) ? `<p class="small">No seu mapa, ${({ sol: 'o Sol', lua: 'a Lua' })[t.pt] || NM[t.pt]} está na sala ${cs}, ${TA.casa[cs].campo}.${t.datas.filter(d => d >= start.getTime() - 60 * DAY).length > 1 ? ' O planeta passa mais de uma vez por causa da retrogradação: o tema vai e volta até se resolver.' : ''}</p>` : ''}
-  ${lord ? `<p class="atr"><b>Fala mais alto.</b> ${NM[senhor]} é o senhor do seu ano, e este trânsito toca diretamente nele.</p>` : ''}
+  ${lord ? `<p class="atr"><b>Fala mais alto.</b> ${NM[senhor]} é o senhor do seu ano, e este trânsito toca diretamente nele.</p>` : domTr ? `<p class="atr"><b>Fala mais alto.</b> ${NM[DOM.d1]} é o planeta que domina a sua carta: o que mexe nele mexe no seu centro.</p>` : ''}
  </article>`;
     };
 
@@ -98,11 +99,19 @@
     for (let i = 0; i < 12; i++) {
       const m0 = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + i, 1)), m1 = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + i + 1, 1));
       const it = [];
-      for (const t of tr) for (const d of t.datas) if (d >= m0 && d < m1) it.push({ d, g: gl(t.pl), html: `<b>${titulo(t)}</b>`, w: t.w });
-      for (const e of ecl) if (e.date >= m0 && e.date < m1) it.push({ d: e.date, g: e.tipo === 'solar' ? '●' : '◐', html: `<b class="ecl-b">Eclipse ${e.tipo} em ${L.SIGNS[L.signOf(e.lon)]}</b>${H ? `, na sala ${sala(e.lon)}` : ''}`, w: 9 });
-      for (const x of ingressos) if (x.date >= m0 && x.date < m1) it.push({ d: x.date, g: gl(x.pl), html: `${NM[x.pl]} ${x.ret ? 'recua para a' : 'entra na'} sala ${x.casa}`, w: 2 });
+      for (const t of tr) t.datas.forEach((d, n) => { if (d >= m0 && d < m1) {
+        const f = fam(t.key), cs = t.pt === 'asc' ? 1 : t.pt === 'mc' ? 10 : sala(P[t.pt].lon);
+        const det = `${T.vida[t.pt].charAt(0).toUpperCase() + T.vida[t.pt].slice(1)}, ${T.pratica[t.pl][f]}.${cs && !['asc', 'mc'].includes(t.pt) ? ` O cenário é a sala ${cs}: ${TA.casa[cs].campo}.` : ''} ${n > 0 ? T.repete.replace('{n}', n + 1) : T.dica[f]}`;
+        it.push({ d, g: gl(t.pl), html: `<b>${titulo(t)}</b><span class="mes-x">${det}</span>`, w: t.w });
+      } });
+      for (const e of ecl) if (e.date >= m0 && e.date < m1) { const cs = sala(e.lon); it.push({ d: e.date, g: e.tipo === 'solar' ? '●' : '◐', html: `<b class="ecl-b">Eclipse ${e.tipo} em ${L.SIGNS[L.signOf(e.lon)]}</b>${cs ? `, na sala ${cs}` : ''}<span class="mes-x">${T.eclMes[e.tipo].replace('{campo}', cs ? TA.casa[cs].campo : 'os temas de ' + L.SIGNS[L.signOf(e.lon)])}</span>`, w: 9 }); }
+      for (const x of ingressos) if (x.date >= m0 && x.date < m1) it.push({ d: x.date, g: gl(x.pl), html: `${NM[x.pl]} ${x.ret ? 'recua para a' : 'entra na'} sala ${x.casa}<span class="mes-x">${T.ingMes[x.pl + (x.ret ? 'Ret' : '')].replace('{campo}', TA.casa[x.casa].campo)}</span>`, w: 2 });
       it.sort((a, c) => a.d - c.d);
-      meses.push(`<div class="mes${i === 0 ? ' agora' : ''}"><h3>${MESL[m0.getUTCMonth()]} <span>${m0.getUTCFullYear()}</span></h3>${it.length ? `<ul>${it.map(x => `<li${x.w >= 6 ? ' class="forte"' : ''}><span class="mes-d">${x.d.getUTCDate()}</span><span class="mes-g">${x.g}</span><span>${x.html}</span></li>`).join('')}</ul>` : '<p class="small">Um mês sem grandes marcos: tempo de digerir e cuidar do dia a dia.</p>'}</div>`);
+      const ctr = h => h.replace(/\b(a|em) (os|o|as|a) /g, (m, p, q) => p === 'a' ? ({ os: 'aos ', o: 'ao ', as: 'às ', a: 'à ' })[q] : ({ os: 'nos ', o: 'no ', as: 'nas ', a: 'na ' })[q]);
+      for (const x of it) x.html = ctr(x.html);
+      const forte = it.slice().sort((a, c) => c.w - a.w)[0];
+      const tom = !it.length ? '' : forte.w >= 9 ? 'Mês de virada, marcado por eclipse.' : it.filter(x => x.w >= 4).length >= 2 ? 'Mês intenso: vários marcos fortes ao mesmo tempo.' : it.length >= 3 ? 'Mês movimentado, com vários pequenos marcos.' : 'Mês de um tema principal.';
+      meses.push(`<div class="mes${i === 0 ? ' agora' : ''}"><h3>${MESL[m0.getUTCMonth()]} <span>${m0.getUTCFullYear()}</span></h3>${tom ? `<p class="mes-tom">${tom}</p>` : ''}${it.length ? `<ul>${it.map(x => `<li${x.w >= 6 ? ' class="forte"' : ''}><span class="mes-d">${x.d.getUTCDate()}</span><span class="mes-g">${x.g}</span><span>${x.html}</span></li>`).join('')}</ul>` : '<p class="small">Um mês sem grandes marcos: tempo de digerir e cuidar do dia a dia.</p>'}</div>`);
     }
 
     const eclCards = ecl.map(e => {
@@ -150,6 +159,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <p>${T.intro}</p>
  <p>${T.profeccaoIntro} ${H ? '' : 'Sem a hora de nascimento, a contagem parte do signo do Sol. '}Aos ${idade} anos, você está na <b>sala ${casaAno}</b>${H ? `, ${TA.casa[casaAno].campo}` : ''}, com ${L.SIGNS[signoAno]} na porta. ${T.prof[casaAno]}</p>
  <p>${senhorTxt}</p>
+ <p>${NM[DOM.d1]} é o planeta que domina a sua carta de nascimento (${DOM.porque}). ${tr.filter(t => t.pt === DOM.d1).length ? `Neste ano, ${tr.filter(t => t.pt === DOM.d1).length === 1 ? 'um trânsito toca' : 'trânsitos tocam'} esse planeta, e por isso o ano mexe com o seu centro: ${tr.filter(t => t.pt === DOM.d1).slice(0, 2).map(titulo).join('; ')}.` : 'Neste ano, nenhum planeta lento toca esse ponto com força: o seu centro fica mais protegido, e as mudanças vêm pelas bordas.'}${DOM.alto ? ` No alto do seu céu natal está ${NM[DOM.alto.k]}: ${root.LapisDom.TX[DOM.alto.k].alto.charAt(0).toLowerCase() + root.LapisDom.TX[DOM.alto.k].alto.slice(1)}` : ''}</p>
  ${H ? `<p>${T.jupCasa.replace('{n}', casasPl.jupiter).replace('{campo}', TA.casa[casasPl.jupiter].campo)}${ingressos.filter(x => x.pl === 'jupiter').map(x => x.ret ? ` Em ${mesAno(x.date)}, recua para a sala ${x.casa}.` : ` Em ${mesAno(x.date)}, ${x.casa === casasPl.jupiter ? 'retoma' : 'entra n'}a sala ${x.casa}${x.casa === casasPl.jupiter ? '' : ': ' + TA.casa[x.casa].campo}.`).join('')}</p>
  <p>${T.satCasa.replace('{n}', casasPl.saturno).replace('{campo}', TA.casa[casasPl.saturno].campo)}${ingressos.filter(x => x.pl === 'saturno').map(x => x.ret ? ` Em ${mesAno(x.date)}, recua para a sala ${x.casa}.` : ` Em ${mesAno(x.date)}, ${x.casa === casasPl.saturno ? 'retoma' : 'entra n'}a sala ${x.casa}${x.casa === casasPl.saturno ? '' : ': ' + TA.casa[x.casa].campo}.`).join('')}</p>` : ''}
 </div></section>
@@ -162,7 +172,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
 
 <section class="band" id="meses"><div class="in">
  <h2>Mês a mês</h2>
- <p>O calendário do seu ano. Em destaque, os marcos mais fortes.</p>
+ <p>O calendário do seu ano. Para cada marco, como ele costuma aparecer na vida: o tema, a área e uma sugestão. Em destaque, os marcos mais fortes. Os efeitos começam algumas semanas antes da data e se dissolvem algumas semanas depois.</p>
  <div class="meses">${meses.join('')}</div>
 </div></section>
 

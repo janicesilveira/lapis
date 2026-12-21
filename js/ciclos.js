@@ -42,6 +42,7 @@
     const now = new Date();
     const idade = (now - b.date) / YEAR, anos = Math.floor(idade);
     const ev = eventos(L, P, b.date);
+    const R0 = root.LapisAlma.compute(b); const DOM = root.LapisDom.calc(L, R0, root.LapisTextosAlma2), domCtx = { L, NM: C.NM, gl: k => C.vs(C.GL[k]), TA: root.LapisTextosAlma };
     const st = e => e.last.getTime() + 0.5 * YEAR < now ? 'passado' : e.first.getTime() - YEAR > now ? 'futuro' : e.first.getTime() - 0.25 * YEAR > now ? 'breve' : 'agora';
     for (const e of ev) e.st = st(e);
     const D = e => T.ev[e.k];
@@ -147,6 +148,9 @@
  <h2>O relógio da vida</h2>
  <p>${T.intro}</p>
  <p>Saturno leva cerca de 29 anos e meio para dar a volta no céu, e por isso marca as grandes etapas: a cada sete anos, mais ou menos, ele faz um ângulo forte com o ponto onde estava quando você nasceu. Hoje ele está a ${Math.round(satAng)}° desse ponto, na fase de <b>${fase.nome.toLowerCase()}</b>. ${fase.txt}</p>
+ <h3 style="margin-top:26px">O planeta que domina a sua carta</h3>
+ <p>Os ciclos tocam todos, mas cada pessoa os sente pelo seu planeta mais forte. Quando um planeta lento passa sobre ele, a passagem soa mais alto.</p>
+ ${root.LapisDom.bloco(DOM, R0, domCtx)}
  <h3 style="margin-top:26px">As estações de sete anos</h3>
  <p>A ideia de que cada idade tem o seu planeta vem de Ptolomeu, no <em>Tetrabiblos</em>. Rudolf Steiner e Bernard Lievegoed, em <em>Fases da vida</em>, a desenvolveram nos septênios: ciclos de sete anos que acompanham os ângulos de Saturno.</p>
  <div class="sets">${setGrid}</div>

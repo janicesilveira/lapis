@@ -2,7 +2,7 @@
 (function (root) {
   const T = {};
 
-  T.intro = 'A vida não é uma linha reta, é uma sucessão de estações. Os planetas lentos voltam aos pontos do seu mapa em idades que se repetem para todos, e cada volta marca uma passagem: uma porta que se abre quando outra se fecha. Alexander Ruperti chamou esses ritmos de ciclos do vir a ser, e Dane Rudhyar mostrou que cada um tem fases, como a Lua, da semente à colheita. Conhecer o relógio não apressa nada: ajuda a atravessar cada porta sabendo que ela faz parte do caminho.';
+  T.intro = 'A vida não é uma linha reta, é uma sucessão de estações. Os planetas lentos voltam aos pontos do seu mapa em idades que se repetem para todos, e cada volta marca uma passagem: uma porta que se abre quando outra se fecha. Alexander Ruperti chamou esses ritmos de ciclos do vir a ser, Liz Greene os estudou em <em>The Outer Planets and Their Cycles</em>, e Dane Rudhyar mostrou que cada um tem fases, como a Lua, da semente à colheita. Conhecer o relógio não apressa nada: ajuda a atravessar cada porta sabendo que ela faz parte do caminho.';
 
   /* Fases do ciclo de Saturno, lidas como as fases da Lua (Rudhyar). */
   T.fase = [
