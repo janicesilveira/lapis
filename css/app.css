@@ -727,3 +727,10 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .mes-tom{margin:-4px 0 6px;font-size:13.5px;color:var(--gold2);font-weight:600}
 .pdf .meses{grid-template-columns:repeat(2,minmax(0,1fr))}
 #metodo .meth3{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:820px){#metodo .meth3{grid-template-columns:1fr}}
+/* aviso de cookies (LGPD) */
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:620px;margin:0 auto;background:#0e1d5c;color:#fff;border:1px solid rgba(227,178,60,.5);border-radius:18px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:15px/1.5 var(--sans)}
+.consent p{margin:0 0 12px}
+.consent-b{display:flex;gap:10px;flex-wrap:wrap}
+.consent .cta{min-height:44px;padding:10px 22px}
+.consent .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 22px;font:600 15px var(--sans);cursor:pointer;min-height:44px}
+#privacidade{color:inherit;opacity:.75}

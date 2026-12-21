@@ -5,7 +5,7 @@
   const ok = !!(synth && root.SpeechSynthesisUtterance);
   const SEL = 'h1, h2, h3, p, li, blockquote, figcaption, dt, dd';
   const SKIP = '.dock, .leitor, .acc-next, .postab, .viewtog, .endbar, .btns, svg, button, .big3, .wb-wheel, .tl-svg, .ch-pick, #ch-man, .meta';
-  let blocks = [], idx = 0, parts = [], pi = 0, playing = false, rate = 1, voice = null, ui = null, rel = null, token = 0;
+  let blocks = [], idx = 0, parts = [], pi = 0, playing = false, rate = 1, voice = null, ui = null, rel = null, token = 0, ouvida = '', ouviu = false;
 
   /* Vozes em português, das mais humanas para as mais robóticas. */
   const nota = v => (/natural|neural|online|premium|enhanced|aprimorad|plus/i.test(v.name) ? 50 : 0) + (/Francisca|Thalita|Antonio|Luciana|Fernanda|Felipe|Google/i.test(v.name) ? 20 : 0) + (/pt[-_]BR/i.test(v.lang) ? 10 : 0) - (/compact|espeak|eloquence|Grandma|Grandpa|Rocko|Shelley|Sandy|Reed|Flo|Eddy/i.test(v.name) ? 40 : 0);
@@ -45,6 +45,8 @@
     if (r.top < 90 || r.bottom > innerHeight - 170) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     const sec = el.closest('details'); const t = sec && sec.querySelector('.acc-t');
     ui.querySelector('.lt-s').textContent = t ? t.textContent : 'Início';
+    const sid = sec ? sec.id.replace('acc-', '') : 'inicio';
+    if (sid !== ouvida && window.LapisMedida) { ouvida = sid; LapisMedida.track('trecho_ouvido', { secao: sid }); }
   }
   function falarAtual() {
     const my = ++token;
@@ -58,7 +60,7 @@
     u.onerror = e => { if (my !== token) return; if (e.error === 'interrupted' || e.error === 'canceled') return; pi++; falarAtual(); };
     synth.speak(u);
   }
-  function tocar() { if (!blocks.length) blocks = coletar(); playing = true; synth.cancel(); falarAtual(); estado(); }
+  function tocar() { if (!blocks.length) blocks = coletar(); if (!ouviu && window.LapisMedida) { ouviu = true; LapisMedida.track('ouvir'); } playing = true; synth.cancel(); falarAtual(); estado(); }
   function pausar() { playing = false; token++; synth.cancel(); estado(); }
   function parar() { pausar(); for (const x of rel.querySelectorAll('.lendo')) x.classList.remove('lendo'); ui.classList.add('hidden'); rel.classList.remove('leitor-on'); }
   function ir(n) { idx = Math.max(0, Math.min(blocks.length - 1, n)); parts = []; if (playing) tocar(); else { marcar(); } }
@@ -76,7 +78,7 @@
 
   function attach(r) {
     if (!ok) return;
-    rel = r;
+    rel = r; ouvida = ''; ouviu = false;
     const dock = rel.querySelector('.dock');
     if (dock && !dock.querySelector('[data-act=ouvir]')) dock.insertAdjacentHTML('afterbegin', '<button class="ghost ouvir" type="button" data-act="ouvir" aria-label="Ouvir o relatório"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>');
     rel.insertAdjacentHTML('beforeend', `<div class="leitor hidden" role="region" aria-label="Leitura em voz alta">

@@ -46,6 +46,7 @@ function stars(cv) {
 /* ---------- vistas ---------- */
 function show(id) {
   if (window.LapisLeitor) window.LapisLeitor.stop();
+  if (id !== 'v-rel' && window.LapisMedida) LapisMedida.enviarTempos();
   for (const v of ['v-inicio', 'v-form', 'v-wait', 'v-rel']) $('#' + v).classList.toggle('hidden', v !== id);
   $('#btn-new').classList.toggle('hidden', id === 'v-inicio');
   $('#btn-start-top').classList.toggle('hidden', id !== 'v-inicio');
@@ -366,6 +367,7 @@ async function compute() {
     else window.LapisAlma.render(b, { $, esc, L, C, show });
     show('v-rel');
     bindReport();
+    if (window.LapisMedida) LapisMedida.relatorio($('#v-rel'), state.kind);
   } catch (e) {
     console.error(e);
     show('v-form'); $('#form-err').textContent = 'Não consegui calcular com esses dados. Confira a data, a hora e a cidade.';
@@ -722,6 +724,7 @@ function worldDots(ranked) {
 
 /* ---------- cartão para stories (1080 × 1920) ---------- */
 async function shareCard(c) {
+  if (window.LapisMedida) LapisMedida.track('cartao_' + state.kind);
   const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d');
   const grd = g.createRadialGradient(W * .75, H * .12, 40, W * .5, H * .5, H * .9);
@@ -765,6 +768,7 @@ function loadPdfLib() {
 function toast(msg, ms = 3000) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); return t; }
 /* Captura cada seção do relatório numa largura fixa de 900 px e monta um A4. */
 async function downloadPdf(filename, btn) {
+  if (window.LapisMedida) LapisMedida.track('pdf_' + state.kind);
   btn = btn || document.querySelector('#v-rel [data-act=pdf]'); const old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Gerando PDF…';
   const box = document.createElement('div');
   box.className = 'pdf'; box.style.cssText = 'position:absolute;left:-10000px;top:0;width:900px;background:#fff';
