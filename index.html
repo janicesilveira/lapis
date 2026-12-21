@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1797817183">
+<link rel="stylesheet" href="css/app.css?v=1797818547">
 </head>
 <body>
 <header class="top">
@@ -30,7 +30,7 @@
   <div class="in simple">
    <p class="kicker zk">✦ Astrologia para se conhecer ✦</p>
    <h1>O que você quer descobrir?</h1>
-   <p class="lead big">Escolha uma das duas leituras abaixo.</p>
+   <p class="lead big">Escolha uma leitura. Há outras <a href="#mais">logo abaixo</a>.</p>
    <div class="picks">
     <button class="pick pick-sol" type="button" data-kind="sol">
      <span class="pick-art" data-art="sol" aria-hidden="true"></span>
@@ -49,6 +49,16 @@
     <li><b>3</b>Leia o resultado e, se quiser, baixe em PDF</li>
    </ol>
    <p class="fine center">É grátis. Não precisa criar conta. Leva uns dois minutos.</p>
+  </div>
+ </section>
+
+ <section class="band" id="mais">
+  <div class="in">
+   <h2>Mais leituras</h2>
+   <p class="lead2">Outros caminhos para se conhecer, com o mesmo cuidado. Todas pedem só o dia, a hora e a cidade de nascimento.</p>
+   <div class="minis" id="minis">
+    <button class="mini" type="button" data-kind="ciclos"><span class="mini-g" aria-hidden="true">♄&#xFE0E;</span><span class="mini-t"><b>Ciclos da vida</b><span>Os ritos de passagem da sua vida, com as datas: retorno de Saturno, meio da vida, retorno de Quíron.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
+   </div>
   </div>
  </section>
 
@@ -237,15 +247,18 @@
 
 <footer class="foot"><div class="in"><span class="logo-s"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzr)"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg>Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span></div></footer>
 
-<script src="js/vendor/astronomy.min.js?v=1797817183"></script>
-<script src="js/astro.js?v=1797817183"></script>
-<script src="js/rs.js?v=1797817183"></script>
-<script src="js/chart.js?v=1797817183"></script>
-<script src="js/texts-rs.js?v=1797817183"></script>
-<script src="js/texts-alma.js?v=1797817183"></script>
-<script src="js/texts-alma2.js?v=1797817183"></script>
-<script src="js/alma-extra.js?v=1797817183"></script>
-<script src="js/texts-mito.js?v=1797817183"></script><script src="js/alma.js?v=1797817183"></script>
-<script src="js/app.js?v=1797817183"></script>
+<script src="js/vendor/astronomy.min.js?v=1797818547"></script>
+<script src="js/astro.js?v=1797818547"></script>
+<script src="js/rs.js?v=1797818547"></script>
+<script src="js/chart.js?v=1797818547"></script>
+<script src="js/texts-rs.js?v=1797818547"></script>
+<script src="js/texts-alma.js?v=1797818547"></script>
+<script src="js/texts-alma2.js?v=1797818547"></script>
+<script src="js/alma-extra.js?v=1797818547"></script>
+<script src="js/texts-mito.js?v=1797818547"></script>
+<script src="js/texts-ciclos.js?v=1797818547"></script>
+<script src="js/ciclos.js?v=1797818547"></script>
+<script src="js/alma.js?v=1797818547"></script>
+<script src="js/app.js?v=1797818547"></script>
 </body>
 </html>

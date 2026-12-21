@@ -81,10 +81,18 @@ for (const cv of $$('#v-inicio canvas.stars')) stars(cv);
 $('#home-link').onclick = e => { e.preventDefault(); show('v-inicio'); };
 $('#btn-new').onclick = () => { show('v-inicio'); setTimeout(() => $('#leituras').scrollIntoView(), 50); };
 $('#btn-start-top').onclick = () => $('#leituras').scrollIntoView({ behavior: 'smooth' });
+document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); if (m) { show('v-inicio'); setTimeout(() => { const t = document.getElementById('mais'); if (t) t.scrollIntoView({ block: 'start' }); }, 30); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b && !b.closest('#v-rel')) startForm(b.dataset.kind); });
 
 /* ---------- formulário: uma pergunta por tela ---------- */
-const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: ['nome', 'data', 'hora', 'cidade', 'revisao'] };
+const BASE = ['nome', 'data', 'hora', 'cidade', 'revisao'];
+const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE };
+/* leituras extras: glifo, título no formulário, módulo que desenha o relatório e mensagens de espera */
+const KINDS = {
+  sol: { g: '☉', t: 'Leitura: onde passar meu aniversário' },
+  alma: { g: '☽', t: 'Leitura: quem eu sou, meu Mapa da Alma' },
+  ciclos: { g: '♄', t: 'Leitura: os ciclos da minha vida', mod: 'LapisCiclos', msgs: ['Posicionando os planetas…', 'Seguindo Saturno pelas décadas…', 'Procurando as datas exatas…', 'Marcando os ritos de passagem…'] }
+};
 const flow = () => FLOW[state.kind];
 const yearNow = new Date().getFullYear();
 let anoTocado = false;
@@ -107,7 +115,7 @@ async function startForm(kind) {
   state.kind = kind; state.i = 0;
   show('v-form');
   $('#toolbadge').className = 'toolbadge ' + kind;
-  $('#toolbadge').innerHTML = kind === 'sol' ? '<span class="g">☉&#xFE0E;</span> Leitura: onde passar meu aniversário' : '<span class="g">☽&#xFE0E;</span> Leitura: quem eu sou, meu Mapa da Alma';
+  $('#toolbadge').innerHTML = `<span class="g">${KINDS[kind].g}&#xFE0E;</span> ${KINDS[kind].t}`;
   await restore();
   renderQ();
 }
@@ -299,7 +307,7 @@ function birthInput() {
 }
 async function compute() {
   show('v-wait');
-  const msgs = ['Posicionando os planetas…', 'Calculando as casas…', state.kind === 'sol' ? 'Procurando o instante do retorno do Sol…' : 'Contando os elementos…', state.kind === 'sol' ? 'Visitando as cidades…' : 'Abrindo as 12 salas…'];
+  const msgs = KINDS[state.kind].msgs || ['Posicionando os planetas…', 'Calculando as casas…', state.kind === 'sol' ? 'Procurando o instante do retorno do Sol…' : 'Contando os elementos…', state.kind === 'sol' ? 'Visitando as cidades…' : 'Abrindo as 12 salas…'];
   let i = 0; $('#wait-msg').textContent = msgs[0];
   const timer = setInterval(() => { $('#wait-msg').textContent = msgs[++i % msgs.length]; }, 700);
   await ready;
@@ -307,6 +315,7 @@ async function compute() {
   try {
     const b = birthInput();
     if (state.kind === 'sol') renderSol(b);
+    else if (KINDS[state.kind].mod) window[KINDS[state.kind].mod].render(b, { $, esc, L, C, show });
     else window.LapisAlma.render(b, { $, esc, L, C, show });
     show('v-rel');
     bindReport();
@@ -372,6 +381,10 @@ function bindReport() {
     corpo: ic('<circle cx="12" cy="4.5" r="2.2"/><path d="M5 8.5h14M12 8.5v6.5M12 15l-3.5 6M12 15l3.5 6"/>'),
     caminho: ic('<path d="M6 21c0-4 12-3 12-7s-12-2.5-12-6.5S13 3 13 3"/><circle cx="13" cy="3" r="1" fill="currentColor"/>'),
     sintese: ic('<circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17M3.5 12c3-3 14-3 17 0M3.5 12c3 3 14 3 17 0"/>'),
+    ritmo: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22"/>'),
+    agora: ic('<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>'),
+    linha: ic('<path d="M3 12h18"/><circle cx="6" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="2.6"/><circle cx="18" cy="12" r="1.8" fill="currentColor"/><path d="M12 5v4M12 15v4"/>'),
+    ritos: ic('<path d="M5 21V9a7 7 0 0 1 14 0v12"/><path d="M3 21h18M9 21v-7a3 3 0 0 1 6 0v7"/>'),
     semente: ic('<path d="M12 21v-8"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z"/><path d="M12 15c0-3-2.2-5-5.5-5 0 3 2.2 5 5.5 5Z"/>')
   };
   for (const sec of rel.querySelectorAll('section[id], div[id]')) {

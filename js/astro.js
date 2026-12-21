@@ -136,6 +136,34 @@
     return Math.round((asUtc - Math.floor(date.getTime() / 1000) * 1000) / 6e4);
   }
 
+
+  /* Longitude de um só corpo (mais leve que planets). */
+  function lonAt(key, date) {
+    if (key === 'quiron') return chironLon(date);
+    if (key === 'nodoNorte') return trueNode(A.MakeTime(date));
+    const b = BODIES.find(x => x[0] === key);
+    return lonOf(key, b[1], A.MakeTime(date));
+  }
+  /* Instantes em que o corpo passa pela longitude alvo entre duas datas (todas as passagens, com retrogradações). */
+  function hits(key, targets, from, to, stepDays) {
+    const step = stepDays * 864e5, out = targets.map(() => []);
+    let t0 = from.getTime(), l0 = lonAt(key, from);
+    for (let t1 = t0 + step; t0 < to.getTime(); t0 = t1, t1 += step) {
+      const l1 = lonAt(key, new Date(t1));
+      if (l0 === null || l1 === null) { l0 = l1; continue; }
+      targets.forEach((tg, i) => {
+        const d0 = diff(l0, tg), d1 = diff(l1, tg);
+        if (Math.sign(d0) !== Math.sign(d1) && Math.abs(d0) < 20 && Math.abs(d1) < 20) {
+          let a = t0, b = t1, da = d0;
+          for (let k = 0; k < 22; k++) { const m = (a + b) / 2, dm = diff(lonAt(key, new Date(m)), tg); if (Math.sign(dm) === Math.sign(da)) { a = m; da = dm; } else b = m; }
+          out[i].push(new Date((a + b) / 2));
+        }
+      });
+      l0 = l1;
+    }
+    return out;
+  }
+
   const SIGNS = ['Áries', 'Touro', 'Gêmeos', 'Câncer', 'Leão', 'Virgem', 'Libra', 'Escorpião', 'Sagitário', 'Capricórnio', 'Aquário', 'Peixes'];
   const signOf = lon => Math.floor(norm(lon) / 30);
   function fmt(lon) {
@@ -156,6 +184,6 @@
     return null;
   }
 
-  const api = { planets, houses, houseOf, solarReturn, zonedToUtc, offsetMin, setChironTable, aspect, diff, norm, fmt, signOf, SIGNS, jd };
+  const api = { lonAt, hits, planets, houses, houseOf, solarReturn, zonedToUtc, offsetMin, setChironTable, aspect, diff, norm, fmt, signOf, SIGNS, jd };
   if (typeof module !== 'undefined') module.exports = api; else root.LapisAstro = api;
 })(typeof window !== 'undefined' ? window : globalThis);
