@@ -45,6 +45,7 @@ function stars(cv) {
 
 /* ---------- vistas ---------- */
 function show(id) {
+  if (window.LapisLeitor) window.LapisLeitor.stop();
   for (const v of ['v-inicio', 'v-form', 'v-wait', 'v-rel']) $('#' + v).classList.toggle('hidden', v !== id);
   $('#btn-new').classList.toggle('hidden', id === 'v-inicio');
   $('#btn-start-top').classList.toggle('hidden', id !== 'v-inicio');
@@ -484,7 +485,8 @@ function bindReport() {
     cur.open = false; if (next && next.tagName === 'DETAILS') { next.open = true; next.scrollIntoView({ behavior: 'smooth', block: 'start' }); next.querySelector('summary').focus({ preventScroll: true }); }
   });
   // barra fixa com PDF e cartão
-  if (!rel.querySelector('.dock')) rel.insertAdjacentHTML('beforeend', `<div class="dock" role="region" aria-label="Levar o relatório"><button class="cta" type="button" data-act="pdf">⇩ Baixar PDF</button><button class="ghost" type="button" data-act="card">Cartão para stories</button></div>`);
+  if (!rel.querySelector('.dock')) rel.insertAdjacentHTML('beforeend', `<div class="dock" role="region" aria-label="Levar o relatório"><button class="cta" type="button" data-act="pdf">⇩ <span class="lg">Baixar </span>PDF</button><button class="ghost" type="button" data-act="card">Cartão<span class="lg"> para stories</span></button></div>`);
+  if (window.LapisLeitor) window.LapisLeitor.attach(rel);
   for (const b of rel.querySelectorAll('[data-act=pdf]')) b.onclick = () => downloadPdf(reportCtx.file, b);
   for (const b of rel.querySelectorAll('[data-act=card]')) b.onclick = () => shareCard(reportCtx.card);
 }
@@ -754,7 +756,7 @@ function loadPdfLib() {
 function toast(msg, ms = 3000) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); return t; }
 /* Captura cada seção do relatório numa largura fixa de 900 px e monta um A4. */
 async function downloadPdf(filename, btn) {
-  btn = btn || document.querySelector('#v-rel [data-act=pdf]'); const old = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando PDF…';
+  btn = btn || document.querySelector('#v-rel [data-act=pdf]'); const old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Gerando PDF…';
   const box = document.createElement('div');
   box.className = 'pdf'; box.style.cssText = 'position:absolute;left:-10000px;top:0;width:900px;background:#fff';
   try {
@@ -762,6 +764,7 @@ async function downloadPdf(filename, btn) {
     for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel section:not(.endbar):not(#metodo):not(#mundo)')) {
       const cl = sec.cloneNode(true);
       for (const t of cl.querySelectorAll('.postab, .acc-next')) t.remove();
+      for (const t of cl.querySelectorAll('.lendo')) t.classList.remove('lendo');
       for (const t of cl.querySelectorAll('.acc-h')) t.classList.remove('acc-h');
       for (const w of cl.querySelectorAll('.wb-wheel')) w.classList.remove('hidden');
       box.appendChild(cl);
@@ -806,7 +809,7 @@ async function downloadPdf(filename, btn) {
     footer();
     pdf.save(filename);
   } catch (e) { console.error(e); toast('Não consegui gerar o PDF. Tente de novo em um computador.'); }
-  finally { box.remove(); btn.disabled = false; btn.textContent = old; }
+  finally { box.remove(); btn.disabled = false; btn.innerHTML = old; }
 }
 window.LapisUI = { startForm, downloadPdf, shareCard, esc, show, state, toast, wheelBlock, setCtx: c => { reportCtx = c; } };
 }
