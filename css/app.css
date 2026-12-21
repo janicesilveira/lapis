@@ -575,7 +575,7 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .logo .lmark{width:34px;height:34px;display:block;filter:drop-shadow(0 0 6px rgba(227,178,60,.25))}
 .logo-s{display:inline-flex;align-items:center;gap:8px}
 .logo-s .lmark{width:22px;height:22px}
-#nome{background:var(--card)}
+#simbolo{background:var(--card)}
 .nome-g{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .nome-mark .lmark{width:100%;max-width:220px;height:auto;display:block;margin:auto;filter:drop-shadow(0 18px 40px rgba(31,58,158,.35))}
 @media(max-width:700px){.nome-g{grid-template-columns:1fr}.nome-mark .lmark{max-width:150px}}
