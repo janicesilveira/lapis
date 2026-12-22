@@ -698,3 +698,13 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .consent .cta{min-height:44px;padding:10px 22px}
 .consent .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 22px;font:600 15px var(--sans);cursor:pointer;min-height:44px}
 #privacidade{color:inherit;opacity:.75}
+
+/* O Lápis em números */
+.num-h{margin-top:34px}
+.num-l{list-style:none;margin:14px 0 22px;padding:0;max-width:720px}
+.num-l li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px 0}
+.num-l i{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.num-l em{display:block;height:100%;border-radius:9px;background:var(--accent)}
+#numeros .fine{color:var(--soft)}
+.num-l b{min-width:5ch;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.num-l li{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.num-l i{grid-column:1/-1;grid-row:2}}
