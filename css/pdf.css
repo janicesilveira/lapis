@@ -1,0 +1,100 @@
+/* Lápis — folha do PDF. Carregada só na página invisível em que js/pdf.js monta as folhas.
+   Uma folha A4 tem 900 × 1273 px: 1 px = 0,2333 mm. */
+:root{color-scheme:light}
+html,body{margin:0;background:#fff}
+.pdf{--bg:#fff;--ink:#14183a;--soft:#4a5078;--line:#dcdeeb;--card:#fff;--card2:#f1f3fb;--accent:#1f3a9e;--gold2:#8a650c;--shadow:none;--shadow2:none;background:#fff;color:#14183a}
+.pdf .navr,.pdf .endbar,.pdf .noprint,.pdf .viewtog,.pdf .big3,.pdf .stars,.pdf .wheelbox>.meta,.pdf .ch-pick,.pdf #ch-man,.pdf #ch-man-open{display:none!important}
+
+/* folha, cabeçalho e rodapé */
+.folha{position:relative;width:900px;height:1273px;overflow:hidden}
+.folha-c{position:absolute;left:64px;right:64px;top:92px;bottom:88px}
+.folha-t{position:absolute;left:64px;right:64px;top:38px;display:flex;justify-content:space-between;gap:24px;padding-bottom:9px;border-bottom:1px solid var(--line);font:500 12.5px/1.4 var(--sans);color:var(--soft)}
+.folha-t span{white-space:nowrap}
+.folha-r{position:absolute;left:64px;right:64px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font:500 12.5px/1.4 var(--sans);color:var(--soft)}
+.folha-r .marca{display:flex;align-items:center;gap:9px}
+.folha-r .lmark{width:24px;height:24px;display:block}
+
+/* capa: a primeira folha inteira, igual em todas as leituras */
+.folha.capa .folha-c{top:0;display:flex;flex-direction:column}
+.pdf .rhero{flex:1;margin:0 -64px;padding:64px;display:flex;flex-direction:column}
+.pdf .hero-grid{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:24px;width:100%}
+.pdf .rhero .kicker{font-size:15px}
+.pdf .rhero h1{font-size:64px;max-width:11em}
+.pdf .rhero .lead{font-size:20px;max-width:60ch}
+.pdf .when{max-width:560px;margin:20px 0 16px}
+.pdf .when b{font-size:32px}
+.pdf .wheelbox .mandala{width:500px;max-width:none;height:auto;margin:0 auto;display:block}
+.pdf .relogio{width:470px}
+.pdf .summary{margin:28px 0 0;padding:0}
+.pdf .summary .box{grid-template-columns:repeat(3,minmax(0,1fr));padding:24px 26px}
+
+/* seções e textos */
+.pdf .band,.pdf .band.soul{padding:0!important;margin:44px 0 0;background:none!important;color:#14183a}
+.pdf .in,.pdf #caminho .in,.pdf #sintese .in{max-width:none;margin:0;padding:0}
+.pdf{line-height:1.6}
+.pdf p{max-width:none;line-height:1.55}
+.pdf h2{font-size:38px;padding-top:15px;margin-bottom:.4em;position:relative}
+.pdf .band h2::before{content:"";position:absolute;left:0;top:0;width:56px;height:3px;background:#d9a521}
+.pdf h3{font-size:23px}
+.pdf .summary h3{font-size:14px}
+.pdf .soul .in,.pdf .cols{display:block}
+.pdf .cols>*+*{margin-top:24px}
+.pdf .soul blockquote{margin-top:26px}
+.pdf blockquote{padding:26px 30px;font-size:28px}
+.pdf blockquote+.small,.pdf .dom-box+p,.pdf .duo+p,.pdf .com+.small,.pdf .cols2+.small,.pdf .cols2+p{margin-top:16px}
+.pdf .band.soul h2,.pdf .band.soul h3,.pdf .band.soul p,.pdf .band.soul li,.pdf .soul .bul b{color:#14183a}
+.pdf .band.soul .small,.pdf .band.soul .tech{color:var(--soft)}
+.pdf .band.soul .perguntas b,.pdf .soul .bul li::before{color:#8a650c}
+.pdf .soul .bul li{background:#f6f7fc;border-color:#e2e3ee}
+.pdf .soul .bul.hb .ab{background:rgba(31,58,158,.08);color:var(--accent)}
+.pdf .band.soul blockquote,.pdf .band.soul blockquote cite{color:#fff}
+.pdf .perguntas{font-size:23px}
+.pdf .perguntas b{font-weight:500}
+.pdf .t .tag{border-radius:12px}
+.pdf .sala .hot{white-space:nowrap;font-size:10px;padding:3px 7px;letter-spacing:.03em}
+.pdf .lendo{background:none;box-shadow:none}
+
+/* quadros */
+.pdf .t,.pdf .sala,.pdf .home,.pdf .summary .box{background:#f6f7fc;box-shadow:none}
+.pdf blockquote{box-shadow:none}
+.pdf .t{padding:20px}
+.pdf .three,.pdf .com{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pdf .three:has(>:nth-child(2):last-child),.pdf .three:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.pdf .four,.pdf .duo,.pdf .cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pdf .ritos{grid-template-columns:minmax(0,1fr);gap:12px}
+.pdf .rito{padding:16px 20px}
+.pdf .rit{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pdf .salas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pdf .sets{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pdf .set{padding:12px 12px 34px}
+.pdf .set.agora::after{position:static;display:block;margin-top:6px}
+.pdf .set p{padding-right:0;font-size:13.5px}
+.pdf .home{grid-template-columns:minmax(0,1fr) 200px;padding:24px 28px}
+.pdf .dgrid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px}
+.pdf .qtab-wrap,.pdf .tl-wrap{overflow:visible}
+.pdf .qtab th,.pdf .qtab td{padding:11px 16px}
+.pdf .tl-svg{min-width:0}
+.pdf .tl li.passado,.pdf .set.passado,.pdf .rito.passado{opacity:1}
+.pdf .tl li{padding:7px 0}
+.pdf .rrow{grid-template-columns:2em minmax(0,12em) minmax(0,1fr);padding:11px 0}
+.pdf .rrow .bar{grid-column:auto}
+.pdf .rrow .why{grid-column:2/4}
+.pdf .dom-g{box-shadow:none;border:1.5px solid #d9a521;background:#1f3a9e}
+.pdf .duo .dom-box{padding:16px 18px;gap:12px}
+.pdf .duo .dom-g{width:42px;height:42px;font-size:21px}
+.pdf .duo .dom-box p{font-size:15px}
+/* mês a mês: um mês por faixa, para ler na largura toda */
+.pdf .meses{grid-template-columns:minmax(0,1fr)}
+.pdf .mes li{padding:7px 0}
+/* mapa-múndi */
+.pdf .band.world h2{color:#14183a}
+.pdf .band.world p{color:#14183a}
+.pdf #mapa{background:#0b1236;border-radius:18px}
+.pdf .legend{color:var(--soft)}
+/* salas da carta */
+.pdf .salas.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pdf .salas.compact .sala{padding:14px}
+.pdf .salas.compact .sala-h{gap:10px;align-items:flex-start}
+.pdf .salas.compact .door{width:32px;height:32px;font-size:18px}
+/* palavras do glossário: no papel não se toca nelas */
+.pdf .gl{text-decoration:none;padding:0;background:none}

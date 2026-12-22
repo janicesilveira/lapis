@@ -62,7 +62,7 @@
     // onde
     const rel = onde(L, P, b.date, u.cands || []);
     const br = rel.filter(x => x.c.br).slice(0, 5), mundo = rel.filter(x => !x.c.br).slice(0, 5);
-    const onPl = x => x.pl.slice(0, 3).map(p => `${gl(p.k)} ${p.onde === 'mc' ? `${NM[p.k]} no Meio do Céu` : p.onde === 'c10' ? `${NM[p.k]} na sala 10` : `${NM[p.k]} no Ascendente`}`).join(' · ');
+    const onPl = x => x.pl.slice(0, 3).map(p => `${gl(p.k)}\u00a0${p.onde === 'mc' ? `${NM[p.k]} no Meio do Céu` : p.onde === 'c10' ? `${NM[p.k]} na sala 10` : `${NM[p.k]} no Ascendente`}`).join(' · ');
     const cityCard = (x, i) => `<li><span class="tl-age">${i + 1}</span><div><b>${esc(x.c.name)}</b> <span class="tl-q">${esc(x.c.label)}</span><br><span class="small">${onPl(x)}</span></div></li>`;
 
     // quando
