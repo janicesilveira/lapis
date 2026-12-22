@@ -3,7 +3,7 @@
    Nunca enviamos nome, data, hora ou cidade de nascimento. Quem clicou em "Recusar" não é contado.
    O GoatCounter conta uma vez por pessoa a mesma leitura repetida em poucas horas. */
 (function (root) {
-  const CODE = '';  // código da conta, ex.: 'lapis-astrologia' para https://lapis-astrologia.goatcounter.com
+  const CODE = 'lapis-astrologia';  // código da conta, ex.: 'lapis-astrologia' para https://lapis-astrologia.goatcounter.com
   const BASE = `https://${CODE}.goatcounter.com`;
   const LEITURAS = { alma: 'Mapa da Alma', sol: 'Onde passar o aniversário', ano: 'Ano pessoal', ciclos: 'Ciclos da vida', vocacao: 'Vocação da Alma', kids: 'Astro Kids', par: 'Encontro de almas' };
   /* País pelo fuso horário. O que não estiver aqui entra como "outros". */
