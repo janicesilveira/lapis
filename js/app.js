@@ -488,6 +488,7 @@ function bindReport() {
   });
   // barra fixa com PDF e cartão
   if (!rel.querySelector('.dock')) rel.insertAdjacentHTML('beforeend', `<div class="dock" role="region" aria-label="Levar o relatório"><button class="cta" type="button" data-act="pdf">⇩ <span class="lg">Baixar </span>PDF</button><button class="ghost" type="button" data-act="card">Cartão<span class="lg"> para stories</span></button></div>`);
+  if (window.LapisGlossario) window.LapisGlossario.attach(rel, openInfo);
   if (window.LapisLeitor) window.LapisLeitor.attach(rel);
   for (const b of rel.querySelectorAll('[data-act=pdf]')) b.onclick = () => downloadPdf(reportCtx.file, b);
   for (const b of rel.querySelectorAll('[data-act=card]')) b.onclick = () => shareCard(reportCtx.card);
@@ -508,7 +509,7 @@ function diverse(list, key, max, n) {
 function cityLine(x, i) {
   const bad = x.score < 54;
   const why = (bad ? x.neg : x.pos).slice(0, 2).map(p => p.txt).join('. ');
-  return `<div class="rrow"><span class="n">${i + 1}</span><span class="nm">${esc(x.city.name)}<small>${esc(x.city.label)}</small></span><div class="bar" role="img" aria-label="${x.score} de 100"><i class="${x.score >= 68 ? "nv-a" : x.score >= 54 ? "nv-b" : x.score >= 38 ? "nv-c" : "nv-d"}" style="width:${x.score}%"></i></div><span class="why"><b>${x.score}</b>/100<span class="lvl${bad ? ' bad' : ''}">${x.nivel}</span> · ${esc(why)}.</span></div>`;
+  return `<div class="rrow"><span class="n">${i + 1}</span><span class="nm">${esc(x.city.name)}<small>${esc(x.city.label)}</small></span><div class="bar" role="img" aria-label="${x.score} de 100"><i class="${x.score >= 68 ? "nv-a" : x.score >= 54 ? "nv-b" : x.score >= 38 ? "nv-c" : "nv-d"}" style="width:${x.score}%"></i></div><span class="why"><b>${x.score}</b>/100<span class="lvl${bad ? ' bad' : ''}">${x.nivel}</span>${why ? ` · ${esc(why)}.` : ''}</span></div>`;
 }
 
 function renderSol(b) {
@@ -611,7 +612,7 @@ function renderSol(b) {
 
 <section class="band" id="chaves" style="padding-top:0"><div class="in">
  <h2>O mapa do ano em quatro chaves</h2>
- <p>Em cada cidade, os planetas do ano caem em salas diferentes da vida. Escolha a cidade e veja onde o ano pede o seu coração, a sua energia, o seu esforço e onde ele abre portas.</p>
+ <p>Em cada cidade, os planetas do ano caem em salas diferentes da vida. <span class="noprint">Escolha a cidade. </span>Veja onde o ano pede o seu coração, a sua energia, o seu esforço e onde ele abre portas.</p>
  <div class="ch-pick">
   <label for="ch-sel">Cidade</label>
   <select id="ch-sel">${chOpts.map((x, i) => `<option value="${i}">${esc(x.city.name)}${x.city.manual ? '' : ', ' + esc(x.city.label)} · nota ${x.score}</option>`).join('')}</select>
@@ -690,6 +691,7 @@ function bindChaves(r, opts) {
     if (!c) return; const x = avalia(c);
     $('#ch-nota').innerHTML = notaHtml(x);
     $('#ch-cards').innerHTML = chavesHtml(r.rsP, x.houses, c.manual ? c.name : `${c.name}, ${c.label}`);
+    if (window.LapisGlossario) { LapisGlossario.atualizar($('#ch-nota')); LapisGlossario.atualizar($('#ch-cards')); }
   };
   sel.onchange = () => { show(opts[+sel.value].city); inp.value = ''; };
   autocomplete(inp, $('#ch-list'), c => { if (c) show(c); });
@@ -758,71 +760,15 @@ async function shareCard(c) {
   toast('Cartão salvo nas suas imagens.');
 }
 
-/* ---------- PDF ---------- */
-let pdfLib = null;
-const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-function loadPdfLib() {
-  if (!pdfLib) pdfLib = Promise.all([loadScript('js/vendor/html2canvas.min.js'), loadScript('js/vendor/jspdf.umd.min.js')]);
-  return pdfLib;
-}
+/* ---------- PDF (a montagem das páginas está em js/pdf.js) ---------- */
 function toast(msg, ms = 3000) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); return t; }
-/* Captura cada seção do relatório numa largura fixa de 900 px e monta um A4. */
 async function downloadPdf(filename, btn) {
   if (window.LapisMedida) LapisMedida.track('pdf_' + state.kind);
-  btn = btn || document.querySelector('#v-rel [data-act=pdf]'); const old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Gerando PDF…';
-  const box = document.createElement('div');
-  box.className = 'pdf'; box.style.cssText = 'position:absolute;left:-10000px;top:0;width:900px;background:#fff';
-  try {
-    await loadPdfLib(); await document.fonts.ready;
-    for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel section:not(.endbar):not(#metodo):not(#mundo)')) {
-      const cl = sec.cloneNode(true);
-      for (const t of cl.querySelectorAll('.postab, .acc-next, .ouvir-sec')) t.remove();
-      for (const t of cl.querySelectorAll('.lendo')) t.classList.remove('lendo');
-      for (const t of cl.querySelectorAll('.acc-h')) t.classList.remove('acc-h');
-      for (const w of cl.querySelectorAll('.wb-wheel')) w.classList.remove('hidden');
-      box.appendChild(cl);
-    }
-    document.body.appendChild(box);
-    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
-    const PW = 210, PH = 297, M = 12, TOP = 12, BOT = PH - 16, CW = PW - 2 * M;
-    let y = TOP, page = 1;
-    const footer = () => { pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8); pdf.setTextColor(120, 126, 160); pdf.text('Lápis · astrologia da alma', M, PH - 8); pdf.text(String(page), PW - M, PH - 8, { align: 'right' }); };
-    const newPage = () => { footer(); pdf.addPage(); page++; y = TOP; };
-    /* procura uma linha em branco perto do corte, para não partir texto ao meio */
-    const blankRow = (cv, want, minY) => {
-      const g = cv.getContext('2d', { willReadFrequently: true }), w = cv.width, h0 = Math.max(1, want - minY);
-      const d = g.getImageData(0, minY, w, h0).data;
-      for (let r = h0 - 1; r >= 0; r -= 2) {
-        const o = r * w * 4, r0 = d[o], g0 = d[o + 1], b0 = d[o + 2]; let ok = true;
-        for (let i = o; i < o + w * 4; i += 24) if (Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0) > 18) { ok = false; break; }
-        if (ok) return minY + r;
-      }
-      return -1;
-    };
-    const place = (src, sy, sh) => {
-      const c2 = document.createElement('canvas'); c2.width = src.width; c2.height = sh;
-      const g = c2.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c2.width, sh); g.drawImage(src, 0, -sy);
-      const h = sh * CW / src.width; pdf.addImage(c2.toDataURL('image/jpeg', 0.9), 'JPEG', M, y, CW, h); y += h + 4;
-    };
-    for (const sec of box.children) {
-      const area = sec.offsetWidth * sec.offsetHeight || 1;
-      const cv = await window.html2canvas(sec, { scale: Math.min(2, Math.sqrt(14e6 / area)), backgroundColor: '#ffffff', windowWidth: 900, width: 900, logging: false });
-      const pxPerMm = cv.width / CW;
-      let top = 0;
-      while (top < cv.height) {
-        const room = (BOT - y) * pxPerMm, rest = cv.height - top;
-        if (rest <= room) { place(cv, top, rest); break; }
-        const full = (BOT - TOP) * pxPerMm;
-        if (room < full * 0.25) { newPage(); continue; }
-        let cut = blankRow(cv, Math.floor(top + room), Math.floor(top + room * 0.35));
-        if (cut <= top + full * 0.2) { if (room < full * 0.98) { newPage(); continue; } if (cut <= top + 20) cut = Math.floor(top + room); }
-        place(cv, top, cut - top); top = cut; newPage();
-      }
-    }
-    footer();
-    pdf.save(filename);
-  } catch (e) { console.error(e); toast('Não consegui gerar o PDF. Tente de novo em um computador.'); }
-  finally { box.remove(); btn.disabled = false; btn.innerHTML = old; }
+  btn = btn || document.querySelector('#v-rel [data-act=pdf]');
+  const old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Gerando PDF…';
+  try { await window.LapisPdf.baixar($('#v-rel'), filename, (n, t) => { btn.textContent = `Página ${n} de ${t}…`; }); }
+  catch (e) { console.error(e); toast('Não consegui gerar o PDF. Tente de novo em um computador.'); }
+  finally { btn.disabled = false; btn.innerHTML = old; }
 }
 window.LapisUI = { startForm, downloadPdf, shareCard, esc, show, state, toast, wheelBlock, setCtx: c => { reportCtx = c; } };
 }

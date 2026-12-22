@@ -5,7 +5,7 @@ Site com duas leituras para autoconhecimento:
 - **Onde o Sol renasce**: em que cidade passar o aniversário (Revolução Solar relocada, regras de Volguine e Discepolo).
 - **Mapa da Alma**: leitura do mapa natal (temperamento, tríade, caminho da alma, mestres, sombra, as 12 salas).
 
-Tudo é calculado no navegador de quem usa. Nenhum dado é enviado.
+Tudo é calculado no navegador de quem usa. Os dados de nascimento nunca são enviados. O site conta visitas, país e tipo de leitura (`js/medida.js` com consentimento, `js/numeros.js` sem cookies).
 
 ## Como funciona
 

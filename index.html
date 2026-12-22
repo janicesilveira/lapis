@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1797910000">
+<link rel="stylesheet" href="css/app.css?v=1797940900">
 </head>
 <body>
 <header class="top">
@@ -153,8 +153,23 @@
    <div class="stats">
     <div><b>&lt; 1′</b><span>de diferença para a Swiss Ephemeris, referência dos astrólogos</span></div>
     <div><b>5.570</b><span>municípios brasileiros e 13 mil cidades do mundo</span></div>
-    <div><b>100%</b><span>calculado no seu aparelho, nada é enviado</span></div>
+    <div><b>100%</b><span>calculado no seu aparelho, sem enviar os seus dados de nascimento</span></div>
    </div>
+  </div>
+ </section>
+
+ <section class="band" id="numeros" hidden>
+  <div class="in">
+   <h2>O Lápis em números</h2>
+   <div class="stats">
+    <div><b id="num-mapas"></b><span>mapas já consultados</span></div>
+    <div><b id="num-visitas"></b><span>visitas ao site</span></div>
+    <div><b id="num-paises"></b><span id="num-paises-t"></span></div>
+   </div>
+   <h3 class="num-h">As leituras mais procuradas</h3>
+   <ul class="num-l" id="num-lidas"></ul>
+   <p id="num-onde-p"><b>De onde consultam:</b> <span id="num-onde"></span>.</p>
+   <p class="fine">Contagem anônima e sem cookies. O país é aproximado, pelo fuso horário do aparelho. Quem clica em "Recusar" no aviso de cookies deixa de ser contado.</p>
   </div>
  </section>
 
@@ -223,7 +238,7 @@
    <details><summary>O que é a Revolução Solar relocada?</summary><p>É o mapa do instante em que o Sol volta à posição exata do seu nascimento, todo ano perto do aniversário. Pela técnica de Volguine e Discepolo, estar em outra cidade nesse instante muda as casas do mapa e, com elas, o tom do ano.</p></details>
    <details><summary>Preciso viajar para aproveitar?</summary><p>Não. O relatório mostra como fica o ano na cidade onde você mora e como viver bem esse céu. A viagem é uma escolha a mais, não uma obrigação.</p></details>
    <details><summary>Que linha de astrologia o Lápis segue?</summary><p>A astrologia psicológica e esotérica: Liz Greene, Howard Sasportas, Stephen Arroyo, Alice Bailey, Annick de Souzenelle e Carl Gustav Jung. A astrologia descreve tendências e convites; as escolhas continuam sendo suas.</p></details>
-   <details><summary>Meus dados ficam guardados?</summary><p>Só no seu próprio aparelho, para você não precisar digitar de novo. Nada é enviado para servidor nenhum.</p></details>
+   <details><summary>Meus dados ficam guardados?</summary><p>Só no seu próprio aparelho, para você não precisar digitar de novo. Os seus dados de nascimento não são enviados para servidor nenhum. Contamos apenas, de forma anônima, quantas visitas e leituras são feitas e de que país.</p></details>
   </div>
  </section>
 </main>
@@ -324,30 +339,33 @@
 
 <footer class="foot"><div class="in"><span class="logo-s"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzr)"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg>Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span><a href="#" id="privacidade" hidden>Privacidade e cookies</a></div></footer>
 
-<script src="js/medida.js?v=1797864816"></script>
-<script src="js/vendor/astronomy.min.js?v=1797864816"></script>
-<script src="js/astro.js?v=1797864816"></script>
-<script src="js/rs.js?v=1797864816"></script>
-<script src="js/chart.js?v=1797864816"></script>
-<script src="js/texts-rs.js?v=1797864816"></script>
-<script src="js/texts-alma.js?v=1797864816"></script>
-<script src="js/texts-alma2.js?v=1797864816"></script>
-<script src="js/alma-extra.js?v=1797864816"></script>
-<script src="js/texts-mito.js?v=1797864816"></script>
-<script src="js/dominante.js?v=1797864816"></script>
-<script src="js/texts-ciclos.js?v=1797864816"></script>
-<script src="js/ciclos.js?v=1797864816"></script>
-<script src="js/texts-ano.js?v=1797864816"></script>
-<script src="js/ano.js?v=1797864816"></script>
-<script src="js/texts-vocacao.js?v=1797864816"></script>
-<script src="js/vocacao.js?v=1797864816"></script>
-<script src="js/texts-kids.js?v=1797864816"></script>
-<script src="js/kids.js?v=1797864816"></script>
-<script src="js/texts-par.js?v=1797864816"></script>
-<script src="js/par.js?v=1797864816"></script>
-<script src="js/alma.js?v=1797864816"></script>
-<script src="js/leitor.js?v=1797864816"></script>
-<script src="js/busca.js?v=1797910000"></script>
-<script src="js/app.js?v=1797864816"></script>
+<script src="js/medida.js?v=1797940900"></script>
+<script src="js/numeros.js?v=1797940900"></script>
+<script src="js/vendor/astronomy.min.js?v=1797940900"></script>
+<script src="js/astro.js?v=1797940900"></script>
+<script src="js/rs.js?v=1797940900"></script>
+<script src="js/chart.js?v=1797940900"></script>
+<script src="js/texts-rs.js?v=1797940900"></script>
+<script src="js/texts-alma.js?v=1797940900"></script>
+<script src="js/texts-alma2.js?v=1797940900"></script>
+<script src="js/alma-extra.js?v=1797940900"></script>
+<script src="js/texts-mito.js?v=1797940900"></script>
+<script src="js/dominante.js?v=1797940900"></script>
+<script src="js/texts-ciclos.js?v=1797940900"></script>
+<script src="js/ciclos.js?v=1797940900"></script>
+<script src="js/texts-ano.js?v=1797940900"></script>
+<script src="js/ano.js?v=1797940900"></script>
+<script src="js/texts-vocacao.js?v=1797940900"></script>
+<script src="js/vocacao.js?v=1797940900"></script>
+<script src="js/texts-kids.js?v=1797940900"></script>
+<script src="js/kids.js?v=1797940900"></script>
+<script src="js/texts-par.js?v=1797940900"></script>
+<script src="js/par.js?v=1797940900"></script>
+<script src="js/alma.js?v=1797940900"></script>
+<script src="js/leitor.js?v=1797940900"></script>
+<script src="js/pdf.js?v=1797940900"></script>
+<script src="js/glossario.js?v=1797940900"></script>
+<script src="js/busca.js?v=1797940900"></script>
+<script src="js/app.js?v=1797940900"></script>
 </body>
 </html>
