@@ -699,6 +699,20 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .consent .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 22px;font:600 15px var(--sans);cursor:pointer;min-height:44px}
 #privacidade{color:inherit;opacity:.75}
 
+/* glossário */
+.gl{cursor:help;text-decoration:underline dotted var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;padding-block:.35em;-webkit-tap-highlight-color:rgba(217,165,33,.25)}
+.gl:hover{background:rgba(217,165,33,.16)}
+.pdf .gl{text-decoration:none;padding:0}
+.gl-dica{font-size:14.5px;opacity:.9;margin:0 0 16px}
+.gl-dica span{text-decoration:underline dotted var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.gl-dica .linkb{color:inherit;margin:0;min-height:0;padding:4px 0}
+.gl-v p{margin:0 0 12px}
+.gl-v .gl-alma{border-left:3px solid var(--gold);padding-left:14px;font:italic 500 19px/1.45 var(--disp)}
+.gl-l{display:flex;flex-wrap:wrap;gap:8px}
+.gl-l button{background:var(--card2);color:inherit;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font:600 15px var(--sans);cursor:pointer}
+dialog:has(.gl-v){max-height:min(80vh,680px);overflow-y:auto}
+@media print{.gl{text-decoration:none}.gl-dica{display:none}}
+
 /* O Lápis em números */
 .num-h{margin-top:34px}
 .num-l{list-style:none;margin:14px 0 22px;padding:0;max-width:720px}
