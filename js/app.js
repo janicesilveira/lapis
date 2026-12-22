@@ -488,6 +488,7 @@ function bindReport() {
   });
   // barra fixa com PDF e cartão
   if (!rel.querySelector('.dock')) rel.insertAdjacentHTML('beforeend', `<div class="dock" role="region" aria-label="Levar o relatório"><button class="cta" type="button" data-act="pdf">⇩ <span class="lg">Baixar </span>PDF</button><button class="ghost" type="button" data-act="card">Cartão<span class="lg"> para stories</span></button></div>`);
+  if (window.LapisGlossario) window.LapisGlossario.attach(rel, openInfo);
   if (window.LapisLeitor) window.LapisLeitor.attach(rel);
   for (const b of rel.querySelectorAll('[data-act=pdf]')) b.onclick = () => downloadPdf(reportCtx.file, b);
   for (const b of rel.querySelectorAll('[data-act=card]')) b.onclick = () => shareCard(reportCtx.card);
@@ -690,6 +691,7 @@ function bindChaves(r, opts) {
     if (!c) return; const x = avalia(c);
     $('#ch-nota').innerHTML = notaHtml(x);
     $('#ch-cards').innerHTML = chavesHtml(r.rsP, x.houses, c.manual ? c.name : `${c.name}, ${c.label}`);
+    if (window.LapisGlossario) { LapisGlossario.atualizar($('#ch-nota')); LapisGlossario.atualizar($('#ch-cards')); }
   };
   sel.onchange = () => { show(opts[+sel.value].city); inp.value = ''; };
   autocomplete(inp, $('#ch-list'), c => { if (c) show(c); });
@@ -776,7 +778,7 @@ async function downloadPdf(filename, btn) {
     await loadPdfLib(); await document.fonts.ready;
     for (const sec of document.querySelectorAll('#v-rel > header, #v-rel > .summary, #v-rel section:not(.endbar):not(#metodo):not(#mundo)')) {
       const cl = sec.cloneNode(true);
-      for (const t of cl.querySelectorAll('.postab, .acc-next, .ouvir-sec')) t.remove();
+      for (const t of cl.querySelectorAll('.postab, .acc-next, .ouvir-sec, .gl-dica')) t.remove();
       for (const t of cl.querySelectorAll('.lendo')) t.classList.remove('lendo');
       for (const t of cl.querySelectorAll('.acc-h')) t.classList.remove('acc-h');
       for (const w of cl.querySelectorAll('.wb-wheel')) w.classList.remove('hidden');
