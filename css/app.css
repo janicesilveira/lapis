@@ -734,3 +734,36 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .consent .cta{min-height:44px;padding:10px 22px}
 .consent .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 22px;font:600 15px var(--sans);cursor:pointer;min-height:44px}
 #privacidade{color:inherit;opacity:.75}
+
+/* busca */
+.top #btn-busca{display:inline-flex;align-items:center;gap:8px;margin-left:auto;white-space:nowrap;color:#dfe3f7;background:rgba(255,255,255,.07)}
+.top #btn-busca:hover{background:rgba(255,255,255,.14)}
+.top #btn-busca svg,.bu-f svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.top #btn-busca~.pill{margin-left:0;white-space:nowrap}
+.top .topnav:not(.hidden)~#btn-busca{margin-left:0}
+@media(max-width:760px){.top{gap:10px}.top .topnav:not(.hidden)~#btn-busca{margin-left:auto}.top .pill{padding-inline:14px}}
+@media(max-width:359px){.top .logo span{display:none}}
+#busca{width:min(680px,calc(100vw - 24px));max-width:none;margin:clamp(12px,8vh,80px) auto auto;padding:0;max-height:min(760px,calc(100dvh - 24px));overflow:hidden}
+#busca[open]{display:flex;flex-direction:column}
+.bu-top{display:flex;align-items:center;gap:6px;padding:16px 10px 12px 18px;border-bottom:1px solid var(--line)}
+.bu-f{flex:1;position:relative}
+.bu-f svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--soft);pointer-events:none}
+.bu-f input{padding-left:46px;-webkit-appearance:none;appearance:none}
+.bu-x{background:none;border:0;color:var(--accent);font:600 15px var(--sans);padding:0 12px;min-height:48px;cursor:pointer}
+.bu-volta{align-self:flex-start;margin:6px 20px 0}
+.bu-n{font-size:14px;color:var(--soft);margin:12px 20px 0}.bu-n:empty{display:none}
+.bu-c{overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 22px}
+.bu-dica{margin:12px 0 14px}
+.bu-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bu-chips button{background:var(--card2);color:inherit;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font:600 15px var(--sans);cursor:pointer}
+.bu-g h3{font-size:22px;margin:18px 0 4px;color:var(--gold2)}
+.bu-g ul{list-style:none;margin:0 -10px;padding:0}
+.bu-r{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:12px 10px;color:inherit;font:400 16px/1.45 var(--sans);text-decoration:none;cursor:pointer}
+.bu-r:hover,.bu-r:focus-visible{background:var(--card2);outline-offset:-3px}
+.bu-i{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--card2);color:var(--accent);font:400 20px/1 var(--sans),"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols"}
+.bu-r:hover .bu-i{background:var(--card)}
+.bu-t b{display:block}.bu-t small{display:block;font-size:14.5px;color:var(--soft)}
+#busca mark{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;border-radius:3px}
+.bu-v{padding-top:10px}.bu-v .bu-i{width:52px;height:52px;font-size:28px;margin-bottom:12px}
+.bu-v h3{outline:none}.bu-v ul{padding-left:20px}.bu-v li{margin-bottom:8px}
+.bu-achado{background:color-mix(in srgb,var(--gold) 24%,transparent);border-radius:8px}

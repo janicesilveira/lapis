@@ -13,3 +13,4 @@ Tudo é calculado no navegador de quem usa. Nenhum dado é enviado.
 - `data/cities.json`: municípios do Brasil (IBGE) e cidades do mundo com mais de 50 mil habitantes (GeoNames), com fusos IANA.
 - `data/chiron.json`: tabela de Quíron de 1900 a 2100, gerada com a Swiss Ephemeris.
 - `ferramentas/`: scripts que geram os dados e conferem o motor contra a Swiss Ephemeris (erro máximo abaixo de 1 minuto de arco).
+- `js/busca.js`: a busca do site. As leituras, as perguntas e o método são lidos da própria página inicial; o que for acrescentado lá já entra na busca. Para incluir artigos, carregue antes dela um script com `window.LAPIS_ARTIGOS = [{ titulo, resumo, texto, url, palavras }]`.
