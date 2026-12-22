@@ -276,19 +276,8 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
  .review{grid-template-columns:minmax(0,1fr) auto}.review dt{grid-column:1/3;padding-bottom:0;border:0}.review dd{padding-top:4px}
 }
 
-/* PDF: tema claro e larguras de computador */
-.pdf{--bg:#fff;--ink:#14183a;--soft:#4a5078;--line:#e2e3ee;--card:#fff;--card2:#f3f5fd;--accent:#1f3a9e;--gold2:#8a650c;color-scheme:light;background:#fff;color:#14183a}
-.pdf .navr,.pdf .endbar,.pdf .noprint,.pdf .viewtog,.pdf .big3,.pdf .stars{display:none!important}
-.pdf .hero-grid,.pdf .soul .in,.pdf .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pdf .rit,.pdf .summary .box,.pdf .three,.pdf .salas{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pdf .home{grid-template-columns:minmax(0,1fr) 200px}
-.pdf .rrow{grid-template-columns:2em minmax(0,12em) minmax(0,1fr)}.pdf .rrow .bar{grid-column:auto}.pdf .rrow .why{grid-column:2/4}
-.pdf .summary{margin-top:0;padding-top:24px}
-.pdf .t,.pdf .sala,.pdf .home,.pdf .summary .box,.pdf blockquote{box-shadow:none}
-.pdf .hero-wheel{order:0}
 .big3 .chip{display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:9px 16px;font:600 14.5px var(--sans);min-height:42px}
 .big3 .chip b{font-size:12px;color:var(--gold-l)}
-.pdf .viewtog,.pdf .wheelbox>.meta{display:none}
 /* página inicial: as duas ferramentas */
 .hero-head{max-width:760px;margin:0 auto 40px;text-align:center}
 .hero-head h1{font-size:clamp(40px,6vw,68px)}
@@ -395,9 +384,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .plist li{display:flex;gap:10px;align-items:flex-start}
 .pg{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lapis);color:#fff;font:16px/1 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif}
 .elg{width:16px;height:16px;vertical-align:-2px;margin-right:8px}
-.pdf .four{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pdf .salas{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pdf .t,.pdf .sala,.pdf .home,.pdf .summary .box{background:#f6f7fc}
 /* quadro resumo e tópicos */
 .qtab-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .qtab{width:100%;border-collapse:collapse;font-size:15.5px}
@@ -417,12 +403,7 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .soul .bul b{color:var(--gold-l)}
 .soul .bul li::before{color:var(--gold-l)}
 @media(max-width:600px){.qtab th{white-space:normal;width:34%}.qtab th,.qtab td{padding:12px}}
-.pdf .qtab-wrap{overflow:visible}
 
-.pdf .soul .bul li{background:#f6f7fc;border-color:#e2e3ee;color:#14183a}
-.pdf .soul .bul b{color:#14183a}
-.pdf .soul .bul li::before{color:#8a650c}
-.pdf .soul h2,.pdf .soul p,.pdf .soul li{color:#14183a}
 /* resultados em abas (acordeão) */
 #v-rel{padding-bottom:96px}
 .acc{max-width:1180px;margin:14px auto;padding:0 max(3vw,12px)}
@@ -458,13 +439,10 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .ch-pick select,.ch-pick input{width:100%;min-height:50px}
 .ch-city{margin:4px 0 0;color:var(--soft)}
 @media(max-width:700px){.ch-pick{grid-template-columns:minmax(0,1fr)}}
-.pdf .ch-pick{display:none}
 .bar i.nv-a{background:linear-gradient(90deg,#c99316,#f0c24b)}
 .bar i.nv-b{background:linear-gradient(90deg,#1f3a9e,#4f6fe0)}
 .bar i.nv-c{background:linear-gradient(90deg,#b8742a,#d99a4e)}
 .bar i.nv-d{background:linear-gradient(90deg,#b8322a,#e0614a)}
-.pdf .cols{grid-template-columns:minmax(0,1fr)}
-.pdf .soul .in{grid-template-columns:minmax(0,1fr)}
 
 /* cidade fora da lista */
 .linkb{background:none;border:0;padding:10px 0 0;color:var(--soft);font:500 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
@@ -511,7 +489,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .dsvg .d-nm{font:600 20px Cinzel,serif;fill:var(--ink)}
 .dsvg .d-sm{font:12.5px var(--sans);fill:var(--soft)}
 @media(max-width:820px){.dgrid{grid-template-columns:1fr}}
-.pdf .dgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 /* tópicos com selo de símbolos */
 .bul.hb li{display:flex;gap:14px;padding-left:14px;align-items:flex-start}
 .bul.hb li::before{display:none}
@@ -521,7 +498,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .sala.cheia{border-color:rgba(217,165,33,.7);box-shadow:0 0 0 1px rgba(217,165,33,.35),var(--shadow)}
 .sala .hot{display:inline-block;margin-top:6px;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8a650c;background:rgba(217,165,33,.16);padding:3px 9px;border-radius:999px}
 .perguntas b{color:var(--gold-l)}
-.pdf .perguntas b{color:#8a650c}
 
 /* temperamentos de Ambelain */
 .amb{margin-top:30px}
@@ -540,9 +516,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .band.soul blockquote{color:#ffe9b0}
 .band.soul .perguntas b{color:var(--gold-l)}
 .acc>section.soul{border-color:var(--gold)}
-.pdf .band.soul{background:#fff!important;color:#14183a}
-.pdf .band.soul h2,.pdf .band.soul h3,.pdf .band.soul p,.pdf .band.soul li{color:#14183a}
-.pdf .band.soul blockquote,.pdf .band.soul blockquote cite{color:#fff}
 
 /* 7 seções */
 .com{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
@@ -556,7 +529,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .salas.compact .plist{margin-top:8px}
 .salas.compact .small{margin:6px 0 0;font-size:13.5px}
 #caminho .in,#sintese .in{max-width:860px}
-.pdf .salas.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
 .com{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.com{grid-template-columns:1fr}}
 
 /* nota da cidade escolhida nas quatro chaves */
@@ -569,7 +541,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 #ch-man{margin-bottom:6px}
 #ch-man .man-g label:last-child{grid-column:auto}
 .ch-nota .score{font:600 52px/1 var(--disp);color:var(--accent);text-align:center;min-width:90px}.ch-nota .score small{display:block;font:600 12.5px var(--sans);color:var(--soft);margin-top:6px}
-.pdf #ch-man,.pdf #ch-man-open{display:none!important}
 
 /* símbolo do Lápis */
 .logo .lmark{width:34px;height:34px;display:block;filter:drop-shadow(0 0 6px rgba(227,178,60,.25))}
@@ -636,10 +607,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .tl-q{color:var(--soft);font-size:14.5px}
 .tl li.maior b{color:var(--gold2)}
 .chip.on{background:#d2552c;border-color:#d2552c;color:#fff}
-.pdf .sets{grid-template-columns:repeat(4,minmax(0,1fr))}
-.pdf .ritos{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pdf .tl-svg{min-width:0}
-.pdf .tl li.passado,.pdf .set.passado,.pdf .rito.passado{opacity:1}
 .big3 .chip b.chip-g{font-size:19px;color:var(--gold-l);font-weight:400}
 .tl li.breve .tl-age{border-color:#d2552c;color:#d2552c}
 .tl-d.breve{fill:var(--card);stroke:#d2552c;stroke-width:2.6}
@@ -660,7 +627,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .mes-d{flex:none;width:22px;font-weight:700;color:var(--soft);text-align:right}
 .mes-g{flex:none;width:18px;color:var(--gold2);font-family:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;text-align:center}
 .ecl-b{color:#d2552c}
-.pdf .meses{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* vocação */
 .campos{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:14px 0}
 .campos li{background:var(--card);border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px}
@@ -697,7 +663,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .leitor-on .lendo{background:rgba(217,165,33,.16);border-radius:8px;box-shadow:0 0 0 6px rgba(217,165,33,.16);transition:background .3s}
 .leitor-on details.acc p,.leitor-on details.acc li{cursor:pointer}
 @media(max-width:600px){.lt-info small{display:none}.leitor{padding:8px 8px 8px 14px;gap:8px}.lt-btns{gap:4px}.lt-btns button{width:40px;height:40px}.lt-btns .lt-pp{width:46px;height:46px}.dock{gap:8px}.dock .ghost[data-act=card]{font-size:14px;padding-inline:12px}.dock .ouvir{flex:0 0 auto;padding-inline:14px}}
-.pdf .lendo{background:none;box-shadow:none}
 @media print{.leitor{display:none}}
 @media(max-width:600px){.dock .lg{display:none}.dock button{white-space:nowrap}}
 .ouvir-sec{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;background:transparent;border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:8px 16px 8px 12px;font:600 14.5px var(--sans);cursor:pointer}
@@ -725,7 +690,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .mes-x{display:block;font-size:14px;color:var(--soft);margin-top:3px;line-height:1.45}
 .mes li{padding:8px 0}
 .mes-tom{margin:-4px 0 6px;font-size:13.5px;color:var(--gold2);font-weight:600}
-.pdf .meses{grid-template-columns:repeat(2,minmax(0,1fr))}
 #metodo .meth3{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:820px){#metodo .meth3{grid-template-columns:1fr}}
 /* aviso de cookies (LGPD) */
 .consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:620px;margin:0 auto;background:#0e1d5c;color:#fff;border:1px solid rgba(227,178,60,.5);border-radius:18px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:15px/1.5 var(--sans)}
