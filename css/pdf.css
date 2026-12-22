@@ -96,3 +96,5 @@ html,body{margin:0;background:#fff}
 .pdf .salas.compact .sala{padding:14px}
 .pdf .salas.compact .sala-h{gap:10px;align-items:flex-start}
 .pdf .salas.compact .door{width:32px;height:32px;font-size:18px}
+/* palavras do glossário: no papel não se toca nelas */
+.pdf .gl{text-decoration:none;padding:0;background:none}

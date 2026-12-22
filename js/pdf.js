@@ -7,7 +7,7 @@
   const LARG = 900, ALT = 1273, ESCALA = 2;
   /* seções que não vão para o papel; o resto do relatório entra sozinho, inclusive em leituras novas */
   const FONTES = ':scope > header, :scope > .summary, section:not(.endbar):not(#metodo)';
-  const TIRAR = '.postab, .viewtog, .acc-next, .ouvir-sec, .noprint, .stars, .navr, .ch-pick, #ch-man, #ch-man-open, script';
+  const TIRAR = '.postab, .gl-dica, .viewtog, .acc-next, .ouvir-sec, .noprint, .stars, .navr, .ch-pick, #ch-man, #ch-man-open, script';
   /* o que pode continuar na folha seguinte; todo o resto é indivisível */
   const DIVIDE = 'section, .in, .three, .four, .com, .salas, .sets, .ritos, .meses, .cols, .rank, .amb, ul:not(.campos):not(.plist), ol, .qtab-wrap, table, tbody, div:not([class])';
 
