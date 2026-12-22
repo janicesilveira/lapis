@@ -103,5 +103,8 @@
   /* Trecho refeito depois de a leitura estar pronta (troca de cidade). */
   function atualizar(el) { const p = el && el.closest('details.acc > section'); if (p) marcarParte(p, el); }
 
-  root.LapisGlossario = { attach, atualizar };
+  /* Só leitura: os verbetes para a busca do site. */
+  const busca = () => ids.map(id => ({ id, glifo: T[id][0], titulo: T[id][1], texto: [T[id][3], T[id][4]] }));
+
+  root.LapisGlossario = { attach, atualizar, busca };
 })(window);
