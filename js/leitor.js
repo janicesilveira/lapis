@@ -114,7 +114,18 @@
     }
     // dica visual na primeira vez
     let vista = false; try { vista = localStorage.getItem('lapis-dica-ouvir') === '1'; } catch { }
-    if (!vista) dica(true);
+    if (!vista) {
+      // só aparece quando a pessoa já passou do resumo e chegou à primeira parte
+      const alvo = rel.querySelector('details.acc'), dona = rel.querySelector('.dock');
+      if (alvo && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(es => {
+          if (!dona.isConnected) { obs.disconnect(); return; }
+          if (!es.some(e => e.isIntersecting)) return;
+          obs.disconnect(); if (ui.classList.contains('hidden')) dica(true);
+        }, { rootMargin: '0px 0px -60% 0px' });
+        obs.observe(alvo);
+      } else dica(true);
+    }
     ui.querySelector('.lt-vel').onclick = e => { const v = [1, 1.25, 1.5, 0.85]; rate = v[(v.indexOf(rate) + 1) % v.length]; e.currentTarget.textContent = String(rate).replace('.', ',') + '×'; if (playing) { parts = parts.slice(pi); pi = 0; tocar(); } };
     // tocar num parágrafo: ouvir a partir dali
     blocks = []; idx = 0; parts = []; playing = false;

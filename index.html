@@ -21,12 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1798046400">
+<link rel="stylesheet" href="css/app.css?v=1798048000">
 </head>
 <body>
 <header class="top">
  <a class="logo" href="#" id="home-link" aria-label="Lápis, página inicial"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzh" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzh)"/><circle cx="14" cy="20" r="0.9" fill="#e3b23c" opacity=".85"/><circle cx="49" cy="15" r="0.7" fill="#e3b23c" opacity=".85"/><circle cx="52" cy="40" r="1.0" fill="#e3b23c" opacity=".85"/><circle cx="17" cy="47" r="0.7" fill="#e3b23c" opacity=".85"/><circle cx="40" cy="54" r="0.8" fill="#e3b23c" opacity=".85"/><circle cx="24" cy="11" r="0.6" fill="#e3b23c" opacity=".85"/><circle cx="45" cy="27" r="0.55" fill="#e3b23c" opacity=".85"/><circle cx="11" cy="34" r="0.6" fill="#e3b23c" opacity=".85"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg><span>Lápis</span></a>
- <nav class="topnav" id="topnav"><a href="#saiba">As leituras</a><a href="#metodo">Como calculamos</a><a href="#perguntas">Perguntas</a></nav>
+ <nav class="topnav" id="topnav"><a href="#mais">As leituras</a><a href="#metodo">Como calculamos</a><a href="#perguntas">Perguntas</a></nav>
  <button id="btn-new" class="pill hidden" type="button">Nova leitura</button>
  <button id="btn-start-top" class="pill gold" type="button">Começar</button>
 </header>
@@ -42,12 +42,12 @@
    <div class="picks">
     <button class="pick pick-sol" type="button" data-kind="sol">
      <span class="pick-art" data-art="sol" aria-hidden="true"></span>
-     <span class="pick-t"><small>Leitura 1</small><b>Onde passar meu aniversário</b><span>Mostra as melhores cidades para começar o seu novo ano de vida.</span></span>
+     <span class="pick-t"><small>Aniversário</small><b>Onde passar meu aniversário</b><span>Mostra as melhores cidades para começar o seu novo ano de vida.</span></span>
      <span class="pick-btn">Começar</span>
     </button>
     <button class="pick pick-alma" type="button" data-kind="alma">
      <span class="pick-art" data-art="alma" aria-hidden="true"></span>
-     <span class="pick-t"><small>Leitura 2</small><b>Quem eu sou: meu Mapa da Alma</b><span>Explica o seu jeito de ser, os seus dons e os seus desafios.</span></span>
+     <span class="pick-t"><small>Autoconhecimento</small><b>Quem eu sou: meu Mapa da Alma</b><span>Explica o seu jeito de ser, os seus dons e os seus desafios.</span></span>
      <span class="pick-btn">Começar</span>
     </button>
    </div>
@@ -61,98 +61,92 @@
  </section>
 
  <section class="band" id="mais">
-  <div class="in">
-   <h2>Mais leituras</h2>
-   <p class="lead2">Outros caminhos para se conhecer, com o mesmo cuidado. Todas pedem só o dia, a hora e a cidade de nascimento.</p>
-   <div class="minis" id="minis">
-    <button class="mini" type="button" data-kind="ciclos"><span class="mini-g" aria-hidden="true">♄&#xFE0E;</span><span class="mini-t"><b>Ciclos da vida</b><span>Os ritos de passagem da sua vida, com as datas: retorno de Saturno, meio da vida, retorno de Quíron.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
-    <button class="mini" type="button" data-kind="ano"><span class="mini-g" aria-hidden="true">♃&#xFE0E;</span><span class="mini-t"><b>Ano pessoal</b><span>O que os próximos 12 meses trazem para você: o tema do ano, os grandes trânsitos, os eclipses, mês a mês.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
-    <button class="mini" type="button" data-kind="vocacao"><span class="mini-g" aria-hidden="true">♑&#xFE0E;</span><span class="mini-t"><b>Vocação da Alma</b><span>Um guia para o caminho profissional e espiritual: o seu chamado, onde ele floresce, quando agir e como se transformar.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
-    <button class="mini" type="button" data-kind="kids"><span class="mini-g" aria-hidden="true">☆</span><span class="mini-t"><b>Astro Kids</b><span>O mapa da criança, escrito para os pais: o jeito de ser, do que ela precisa, como aprende e os seus dons. Sem rótulos.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
-    <button class="mini" type="button" data-kind="par"><span class="mini-g" aria-hidden="true">♀&#xFE0E;</span><span class="mini-t"><b>Encontro de almas</b><span>Dois mapas lado a lado: o que cada um desperta no outro e o propósito da relação. Para casais, amigos, família e sócios.</span></span><span class="mini-go" aria-hidden="true">›</span></button>
-   </div>
-  </div>
- </section>
-
- <div class="zband" aria-label="Os doze signos" id="zband"></div>
-
- <section class="band" id="saiba">
-  <div class="in">
-   <h2>Saiba mais sobre cada leitura</h2>
-   <div class="tools">
-    <article class="tool tool-sol">
-     <div class="tool-top"><span class="tool-n">Aniversário</span><span class="tool-g" aria-hidden="true">☉&#xFE0E;</span></div>
-     <h3>Onde passar meu aniversário</h3>
+  <div class="in lista-l">
+   <h2>Todas as leituras</h2>
+   <p class="lead2">Toque em uma leitura para saber para que serve, o que você recebe e começar.</p>
+   <div class="tools" id="saiba">
+    <details class="tool" name="leituras">
+     <summary><span class="mini-g tool-g" aria-hidden="true">☉&#xFE0E;</span><span class="tool-t"><span class="tool-n">Aniversário</span><h3>Onde passar meu aniversário</h3><span class="tool-d">As melhores cidades para começar o seu novo ano de vida.</span></span></summary>
+     <div class="tool-b">
      <dl class="tool-dl">
       <div><dt>Para que serve</dt><dd>Todo ano, perto do seu aniversário, o Sol volta exatamente ao ponto do céu onde estava quando você nasceu. A astrologia chama esse momento de Revolução Solar. O lugar onde você está nessa hora dá o tom do ano que começa.</dd></div>
       <div><dt>O que você recebe</dt><dd>As melhores cidades no Brasil e no mundo, o dia e a hora exatos do seu retorno solar, como fica o ano se você ficar em casa, o tema do ano e um pequeno ritual.</dd></div>
       <div><dt>O que você precisa saber</dt><dd>Dia, <b>hora</b> e cidade em que nasceu. A hora é obrigatória aqui.</dd></div>
      </dl>
      <button class="cta" type="button" data-kind="sol">Começar esta leitura</button>
-    </article>
-    <article class="tool tool-alma">
-     <div class="tool-top"><span class="tool-n">Autoconhecimento</span><span class="tool-g" aria-hidden="true">☽&#xFE0E;</span></div>
-     <h3>Quem eu sou: meu Mapa da Alma</h3>
+     </div>
+    </details>
+    <details class="tool" name="leituras">
+     <summary><span class="mini-g tool-g" aria-hidden="true">☽&#xFE0E;</span><span class="tool-t"><span class="tool-n">Autoconhecimento</span><h3>Quem eu sou: meu Mapa da Alma</h3><span class="tool-d">O seu jeito de ser, os seus dons e os seus desafios.</span></span></summary>
+     <div class="tool-b">
      <dl class="tool-dl">
       <div><dt>Para que serve</dt><dd>Lê o céu do dia em que você nasceu como um retrato da sua alma, na linha de Liz Greene, Stephen Arroyo, Howard Sasportas e Alice Bailey.</dd></div>
       <div><dt>O que você recebe</dt><dd>O seu temperamento pelos quatro elementos, o que a sua alma veio aprender, os seus desafios e as 12 áreas da vida, uma a uma.</dd></div>
       <div><dt>O que você precisa saber</dt><dd>Dia, hora e cidade em que nasceu. Se não souber a hora, a leitura sai mais curta.</dd></div>
      </dl>
      <button class="cta alma" type="button" data-kind="alma">Começar esta leitura</button>
-    </article>
-    <article class="tool tool-alma">
-     <div class="tool-top"><span class="tool-n">Ritos de passagem</span><span class="tool-g" aria-hidden="true">♄&#xFE0E;</span></div>
-     <h3>Ciclos da vida</h3>
+     </div>
+    </details>
+    <details class="tool" name="leituras">
+     <summary><span class="mini-g tool-g" aria-hidden="true">♄&#xFE0E;</span><span class="tool-t"><span class="tool-n">Ritos de passagem</span><h3>Ciclos da vida</h3><span class="tool-d">Os ritos de passagem da sua vida, com as datas.</span></span></summary>
+     <div class="tool-b">
      <dl class="tool-dl">
       <div><dt>Para que serve</dt><dd>Mostra as grandes estações da sua vida, como o retorno de Saturno perto dos 29 anos, a crise do meio da vida, o retorno de Quíron perto dos 50, lidas como ritos de passagem.</dd></div>
       <div><dt>O que você recebe</dt><dd>O relógio de Saturno com a fase em que você está, as estações de sete anos, o que está acontecendo agora, a linha do tempo com as datas exatas até os 95 anos e um "como atravessar" para cada rito.</dd></div>
       <div><dt>O que você precisa saber</dt><dd>Dia, hora e cidade em que nasceu. Sem a hora, a leitura sai sem as casas.</dd></div>
      </dl>
      <button class="cta alma" type="button" data-kind="ciclos">Começar esta leitura</button>
-    </article>
-    <article class="tool tool-alma">
-     <div class="tool-top"><span class="tool-n">Próximos 12 meses</span><span class="tool-g" aria-hidden="true">♃&#xFE0E;</span></div>
-     <h3>Ano pessoal</h3>
+     </div>
+    </details>
+    <details class="tool" name="leituras">
+     <summary><span class="mini-g tool-g" aria-hidden="true">♃&#xFE0E;</span><span class="tool-t"><span class="tool-n">Próximos 12 meses</span><h3>Ano pessoal</h3><span class="tool-d">O que os próximos 12 meses trazem para você, mês a mês.</span></span></summary>
+     <div class="tool-b">
      <dl class="tool-dl">
       <div><dt>Para que serve</dt><dd>Mostra o que os próximos doze meses trazem para você, mês a mês.</dd></div>
       <div><dt>O que você recebe</dt><dd>O tema do ano pela profecção anual dos antigos, o senhor do ano, os grandes trânsitos com as datas, os eclipses e um calendário mês a mês com o que cada marco costuma trazer para a vida.</dd></div>
       <div><dt>O que você precisa saber</dt><dd>Dia, hora e cidade em que nasceu.</dd></div>
      </dl>
      <button class="cta alma" type="button" data-kind="ano">Começar esta leitura</button>
-    </article>
-    <article class="tool tool-alma">
-     <div class="tool-top"><span class="tool-n">Carreira e missão</span><span class="tool-g" aria-hidden="true">♑&#xFE0E;</span></div>
-     <h3>Vocação da Alma</h3>
+     </div>
+    </details>
+    <details class="tool" name="leituras">
+     <summary><span class="mini-g tool-g" aria-hidden="true">♑&#xFE0E;</span><span class="tool-t"><span class="tool-n">Carreira e missão</span><h3>Vocação da Alma</h3><span class="tool-d">O seu chamado, onde ele floresce e quando agir.</span></span></summary>
+     <div class="tool-b">
      <dl class="tool-dl">
       <div><dt>Para que serve</dt><dd>Um guia para o caminho profissional e espiritual: o que a vida chama você a fazer, onde, quando e como se transformar.</dd></div>
       <div><dt>O que você recebe</dt><dd>O seu chamado pelo Meio do Céu e pela sala 10, os caminhos possíveis, o seu jeito de trabalhar, as cidades onde a vocação floresce, as janelas dos próximos cinco anos e a vocação da alma.</dd></div>
       <div><dt>O que você precisa saber</dt><dd>Dia, <b>hora</b> e cidade em que nasceu. A hora é obrigatória aqui.</dd></div>
      </dl>
      <button class="cta alma" type="button" data-kind="vocacao">Começar esta leitura</button>
-    </article>
-    <article class="tool tool-alma">
-     <div class="tool-top"><span class="tool-n">Para pais</span><span class="tool-g" aria-hidden="true">☆&#xFE0E;</span></div>
-     <h3>Astro Kids</h3>
+     </div>
+    </details>
+    <details class="tool" name="leituras">
+     <summary><span class="mini-g tool-g" aria-hidden="true">☆&#xFE0E;</span><span class="tool-t"><span class="tool-n">Para pais</span><h3>Astro Kids</h3><span class="tool-d">O mapa da criança, escrito para os pais. Sem rótulos.</span></span></summary>
+     <div class="tool-b">
      <dl class="tool-dl">
       <div><dt>Para que serve</dt><dd>O mapa da criança, escrito para quem cuida dela. Sem rótulos: tendências e necessidades.</dd></div>
       <div><dt>O que você recebe</dt><dd>O jeito de ser, o planeta que dá o tom, do que ela precisa para se acalmar, se motivar e brincar, como aprende, os pontos sensíveis e as passagens da infância com as datas.</dd></div>
       <div><dt>O que você precisa saber</dt><dd>Dia, hora e cidade em que a criança nasceu. Os seus dados ficam guardados à parte.</dd></div>
      </dl>
      <button class="cta alma" type="button" data-kind="kids">Começar esta leitura</button>
-    </article>
-    <article class="tool tool-alma">
-     <div class="tool-top"><span class="tool-n">Duas pessoas</span><span class="tool-g" aria-hidden="true">♀&#xFE0E;</span></div>
-     <h3>Encontro de almas</h3>
+     </div>
+    </details>
+    <details class="tool" name="leituras">
+     <summary><span class="mini-g tool-g" aria-hidden="true">♀&#xFE0E;</span><span class="tool-t"><span class="tool-n">Duas pessoas</span><h3>Encontro de almas</h3><span class="tool-d">O que cada um desperta no outro e o propósito da relação.</span></span></summary>
+     <div class="tool-b">
      <dl class="tool-dl">
       <div><dt>Para que serve</dt><dd>Lê dois mapas juntos: o que cada um desperta no outro e o propósito da relação. Para casais, amigos, família e sócios.</dd></div>
       <div><dt>O que você recebe</dt><dd>Os contatos mais fortes entre os dois mapas, onde um "mora" na vida do outro, o planeta que domina cada carta, o mapa composto e os laços de alma pelos Nodos.</dd></div>
       <div><dt>O que você precisa saber</dt><dd>Dia, hora e cidade das duas pessoas.</dd></div>
      </dl>
      <button class="cta alma" type="button" data-kind="par">Começar esta leitura</button>
-    </article>
+     </div>
+    </details>
    </div>
   </div>
  </section>
+
+ <div class="zband" aria-label="Os doze signos" id="zband"></div>
 
  <section class="band soft" id="como">
   <div class="in">
@@ -165,7 +159,7 @@
   </div>
  </section>
 
- <section class="band" id="numeros" hidden>
+ <section class="band soft" id="numeros" hidden>
   <div class="in">
    <h2>O Lápis em números</h2>
    <div class="stats">
@@ -180,10 +174,22 @@
   </div>
  </section>
 
+ <section class="band" id="simbolo">
+  <div class="in nome-g">
+   <div class="nome-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" role="img"><title>O símbolo do Lápis</title><defs><radialGradient id="lzn" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzn)"/><circle cx="14" cy="20" r="0.9" fill="#e3b23c" opacity=".85"/><circle cx="49" cy="15" r="0.7" fill="#e3b23c" opacity=".85"/><circle cx="52" cy="40" r="1.0" fill="#e3b23c" opacity=".85"/><circle cx="17" cy="47" r="0.7" fill="#e3b23c" opacity=".85"/><circle cx="40" cy="54" r="0.8" fill="#e3b23c" opacity=".85"/><circle cx="24" cy="11" r="0.6" fill="#e3b23c" opacity=".85"/><circle cx="45" cy="27" r="0.55" fill="#e3b23c" opacity=".85"/><circle cx="11" cy="34" r="0.6" fill="#e3b23c" opacity=".85"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg></div>
+   <div>
+    <h2>Por que Lápis</h2>
+    <p>O nome vem de duas pedras. O <b>lápis-lazúli</b>, azul profundo salpicado de pontos dourados, foi no Egito e na Mesopotâmia a pedra do céu estrelado e da sabedoria. E o <b>lapis philosophorum</b>, a pedra filosofal dos alquimistas, que Jung leu como símbolo do Si-mesmo: a pessoa inteira, reunida em torno do próprio centro.</p>
+    <p>O símbolo junta as duas. Sobre o azul da pedra está gravada a figura alquímica da quadratura do círculo: o círculo do todo, o triângulo do espírito, o quadrado da matéria e, no meio, o ponto dourado do centro, que a astrologia também usa para o Sol. É o caminho que uma leitura de mapa propõe: reconhecer as partes para voltar ao centro.</p>
+   </div>
+  </div>
+ </section>
+
  <section class="band" id="metodo">
   <div class="in">
    <h2>Como calculamos</h2>
    <p class="lead2">Todas as leituras usam o mesmo cálculo astronômico, feito no seu aparelho, e as interpretações seguem autores clássicos da astrologia psicológica e esotérica.</p>
+   <details class="met-d"><summary>O método de cada leitura</summary>
    <div class="meth3">
     <div><h3>Onde passar meu aniversário</h3><ul>
      <li>Revolução Solar relocada: o mapa do instante exato em que o Sol volta ao grau do seu nascimento, calculado para cada cidade.</li>
@@ -203,7 +209,8 @@
      <li>Casas de Plácido, zodíaco tropical, Nodo verdadeiro, Quíron pela Swiss Ephemeris. Fusos e horários de verão históricos da base oficial do navegador.</li>
     </ul></div>
    </div>
-   <h3 style="margin-top:30px">Leituras para ir além</h3>
+   </details>
+   <details class="met-d"><summary>Livros e autores para ir além</summary>
    <ul class="books">
     <li>Liz Greene, <em>Saturno</em>, <em>A astrologia do destino</em>, <em>Relating</em> (sobre os relacionamentos) e <em>The Outer Planets and Their Cycles</em></li>
     <li>Liz Greene e Howard Sasportas, <em>The Luminaries</em> (o Sol e a Lua)</li>
@@ -224,17 +231,7 @@
     <li>Tim LaHaye, <em>Temperamentos transformados</em></li>
     <li>Ciro Discepolo, <em>Tratado prático de Revoluções Solares</em></li>
    </ul>
-  </div>
- </section>
-
- <section class="band" id="simbolo">
-  <div class="in nome-g">
-   <div class="nome-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" role="img"><title>O símbolo do Lápis</title><defs><radialGradient id="lzn" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzn)"/><circle cx="14" cy="20" r="0.9" fill="#e3b23c" opacity=".85"/><circle cx="49" cy="15" r="0.7" fill="#e3b23c" opacity=".85"/><circle cx="52" cy="40" r="1.0" fill="#e3b23c" opacity=".85"/><circle cx="17" cy="47" r="0.7" fill="#e3b23c" opacity=".85"/><circle cx="40" cy="54" r="0.8" fill="#e3b23c" opacity=".85"/><circle cx="24" cy="11" r="0.6" fill="#e3b23c" opacity=".85"/><circle cx="45" cy="27" r="0.55" fill="#e3b23c" opacity=".85"/><circle cx="11" cy="34" r="0.6" fill="#e3b23c" opacity=".85"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg></div>
-   <div>
-    <h2>Por que Lápis</h2>
-    <p>O nome vem de duas pedras. O <b>lápis-lazúli</b>, azul profundo salpicado de pontos dourados, foi no Egito e na Mesopotâmia a pedra do céu estrelado e da sabedoria. E o <b>lapis philosophorum</b>, a pedra filosofal dos alquimistas, que Jung leu como símbolo do Si-mesmo: a pessoa inteira, reunida em torno do próprio centro.</p>
-    <p>O símbolo junta as duas. Sobre o azul da pedra está gravada a figura alquímica da quadratura do círculo: o círculo do todo, o triângulo do espírito, o quadrado da matéria e, no meio, o ponto dourado do centro, que a astrologia também usa para o Sol. É o caminho que uma leitura de mapa propõe: reconhecer as partes para voltar ao centro.</p>
-   </div>
+   </details>
   </div>
  </section>
 
@@ -359,33 +356,33 @@
 
 <footer class="foot"><div class="in"><span class="logo-s"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzr)"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg>Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span><a href="#" id="privacidade" hidden>Privacidade e cookies</a></div></footer>
 
-<script src="js/medida.js?v=1798046400"></script>
-<script src="js/numeros.js?v=1798046400"></script>
-<script src="js/vendor/astronomy.min.js?v=1798046400"></script>
-<script src="js/astro.js?v=1798046400"></script>
-<script src="js/rs.js?v=1798046400"></script>
-<script src="js/chart.js?v=1798046400"></script>
-<script src="js/texts-rs.js?v=1798046400"></script>
-<script src="js/texts-alma.js?v=1798046400"></script>
-<script src="js/texts-alma2.js?v=1798046400"></script>
-<script src="js/alma-extra.js?v=1798046400"></script>
-<script src="js/texts-mito.js?v=1798046400"></script>
-<script src="js/dominante.js?v=1798046400"></script>
-<script src="js/texts-ciclos.js?v=1798046400"></script>
-<script src="js/ciclos.js?v=1798046400"></script>
-<script src="js/texts-ano.js?v=1798046400"></script>
-<script src="js/ano.js?v=1798046400"></script>
-<script src="js/texts-vocacao.js?v=1798046400"></script>
-<script src="js/vocacao.js?v=1798046400"></script>
-<script src="js/texts-kids.js?v=1798046400"></script>
-<script src="js/kids.js?v=1798046400"></script>
-<script src="js/texts-par.js?v=1798046400"></script>
-<script src="js/par.js?v=1798046400"></script>
-<script src="js/alma.js?v=1798046400"></script>
-<script src="js/leitor.js?v=1798046400"></script>
-<script src="js/pdf.js?v=1798046400"></script>
-<script src="js/glossario.js?v=1798046400"></script>
-<script src="js/app.js?v=1798046400"></script>
-<script src="js/convite.js?v=1798046400"></script>
+<script src="js/medida.js?v=1798048000"></script>
+<script src="js/numeros.js?v=1798048000"></script>
+<script src="js/vendor/astronomy.min.js?v=1798048000"></script>
+<script src="js/astro.js?v=1798048000"></script>
+<script src="js/rs.js?v=1798048000"></script>
+<script src="js/chart.js?v=1798048000"></script>
+<script src="js/texts-rs.js?v=1798048000"></script>
+<script src="js/texts-alma.js?v=1798048000"></script>
+<script src="js/texts-alma2.js?v=1798048000"></script>
+<script src="js/alma-extra.js?v=1798048000"></script>
+<script src="js/texts-mito.js?v=1798048000"></script>
+<script src="js/dominante.js?v=1798048000"></script>
+<script src="js/texts-ciclos.js?v=1798048000"></script>
+<script src="js/ciclos.js?v=1798048000"></script>
+<script src="js/texts-ano.js?v=1798048000"></script>
+<script src="js/ano.js?v=1798048000"></script>
+<script src="js/texts-vocacao.js?v=1798048000"></script>
+<script src="js/vocacao.js?v=1798048000"></script>
+<script src="js/texts-kids.js?v=1798048000"></script>
+<script src="js/kids.js?v=1798048000"></script>
+<script src="js/texts-par.js?v=1798048000"></script>
+<script src="js/par.js?v=1798048000"></script>
+<script src="js/alma.js?v=1798048000"></script>
+<script src="js/leitor.js?v=1798048000"></script>
+<script src="js/pdf.js?v=1798048000"></script>
+<script src="js/glossario.js?v=1798048000"></script>
+<script src="js/app.js?v=1798048000"></script>
+<script src="js/convite.js?v=1798048000"></script>
 </body>
 </html>
