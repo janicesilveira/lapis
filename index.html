@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1798048200">
+<link rel="stylesheet" href="css/app.css?v=1798048500">
 </head>
 <body>
 <header class="top">
@@ -37,8 +37,16 @@
   <div class="zring" id="zring" aria-hidden="true"></div>
   <div class="in simple">
    <p class="kicker zk">✦ Astrologia para se conhecer ✦</p>
-   <h1>O que você quer descobrir?</h1>
-   <p class="lead big">Comece pelo seu Mapa da Alma ou veja <a href="#mais">todas as leituras</a>.</p>
+   <h1 id="pergunta">O que a sua alma veio aprender?</h1>
+   <script>
+   /* uma pergunta diferente a cada visita; fica aqui para trocar antes de a página aparecer */
+   (function () {
+    var ps = ['O que a sua alma veio aprender?', 'Quem é você quando ninguém está olhando?', 'Que chamado você vem adiando?', 'O que se repete na sua vida?', 'Que dom seu ainda pede espaço?', 'O que você sente e ainda não sabe dizer?', 'O que o céu mostrava quando você nasceu?'], i = 0;
+    try { i = (+localStorage.getItem('lapis-pergunta') || 0) % ps.length; localStorage.setItem('lapis-pergunta', (i + 1) % ps.length); } catch (e) { }
+    document.getElementById('pergunta').textContent = ps[i];
+   })();
+   </script>
+   <p class="lead big">Desde os caldeus, buscamos respostas no céu. Comece pelo seu Mapa da Alma ou veja <a href="#mais">todas as leituras</a>.</p>
    <div class="picks">
     <button class="pick pick-alma" type="button" data-kind="alma">
      <span class="pick-art" data-art="alma" aria-hidden="true"></span>
@@ -174,8 +182,7 @@
    <div class="nome-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" role="img"><title>O símbolo do Lápis</title><defs><radialGradient id="lzn" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzn)"/><circle cx="14" cy="20" r="0.9" fill="#e3b23c" opacity=".85"/><circle cx="49" cy="15" r="0.7" fill="#e3b23c" opacity=".85"/><circle cx="52" cy="40" r="1.0" fill="#e3b23c" opacity=".85"/><circle cx="17" cy="47" r="0.7" fill="#e3b23c" opacity=".85"/><circle cx="40" cy="54" r="0.8" fill="#e3b23c" opacity=".85"/><circle cx="24" cy="11" r="0.6" fill="#e3b23c" opacity=".85"/><circle cx="45" cy="27" r="0.55" fill="#e3b23c" opacity=".85"/><circle cx="11" cy="34" r="0.6" fill="#e3b23c" opacity=".85"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg></div>
    <div>
     <h2>Por que Lápis</h2>
-    <p>O nome vem de duas pedras. O <b>lápis-lazúli</b>, azul profundo salpicado de pontos dourados, foi no Egito e na Mesopotâmia a pedra do céu estrelado e da sabedoria. E o <b>lapis philosophorum</b>, a pedra filosofal dos alquimistas, que Jung leu como símbolo do Si-mesmo: a pessoa inteira, reunida em torno do próprio centro.</p>
-    <p>O símbolo junta as duas. Sobre o azul da pedra está gravada a figura alquímica da quadratura do círculo: o círculo do todo, o triângulo do espírito, o quadrado da matéria e, no meio, o ponto dourado do centro, que a astrologia também usa para o Sol. É o caminho que uma leitura de mapa propõe: reconhecer as partes para voltar ao centro.</p>
+    <p>Do <b>lápis-lazúli</b>, a pedra azul e dourada que os antigos ligavam ao céu estrelado. E do <b>lapis philosophorum</b>, a pedra filosofal, que Jung leu como símbolo da pessoa inteira, reunida em torno do próprio centro.</p>
    </div>
   </div>
  </section>
@@ -240,17 +247,11 @@
    <details><summary>Meus dados ficam guardados?</summary><p>Só no seu próprio aparelho, para você não precisar digitar de novo. Os seus dados de nascimento não são enviados para servidor nenhum. Contamos apenas, de forma anônima, quantas visitas e leituras são feitas e de que país.</p></details>
   </div>
  </section>
- <section class="band sky conv" id="convite">
+ <section class="band endbar sky" id="convite">
   <canvas class="stars" aria-hidden="true"></canvas>
-  <div class="in conv-g">
-   <div>
-    <h2>Conhece alguém que ia gostar disso?</h2>
-    <p class="lead">Mande para quem você acha que ia adorar fazer o próprio mapa. Para quem…</p>
-    <div class="conv-q" role="group" aria-label="Para quem você quer mandar"></div>
-   </div>
-   <div class="conv-c">
-    <p class="conv-m" aria-live="polite"></p>
-   </div>
+  <div class="in">
+   <h2>Conhece alguém que ia gostar disso?</h2>
+   <p>Mande o Lápis para quem ia adorar fazer o próprio mapa.</p>
   </div>
  </section>
 </main>
@@ -351,33 +352,33 @@
 
 <footer class="foot"><div class="in"><span class="logo-s"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzr)"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg>Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span><a href="#" id="privacidade" hidden>Privacidade e cookies</a></div></footer>
 
-<script src="js/medida.js?v=1798048200"></script>
-<script src="js/numeros.js?v=1798048200"></script>
-<script src="js/vendor/astronomy.min.js?v=1798048200"></script>
-<script src="js/astro.js?v=1798048200"></script>
-<script src="js/rs.js?v=1798048200"></script>
-<script src="js/chart.js?v=1798048200"></script>
-<script src="js/texts-rs.js?v=1798048200"></script>
-<script src="js/texts-alma.js?v=1798048200"></script>
-<script src="js/texts-alma2.js?v=1798048200"></script>
-<script src="js/alma-extra.js?v=1798048200"></script>
-<script src="js/texts-mito.js?v=1798048200"></script>
-<script src="js/dominante.js?v=1798048200"></script>
-<script src="js/texts-ciclos.js?v=1798048200"></script>
-<script src="js/ciclos.js?v=1798048200"></script>
-<script src="js/texts-ano.js?v=1798048200"></script>
-<script src="js/ano.js?v=1798048200"></script>
-<script src="js/texts-vocacao.js?v=1798048200"></script>
-<script src="js/vocacao.js?v=1798048200"></script>
-<script src="js/texts-kids.js?v=1798048200"></script>
-<script src="js/kids.js?v=1798048200"></script>
-<script src="js/texts-par.js?v=1798048200"></script>
-<script src="js/par.js?v=1798048200"></script>
-<script src="js/alma.js?v=1798048200"></script>
-<script src="js/leitor.js?v=1798048200"></script>
-<script src="js/pdf.js?v=1798048200"></script>
-<script src="js/glossario.js?v=1798048200"></script>
-<script src="js/app.js?v=1798048200"></script>
-<script src="js/convite.js?v=1798048200"></script>
+<script src="js/medida.js?v=1798048500"></script>
+<script src="js/numeros.js?v=1798048500"></script>
+<script src="js/vendor/astronomy.min.js?v=1798048500"></script>
+<script src="js/astro.js?v=1798048500"></script>
+<script src="js/rs.js?v=1798048500"></script>
+<script src="js/chart.js?v=1798048500"></script>
+<script src="js/texts-rs.js?v=1798048500"></script>
+<script src="js/texts-alma.js?v=1798048500"></script>
+<script src="js/texts-alma2.js?v=1798048500"></script>
+<script src="js/alma-extra.js?v=1798048500"></script>
+<script src="js/texts-mito.js?v=1798048500"></script>
+<script src="js/dominante.js?v=1798048500"></script>
+<script src="js/texts-ciclos.js?v=1798048500"></script>
+<script src="js/ciclos.js?v=1798048500"></script>
+<script src="js/texts-ano.js?v=1798048500"></script>
+<script src="js/ano.js?v=1798048500"></script>
+<script src="js/texts-vocacao.js?v=1798048500"></script>
+<script src="js/vocacao.js?v=1798048500"></script>
+<script src="js/texts-kids.js?v=1798048500"></script>
+<script src="js/kids.js?v=1798048500"></script>
+<script src="js/texts-par.js?v=1798048500"></script>
+<script src="js/par.js?v=1798048500"></script>
+<script src="js/alma.js?v=1798048500"></script>
+<script src="js/leitor.js?v=1798048500"></script>
+<script src="js/pdf.js?v=1798048500"></script>
+<script src="js/glossario.js?v=1798048500"></script>
+<script src="js/app.js?v=1798048500"></script>
+<script src="js/convite.js?v=1798048500"></script>
 </body>
 </html>

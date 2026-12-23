@@ -717,23 +717,9 @@ dialog:has(.gl-v){max-height:min(80vh,680px);overflow-y:auto}
 .sky .lead a{color:var(--gold-l)}
 
 /* convite para compartilhar */
-.conv h2{color:#fff}
-.conv-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.conv-q{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.conv-q button{font:600 15px var(--sans);color:#eef0fa;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 17px;min-height:46px;cursor:pointer;text-align:left}
-.conv-q button:hover{background:rgba(255,255,255,.16)}
-.conv-q button[aria-pressed=true]{background:var(--gold-l);border-color:var(--gold-l);color:#1b1500}
-.conv-m{position:relative;margin:0 0 26px;background:#fff;color:#14183a;border-radius:22px 22px 6px 22px;padding:22px 24px;font-size:17px;line-height:1.55;box-shadow:0 24px 50px -24px rgba(0,0,0,.65);min-height:9.6em}
-.conv-m span{display:block;margin-top:10px;color:#1f3a9e;font-weight:600;font-size:15px;overflow-wrap:anywhere}
-.conv-b{display:flex;flex-wrap:wrap;gap:12px}
-.conv .ghost{border-color:rgba(255,255,255,.35)}
+.conv-b{margin-top:22px}
 .conv-fim{margin-top:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,.18)}
 .conv-fim h3{color:#fff;font-size:clamp(26px,3.4vw,36px)}
-.conv-fim .conv-b{justify-content:center;margin:20px 0 16px}
-.conv-fim .fine{color:#aeb7e3}
-@media(max-width:860px){.conv-g{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.conv-b{flex-direction:column}.conv-b>*{width:100%}}
-@media(max-width:560px){.conv-q{gap:8px}.conv-q button{font-size:14.5px;padding:9px 14px}}
 
 /* lista única de leituras: cada linha abre os detalhes */
 .lista-l{max-width:860px}
@@ -767,3 +753,6 @@ dialog:has(.gl-v){max-height:min(80vh,680px);overflow-y:auto}
  .pick-t{align-items:flex-start;text-align:left;align-self:end}
  .pick-btn{justify-self:start;align-self:start}
 }
+/* a pergunta do topo muda a cada visita: tamanho que acomoda as mais longas */
+.simple h1{font-size:clamp(38px,5.4vw,60px);text-wrap:balance}
+.simple .lead.big{max-width:36em;text-wrap:balance}
