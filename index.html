@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1798048000">
+<link rel="stylesheet" href="css/app.css?v=1798048100">
 </head>
 <body>
 <header class="top">
@@ -40,14 +40,14 @@
    <h1>O que você quer descobrir?</h1>
    <p class="lead big">Escolha uma leitura. Há outras <a href="#mais">logo abaixo</a>.</p>
    <div class="picks">
-    <button class="pick pick-sol" type="button" data-kind="sol">
-     <span class="pick-art" data-art="sol" aria-hidden="true"></span>
-     <span class="pick-t"><small>Aniversário</small><b>Onde passar meu aniversário</b><span>Mostra as melhores cidades para começar o seu novo ano de vida.</span></span>
-     <span class="pick-btn">Começar</span>
-    </button>
     <button class="pick pick-alma" type="button" data-kind="alma">
      <span class="pick-art" data-art="alma" aria-hidden="true"></span>
      <span class="pick-t"><small>Autoconhecimento</small><b>Quem eu sou: meu Mapa da Alma</b><span>Explica o seu jeito de ser, os seus dons e os seus desafios.</span></span>
+     <span class="pick-btn">Começar</span>
+    </button>
+    <button class="pick pick-sol" type="button" data-kind="sol">
+     <span class="pick-art" data-art="sol" aria-hidden="true"></span>
+     <span class="pick-t"><small>Aniversário</small><b>Onde passar meu aniversário</b><span>Mostra as melhores cidades para começar o seu novo ano de vida.</span></span>
      <span class="pick-btn">Começar</span>
     </button>
    </div>
@@ -66,17 +66,6 @@
    <p class="lead2">Toque em uma leitura para saber para que serve, o que você recebe e começar.</p>
    <div class="tools" id="saiba">
     <details class="tool" name="leituras">
-     <summary><span class="mini-g tool-g" aria-hidden="true">☉&#xFE0E;</span><span class="tool-t"><span class="tool-n">Aniversário</span><h3>Onde passar meu aniversário</h3><span class="tool-d">As melhores cidades para começar o seu novo ano de vida.</span></span></summary>
-     <div class="tool-b">
-     <dl class="tool-dl">
-      <div><dt>Para que serve</dt><dd>Todo ano, perto do seu aniversário, o Sol volta exatamente ao ponto do céu onde estava quando você nasceu. A astrologia chama esse momento de Revolução Solar. O lugar onde você está nessa hora dá o tom do ano que começa.</dd></div>
-      <div><dt>O que você recebe</dt><dd>As melhores cidades no Brasil e no mundo, o dia e a hora exatos do seu retorno solar, como fica o ano se você ficar em casa, o tema do ano e um pequeno ritual.</dd></div>
-      <div><dt>O que você precisa saber</dt><dd>Dia, <b>hora</b> e cidade em que nasceu. A hora é obrigatória aqui.</dd></div>
-     </dl>
-     <button class="cta" type="button" data-kind="sol">Começar esta leitura</button>
-     </div>
-    </details>
-    <details class="tool" name="leituras">
      <summary><span class="mini-g tool-g" aria-hidden="true">☽&#xFE0E;</span><span class="tool-t"><span class="tool-n">Autoconhecimento</span><h3>Quem eu sou: meu Mapa da Alma</h3><span class="tool-d">O seu jeito de ser, os seus dons e os seus desafios.</span></span></summary>
      <div class="tool-b">
      <dl class="tool-dl">
@@ -85,6 +74,17 @@
       <div><dt>O que você precisa saber</dt><dd>Dia, hora e cidade em que nasceu. Se não souber a hora, a leitura sai mais curta.</dd></div>
      </dl>
      <button class="cta alma" type="button" data-kind="alma">Começar esta leitura</button>
+     </div>
+    </details>
+    <details class="tool" name="leituras">
+     <summary><span class="mini-g tool-g" aria-hidden="true">☉&#xFE0E;</span><span class="tool-t"><span class="tool-n">Aniversário</span><h3>Onde passar meu aniversário</h3><span class="tool-d">As melhores cidades para começar o seu novo ano de vida.</span></span></summary>
+     <div class="tool-b">
+     <dl class="tool-dl">
+      <div><dt>Para que serve</dt><dd>Todo ano, perto do seu aniversário, o Sol volta exatamente ao ponto do céu onde estava quando você nasceu. A astrologia chama esse momento de Revolução Solar. O lugar onde você está nessa hora dá o tom do ano que começa.</dd></div>
+      <div><dt>O que você recebe</dt><dd>As melhores cidades no Brasil e no mundo, o dia e a hora exatos do seu retorno solar, como fica o ano se você ficar em casa, o tema do ano e um pequeno ritual.</dd></div>
+      <div><dt>O que você precisa saber</dt><dd>Dia, <b>hora</b> e cidade em que nasceu. A hora é obrigatória aqui.</dd></div>
+     </dl>
+     <button class="cta" type="button" data-kind="sol">Começar esta leitura</button>
      </div>
     </details>
     <details class="tool" name="leituras">
@@ -356,33 +356,33 @@
 
 <footer class="foot"><div class="in"><span class="logo-s"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzr)"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg>Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span><a href="#" id="privacidade" hidden>Privacidade e cookies</a></div></footer>
 
-<script src="js/medida.js?v=1798048000"></script>
-<script src="js/numeros.js?v=1798048000"></script>
-<script src="js/vendor/astronomy.min.js?v=1798048000"></script>
-<script src="js/astro.js?v=1798048000"></script>
-<script src="js/rs.js?v=1798048000"></script>
-<script src="js/chart.js?v=1798048000"></script>
-<script src="js/texts-rs.js?v=1798048000"></script>
-<script src="js/texts-alma.js?v=1798048000"></script>
-<script src="js/texts-alma2.js?v=1798048000"></script>
-<script src="js/alma-extra.js?v=1798048000"></script>
-<script src="js/texts-mito.js?v=1798048000"></script>
-<script src="js/dominante.js?v=1798048000"></script>
-<script src="js/texts-ciclos.js?v=1798048000"></script>
-<script src="js/ciclos.js?v=1798048000"></script>
-<script src="js/texts-ano.js?v=1798048000"></script>
-<script src="js/ano.js?v=1798048000"></script>
-<script src="js/texts-vocacao.js?v=1798048000"></script>
-<script src="js/vocacao.js?v=1798048000"></script>
-<script src="js/texts-kids.js?v=1798048000"></script>
-<script src="js/kids.js?v=1798048000"></script>
-<script src="js/texts-par.js?v=1798048000"></script>
-<script src="js/par.js?v=1798048000"></script>
-<script src="js/alma.js?v=1798048000"></script>
-<script src="js/leitor.js?v=1798048000"></script>
-<script src="js/pdf.js?v=1798048000"></script>
-<script src="js/glossario.js?v=1798048000"></script>
-<script src="js/app.js?v=1798048000"></script>
-<script src="js/convite.js?v=1798048000"></script>
+<script src="js/medida.js?v=1798048100"></script>
+<script src="js/numeros.js?v=1798048100"></script>
+<script src="js/vendor/astronomy.min.js?v=1798048100"></script>
+<script src="js/astro.js?v=1798048100"></script>
+<script src="js/rs.js?v=1798048100"></script>
+<script src="js/chart.js?v=1798048100"></script>
+<script src="js/texts-rs.js?v=1798048100"></script>
+<script src="js/texts-alma.js?v=1798048100"></script>
+<script src="js/texts-alma2.js?v=1798048100"></script>
+<script src="js/alma-extra.js?v=1798048100"></script>
+<script src="js/texts-mito.js?v=1798048100"></script>
+<script src="js/dominante.js?v=1798048100"></script>
+<script src="js/texts-ciclos.js?v=1798048100"></script>
+<script src="js/ciclos.js?v=1798048100"></script>
+<script src="js/texts-ano.js?v=1798048100"></script>
+<script src="js/ano.js?v=1798048100"></script>
+<script src="js/texts-vocacao.js?v=1798048100"></script>
+<script src="js/vocacao.js?v=1798048100"></script>
+<script src="js/texts-kids.js?v=1798048100"></script>
+<script src="js/kids.js?v=1798048100"></script>
+<script src="js/texts-par.js?v=1798048100"></script>
+<script src="js/par.js?v=1798048100"></script>
+<script src="js/alma.js?v=1798048100"></script>
+<script src="js/leitor.js?v=1798048100"></script>
+<script src="js/pdf.js?v=1798048100"></script>
+<script src="js/glossario.js?v=1798048100"></script>
+<script src="js/app.js?v=1798048100"></script>
+<script src="js/convite.js?v=1798048100"></script>
 </body>
 </html>
