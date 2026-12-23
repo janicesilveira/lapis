@@ -488,6 +488,7 @@ function bindReport() {
   });
   // barra fixa com PDF e cartão
   if (!rel.querySelector('.dock')) rel.insertAdjacentHTML('beforeend', `<div class="dock" role="region" aria-label="Levar o relatório"><button class="cta" type="button" data-act="pdf">⇩ <span class="lg">Baixar </span>PDF</button><button class="ghost" type="button" data-act="card">Cartão<span class="lg"> para stories</span></button></div>`);
+  if (window.LapisConvite) window.LapisConvite.attach(rel, state.kind);
   if (window.LapisGlossario) window.LapisGlossario.attach(rel, openInfo);
   if (window.LapisLeitor) window.LapisLeitor.attach(rel);
   for (const b of rel.querySelectorAll('[data-act=pdf]')) b.onclick = () => downloadPdf(reportCtx.file, b);
