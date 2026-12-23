@@ -37,7 +37,7 @@
   function banner() {
     if (document.getElementById('consent')) return;
     document.body.insertAdjacentHTML('beforeend', `<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
- <p><b>Podemos contar as visitas?</b> Usamos cookies ${[GA_ID && 'do Google Analytics', CLARITY_ID && 'do Microsoft Clarity'].filter(Boolean).join(' e ')} para saber quantas leituras são feitas e quais partes são mais lidas, e assim melhorar o Lápis. <b>Os seus dados de nascimento nunca saem do seu aparelho.</b></p>
+ <p><b>Podemos contar as visitas?</b> Usamos cookies ${[GA_ID && 'do Google Analytics', CLARITY_ID && 'do Microsoft Clarity'].filter(Boolean).join(' e ')} para saber quais leituras são mais lidas. Os seus dados de nascimento nunca saem do seu aparelho.</p>
  <div class="consent-b"><button type="button" class="cta" data-c="sim">Aceitar</button><button type="button" class="ghost" data-c="nao">Recusar</button></div>
 </div>`);
     document.getElementById('consent').onclick = e => {

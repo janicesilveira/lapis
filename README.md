@@ -10,6 +10,7 @@ Tudo é calculado no navegador de quem usa. Os dados de nascimento nunca são en
 ## Como funciona
 
 - `index.html`, `css/`, `js/`: o site. `js/astro.js` é o motor de cálculo (Astronomy Engine, casas de Plácido, Nodo verdadeiro).
+- `js/convite.js`: a seção "Conhece alguém que ia gostar disso?" e o convite no fim de cada leitura. Leitura nova: acrescentar em `CONVITES`. `img/convite.jpg` é a imagem que aparece quando o link é enviado.
 - `data/cities.json`: municípios do Brasil (IBGE) e cidades do mundo com mais de 50 mil habitantes (GeoNames), com fusos IANA.
 - `data/chiron.json`: tabela de Quíron de 1900 a 2100, gerada com a Swiss Ephemeris.
 - `ferramentas/`: scripts que geram os dados e conferem o motor contra a Swiss Ephemeris (erro máximo abaixo de 1 minuto de arco).
