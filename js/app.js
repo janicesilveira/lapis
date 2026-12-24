@@ -403,6 +403,8 @@ function planetInfo(k, ctx) {
 function openInfo(html) { $('#info-body').innerHTML = html; const d = $('#info'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
 $('#info').addEventListener('click', e => { if (e.target === $('#info')) $('#info').close(); });
 
+if (window.LapisGlossario) LapisGlossario.iniciar(openInfo);
+
 let reportCtx = null;
 function bindReport() {
   const rel = $('#v-rel');
@@ -490,7 +492,7 @@ function bindReport() {
   if (!rel.querySelector('.dock')) rel.insertAdjacentHTML('beforeend', `<div class="dock" role="region" aria-label="Levar o relatório"><button class="cta" type="button" data-act="pdf">⇩ <span class="lg">Baixar </span>PDF</button><button class="ghost" type="button" data-act="card">Cartão<span class="lg"> para stories</span></button></div>`);
   if (window.LapisRitmo) window.LapisRitmo.aplicar(rel);
   if (window.LapisConvite) window.LapisConvite.attach(rel, state.kind);
-  if (window.LapisGlossario) window.LapisGlossario.attach(rel, openInfo);
+  if (window.LapisGlossario) window.LapisGlossario.attach(rel);
   if (window.LapisLeitor) window.LapisLeitor.attach(rel);
   for (const b of rel.querySelectorAll('[data-act=pdf]')) b.onclick = () => downloadPdf(reportCtx.file, b);
   for (const b of rel.querySelectorAll('[data-act=card]')) b.onclick = () => shareCard(reportCtx.card);
