@@ -19,6 +19,53 @@
     'Está na sala 12, a do silêncio. A sua alma trabalha longe dos olhos, no recolhimento, na oração, no cuidado com quem sofre. O que ninguém vê em você é, muitas vezes, o mais importante.'
   ];
 
+  /* O Ascendente como dom ainda novo: o que a alma veio experimentar (blog LOGOS, "O Signo Ascendente para a Astrologia Esotérica" e textos dos signos). */
+  T.dom = [
+    'O dom que a alma traz é o <b>começo consciente</b>. Não é a pressa de chegar antes: é a ideia clara que se acende e só então vira gesto. Cada vez que você pensa antes de avançar, sem perder o fogo, abre uma passagem que outros também poderão usar.',
+    'O dom que a alma traz é o <b>olhar que ilumina a matéria</b>. Ele amadurece devagar, nas mãos, no corpo e no que você cultiva. Quando o desejo de ter se aquieta, o que era só coisa passa a mostrar a sua beleza, e você descobre que já estava em meio à fartura.',
+    'O dom que a alma traz é a <b>ponte entre dois mundos</b>. Você sente em si duas vozes, e por muito tempo parece que é preciso escolher uma delas. O que a alma pede é que as duas se reconheçam como irmãs. Aí a sua palavra deixa de correr e começa a aproximar.',
+    'O dom que a alma traz é a <b>casa iluminada</b>. Primeiro ela abriga você, os seus, a memória. Depois pede janelas. Sentir tanto deixa de ser peso quando vira acolhimento, e o amor que era de poucos descobre que pode ser de muitos sem se gastar.',
+    'O dom que a alma traz é um <b>centro que irradia</b>. Não é o papel principal: é a presença calma de quem sabe quem é. Quando você não precisa mais provar o seu valor, a sua luz esquenta sem ofuscar, e as pessoas se lembram da luz delas.',
+    'O dom que a alma traz é a <b>gestação</b>. Algo cresce em você em silêncio, sem pressa e sem plateia. As suas mudanças são lentas e suaves, e nem por isso menores. O corpo, os hábitos e os sentimentos são o barro dessa obra: pedem cuidado, não castigo.',
+    'O dom que a alma traz é a <b>pausa que encontra o caminho do meio</b>. O que por fora parece hesitação pode ser, por dentro, um lugar de escuta. Quando você suporta esse silêncio sem correr para agradar, a escolha amadurece sozinha, e costuma ser justa.',
+    'O dom que a alma traz é a <b>coragem de olhar o escuro</b>. A decepção, no seu caminho, muitas vezes é o primeiro passo: cai o que era engano e fica o que é verdadeiro. A batalha é por dentro, e se vence de joelhos, com humildade, mais do que com força.',
+    'O dom que a alma traz é a <b>direção</b>. Você precisa de uma meta que valha a vida, e cada meta alcançada mostra outra, mais alta. O segredo é que a flecha seja uma só, e que o caminho até ela seja feito com pensamentos e palavras que não ferem ninguém.',
+    'O dom que a alma traz é a <b>subida que termina em volta</b>. Você conhece o esforço, a pedra, a solidão do alto. O que a alma pede é que, ao ver a luz lá em cima, você se vire para o vale. O que foi conquistado só se completa quando serve a quem ainda sobe.',
+    'O dom que a alma traz é a <b>água que se reparte</b>. Por muito tempo parece que você procura a fonte: a ideia certa, o grupo certo. Um dia percebe que a água já corre em você. O trabalho é derrubar paredes e deixar que ela chegue a quem tem sede.',
+    'O dom que a alma traz é a <b>compaixão que compreende</b>. Você sente o que não foi dito, e isso pode pesar como se a dor fosse sua. O que a alma pede é um passo a mais: compreender. Quando você entende uma dor sem se afogar nela, alguma coisa já começa a se curar, em você e no outro.'
+  ];
+  /* O signo onde está o regente esotérico: o modo como ele trabalha. Completa "Em {signo}, {regente} ...". */
+  T.tom = [
+    'trabalha abrindo caminho: a alma pede o primeiro passo, e a compreensão chega andando',
+    'trabalha com paciência: a alma pede tempo, raiz, e um valor que se possa tocar',
+    'trabalha pela palavra: a alma pede perguntas, encontros e ideias que circulem',
+    'trabalha pelo sentimento: a alma pede intimidade, memória e um lugar onde se possa baixar a guarda',
+    'trabalha pelo coração: a alma pede que você se mostre com verdade, sem representar',
+    'trabalha no detalhe: a alma pede cuidado, ordem e a humildade de aprender com o pequeno',
+    'trabalha pela relação: a alma pede medida, beleza e justiça no trato com o outro',
+    'trabalha em profundidade: a alma pede que se vá até a raiz, e que se solte o que já terminou',
+    'trabalha pelo sentido: a alma pede horizonte, e um ideal que se possa viver',
+    'trabalha com o tempo: a alma pede compromisso, estrutura e a palavra cumprida',
+    'trabalha pelo que é comum a todos: a alma pede liberdade, amizade e um olhar para o futuro',
+    'trabalha pela entrega: a alma pede silêncio, confiança e um coração sem muros'
+  ];
+  T.geracao = '{A} passa anos no mesmo signo, e por isso essa tônica é partilhada por toda uma geração. A sala é o que faz dela algo só seu.';
+  /* Como reconhecer a chave girando, pela casa do regente esotérico. Completa "Você reconhece que ela gira ...". */
+  T.gira = [null,
+    'quando chega a um lugar sem armadura e alguém, só por isso, também relaxa',
+    'quando dá ou recebe sem fazer contas, e nada falta por dentro',
+    'quando uma conversa comum toca em algo verdadeiro, e os dois saem dela diferentes',
+    'quando uma velha história da família deixa de doer e vira compreensão',
+    'quando perde a noção do tempo fazendo algo que ninguém pediu',
+    'quando uma tarefa simples, feita com atenção, traz uma paz que os grandes planos não trazem',
+    'quando ouve alguém até o fim e descobre, na fala do outro, algo sobre si',
+    'quando solta o que segurava com força e, em vez do vazio, encontra alívio',
+    'quando aquilo em que acredita muda o seu jeito de viver, e não só o seu jeito de falar',
+    'quando o reconhecimento deixa de ser o motivo, e o trabalho fica até melhor',
+    'quando está entre pessoas que querem o mesmo bem, e ninguém precisa ser o centro',
+    'quando fica em silêncio e sai dele com mais ternura do que entrou'
+  ];
+
   /* A chave pessoal: a qualidade do signo solar. */
   T.sol = [
     'Você sabe começar. A coragem vem antes da explicação, e é bonito que seja assim.',
@@ -152,6 +199,32 @@
     'numa obra que os outros podem ver e usar', 'entre amigos, num projeto que é de muitos', 'no silêncio, no recolhimento e no cuidado com quem sofre'];
   T.chaoTxt = '<b>Onde isso ganha chão: a sala {n}.</b> A Terra fica sempre diante do Sol: ali, o propósito vira vida concreta {txt}.';
 
+  /* A união vivida: um parágrafo por eixo (blog LOGOS, os pares de opostos e a casa 7). */
+  T.uniao = [
+    'Na vida de todo dia, essa união aparece quando você consegue dizer "eu quero" e perguntar "e você?" na mesma conversa. O impulso ganha ordem, o equilíbrio ganha iniciativa. Não é ceder nem vencer: é agir com o outro dentro do gesto.',
+    'Na vida de todo dia, essa união aparece quando você cuida do que tem sem medo de perder. A experiência dá firmeza ao que é profundo, e a profundidade limpa o desejo do que era só apego. O que fica é o que tem raiz.',
+    'Na vida de todo dia, essa união aparece quando a pergunta e a resposta deixam de brigar. A palavra dispersa ganha rumo, o ideal rígido ganha escuta. Você pode ter uma convicção e, ainda assim, continuar aprendendo.',
+    'Na vida de todo dia, essa união aparece quando a firmeza não endurece e o cuidado não prende. O sentimento ganha estrutura, a ambição aprende a repartir. A casa e a obra deixam de disputar você.',
+    'Na vida de todo dia, essa união é como o coração, que se contrai e se expande. Há a hora de estar em si e a hora de se dar, e uma não existe sem a outra. Quem sabe quem é pode servir a muitos sem se perder.',
+    'Na vida de todo dia, essa união aparece quando você cuida de alguém sem corrigir e sente com alguém sem se perder. O serviço ganha ternura, e a sensibilidade ganha uma forma que a protege. As mãos sabem o que fazer, e o coração sabe por quê.'
+  ];
+  /* A síntese: a alma dá o sentido, a personalidade dá os meios, e a via principal é o lugar do encontro. */
+  T.sintese = 'O seu Ascendente em {asc} dá o <b>para quê</b>. O seu Sol em {sol} dá o <b>como</b>. A personalidade não é inimiga da alma: é a ferramenta que ela usa. E o lugar onde as duas se encontram, no seu mapa, é este: <b>{via}</b>. {fecho}';
+  T.sinteseIgual = 'O seu Ascendente e o seu Sol, os dois em {sol}, dão ao mesmo tempo o <b>para quê</b> e o <b>como</b>. A personalidade não é inimiga da alma: é a ferramenta que ela usa. E o lugar onde as duas se encontram, no seu mapa, é este: <b>{via}</b>. {fecho}';
+  T.fecho = [null,
+    'Comece por habitar o próprio corpo e a própria vida. O resto se organiza em volta disso.',
+    'Cada vez que você reconhece o que vale, sem se comparar, a alma ganha um pouco mais de chão.',
+    'Cada palavra dita com verdade é um pequeno encontro entre a alma e o mundo.',
+    'Cada paz feita com a sua história abre uma janela na casa de dentro.',
+    'Cada coisa criada com alegria é a alma dizendo que está aqui.',
+    'Cada gesto de cuidado, por menor que seja, já é a alma em serviço.',
+    'Cada relação vivida com honestidade é um lugar onde a alma aprende a dizer "nós" sem deixar de dizer "eu".',
+    'Cada vez que você solta e confia, algo mais verdadeiro ocupa o lugar vazio.',
+    'Cada passo dado de acordo com o que você acredita aproxima a vida do seu sentido.',
+    'Cada compromisso assumido com o coração faz da sua obra um serviço.',
+    'Cada vez que você soma a sua parte à dos outros, o que era sonho ganha corpo.',
+    'Cada silêncio de onde você volta com algo para dar é uma porta entre os dois mundos.'
+  ];
   T.eixoAtivo = 'O seu Sol está em {sol} e o seu Ascendente em {asc}, dois signos opostos que se completam. É uma grande oportunidade: a carta já traz as duas metades, e a tarefa é uni-las, com a alma à frente.';
   T.eixoIgual = 'O seu Sol e o seu Ascendente estão no mesmo signo, {sol}. A força é grande e vai numa só direção. O que equilibra vem do signo oposto, {oposto}, que você costuma encontrar nos outros antes de achar em si.';
   T.eixoOutro = 'Para que {sol} se abra à alma, procure o seu complemento, {oposto}. Não é virar outra pessoa: é deixar entrar o que falta.';

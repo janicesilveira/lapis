@@ -91,7 +91,10 @@
  <h2>Análise esotérica</h2>
  <h3>A chave da alma</h3>
  <p>Tem a ver com <b>${S[c.sA]}</b>, o seu Ascendente, ${ondeAlma}. ${T.esoterico[c.sA].texto.replace(/^.*?\. /, '')}</p>
+ <p>${X.dom[c.sA]}</p>
+ ${c.alma === 'vulcano' ? '' : `<p>Em ${sg(c.lonAlma)}, ${com(c.alma)} ${X.tom[L.signOf(c.lonAlma)]}.${LENTOS.includes(c.alma) ? ' ' + X.geracao.replace('{A}', Com(c.alma)) : ''}</p>`}
  <p>${X.alma[c.casaAlma]}</p>
+ <p>Você reconhece que essa chave gira <b>${X.gira[c.casaAlma]}</b>.</p>
  ${c.fronteira ? `<p>O seu Ascendente está no finzinho de ${S[c.sA]}. Leia também o que se diz de ${S[(c.sA + 1) % 12]}: poucos minutos de diferença na hora mudam o signo, e as duas qualidades se misturam.</p>` : ''}
  <h3>A chave pessoal</h3>
  <p>Tem a ver com o seu Sol em <b>${S[c.sS]}</b>, na sala ${c.casaSol}${c.pessoal === 'sol' ? '' : `, e com ${com(c.pessoal)}, que cuida dele em ${sg(c.lonPessoal)}, ${c.casaPessoal === c.casaSol ? 'na mesma sala' : `na sala ${c.casaPessoal}`}`}.${c.solPassa ? ` No seu mapa, ${S[c.sS]} passa pelas salas ${c.casaSol} e ${c.solPassa}, e por isso a sua força pessoal toca as duas.` : ''} ${X.sol[c.sS]} ${X.pessoal[c.casaPessoal]}</p>
@@ -106,6 +109,8 @@
  <h3>O que pede união</h3>
  <p>${eTxt}</p>
  <ul class="pontos"><li>${e[0]} ${e[1]}</li><li>${ponte}</li>${chao}</ul>
+ <p>${X.uniao[c.sS % 6]}</p>
+ <p>${(c.sA === c.sS ? X.sinteseIgual : X.sintese).replace('{asc}', S[c.sA]).replace('{sol}', S[c.sS]).replace('{via}', v.nome).replace('{fecho}', X.fecho[c.via])}</p>
 </div></section>`;
   }
 
