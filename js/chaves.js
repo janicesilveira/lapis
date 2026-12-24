@@ -1,4 +1,4 @@
-/* Lápis — "A sua carta esotérica" (Mapa da Alma): a chave da alma (Ascendente e regente esotérico) conduz a chave pessoal (Sol e regente comum).
+/* Lápis — "Análise esotérica" (Mapa da Alma): a chave da alma (Ascendente e regente esotérico) conduz a chave pessoal (Sol e regente comum).
    A via principal é a casa de maior peso, sempre nas casas reais do mapa (Plácido). Uma casa quase nunca cabe num só signo:
    quando o signo de um planeta continua na porta da casa seguinte, essa casa recebe metade do peso dele. A casa que abre no
    signo do Sol e os ângulos também contam mais. Ver ferramentas/conferir-via.js. */
@@ -83,7 +83,7 @@
 
     const ondeAlma = c.alma === 'vulcano' ? 'e com Vulcano, que caminha junto do Sol' : `e com ${com(c.alma)} em ${sg(c.lonAlma)}`;
     return `<section class="band soul" id="duaschaves"><div class="in" style="display:block">
- <h2>A sua carta esotérica</h2>
+ <h2>Análise esotérica</h2>
  <h3>A chave da alma</h3>
  <p>Tem a ver com <b>${S[c.sA]}</b>, o seu Ascendente, ${ondeAlma}. ${T.esoterico[c.sA].texto.replace(/^.*?\. /, '')}</p>
  <p>${X.alma[c.casaAlma]}</p>

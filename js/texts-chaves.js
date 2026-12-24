@@ -1,4 +1,4 @@
-/* Lápis — textos de "A sua carta esotérica" (Mapa da Alma).
+/* Lápis — textos de "Análise esotérica" (Mapa da Alma).
    Linha: Alice Bailey e o grupo LOGOS de astrologia esotérica. A voz é de conversa: curta, direta, de quem fala com uma pessoa. */
 (function (root) {
   const T = {};
