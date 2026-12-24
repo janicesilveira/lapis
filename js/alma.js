@@ -87,14 +87,9 @@
     // caminho da alma (Bailey)
     let esoTxt = '';
     if (H) {
-      const eso = T.esoterico[sA];
-      let onde = '';
-      if (eso.regente === 'vulcano') onde = 'Vulcano não é um planeta visível: trabalha escondido, junto do Sol, como o fogo da forja.';
-      else if (eso.regente === 'terra') { const t = L.norm(P.sol.lon + 180); onde = `No seu mapa, a Terra está sempre oposta ao Sol: em ${L.SIGNS[L.signOf(t)]}, na sala ${L.houseOf(t, H.cusps)}.`; }
-      else onde = `No seu mapa, ${NOMES[eso.regente]} está em <b>${L.SIGNS[sign(eso.regente)]}, na sala ${r.casa[eso.regente]}</b> (${T.casa[r.casa[eso.regente]].campo}). É ali que a alma pede para trabalhar.`;
       const MODS2 = ['cardinal', 'fixo', 'mutavel'];
       const cS = T2.cruz[MODS2[sS % 3]], cA = T2.cruz[MODS2[sA % 3]];
-      esoTxt = `<p>${T2.lema[sA]}</p><p>${T2.possivel}</p><ul class="pontos"><li><b>O seu Sol, na ${cS.nome}:</b> ${cS.texto}.</li>${cS === cA ? '<li><b>O seu Ascendente, na mesma cruz:</b> a alma e a personalidade falam a mesma língua.</li>' : `<li><b>O seu Ascendente, na ${cA.nome}:</b> ${cA.texto}. A alma pede que você aprenda essa segunda língua.</li>`}</ul><p>Alice Bailey lê o Ascendente como a intenção da alma e o Sol como a personalidade. Para o Ascendente em ${L.SIGNS[sA]}, o regente esotérico é ${eso.texto}</p><p>${onde}</p>`;
+      esoTxt = `<p>${T2.lema[sA]}</p><p>${T2.possivel}</p><ul class="pontos"><li><b>O seu Sol, na ${cS.nome}:</b> ${cS.texto}.</li>${cS === cA ? '<li><b>O seu Ascendente, na mesma cruz:</b> a alma e a personalidade falam a mesma língua.</li>' : `<li><b>O seu Ascendente, na ${cA.nome}:</b> ${cA.texto}. A alma pede que você aprenda essa segunda língua.</li>`}</ul>`;
     } else esoTxt = '<p>O caminho da alma, na leitura de Alice Bailey, parte do Ascendente, que depende da hora de nascimento. Com a hora, esta parte se completa.</p>';
 
     // nodos
@@ -222,6 +217,8 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <ul class="pontos">${corpoIdx.map(i => `<li><b>${S[i].nome} (${T.corpo[i].parte}):</b> ${T.corpo[i].texto}</li>`).join('')}</ul>
 </div></section>
 
+${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.LapisTextosChaves, nome: b.nome ? esc(b.nome.trim().split(/\s+/)[0]) : '', date: b.date }) : ''}
+
 <section class="band soul" id="caminho"><div class="in" style="display:block">
  <h2>O caminho da alma</h2>
  ${esoTxt}
@@ -229,7 +226,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <h3 style="margin-top:24px">O que a alma já sabe e para onde caminha</h3>
  <p>Liz Greene, em <em>A astrologia do destino</em>, lembra que o destino não é uma sentença: é um padrão que se repete até ser compreendido, e que se transforma quando ganha consciência.</p>
  <ul class="pontos"><li><b>A bagagem (Nodo Sul em ${L.SIGNS[(nn + 6) % 12]}):</b> talentos que você já traz e que, por serem fáceis, podem prender.</li><li><b>A direção do crescimento (Nodo Norte em ${L.SIGNS[nn]}):</b> ${T.nodo[nn].charAt(0).toLowerCase() + T.nodo[nn].slice(1)}</li>${eixo ? `<li><b>${eixo.replace(':', ':</b>')}</li>` : ''}</ul>
- <p>${T2.complementar.replace('{sol}', S[sS].nome).replace('{oposto}', S[(sS + 6) % 12].nome).replace('{oferece}', S[sS].oferece).replace('{ofereceOposto}', S[(sS + 6) % 12].oferece)}</p>${na12.length ? `<p>${T2.casa12} Na sua sala 12 ${na12.length > 1 ? 'moram' : 'mora'} <b>${lista2(na12.map(k => NOMES[k]))}</b>.</p>` : ''}
+${H ? '' : `<p>${T2.complementar.replace('{sol}', S[sS].nome).replace('{oposto}', S[(sS + 6) % 12].nome).replace('{oferece}', S[sS].oferece).replace('{ofereceOposto}', S[(sS + 6) % 12].oferece)}</p>`}${na12.length ? `<p>${T2.casa12} Na sua sala 12 ${na12.length > 1 ? 'moram' : 'mora'} <b>${lista2(na12.map(k => NOMES[k]))}</b>.</p>` : ''}
 </div></section>
 
 <section class="band soul" id="sintese"><div class="in" style="display:block">

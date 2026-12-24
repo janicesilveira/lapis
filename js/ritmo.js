@@ -6,6 +6,30 @@
    node ferramentas/conferir-destaques.js */
 (function (root) {
   const DESTAQUES = `
+[que seja inteiro o que você já é]
+o que, em você, [não tem preço]
+[Uma palavra verdadeira], dita na hora certa
+[Compreender de onde você veio]
+[O que você cria com o coração]
+[O sagrado, para você, se esconde nas tarefas simples]
+[se reconhece no espelho do outro]
+[cresce quando algo termina]
+[aprende por travessias]
+[pôr o que você sabe a serviço de algo maior]
+[Procure as pessoas que sonham o mesmo sonho]
+[trabalha longe dos olhos]
+no seu caso, [começa em você]
+passa pela [relação com o que é seu]
+[A sua mente é a ponte]
+[tudo volta à casa]
+passa pela [alegria]
+[Servir é a sua forma de amar]
+[passa pelos outros]
+[ele desce e volta a subir]
+passa pelos [ideais, pelos estudos, pela fé e pelas viagens]
+passa pelo [que você constrói à vista de todos]
+[passa pelo grupo]
+passa pelo [silêncio, pelos sonhos, pelo que não se explica]
 essência é [pioneira]
 essência é [de quem cultiva]
 essência é [mensageira]
@@ -306,8 +330,6 @@ o mestre que inicia: onde a vida é mais lenta e exigente, [forma-se a verdadeir
 do mestre que inicia
 são como [as salas de uma casa]
 em casa aqui
-Ascendente como [a intenção da alma]
-Sol como [a personalidade]
 [o destino não é uma sentença]
 [Porta dos Homens]. A sua alma
 [Porta dos Deuses]. A sua alma
