@@ -804,9 +804,9 @@ dialog:has(.gl-v){max-height:min(80vh,680px);overflow-y:auto}
 .soul .rot,.soul .pontos b,.soul p strong,.soul p b,.soul li strong{color:var(--gold-l)}
 .t p.cont,.summary p.cont,.bul .cont,.pontos .cont{display:block;margin-top:.65em}
 .bul.hb li>div>b:first-child{display:block;margin-bottom:2px}
-.mes-x>span{display:block}.mes-x>span+span{margin-top:3px}.mes-x strong{color:var(--ink)}
 p>.rot{margin-top:20px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 .rot-p{font-size:0}
 .acc p+.pontos{margin-top:12px}.acc p+h3,.acc .pontos+h3{margin-top:26px}.acc .bul+p,.acc .pontos+p{margin-top:16px}
 .band:not(.soul,.world,.sky) p :is(b,strong):not(.rot,.agora-b){color:var(--ink)}
 .bul.hb .ab{max-width:76px}
+.mes-vazio{margin:0;font-size:14.5px;line-height:1.45}
