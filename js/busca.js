@@ -177,7 +177,7 @@
     if (it.tipo === 'aberta') {
       const bl = melhorBloco(it, ts), alvo = bl ? bl.b : it.d;
       dlg.close(); it.d.open = true;
-      const dentro = alvo.closest('details.mais'); if (dentro) dentro.open = true;
+      const dentro = alvo.closest('details'); if (dentro) dentro.open = true; // o mês, no Ano pessoal, ou o detalhe, no Mapa da Alma
       const el = alvo.getClientRects().length ? alvo : it.d;
       el.scrollIntoView({ block: el === it.d ? 'start' : 'center' });
       it.d.querySelector('summary').focus({ preventScroll: true });

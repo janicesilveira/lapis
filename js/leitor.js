@@ -39,7 +39,7 @@
   function marcar() {
     for (const x of rel.querySelectorAll('.lendo')) x.classList.remove('lendo');
     const el = blocks[idx]; if (!el) return;
-    const d = el.closest('details.acc'); if (d && !d.open) d.open = true;
+    for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; // a parte e, dentro dela, o mês
     el.classList.add('lendo');
     const r = el.getBoundingClientRect();
     if (r.top < 90 || r.bottom > innerHeight - 170) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
