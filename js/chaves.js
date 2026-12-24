@@ -45,7 +45,7 @@
     const com = k => ART[k] || NM[k], Com = k => { const s = com(k); return s[0].toUpperCase() + s.slice(1); };
     const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
     const c = calcular(L, date, P, H), S = L.SIGNS;
-    const sg = x => S[L.signOf(x)];
+    const sg = x => S[L.signOf(x)], casa = k => L.houseOf(P[k].lon, H.cusps), lonTerra = L.norm(P.sol.lon + 180);
 
     // conversa entre as chaves
     let conv;
@@ -81,6 +81,21 @@
     const op = (c.sS + 6) % 12, e = X.eixo[c.sS % 6];
     const eTxt = (c.sA === op ? X.eixoAtivo : c.sA === c.sS ? X.eixoIgual : X.eixoOutro).replace(/\{sol\}/g, S[c.sS]).replace('{asc}', S[c.sA]).replace('{oposto}', S[op]);
 
+    const pt = X.ponte[c.sS], casaTerra = L.houseOf(lonTerra, H.cusps);
+    let ponte = `<h3>A ponte: todos os signos</h3><p>${X.pontePeixes}</p>`;
+    if (pt) {
+      // onde a ponte está no mapa: a sala que abre nesse signo (ou a que o contém) e os planetas que estão nele
+      const abre = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(n => L.signOf(H.cusps[n - 1]) === pt.s);
+      const nela = ['sol', 'lua', 'mercurio', 'venus', 'marte', 'jupiter', 'saturno', 'urano', 'netuno', 'plutao'].filter(k => L.signOf(P[k].lon) === pt.s);
+      const sala = abre.length ? abre[0] : L.houseOf(pt.s * 30 + 15, H.cusps);
+      const onde = `${S[pt.s]} ${abre.length ? 'abre' : 'fica dentro d'}${abre.length ? ' ' : ''}a sala ${sala} (${T.casa[sala].campo})${nela.length ? `, e nele ${nela.length > 1 ? 'estão' : 'está'} ${lista(nela.map(k => com(k) + (casa(k) !== sala ? `, na sala ${casa(k)}` : '')))}` : ''}`;
+      ponte = `<h3>A ponte: ${S[pt.s]}</h3>
+ <p>${X.ponteTxt.replace('{sol}', S[c.sS]).replace('{oposto}', S[op]).replace('{por}', pt.por)}</p>
+ <ul class="pontos"><li><b>O que ${S[pt.s]} faz por ${S[c.sS]}:</b> ${pt.vai}.</li><li><b>Como ele leva a ${S[op]}:</b> ${pt.chega}.</li><li><b>No seu mapa:</b> ${onde}. É por aí que você encontra essa ajuda.</li></ul>`;
+    }
+    // com Ascendente em Sagitário a Terra já é a chave da alma, e a sala dela foi dita lá
+    const chao = c.alma === 'terra' ? '' : `<li>${X.chaoTxt.replace('{n}', casaTerra).replace('{txt}', X.chao[casaTerra])}</li>`;
+
     const ondeAlma = c.alma === 'vulcano' ? 'e com Vulcano, que caminha junto do Sol' : `e com ${com(c.alma)} em ${sg(c.lonAlma)}`;
     return `<section class="band soul" id="duaschaves"><div class="in" style="display:block">
  <h2>Análise esotérica</h2>
@@ -90,6 +105,7 @@
  ${c.fronteira ? `<p>O seu Ascendente está no finzinho de ${S[c.sA]}. Leia também o que se diz de ${S[(c.sA + 1) % 12]}: poucos minutos de diferença na hora mudam o signo, e as duas qualidades se misturam.</p>` : ''}
  <h3>A chave pessoal</h3>
  <p>Tem a ver com o seu Sol em <b>${S[c.sS]}</b>, na sala ${c.casaSol}${c.pessoal === 'sol' ? '' : `, e com ${com(c.pessoal)}, que cuida dele em ${sg(c.lonPessoal)}, ${c.casaPessoal === c.casaSol ? 'na mesma sala' : `na sala ${c.casaPessoal}`}`}.${c.solPassa ? ` No seu mapa, ${S[c.sS]} passa pelas salas ${c.casaSol} e ${c.solPassa}, e por isso a sua força pessoal toca as duas.` : ''} ${X.sol[c.sS]} ${X.pessoal[c.casaPessoal]}</p>
+ <ul class="pontos"><li><b>Quando age por hábito:</b> ${X.passagem[c.sS][0]}.</li><li><b>Quando a alma conduz:</b> ${X.passagem[c.sS][1]}.</li></ul>
  <h3>Como as duas chaves conversam</h3>
  <p>${conv}</p>
  <h3>Por onde tudo passa: ${v.nome}</h3>
@@ -99,7 +115,10 @@
  ${noTxt}
  <h3>O que pede união</h3>
  <p>${eTxt}</p>
- <ul class="pontos"><li>${e[0]}</li><li>${e[1]}</li></ul>
+ <ul class="pontos"><li>${e[0]} ${e[1]}</li>${chao}</ul>
+ ${ponte}
+ <h3>Onde tudo se encontra</h3>
+ <p>${(c.sA === c.sS ? X.sinteseIgual : X.sintese).replace('{asc}', S[c.sA]).replace('{sol}', S[c.sS]).replace('{via}', v.nome).replace('{fecho}', X.fecho[c.via])}</p>
 </div></section>`;
   }
 

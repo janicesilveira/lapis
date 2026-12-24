@@ -21,18 +21,34 @@
 
   /* A chave pessoal: a qualidade do signo solar. */
   T.sol = [
-    'Você sabe começar. A coragem vem antes da explicação, e é bonito que seja assim, desde que alguém mais caiba no caminho.',
-    'Você sabe ficar. Dá corpo às coisas, cuida, sustenta, e precisa lembrar que segurança não é o mesmo que posse.',
-    'Você sabe ligar as coisas. A mente corre, pergunta, faz pontes, e precisa de vez em quando pousar numa só margem.',
-    'Você sabe cuidar. Sente o clima de uma casa antes de entrar nela, e precisa lembrar que proteger não é fechar a porta.',
-    'Você sabe aquecer. Quando o coração está presente, os outros se acendem, e o que se pede é que a luz não dependa do aplauso.',
-    'Você sabe discernir. Vê o detalhe que falta, serve com inteligência, e precisa ter consigo a mesma paciência que tem com o trabalho.',
-    'Você sabe ouvir os dois lados. Busca o justo e o belo, e chega uma hora em que é preciso escolher, mesmo sem agradar a todos.',
-    'Você sabe ir ao fundo. Não se contenta com a superfície, e a mesma força que desconfia é a que, um dia, regenera.',
-    'Você sabe apontar para longe. Tem fé e fome de horizonte, e precisa cuidar para que a próxima meta não apague a de hoje.',
-    'Você sabe subir. Tem paciência, tem método, e precisa se perguntar, de tempos em tempos, para quem é essa montanha.',
-    'Você sabe ver adiante. Pensa no conjunto e no futuro, e precisa lembrar que a humanidade começa em quem está ao lado.',
-    'Você sabe sentir com o outro. A fronteira é fina, a compaixão é grande, e às vezes falta saber onde você termina e o outro começa.'
+    'Você sabe começar. A coragem vem antes da explicação, e é bonito que seja assim.',
+    'Você sabe ficar. Dá corpo às coisas, cuida, sustenta.',
+    'Você sabe ligar as coisas. A mente corre, pergunta, faz pontes.',
+    'Você sabe cuidar. Sente o clima de uma casa antes de entrar nela.',
+    'Você sabe aquecer. Quando o coração está presente, os outros se acendem.',
+    'Você sabe discernir. Vê o detalhe que falta e serve com inteligência.',
+    'Você sabe ouvir os dois lados. Busca o justo e o belo.',
+    'Você sabe ir ao fundo. Não se contenta com a superfície.',
+    'Você sabe apontar para longe. Tem fé e fome de horizonte.',
+    'Você sabe subir. Tem paciência e tem método.',
+    'Você sabe ver adiante. Pensa no conjunto e no futuro.',
+    'Você sabe sentir com o outro. A fronteira é fina e a compaixão é grande.'
+  ];
+  /* A mesma força em dois usos: [quando age por hábito, quando a alma conduz]. As duas vivem em todos: nunca dizer em qual a pessoa está.
+     Do trabalho interior de cada signo no blog LOGOS (série dos trabalhos de Hércules e textos dos signos). */
+  T.passagem = [
+    ['a ação sai antes do pensamento, e uma palavra apressada pode ferir', 'a mente se recolhe primeiro, e o impulso vira uma ideia que abre caminho para outros'],
+    ['o desejo nasce da falta, e segurança se confunde com posse', 'a vontade nasce do que já é pleno, e as mãos podem se abrir'],
+    ['há sempre algo mais interessante do outro lado', 'você reconhece no outro uma parte sua, e a palavra passa a unir'],
+    ['a casa vira concha, e o apego se disfarça de cuidado', 'a casa vira um lugar de luz, com a porta aberta para mais gente'],
+    ['a luz fica à espera do aplauso', 'o seu centro é firme, e por isso cabe mais gente em volta dele'],
+    ['a atenção vira crítica, e a primeira pessoa a sofrer com ela é você', 'você serve ao que está mais perto, com a paciência de quem guarda algo que ainda vai nascer'],
+    ['a escolha é adiada para não desagradar', 'a dúvida vira pausa, e do silêncio vem a força para escolher'],
+    ['a sombra é combatida de frente, e cresce', 'a sombra é trazida à luz com humildade, e a força que ela prendia volta para você'],
+    ['são muitas flechas ao mesmo tempo, e a próxima meta apaga a de hoje', 'é uma flecha só, e o ideal desce ao chão em pensamentos e palavras justos'],
+    ['o topo vale mais do que o motivo da subida', 'você chega ao alto, vê a luz e volta ao vale para ajudar quem ainda sobe'],
+    ['a humanidade inteira cabe na ideia, e quem está ao lado fica esperando', 'você deixa de procurar a água e percebe que já pode reparti-la'],
+    ['a dor do mundo entra sem pedir licença, e você se perde nela', 'sentir vira compreender, e o que você compreende já começa a se curar']
   ];
 
   /* A chave pessoal: a casa do regente comum do Sol. */
@@ -107,6 +123,63 @@
     ['Câncer dá a Capricórnio o coração.', 'Capricórnio dá a Câncer a coluna que sustenta o cuidado.'],
     ['Leão dá a Aquário o calor de um rosto e de um nome.', 'Aquário dá a Leão um motivo maior do que ele mesmo.'],
     ['Virgem dá a Peixes discernimento, para não se perder em mil emoções.', 'Peixes dá a Virgem compaixão, para que o cuidado não vire cobrança.']
+  ];
+  /* A ponte: o signo intermediário entre o signo do Sol e o seu oposto. Lista de Alice Bailey, Astrologia Esotérica, tabela que abre o
+     capítulo de Câncer (p. 332-333); Peixes não tem um signo só. Bailey avisa que essas relações amadurecem tarde no caminho:
+     apresentar como horizonte, nunca como etapa já alcançada. Os textos de Áries, Libra, Sagitário, Aquário e Peixes são leitura nossa. */
+  // s: signo que faz a ponte; por: por que é ele; vai: o que faz pelo signo do Sol; chega: como leva ao signo oposto
+  T.ponte = [
+    { s: 9, por: 'Áries é a primeira faísca, e uma faísca se apaga depressa se não tem para onde ir. Bailey diz que Áries se volta para Capricórnio: o fogo que começa procura a montanha, onde aprende a durar.',
+      vai: 'dá paciência e altura ao impulso, que passa a servir a um propósito e não só à vontade do momento', chega: 'quem sobe devagar percebe que não sobe só para si, e essa responsabilidade abre espaço para o outro, que é o que Libra ensina' },
+    { s: 8, por: 'Touro tem uma força enorme, e às vezes avança de olhos fechados atrás do que deseja. Para Bailey, é Sagitário que lhe dá direção: o arqueiro que levanta o olhar e mostra um alvo além da posse.',
+      vai: 'dá um ideal ao desejo, e a teimosia vira firmeza', chega: 'com algo maior no horizonte, fica possível soltar o que se tem, que é a prova de Escorpião' },
+    { s: 6, por: 'Gêmeos se move sem parar entre duas margens. Para Bailey, esse movimento caminha para Libra, a balança, que põe os dois irmãos frente a frente e faz com que se escutem.',
+      vai: 'dá uma pausa à mente, que pesa com calma em vez de pular de uma ideia para outra', chega: 'quando os dois lados estão em paz, nasce uma direção só, e a flecha de Sagitário pode partir' },
+    { s: 4, por: 'Câncer guarda a memória, a família, o sentir de muitos. Para Bailey, essa visão do todo se expressa em Leão, onde alguém finalmente diz "eu". É como na parábola dos talentos: primeiro se herda, depois se toma consciência do que se herdou.',
+      vai: 'tira o sentimento da concha e faz da herança um dom com o seu nome', chega: 'só quem sabe o que tem pode multiplicá-lo e pô-lo a serviço no alto da montanha, em Capricórnio' },
+    { s: 7, por: 'Leão é a luz do "eu sou", e uma luz forte pode ofuscar quem a carrega. Para Bailey, é Escorpião que a liberta: na prova, cai a imagem que se fez de si e fica o que é verdadeiro.',
+      vai: 'troca o brilho que precisa de aplauso por uma presença que não teme a sombra', chega: 'sem o peso da própria imagem, sobra lugar para os outros, e o coração se abre ao grupo de Aquário' },
+    { s: 10, por: 'Virgem guarda uma luz e cuida dela em silêncio, como o artesão na oficina ou a mãe que espera o filho. Para Bailey, a luz que Virgem esconde é a mesma que, em Aquário, ilumina o mundo. Aquário é quem carrega a água e a leva a quem tem sede. Por isso é ele que abre a porta da oficina.',
+      vai: 'alivia a carga de ter que deixar tudo perfeito: o que foi cuidado com tanto esmero já pode ser dado, e o cuidado vira serviço', chega: 'quem tem Peixes por horizonte sente a dor de todos e pode se perder nela. Aquário dá a essa compaixão uma mente clara e um gesto: ver do que o outro precisa e repartir a água, sem se afogar' },
+    { s: 2, por: 'Libra pesa os dois lados e pode ficar parada entre eles. Para Bailey, Libra põe em relação os dois irmãos de Gêmeos: a balança encontra sentido quando os opostos conversam, e não quando ficam iguais.',
+      vai: 'troca a dúvida pela conversa, e o que parecia rivalidade se revela parentesco', chega: 'quem já não teme perder um dos lados consegue escolher, e a escolha é a coragem que Áries traz' },
+    { s: 4, por: 'Escorpião luta, desce, perde o que não era verdadeiro. Para Bailey, essa batalha prepara a libertação de Leão: no fim da prova aparece um "eu sou" que não precisa mais lutar para existir.',
+      vai: 'dá um centro no meio da crise, um lugar em você que a tempestade não alcança', chega: 'a partir desse centro a luz deixa de ser ameaça, e a vida pode repousar na paz de Touro' },
+    { s: 11, por: 'Sagitário persegue um alvo, e quando o alcança vê outro. Para Bailey, essa busca amadurece em Peixes: quem procurava a verdade para si passa a usá-la para salvar o que sofre.',
+      vai: 'dá compaixão à flecha: a meta deixa de ser chegar e passa a ser levar alguém junto', chega: 'a certeza se torna escuta, e volta a haver lugar para a pergunta e para o diálogo de Gêmeos' },
+    { s: 7, por: 'Capricórnio sobe, e na subida pode endurecer. Para Bailey, ele leva até o fim a obra que Escorpião começou: antes do topo é preciso ter vencido, por dentro, a ambição e o orgulho.',
+      vai: 'transforma a ambição em aspiração, e o impedimento em pedra que sustenta a casa', chega: 'a prova que tira o orgulho devolve o coração, e com ele se pode descer e acolher, como Câncer acolhe' },
+    { s: 5, por: 'Aquário vê longe e quer levar água a todos, mas uma ideia sem forma escorre entre os dedos. Virgem é quem faz o vaso. Para Bailey, os dois se ajudam: Virgem prepara em silêncio o que Aquário reparte, e Aquário alivia Virgem do peso que ela carrega.',
+      vai: 'dá mãos à visão, e o ideal vira cuidado concreto com quem está perto', chega: 'no serviço simples o coração se aquece, e a humanidade inteira ganha um rosto e um nome, como Leão pede' },
+    null
+  ];
+  T.ponteTxt = 'Entre {sol} e {oposto}, Alice Bailey coloca um terceiro signo, que ajuda os dois a se encontrarem. {por}';
+  T.pontePeixes = 'Entre os outros signos e os seus opostos, Alice Bailey coloca um terceiro, que ajuda os dois a se encontrarem. Peixes é o fim da roda e não tem um só: recolhe um pouco de cada signo. Nada do que você viveu foi em vão. É dessa colheita que a compaixão aprende a ter forma, e a forma é o que Virgem ensina.';
+
+  /* A Terra, sempre oposta ao Sol: a casa onde a luz do Sol ganha chão. Completa "O propósito vira vida concreta ...". */
+  T.chao = [null,
+    'no seu corpo e no seu modo de chegar', 'no que você faz com os seus dons e com os seus bens', 'nas conversas e nos aprendizados de todo dia',
+    'dentro de casa, com os seus e com a sua história', 'no que você cria e ama sem pedir nada em troca', 'no trabalho simples e no cuidado com o corpo',
+    'diante de alguém, numa relação de verdade', 'no que você aceita soltar e transformar', 'numa fé e num saber que você vive, e não só defende',
+    'numa obra que os outros podem ver e usar', 'entre amigos, num projeto que é de muitos', 'no silêncio, no recolhimento e no cuidado com quem sofre'];
+  T.chaoTxt = '<b>Onde isso ganha chão: a sala {n}.</b> A Terra fica sempre diante do Sol: ali, o propósito vira vida concreta {txt}.';
+
+  /* A síntese: a alma dá o sentido, a personalidade dá os meios, e a via principal é o lugar do encontro. */
+  T.sintese = 'O seu Ascendente em {asc} dá o <b>para quê</b>. O seu Sol em {sol} dá o <b>como</b>. A personalidade não é inimiga da alma: é a ferramenta que ela usa. E o lugar onde as duas se encontram, no seu mapa, é este: <b>{via}</b>. {fecho}';
+  T.sinteseIgual = 'O seu Ascendente e o seu Sol, os dois em {sol}, dão ao mesmo tempo o <b>para quê</b> e o <b>como</b>. A personalidade não é inimiga da alma: é a ferramenta que ela usa. E o lugar onde as duas se encontram, no seu mapa, é este: <b>{via}</b>. {fecho}';
+  T.fecho = [null,
+    'Comece por habitar o próprio corpo e a própria vida. O resto se organiza em volta disso.',
+    'Cada vez que você reconhece o que vale, sem se comparar, a alma ganha um pouco mais de chão.',
+    'Cada palavra dita com verdade é um pequeno encontro entre a alma e o mundo.',
+    'Cada paz feita com a sua história abre uma janela na casa de dentro.',
+    'Cada coisa criada com alegria é a alma dizendo que está aqui.',
+    'Cada gesto de cuidado, por menor que seja, já é a alma em serviço.',
+    'Cada relação vivida com honestidade é um lugar onde a alma aprende a dizer "nós" sem deixar de dizer "eu".',
+    'Cada vez que você solta e confia, algo mais verdadeiro ocupa o lugar vazio.',
+    'Cada passo dado de acordo com o que você acredita aproxima a vida do seu sentido.',
+    'Cada compromisso assumido com o coração faz da sua obra um serviço.',
+    'Cada vez que você soma a sua parte à dos outros, o que era sonho ganha corpo.',
+    'Cada silêncio de onde você volta com algo para dar é uma porta entre os dois mundos.'
   ];
   T.eixoAtivo = 'O seu Sol está em {sol} e o seu Ascendente em {asc}, dois signos opostos que se completam. É uma grande oportunidade: a carta já traz as duas metades, e a tarefa é uni-las, com a alma à frente.';
   T.eixoIgual = 'O seu Sol e o seu Ascendente estão no mesmo signo, {sol}. A força é grande e vai numa só direção. O que equilibra vem do signo oposto, {oposto}, que você costuma encontrar nos outros antes de achar em si.';

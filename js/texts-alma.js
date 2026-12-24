@@ -112,7 +112,36 @@
     'Em Aquário, o mestre ensina a pertencer sem perder a individualidade e a dar forma às ideias.',
     'Em Peixes, o mestre ensina a dar contorno à sensibilidade e a transformar medo difuso em fé.'
   ];
-  T.saturnoCasa = 'Nesta sala ({campo}), Saturno pede tempo, esforço e maturidade: a vida testa, e é justamente aí que você ganha maestria.';
+/* Saturno por casa, com os dois lados: onde trava e que porta abre (blog LOGOS, sobre as casas e sobre Saturno). */
+  T.saturnoCasa = [null,
+    ['chegar com armadura, por medo de não estar à altura', 'uma presença séria e atenta, que não precisa se impor'],
+    ['contar o que falta, mesmo quando há', 'descobrir o que tem valor quando nada precisa ser provado'],
+    ['calar por medo de errar', 'uma palavra pensada, que os outros sabem que podem ouvir'],
+    ['carregar a família como dever', 'fazer dentro de si a casa firme que talvez tenha faltado'],
+    ['criar e amar com medo do julgamento', 'uma alegria que amadurece e dá frutos que duram'],
+    ['trabalhar até se esgotar, como se nunca bastasse', 'o ofício bem feito como caminho de paz'],
+    ['ver no outro a dureza ou a cobrança que é sua', 'um compromisso escolhido, em que cada um responde por si'],
+    ['fechar a mão na hora de confiar', 'atravessar o fim das coisas sem perder o centro'],
+    ['agarrar-se a uma certeza ou desistir de acreditar', 'uma fé simples, provada na vida'],
+    ['medir o próprio valor pelo cargo', 'uma autoridade que serve'],
+    ['sentir-se de fora, mesmo entre amigos', 'poucos laços, fiéis, a serviço de algo que é de todos'],
+    ['isolar-se com uma culpa que não tem nome', 'o silêncio como retiro, e não como prisão']
+  ];
+  /* As duas maneiras de viver uma sala cheia: onde ela prende e onde liberta (casas no blog LOGOS). */
+  T.salaDois = [null,
+    ['girar em torno de si', 'dar corpo ao que a alma veio começar'],
+    ['ter para se sentir em segurança', 'saber o que vale e deixar circular'],
+    ['falar muito e escutar pouco', 'a conversa que aproxima o dentro e o fora'],
+    ['ficar preso ao passado', 'compreender a herança e fazer dela um dom'],
+    ['precisar ser especial', 'uma luz própria que dá coragem aos outros'],
+    ['a cobrança sem descanso', 'o cuidado com o pequeno, que também é amor'],
+    ['esperar que o outro complete você', 'perguntar o que você faria no lugar dele'],
+    ['controlar para não perder', 'soltar uma ideia velha e ficar mais leve'],
+    ['a verdade que não escuta', 'a mente livre, que age conforme o que acredita'],
+    ['subir por subir', 'pôr no mundo o que amadureceu por dentro'],
+    ['apagar-se para pertencer', 'servir com o grupo, sem deixar de ser quem é'],
+    ['fugir do mundo', 'recolher-se e voltar com algo para dar']
+  ];
 
   /* A sombra: Plutão por casa. */
   T.plutaoCasa = [null,
