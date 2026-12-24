@@ -104,12 +104,17 @@
 <section class="band" id="chamado"><div class="in">
  <h2>O chamado</h2>
  <p>${T.intro}</p>
- <p>${TA.mc[sM]} ${T.regCasa[casaReg]} No seu mapa, o regente é ${NM[reg]}, em ${L.SIGNS[sign(reg)]}: ${S[sign(reg)].oferece} são as qualidades que ele traz para o seu trabalho.</p>
- ${na10.length ? `<p>${na10.map(k => T.na10[k]).filter(Boolean).join(' ')}</p>` : `<p>A sua sala 10 está vazia de planetas, o que não é falta: o chamado fala pelo signo na porta e pelo regente, e a carreira tem mais liberdade para ser construída do seu jeito.</p>`}
+ <ul class="pontos">${T.introPontos.map(([a, t]) => `<li><b>${a}</b> ${t}</li>`).join('')}</ul>
+ <p>${T.introFim}</p>
+ <h3 style="margin-top:24px">O que o seu mapa mostra</h3>
+ <p>${TA.mc[sM]}</p>
+ <p>${T.regCasa[casaReg]}</p>
+ <p>No seu mapa, o regente é <b>${NM[reg]}</b>, em ${L.SIGNS[sign(reg)]}: <b>${S[sign(reg)].oferece}</b> são as qualidades que ele traz para o seu trabalho.</p>
+ ${na10.length ? `<ul class="pontos">${na10.map(k => T.na10[k]).filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>` : `<p>A sua sala 10 está vazia de planetas, o que não é falta: o chamado fala pelo signo na porta e pelo regente, e a carreira tem mais liberdade para ser construída do seu jeito.</p>`}
  <h3 style="margin-top:24px">O planeta que domina e o mais alto do céu</h3>
  <p>Na astrologia de vocação, o planeta mais alto do céu, perto do Meio do Céu, mostra o que o mundo vê em você; o planeta que domina a carta mostra a força que você leva para qualquer trabalho.</p>
  ${root.LapisDom.bloco(DOM, r, domCtx)}
- <p>O Sol, na sala ${r.casa.sol}, mostra onde você precisa brilhar para sentir a vida pulsar por dentro: ${TA.casa[r.casa.sol].campo}. ${S[sS].sol}</p>
+ <p><b class="rot">Onde você precisa brilhar.</b> O Sol, na sala ${r.casa.sol}, mostra onde você precisa brilhar para sentir a vida pulsar por dentro: <b>${TA.casa[r.casa.sol].campo}</b>. ${S[sS].sol}</p>
  <h3 style="margin-top:24px">Caminhos possíveis</h3>
  <p>Somando o Meio do Céu, o Sol, o regente e os planetas do alto do céu, estes são os campos onde a sua vocação tende a se reconhecer:</p>
  <ul class="campos">${camposSet.map(c => `<li>${c}</li>`).join('')}</ul>
@@ -118,10 +123,10 @@
 
 <section class="band" id="talentos" style="background:var(--card)"><div class="in">
  <h2>Talentos e jeito de trabalhar</h2>
- <p><b>O seu modo.</b> ${T.modo[e1]} ${TA.marte[sign('marte')]}</p>
- <p><b>O trabalho de cada dia.</b> ${T.casa6[s6]}${ORDEM.filter(k => r.casa[k] === 6).length ? ` Na sua sala 6 moram ${lista(ORDEM.filter(k => r.casa[k] === 6).map(k => NM[k]))}: o ofício diário é um lugar central da sua vida.` : ''}</p>
- <p><b>Talentos e dinheiro.</b> Com ${L.SIGNS[s2]} na porta da sala 2: ${T.casa2[EL[s2 % 4]].charAt(0).toLowerCase() + T.casa2[EL[s2 % 4]].slice(1)}${ORDEM.filter(k => r.casa[k] === 2).length ? ` ${lista(ORDEM.filter(k => r.casa[k] === 2).map(k => NM[k]))} na sala 2 ${ORDEM.filter(k => r.casa[k] === 2).length > 1 ? 'reforçam' : 'reforça'} esse tema.` : ''}</p>
- <p><b>O mestre do ofício.</b> Saturno, na sala ${r.casa.saturno}, mostra onde a maestria se constrói com o tempo: ${TA.casa[r.casa.saturno].campo}. Liz Greene lembra que é ali, no ponto mais difícil, que se forma a verdadeira autoridade.</p>
+ <p><b class="rot">O seu modo.</b> ${T.modo[e1]} ${TA.marte[sign('marte')]}</p>
+ <p><b class="rot">O trabalho de cada dia.</b> ${T.casa6[s6]}${ORDEM.filter(k => r.casa[k] === 6).length ? ` Na sua sala 6 moram ${lista(ORDEM.filter(k => r.casa[k] === 6).map(k => NM[k]))}: o ofício diário é um lugar central da sua vida.` : ''}</p>
+ <p><b class="rot">Talentos e dinheiro.</b> Com ${L.SIGNS[s2]} na porta da sala 2: ${T.casa2[EL[s2 % 4]].charAt(0).toLowerCase() + T.casa2[EL[s2 % 4]].slice(1)}${ORDEM.filter(k => r.casa[k] === 2).length ? ` ${lista(ORDEM.filter(k => r.casa[k] === 2).map(k => NM[k]))} na sala 2 ${ORDEM.filter(k => r.casa[k] === 2).length > 1 ? 'reforçam' : 'reforça'} esse tema.` : ''}</p>
+ <p><b class="rot">O mestre do ofício.</b> Saturno, na sala ${r.casa.saturno}, mostra onde a maestria se constrói com o tempo: <b>${TA.casa[r.casa.saturno].campo}</b>. Liz Greene lembra que é ali, no ponto mais difícil, que se forma a verdadeira autoridade.</p>
 </div></section>
 
 <section class="band" id="onde"><div class="in">
@@ -144,15 +149,15 @@
 <section class="band soul" id="caminho"><div class="in" style="display:block">
  <h2>A vocação da alma</h2>
  <p>${T.transformar}</p>
- <p><b>Para onde a alma caminha.</b> O Nodo Norte em ${L.SIGNS[sign('nodoNorte')]}, na sala ${r.casa.nodoNorte}, ${TA.casa[r.casa.nodoNorte].campo}. ${TA.nodo[sign('nodoNorte')]}</p>
- ${P.quiron ? `<p><b>A ferida que vira ofício.</b> ${TA.quiron[r.casa.quiron]} Muitos encontram a vocação justamente aí, como o centauro Quíron, que curava os outros com a sabedoria da própria dor.</p>` : ''}
- <p><b>A intenção da alma.</b> ${T2.lema[sA]}</p>
- <p><b>Como se transformar.</b> Plutão, na sala ${r.casa.plutao}, mostra onde a carreira passa por mortes e renascimentos: ${TA.casa[r.casa.plutao].campo}. Quando algo acaba ali, não é fracasso, é muda de pele.</p>
+ <p><b class="rot">Para onde a alma caminha.</b> O Nodo Norte em ${L.SIGNS[sign('nodoNorte')]}, na sala ${r.casa.nodoNorte} (${TA.casa[r.casa.nodoNorte].campo}). ${TA.nodo[sign('nodoNorte')]}</p>
+ ${P.quiron ? `<p><b class="rot">A ferida que vira ofício.</b> ${TA.quiron[r.casa.quiron]} Muitos encontram a vocação justamente aí, como o centauro Quíron, que curava os outros com a sabedoria da própria dor.</p>` : ''}
+ <p><b class="rot">A intenção da alma.</b> ${T2.lema[sA]}</p>
+ <p><b class="rot">Como se transformar.</b> Plutão, na sala ${r.casa.plutao}, mostra onde a carreira passa por mortes e renascimentos: <b>${TA.casa[r.casa.plutao].campo}</b>. Quando algo acaba ali, não é fracasso, é muda de pele.</p>
 </div></section>
 
 <section class="band soul" id="sintese"><div class="in" style="display:block">
  <h2>Síntese e perguntas para crescer</h2>
- <p>O seu chamado aponta para ${lista(camposSet.slice(0, 3))}. Você trabalha melhor ${({ fogo: 'com entusiasmo e autonomia', terra: 'com método e resultado concreto', ar: 'com troca de ideias e variedade', agua: 'com vínculo e sentido' })[e1]}. O céu favorece ${br.length ? esc(br[0].c.name) : 'a sua cidade'}${mundo.length ? ` e, fora do Brasil, ${esc(mundo[0].c.name)}` : ''}. ${qd.find(q => q.fam !== 'tens') ? `A próxima janela abre em ${mesAno(qd.find(q => q.fam !== 'tens').datas[0])}.` : ''}</p>
+ <ul class="pontos"><li><b>O seu chamado</b> aponta para ${lista(camposSet.slice(0, 3))}.</li><li><b>Você trabalha melhor</b> ${({ fogo: 'com entusiasmo e autonomia', terra: 'com método e resultado concreto', ar: 'com troca de ideias e variedade', agua: 'com vínculo e sentido' })[e1]}.</li><li><b>O céu favorece</b> ${br.length ? esc(br[0].c.name) : 'a sua cidade'}${mundo.length ? ` e, fora do Brasil, ${esc(mundo[0].c.name)}` : ''}.</li>${qd.find(q => q.fam !== 'tens') ? `<li><b>A próxima janela</b> abre em ${mesAno(qd.find(q => q.fam !== 'tens').datas[0])}.</li>` : ''}</ul>
  <h3 style="margin-top:28px">Perguntas chave para crescer</h3>
  <ol class="perguntas">${T.perguntas.map(q => `<li>${q}</li>`).join('')}</ol>
  <blockquote>${T.semente.replace(/ \(.*\)$/, '')}<cite>Khalil Gibran, O Profeta</cite></blockquote>

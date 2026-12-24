@@ -88,8 +88,9 @@
       const lord = senhor === t.pt || senhor === t.pl, domTr = t.pt === DOM.d1;
       return `<article class="rito tr-${fam(t.key)}">
   <div class="rito-h"><span class="rito-g">${gl(t.pl)}</span><div><h3>${titulo(t)}</h3><p class="tag">${datasTxt(t)}</p></div></div>
-  <p>${p.nome} traz ${p.tema} para ${q.area}. ${p[fam(t.key)]}</p>
-  ${cs && !['asc', 'mc'].includes(t.pt) ? `<p class="small">No seu mapa, ${({ sol: 'o Sol', lua: 'a Lua' })[t.pt] || NM[t.pt]} está na sala ${cs}, ${TA.casa[cs].campo}.${t.datas.filter(d => d >= start.getTime() - 60 * DAY).length > 1 ? ' O planeta passa mais de uma vez por causa da retrogradação: o tema vai e volta até se resolver.' : ''}</p>` : ''}
+  <p>${p.nome} traz <b>${p.tema}</b> para ${q.area}.</p>
+  <p>${p[fam(t.key)]}</p>
+  ${cs && !['asc', 'mc'].includes(t.pt) ? `<p class="small">No seu mapa, ${({ sol: 'o Sol', lua: 'a Lua' })[t.pt] || NM[t.pt]} está na <b>sala ${cs}</b> (${TA.casa[cs].campo}).${t.datas.filter(d => d >= start.getTime() - 60 * DAY).length > 1 ? ' O planeta passa mais de uma vez por causa da retrogradação: o tema vai e volta até se resolver.' : ''}</p>` : ''}
   ${lord ? `<p class="atr"><b>Fala mais alto.</b> ${NM[senhor]} é o senhor do seu ano, e este trânsito toca diretamente nele.</p>` : domTr ? `<p class="atr"><b>Fala mais alto.</b> ${NM[DOM.d1]} é o planeta que domina a sua carta: o que mexe nele mexe no seu centro.</p>` : ''}
  </article>`;
     };
@@ -101,7 +102,7 @@
       const it = [];
       for (const t of tr) t.datas.forEach((d, n) => { if (d >= m0 && d < m1) {
         const f = fam(t.key), cs = t.pt === 'asc' ? 1 : t.pt === 'mc' ? 10 : sala(P[t.pt].lon);
-        const det = `${T.vida[t.pt].charAt(0).toUpperCase() + T.vida[t.pt].slice(1)}, ${T.pratica[t.pl][f]}.${cs && !['asc', 'mc'].includes(t.pt) ? ` O cenário é a sala ${cs}: ${TA.casa[cs].campo}.` : ''} ${n > 0 ? T.repete.replace('{n}', n + 1) : T.dica[f]}`;
+        const det = `<span>${T.vida[t.pt].charAt(0).toUpperCase() + T.vida[t.pt].slice(1)}, <strong>${T.pratica[t.pl][f]}</strong>. </span>${cs && !['asc', 'mc'].includes(t.pt) ? `<span><strong>Cenário:</strong> sala ${cs} (${TA.casa[cs].campo}). </span>` : ''}<span>${n > 0 ? T.repete.replace('{n}', n + 1).replace(/^É a (.*?):/, '<strong>$1:</strong>') : '<strong>Sugestão:</strong> ' + T.dica[f].charAt(0).toLowerCase() + T.dica[f].slice(1)}</span>`;
         it.push({ d, g: gl(t.pl), html: `<b>${titulo(t)}</b><span class="mes-x">${det}</span>`, w: t.w });
       } });
       for (const e of ecl) if (e.date >= m0 && e.date < m1) { const cs = sala(e.lon); it.push({ d: e.date, g: e.tipo === 'solar' ? '●' : '◐', html: `<b class="ecl-b">Eclipse ${e.tipo} em ${L.SIGNS[L.signOf(e.lon)]}</b>${cs ? `, na sala ${cs}` : ''}<span class="mes-x">${T.eclMes[e.tipo].replace('{campo}', cs ? TA.casa[cs].campo : 'os temas de ' + L.SIGNS[L.signOf(e.lon)])}</span>`, w: 9 }); }
@@ -126,7 +127,7 @@
     const senhorTxt = (() => {
       const lon = P[senhor].lon, cs = sala(lon);
       const toques = tr.filter(t => t.pt === senhor || t.pl === senhor);
-      return `O senhor do seu ano é <b>${NM[senhor]}</b>, que no seu mapa de nascimento está em ${L.SIGNS[L.signOf(lon)]}${cs ? `, na sala ${cs}, ${TA.casa[cs].campo}` : ''}. ${TA.planetaPapel[senhor] ? `Neste ano, ${TA.planetaPapel[senhor]} ${/^(as|os) /.test(TA.planetaPapel[senhor]) ? 'conduzem' : 'conduz'} a história.` : ''}${toques.length ? ` Fique de olho ${toques.length === 1 ? 'no trânsito' : 'nos trânsitos'} que o ${toques.length === 1 ? 'toca' : 'tocam'}: ${toques.slice(0, 3).map(titulo).join('; ')}.` : ''}`;
+      return `<p>O senhor do seu ano é <b>${NM[senhor]}</b>, que no seu mapa de nascimento está em ${L.SIGNS[L.signOf(lon)]}${cs ? `, na sala ${cs} (${TA.casa[cs].campo})` : ''}. ${TA.planetaPapel[senhor] ? `Neste ano, <b>${TA.planetaPapel[senhor]}</b> ${/^(as|os) | e (o|a|os|as) /.test(TA.planetaPapel[senhor]) ? 'conduzem' : 'conduz'} a história.` : ''}</p>${toques.length ? `<p>Fique de olho ${toques.length === 1 ? 'no trânsito' : 'nos trânsitos'} que o ${toques.length === 1 ? 'toca' : 'tocam'}:</p><ul class="pontos">${toques.slice(0, 3).map(t => `<li>${titulo(t)}</li>`).join('')}</ul>` : ''}`;
     })();
 
     const top = grandes.slice().sort((a, c) => c.w - a.w)[0];
@@ -157,11 +158,18 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
 <section class="band" id="tema"><div class="in">
  <h2>O tema do ano</h2>
  <p>${T.intro}</p>
- <p>${T.profeccaoIntro} ${H ? '' : 'Sem a hora de nascimento, a contagem parte do signo do Sol. '}Aos ${idade} anos, você está na <b>sala ${casaAno}</b>${H ? `, ${TA.casa[casaAno].campo}` : ''}, com ${L.SIGNS[signoAno]} na porta. ${T.prof[casaAno]}</p>
- <p>${senhorTxt}</p>
- <p>${NM[DOM.d1]} é o planeta que domina a sua carta de nascimento (${DOM.porque}). ${tr.filter(t => t.pt === DOM.d1).length ? `Neste ano, ${tr.filter(t => t.pt === DOM.d1).length === 1 ? 'um trânsito toca' : 'trânsitos tocam'} esse planeta, e por isso o ano mexe com o seu centro: ${tr.filter(t => t.pt === DOM.d1).slice(0, 2).map(titulo).join('; ')}.` : 'Neste ano, nenhum planeta lento toca esse ponto com força: o seu centro fica mais protegido, e as mudanças vêm pelas bordas.'}${DOM.alto ? ` No alto do seu céu natal está ${NM[DOM.alto.k]}. ${root.LapisDom.TX[DOM.alto.k].alto}` : ''}</p>
- ${H ? `<p>${T.jupCasa.replace('{n}', casasPl.jupiter).replace('{campo}', TA.casa[casasPl.jupiter].campo)}${ingressos.filter(x => x.pl === 'jupiter').map(x => x.ret ? ` Em ${mesAno(x.date)}, recua para a sala ${x.casa}.` : ` Em ${mesAno(x.date)}, ${x.casa === casasPl.jupiter ? 'retoma ' : 'entra n'}a sala ${x.casa}${x.casa === casasPl.jupiter ? '' : ': ' + TA.casa[x.casa].campo}.`).join('')}</p>
- <p>${T.satCasa.replace('{n}', casasPl.saturno).replace('{campo}', TA.casa[casasPl.saturno].campo)}${ingressos.filter(x => x.pl === 'saturno').map(x => x.ret ? ` Em ${mesAno(x.date)}, recua para a sala ${x.casa}.` : ` Em ${mesAno(x.date)}, ${x.casa === casasPl.saturno ? 'retoma ' : 'entra n'}a sala ${x.casa}${x.casa === casasPl.saturno ? '' : ': ' + TA.casa[x.casa].campo}.`).join('')}</p>` : ''}
+ <h3 style="margin-top:26px">A sala do seu ano</h3>
+ <p>${T.profeccaoIntro}${H ? '' : ' Sem a hora de nascimento, a contagem parte do signo do Sol.'}</p>
+ <p>Aos ${idade} anos, você está na <b>sala ${casaAno}</b>${H ? ` (${TA.casa[casaAno].campo})` : ''}, com ${L.SIGNS[signoAno]} na porta. ${T.prof[casaAno]}</p>
+ <h3 style="margin-top:26px">O senhor do seu ano</h3>
+ ${senhorTxt}
+ <h3 style="margin-top:26px">O planeta que domina a sua carta</h3>
+ <p><b>${NM[DOM.d1]}</b> é o planeta que domina a sua carta de nascimento.</p>
+ <p><b>Por que esse planeta:</b> ${DOM.porque}.</p>
+ <p>${tr.filter(t => t.pt === DOM.d1).length ? `Neste ano, ${tr.filter(t => t.pt === DOM.d1).length === 1 ? 'um trânsito toca' : 'trânsitos tocam'} esse planeta, e por isso o ano <b>mexe com o seu centro</b>:</p><ul class="pontos">${tr.filter(t => t.pt === DOM.d1).slice(0, 2).map(t => `<li>${titulo(t)}</li>`).join('')}</ul><p>` : 'Neste ano, nenhum planeta lento toca esse ponto com força: o seu centro fica mais protegido, e as mudanças vêm pelas bordas.'}</p>${DOM.alto ? `<p>No alto do seu céu natal está <b>${NM[DOM.alto.k]}</b>. ${root.LapisDom.TX[DOM.alto.k].alto}</p>` : ''}
+ ${H ? `<h3 style="margin-top:26px">Onde a vida abre e onde ela pede</h3>
+ <p>${T.jupCasa.replace('{n}', casasPl.jupiter).replace('{campo}', TA.casa[casasPl.jupiter].campo)}${ingressos.filter(x => x.pl === 'jupiter').map(x => x.ret ? ` <b>Em ${mesAno(x.date)}</b>, recua para a sala ${x.casa}.` : ` <b>Em ${mesAno(x.date)}</b>, ${x.casa === casasPl.jupiter ? 'retoma ' : 'entra n'}a sala ${x.casa}${x.casa === casasPl.jupiter ? '' : ': ' + TA.casa[x.casa].campo}.`).join('')}</p>
+ <p>${T.satCasa.replace('{n}', casasPl.saturno).replace('{campo}', TA.casa[casasPl.saturno].campo)}${ingressos.filter(x => x.pl === 'saturno').map(x => x.ret ? ` <b>Em ${mesAno(x.date)}</b>, recua para a sala ${x.casa}.` : ` <b>Em ${mesAno(x.date)}</b>, ${x.casa === casasPl.saturno ? 'retoma ' : 'entra n'}a sala ${x.casa}${x.casa === casasPl.saturno ? '' : ': ' + TA.casa[x.casa].campo}.`).join('')}</p>` : ''}
 </div></section>
 
 <section class="band" id="transitos" style="background:var(--card)"><div class="in">
@@ -184,7 +192,8 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
 
 <section class="band soul" id="sintese"><div class="in" style="display:block">
  <h2>Síntese e perguntas para crescer</h2>
- <p>Este é um ano de ${CURTO[casaAno - 1]}, guiado por ${NM[senhor]}. ${T.prof[casaAno]} ${top ? `O trânsito mais forte é ${titulo(top)}: ${T.pl[top.pl][fam(top.key)].charAt(0).toLowerCase() + T.pl[top.pl][fam(top.key)].slice(1)}` : ''}</p>
+ <p>Este é um ano de <b>${CURTO[casaAno - 1]}</b>, guiado por <b>${NM[senhor]}</b>. ${T.prof[casaAno]}</p>
+ <p>${top ? `O trânsito mais forte é <b>${titulo(top)}</b>: ${T.pl[top.pl][fam(top.key)].charAt(0).toLowerCase() + T.pl[top.pl][fam(top.key)].slice(1)}` : ''}</p>
  <h3 style="margin-top:28px">Perguntas chave para crescer</h3>
  <ol class="perguntas">${T.perguntas.map(q => `<li>${q}</li>`).join('')}</ol>
  <blockquote>${T.semente}<cite>Lápis · Ano pessoal</cite></blockquote>

@@ -55,12 +55,13 @@
     const { L, NM, gl, TA } = ctx, d = TX[D.d1], d2 = TX[D.d2];
     const quem = opts.quem ? `${opts.quem}: ` : '';
     const casa = k => r.H ? `, na sala ${r.casa[k]} (${TA.casa[r.casa[k]].nome.toLowerCase()})` : '';
-    const alto = D.alto ? `<p><b>${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', colado ao Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
+    const alto = D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', colado ao Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
     return `<div class="dom-box"><span class="dom-g">${gl(D.d1)}</span><div>
   <h3>${quem}${NM[D.d1]} domina a carta</h3>
-  <p class="tag">${NM[D.d1]} em ${L.SIGNS[r.sign(D.d1)]}${casa(D.d1)} · ${D.porque}</p>
+  <p class="tag">${NM[D.d1]} em ${L.SIGNS[r.sign(D.d1)]}${casa(D.d1)}</p>
+  <p><b>Por que esse planeta:</b> ${D.porque}.</p>
   <p>${d.txt} ${d.sombra}</p>
-  <p class="small">Logo depois vem ${NM[D.d2]}: ${d2.txt.replace(/^A carta é \S+: /, '').charAt(0).toLowerCase() + d2.txt.replace(/^A carta é \S+: /, '').slice(1)}</p>
+  <p class="small"><b>Logo depois vem ${NM[D.d2]}:</b> ${d2.txt.replace(/^A carta é \S+: /, '').charAt(0).toLowerCase() + d2.txt.replace(/^A carta é \S+: /, '').slice(1)}</p>
  </div></div>${opts.semAlto ? '' : alto}`;
   }
 

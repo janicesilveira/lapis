@@ -793,3 +793,20 @@ dialog:has(.gl-v){max-height:min(80vh,680px);overflow-y:auto}
 .bu-v{padding-top:10px}.bu-v .bu-i{width:52px;height:52px;font-size:28px;margin-bottom:12px}
 .bu-v h3{outline:none}.bu-v ul{padding-left:20px}.bu-v li{margin-bottom:8px}
 .bu-achado{background:color-mix(in srgb,var(--gold) 24%,transparent);border-radius:8px}
+
+/* ritmo de leitura: tópicos, rótulos e parágrafos curtos (js/ritmo.js) */
+.pontos{list-style:none;margin:0 0 1.1em;padding:0;display:grid;gap:9px;max-width:68ch}
+.pontos li{position:relative;padding-left:22px}
+.pontos li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.pontos.duas{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.t .pontos{font-size:15.5px;margin:10px 0 0}
+.rot{display:block;margin-bottom:2px;color:var(--accent);font-size:1.06em}
+.soul .rot,.soul .pontos b,.soul p strong,.soul p b,.soul li strong{color:var(--gold-l)}
+.t p.cont,.summary p.cont,.bul .cont,.pontos .cont{display:block;margin-top:.65em}
+.bul.hb li>div>b:first-child{display:block;margin-bottom:2px}
+.mes-x>span{display:block}.mes-x>span+span{margin-top:3px}.mes-x strong{color:var(--ink)}
+p>.rot{margin-top:20px}.dom-box p>.rot,.atr>.rot{margin-top:0}
+.rot-p{font-size:0}
+.acc p+.pontos{margin-top:12px}.acc p+h3,.acc .pontos+h3{margin-top:26px}.acc .bul+p,.acc .pontos+p{margin-top:16px}
+.band:not(.soul,.world,.sky) p :is(b,strong):not(.rot,.agora-b){color:var(--ink)}
+.bul.hb .ab{max-width:76px}

@@ -2,7 +2,9 @@
 (function (root) {
   const T = {};
 
-  T.intro = 'Vocação vem do latim vocare, chamar. Não é só o que você faz para viver: é aquilo que a vida chama você a ser e a oferecer. No mapa, o chamado aparece no alto do céu, no Meio do Céu e na sala 10; o trabalho de cada dia mora na sala 6; os talentos e o valor que você dá a eles, na sala 2. E por trás de tudo está a pergunta que Alice Bailey fazia: a que serviço a alma veio?';
+  T.intro = 'Vocação vem do latim vocare, chamar. Não é só o que você faz para viver: é <b>aquilo que a vida chama você a ser e a oferecer</b>. No mapa:';
+  T.introPontos = [['O chamado', 'aparece no alto do céu (no Meio do Céu e na sala 10).'], ['O trabalho de cada dia', 'mora na sala 6.'], ['Os talentos e o valor que você dá a eles', 'moram na sala 2.']];
+  T.introFim = 'E por trás de tudo está a pergunta que Alice Bailey fazia: <b>a que serviço a alma veio?</b>';
 
   /* Campos de trabalho por signo (para MC, Sol e regente do MC). */
   T.campos = [

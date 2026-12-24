@@ -490,6 +490,7 @@ function bindReport() {
   });
   // barra fixa com PDF e cartão
   if (!rel.querySelector('.dock')) rel.insertAdjacentHTML('beforeend', `<div class="dock" role="region" aria-label="Levar o relatório"><button class="cta" type="button" data-act="pdf">⇩ <span class="lg">Baixar </span>PDF</button><button class="ghost" type="button" data-act="card">Cartão<span class="lg"> para stories</span></button></div>`);
+  if (window.LapisRitmo) window.LapisRitmo.aplicar(rel);
   if (window.LapisConvite) window.LapisConvite.attach(rel, state.kind);
   if (window.LapisGlossario) window.LapisGlossario.attach(rel);
   if (window.LapisLeitor) window.LapisLeitor.attach(rel);
@@ -586,7 +587,8 @@ function renderSol(b) {
 
 <section class="band" id="cidades" style="padding-top:0"><div class="in">
  <h2>As melhores cidades${intent ? ' para ' + esc(intent) : ''}</h2>
- <p>Cada cidade recebe uma nota de 0 a 100 pelas regras da Revolução Solar relocada: onde caem o Sol, Júpiter e Vênus, onde ficam Marte e Saturno, e em que casa do seu mapa natal cai o Ascendente do ano.</p>
+ <p>Cada cidade recebe uma <b>nota de 0 a 100</b> pelas regras da Revolução Solar relocada, que olham:</p>
+ <ul class="pontos"><li>onde caem o <b>Sol, Júpiter e Vênus</b>;</li><li>onde ficam <b>Marte e Saturno</b>;</li><li>em que casa do seu mapa natal cai o <b>Ascendente do ano</b>.</li></ul>
  <div class="cols">
   <div><h3>No Brasil</h3>${br[0] && br[0].score < 54 ? `<p class="note">Neste aniversário, nenhuma cidade brasileira chega a uma nota boa: o mesmo céu desfavorável se repete em todo o país. As cidades abaixo são as menos difíceis. Se puder viajar, veja as opções no mundo.</p>` : ''}<div class="rank">${br.map(cityLine).join('')}</div></div>
   <div><h3>No mundo</h3><div class="rank">${mundo.map(cityLine).join('')}</div></div>
@@ -637,9 +639,9 @@ function renderSol(b) {
 <section class="band soul" id="alma"><div class="in">
  <div>
   <h2>A alma do ano</h2>
-  <p><strong>${esc(tema.tema)}.</strong> ${esc(tema.texto)}</p>
-  <p>${esc(TR.ascSigno[ascSign])}</p>
-  <p>${esc(TR.almaAno[TR.elemento[sunSign]])}</p>
+  <p><b class="rot">${esc(tema.tema)}.</b> ${esc(tema.texto)}</p>
+  <p><b class="rot">O tom do ano.</b> ${esc(TR.ascSigno[ascSign])}</p>
+  <p><b class="rot">O convite para a sua alma.</b> ${esc(TR.almaAno[TR.elemento[sunSign]])}</p>
  </div>
  <blockquote>${esc(tema.semente)}<cite>Frase-semente para guardar durante o ano</cite></blockquote>
 </div></section>
@@ -664,12 +666,12 @@ function chaves(P, H) {
   const reg = TA && window.LapisTextosAlma2 ? window.LapisTextosAlma2.regente[L.signOf(H.asc)] : 'sol';
   const nL = casa('lua'), nR = casa(reg), nS = casa('saturno'), nJ = casa('jupiter');
   return [
-    { k: 'lua', titulo: 'Onde mora o coração', tag: sala(nL), texto: `A Lua do ano mostra o que vai pedir cuidado e emoção: ${campo(nL)}. É aqui que você vai sentir mais, e onde vale se nutrir.` },
+    { k: 'lua', titulo: 'Onde mora o coração', tag: sala(nL), texto: `A Lua do ano mostra o que vai pedir cuidado e emoção: <b>${campo(nL)}</b>. É aqui que você vai sentir mais, e onde vale se nutrir.` },
     ['jupiter', 'saturno'].includes(reg)
-      ? { k: 'sol', titulo: 'Onde você brilha', tag: sala(casa('sol')), texto: `O Sol do ano mostra onde está o centro da sua vida nestes doze meses: ${campo(casa('sol'))}. É aqui que você vai se reconhecer.` }
-      : { k: reg, titulo: 'Para onde vai a energia', tag: `${NOMES[reg]}, regente do Ascendente · ${sala(nR)}`, texto: `O regente do Ascendente do ano aponta o destino da sua energia: ${campo(nR)}. Os acontecimentos importantes tendem a passar por aqui.` },
-    { k: 'saturno', titulo: 'Onde o ano pede esforço', tag: sala(nS) + (reg === 'saturno' ? ' · regente do Ascendente do ano' : ''), texto: `Saturno mostra onde o ano cobra paciência e responsabilidade: ${campo(nS)}. Como ensina Liz Greene, é também onde você amadurece e constrói algo que fica.` },
-    { k: 'jupiter', titulo: 'Onde o ano abre portas', tag: sala(nJ) + (reg === 'jupiter' ? ' · regente do Ascendente do ano' : ''), texto: `Júpiter mostra onde a vida se expande e a sorte ajuda: ${campo(nJ)}. Diga sim às oportunidades que vierem por aqui.` }
+      ? { k: 'sol', titulo: 'Onde você brilha', tag: sala(casa('sol')), texto: `O Sol do ano mostra onde está o centro da sua vida nestes doze meses: <b>${campo(casa('sol'))}</b>. É aqui que você vai se reconhecer.` }
+      : { k: reg, titulo: 'Para onde vai a energia', tag: `${NOMES[reg]}, regente do Ascendente · ${sala(nR)}`, texto: `O regente do Ascendente do ano aponta o destino da sua energia: <b>${campo(nR)}</b>. Os acontecimentos importantes tendem a passar por aqui.` },
+    { k: 'saturno', titulo: 'Onde o ano pede esforço', tag: sala(nS) + (reg === 'saturno' ? ' · regente do Ascendente do ano' : ''), texto: `Saturno mostra onde o ano cobra paciência e responsabilidade: <b>${campo(nS)}</b>. Como ensina Liz Greene, é também onde você amadurece e constrói algo que fica.` },
+    { k: 'jupiter', titulo: 'Onde o ano abre portas', tag: sala(nJ) + (reg === 'jupiter' ? ' · regente do Ascendente do ano' : ''), texto: `Júpiter mostra onde a vida se expande e a sorte ajuda: <b>${campo(nJ)}</b>. Diga sim às oportunidades que vierem por aqui.` }
   ];
 }
 
@@ -694,6 +696,7 @@ function bindChaves(r, opts) {
     if (!c) return; const x = avalia(c);
     $('#ch-nota').innerHTML = notaHtml(x);
     $('#ch-cards').innerHTML = chavesHtml(r.rsP, x.houses, c.manual ? c.name : `${c.name}, ${c.label}`);
+    if (window.LapisRitmo) LapisRitmo.aplicar($('#ch-cards'));
     if (window.LapisGlossario) { LapisGlossario.atualizar($('#ch-nota')); LapisGlossario.atualizar($('#ch-cards')); }
   };
   sel.onchange = () => { show(opts[+sel.value].city); inp.value = ''; };
