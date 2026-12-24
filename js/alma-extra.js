@@ -94,12 +94,11 @@
   ${linha(`<span class="qg">${g('lua')}</span>Lua`, `<b>${L.fmt(P.lua.lon)}</b>${casaDe('lua')}${lunar}`)}
   ${H ? linha('<span class="qg">AC</span>Ascendente', `<b>${L.fmt(H.asc)}</b>${X.regAsc ? ` · regente: ${NOMES[X.regAsc]}` : ''}`) : ''}
   ${H ? linha('<span class="qg">MC</span>Meio do Céu', `<b>${L.fmt(H.mc)}</b>`) : ''}
-  ${linha('<span class="qg">△</span>Elementos (por signo)', fmtEl(X.el))}
-  ${X.elc ? linha('<span class="qg">⌂</span>Elementos (por sala)', fmtEl(X.elc)) : ''}
+  ${linha('<span class="qg">△</span>Elementos dos planetas', fmtEl(X.el))}
+  ${X.elc ? linha('<span class="qg">⌂</span>Elementos das salas', fmtEl(X.elc)) : ''}
   ${linha('<span class="qg">✦</span>Ritmo dominante', ordem(X.md).map(k => `<b>${MDN[k]}</b> ${X.md[k]}%`).join(' · '))}
   ${linha('<span class="qg">☯</span>Polaridade', `<b>Yang</b> ${X.yang}% · <b>Yin</b> ${100 - X.yang}%`)}
   ${linha('<span class="qg">♛</span>Dignidades', dig)}
-  ${linha('<span class="qg">◔</span>Configuração', `<b>${X.padrao.nome}</b>: ${X.padrao.txt}.${X.padrao.nome !== 'Respingo' ? ` O espaço vazio fica ${/^entre /.test(X.padrao.vazio) ? X.padrao.vazio : 'em ' + X.padrao.vazio}.` : ''}${X.tq.length ? ` Há ${X.tq.length === 1 ? 'uma T-quadrada' : X.tq.length + ' T-quadradas'}.` : ''}`)}
   ${linha('<span class="qg">☌</span>Aspectos de maior peso', `<span class="asps">${X.asp.slice(0, 10).map(a => `<span>${gP(a.a)} ${GLA[a.key]}&#xFE0E; ${gP(a.b)} <small>${(() => { const m = Math.round(a.orb * 60); return Math.floor(m / 60) + '°' + String(m % 60).padStart(2, '0') + "'"; })()}</small></span>`).join('')}</span>`)}
  </table></div>`;
     if (soTab) return tab;
@@ -116,8 +115,8 @@
     const { L, NOMES, T } = ctx; const { H } = r;
     const e1 = ordem(X.el)[0], e4 = ordem(X.el)[3];
     const itens = [
-      ['Função mais forte:', `${FUNC[e1]} (${ELN[e1].toLowerCase()}, ${X.el[e1]}%). Na linguagem de Jung, é por ela que você percebe o mundo primeiro e com mais confiança.`],
-      ['Função menos natural:', `${FUNC[e4]} (${ELN[e4].toLowerCase()}, ${X.el[e4]}%). É a porta da sombra e também do crescimento: o que vem com esforço amadurece com o tempo.`],
+      ['Função mais forte:', `${FUNC[e1]} (${ELN[e1].toLowerCase()}). Na linguagem de Jung, é por ela que você percebe o mundo primeiro e com mais confiança.`],
+      ['Função menos natural:', `${FUNC[e4]} (${ELN[e4].toLowerCase()}). É a porta da sombra e também do crescimento: o que vem com esforço amadurece com o tempo.`],
       ['Polaridade:', X.yang >= 60 ? `${X.yang}% Yang. A energia sai para fora: agir, falar, iniciar.` : X.yang <= 40 ? `${100 - X.yang}% Yin. A energia circula primeiro por dentro: sentir, guardar, consolidar.` : 'equilíbrio entre Yin e Yang, entre agir e receber.']
     ];
     if (X.elc) {
@@ -224,7 +223,7 @@
     const e1 = ordem(X.el)[0], e4 = ordem(X.el)[3];
     return bul([
       ['Por onde você percebe primeiro:', `${PELA[e1]} ${FUNC[e1]} (${ELN[e1].toLowerCase()}, ${X.el[e1]}% dos planetas). Na linguagem de Jung, é a função em que você mais confia.`],
-      ['O que pede esforço:', `${ART[e4]} ${FUNC[e4]} (${ELN[e4].toLowerCase()}, ${X.el[e4]}%). É a porta da sombra e também do crescimento: o que não vem por natureza amadurece com o tempo.`],
+      ['O que pede esforço:', `${ART[e4]} ${FUNC[e4]} (${ELN[e4].toLowerCase()}). É a porta da sombra e também do crescimento: o que não vem por natureza amadurece com o tempo.`],
       ['Polaridade:', X.yang >= 60 ? `${X.yang}% Yang. A energia sai para fora: agir, falar, iniciar.` : X.yang <= 40 ? `${100 - X.yang}% Yin. A energia circula primeiro por dentro: sentir, guardar, consolidar.` : 'equilíbrio entre Yin e Yang, entre agir e receber.']
     ]);
   }
@@ -239,11 +238,13 @@
   }
 
   /* Desafios, dons e mestres com selo de símbolos. */
-  function tensoes(r, X, ctx) {
+  /* no: o aspecto que "Análise esotérica" já explica; aqui ele não se repete. */
+  function tensoes(r, X, ctx, no) {
     const { L, NOMES, T, T2 } = ctx; const { P, H, sign } = r;
     const g = k => ctx.glyph(k), sg = k => ctx.sg(sign(k)), A = k => GLA[k] + '&#xFE0E;';
-    const desaf = X.tq.slice(0, 2).map(t => [`${g(t.a)}${A('oposicao')}${g(t.b)}<br>${A('quadratura')}${g(t.apice)}`, `T-quadrada ${NOMES[t.a]}, ${NOMES[t.b]} e ${NOMES[t.apice]}:`, `A tensão entre ${T.planetaPapel[t.a]} e ${T.planetaPapel[t.b]} encontra saída por ${NOMES[t.apice]}, ${T.planetaPapel[t.apice]}. O ponto de liberação fica em ${L.SIGNS[L.signOf(t.livre)]}${H ? `, na sala ${L.houseOf(t.livre, H.cusps)} (${T.casa[L.houseOf(t.livre, H.cusps)].campo})` : ''}: desenvolver essa área alivia o peso.`]);
+    const desaf = X.tq.slice(0, 2).map(t => [`${g(t.a)}${A('oposicao')}${g(t.b)}<br>${A('quadratura')}${g(t.apice)}`, `T-quadrada ${NOMES[t.a]}, ${NOMES[t.b]} e ${NOMES[t.apice]}:`, `Três forças que se apertam: ${T.planetaPapel[t.a]}, ${T.planetaPapel[t.b]} e ${T.planetaPapel[t.apice]}. O ponto de liberação fica em ${L.SIGNS[L.signOf(t.livre)]}${H ? `, na sala ${L.houseOf(t.livre, H.cusps)} (${T.casa[L.houseOf(t.livre, H.cusps)].campo})` : ''}: desenvolver essa área alivia o peso.`]);
     const usados = new Set(X.tq.slice(0, 2).flatMap(t => [[t.a, t.b].sort().join(), [t.a, t.apice].sort().join(), [t.b, t.apice].sort().join()]));
+    if (no) usados.add([no.p, no.o].sort().join());
     for (const m of r.motores.filter(m => m.fam === 'tens' && !usados.has([m.p, m.o].sort().join())).slice(0, 2)) desaf.push([`${g(m.p)}${A(m.key)}${g(m.o)}`, `${NOMES[m.p]} em ${NOMEASP[m.key]} com ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
     for (const tp of ['exi', 'que']) {
       const ks = X.fracos.filter(d => d.t === tp && d.k !== 'saturno').map(d => d.k);
@@ -253,10 +254,6 @@
     for (const tp of ['dom', 'exa']) {
       const ks = X.fortes.filter(d => d.t === tp).map(d => d.k);
       if (ks.length) dons.push([ks.map(k => g(k) + sg(k)).join(' '), `${lista(ks.map(k => `${NOMES[k]} em ${L.SIGNS[sign(k)]}`))}, ${tp === 'dom' ? 'em domicílio' : 'em exaltação'}:`, T2.dignTexto[tp]]);
-    }
-    if (X.regAsc && P[X.regAsc] && H) {
-      const c = r.casa[X.regAsc] || L.houseOf(P[X.regAsc].lon, H.cusps);
-      dons.push([`AC ${g(X.regAsc)}`, `${NOMES[X.regAsc]}, regente do mapa, na sala ${c}:`, `O planeta que governa o Ascendente mostra onde a vida encontra força e direção: ${T.casa[c].campo}.`]);
     }
     for (const m of r.motores.filter(m => m.fam === 'harm').slice(0, 2)) dons.push([`${g(m.p)}${A(m.key)}${g(m.o)}`, `${NOMES[m.p]} em ${NOMEASP[m.key]} com ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
     if (r.finais.length) dons.push([r.finais.map(g).join(' '), 'Quem sustenta a carta:', r.finais.map(k => T2.dispositor[k]).join(' ')]);
@@ -270,7 +267,6 @@
     const ps = []; let hemi = '';
     let p1 = `O desenho da sua carta é ${/a$/.test(pd.nome) ? 'uma' : 'um'} <b>${pd.nome}</b>: ${pd.txt}.`;
     if (pd.nome !== 'Respingo') p1 += ` O vazio fica <b>${/^entre /.test(pd.vazio) ? pd.vazio : 'em ' + pd.vazio}</b>, e é para lá que a vida convida você a crescer.`;
-    p1 += ' Marc Edmund Jones, que deu nome a esses desenhos, via neles a assinatura de uma vida antes de qualquer detalhe.';
     if (X.hemi) {
       const h = X.hemi;
       const lo = h.leste >= 6 ? `${h.leste} dos 10 planetas estão do lado do Ascendente, sinal de quem <b>se autodetermina e abre o próprio caminho</b>` : h.oeste >= 6 ? `${h.oeste} dos 10 planetas estão do lado do Descendente, sinal de que a vida se faz <b>no encontro e na resposta aos outros</b>` : 'os planetas se dividem entre o lado do eu e o lado do outro, em <b>equilíbrio entre autonomia e encontro</b>';
@@ -288,8 +284,8 @@
   function perceberTexto(r, X) {
     const e1 = ordem(X.el)[0], e4 = ordem(X.el)[3];
     const pol = X.yang >= 60 ? `com ${X.yang}% de signos Yang, a energia <b>sai para fora</b>: agir, falar, iniciar.` : X.yang <= 40 ? `com ${100 - X.yang}% de signos Yin, a energia <b>circula primeiro por dentro</b>: sentir, guardar, consolidar.` : 'Yin e Yang estão <b>em equilíbrio</b>, entre agir e receber.';
-    return `<p>Jung chamaria isso de <b>modo de perceber</b>. Contando os dez planetas:</p>
- <ul class="pontos"><li><b>Como você conhece o mundo primeiro:</b> ${PELA[e1]} <b>${FUNC[e1]}</b> (${ELN[e1].toLowerCase()}, ${X.el[e1]}%), a função em que mais confia.</li><li><b>O que pede esforço:</b> ${ART[e4]} <b>${FUNC[e4]}</b> (${ELN[e4].toLowerCase()}, ${X.el[e4]}%), a porta da sombra e também do crescimento.</li><li><b>Para onde vai a energia:</b> ${pol}</li></ul>`;
+    return `<p>Jung chamaria isso de <b>modo de perceber</b>. Aqui os dez planetas valem o mesmo:</p>
+ <ul class="pontos"><li><b>Como você conhece o mundo primeiro:</b> ${PELA[e1]} <b>${FUNC[e1]}</b> (${ELN[e1].toLowerCase()}), a função em que mais confia.</li><li><b>O que pede esforço:</b> ${ART[e4]} <b>${FUNC[e4]}</b> (${ELN[e4].toLowerCase()}), a porta da sombra e também do crescimento.</li><li><b>Para onde vai a energia:</b> ${pol}</li></ul>`;
   }
 
   function sintese(r, X, ctx, soLista) {

@@ -4,7 +4,7 @@
   const synth = root.speechSynthesis;
   const ok = !!(synth && root.SpeechSynthesisUtterance);
   const SEL = 'h1, h2, h3, p, li, blockquote, figcaption, dt, dd';
-  const SKIP = '.dock, .leitor, .acc-next, .postab, .viewtog, .endbar, .btns, svg, button, .big3, .wb-wheel, .tl-svg, .ch-pick, #ch-man, .meta';
+  const SKIP = '.mais, .dock, .leitor, .acc-next, .postab, .viewtog, .endbar, .btns, svg, button, .big3, .wb-wheel, .tl-svg, .ch-pick, #ch-man, .meta';
   let blocks = [], idx = 0, parts = [], pi = 0, playing = false, rate = 1, voice = null, ui = null, rel = null, token = 0, ouvida = '', ouviu = false;
 
   /* Vozes em português, das mais humanas para as mais robóticas. */
@@ -39,11 +39,11 @@
   function marcar() {
     for (const x of rel.querySelectorAll('.lendo')) x.classList.remove('lendo');
     const el = blocks[idx]; if (!el) return;
-    const d = el.closest('details'); if (d && !d.open) d.open = true;
+    const d = el.closest('details.acc'); if (d && !d.open) d.open = true;
     el.classList.add('lendo');
     const r = el.getBoundingClientRect();
     if (r.top < 90 || r.bottom > innerHeight - 170) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    const sec = el.closest('details'); const t = sec && sec.querySelector('.acc-t');
+    const sec = el.closest('details.acc'); const t = sec && sec.querySelector('.acc-t');
     ui.querySelector('.lt-s').textContent = t ? t.textContent : 'Início';
     const sid = sec ? sec.id.replace('acc-', '') : 'inicio';
     if (sid !== ouvida && window.LapisMedida) { ouvida = sid; LapisMedida.track('trecho_ouvido', { secao: sid }); }
@@ -139,7 +139,7 @@
     });
   }
   function aviso(t) { const a = ui.querySelector('.lt-s'); const old = a.textContent; a.textContent = t; setTimeout(() => { if (a.textContent === t) marcarTitulo(); }, 2500); }
-  function marcarTitulo() { const el = blocks[idx]; const d = el && el.closest('details'); const t = d && d.querySelector('.acc-t'); ui.querySelector('.lt-s').textContent = t ? t.textContent : 'Início'; }
+  function marcarTitulo() { const el = blocks[idx]; const d = el && el.closest('details.acc'); const t = d && d.querySelector('.acc-t'); ui.querySelector('.lt-s').textContent = t ? t.textContent : 'Início'; }
   function dica(on) {
     let c = rel.querySelector('.ouvir-dica');
     if (!on) { if (c) c.remove(); try { localStorage.setItem('lapis-dica-ouvir', '1'); } catch { } return; }
