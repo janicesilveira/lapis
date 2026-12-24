@@ -6,6 +6,58 @@
    node ferramentas/conferir-destaques.js */
 (function (root) {
   const DESTAQUES = `
+[o modo como você está inteiro diante de alguém]
+nas suas mãos [para circular], e não
+[carregar mais alma do que um grande projeto]
+[a casa de dentro está habitada]
+[O que você faz com alegria verdadeira] serve
+[o sagrado se esconde no gesto repetido]
+[diante de alguém, um de cada vez]
+pede que [você também saiba soltar]
+[responder a um para quê]
+a responsabilidade diante de todos é, para você, [o próprio caminho espiritual]
+[entre companheiros], a serviço
+[uma parte do seu serviço ninguém vê]
+Essa é [a chave da alma], que vem
+[A profissão é o corpo, e este serviço é o sentido.]
+[distinguir, a cada passo, qual dos dois está conduzindo]
+comece por [habitar por inteiro o que você já é]
+comece por [separar o que você tem do que você é]
+comece por [uma conversa verdadeira]
+comece [pela casa que você leva por dentro]
+comece [pelo que faz o seu coração brincar]
+comece [pelo gesto que você repete todos os dias]
+comece por [olhar de verdade quem está à sua frente]
+comece por [abrir a mão do que já terminou]
+comece por [perguntar para quê]
+comece por [lembrar a quem o seu trabalho serve]
+comece por [quem sonha o mesmo sonho]
+comece por [alguns minutos sem explicar nada]
+[A vida que os outros imaginaram para você.]
+[A alma só assina o que é seu.]
+[A necessidade de ainda provar.]
+[Quase tudo, menos o amor.]
+[A imagem que você fez de si] para
+[é a roupa que ficou pequena]
+[O controle.] A alma não teme
+[O sonho que era só da personalidade.]
+[acredita sem precisar de prova]
+[ele só consome a forma]
+[A pressa de ficar sem ferida.]
+[É por essa fresta que a compaixão passa]
+[Cada um veio lembrar ao outro o que ele já é.]
+[está aprendendo a confiar na própria coragem]
+[demore um pouco com ela]
+[escute a pergunta que mora atrás da pergunta]
+[cuide dela sem que precise pedir]
+[olhe de verdade]: ela
+[mostre que o seu amor não mudou de tamanho]
+[ajudá-la a dizer o que quer]
+[fique por perto sem forçar a porta]
+[vá com ela até onde der]
+[convide-a para brincar]
+[tente ver com os olhos dela antes de corrigir]
+[não a chame com pressa]
 [que seja inteiro o que você já é]
 o que, em você, [não tem preço]
 [Uma palavra verdadeira], dita na hora certa
