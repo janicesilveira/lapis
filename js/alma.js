@@ -87,7 +87,7 @@
     UI.setCtx({ planets: P, houses: H, rs: false, file: `Mapa da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`,
       card: { kicker: 'Mapa da Alma', nome: b.nome, title: `${S[sS].nome} · ${S[sL].nome}${H ? ' · ' + S[sA].nome : ''}`, sub: `Sol, Lua${H ? ' e Ascendente' : ''} · alma de ${E[e1].nome.toLowerCase()}`, seed: T.semente[sS], planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
 
-    // caminho da alma (Bailey): o Ascendente e o seu regente ficam em "As duas chaves"
+    // caminho da alma (Bailey): o Ascendente e o seu regente ficam em "A sua carta esotérica"
     const esoTxt = H ? `<p>${T2.lema[sA]}</p>` : '<p>O caminho da alma, na leitura de Alice Bailey, parte do Ascendente, que depende da hora de nascimento. Com a hora, esta parte se completa.</p>';
 
     // nodos
@@ -147,6 +147,8 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  ${root.LapisDom.bloco(DOM, r, domCtx)}
  ${mais('Ver a ficha técnica da carta', XA.quadro(r, X, xctx, true))}
 </div></section>
+
+${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.LapisTextosChaves, date: b.date }) : ''}
 
 <section class="band" id="tonica" style="background:var(--card)"><div class="in">
  <h2>O temperamento</h2>
@@ -210,8 +212,6 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <p>Para Annick de Souzenelle, o corpo é um texto sagrado em que cada parte guarda um sentido:</p>
  <ul class="pontos">${corpoIdx.map(i => `<li><b>${S[i].nome} (${T.corpo[i].parte}):</b> ${T.corpo[i].texto}</li>`).join('')}</ul>
 </div></section>
-
-${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.LapisTextosChaves, nome: b.nome ? esc(b.nome.trim().split(/\s+/)[0]) : '', date: b.date }) : ''}
 
 <section class="band soul" id="caminho"><div class="in" style="display:block">
  <h2>O caminho da alma</h2>

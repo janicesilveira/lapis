@@ -1,4 +1,4 @@
-/* Lápis — "As duas chaves" (Mapa da Alma): a chave da alma (Ascendente e regente esotérico) conduz a chave pessoal (Sol e regente comum).
+/* Lápis — "A sua carta esotérica" (Mapa da Alma): a chave da alma (Ascendente e regente esotérico) conduz a chave pessoal (Sol e regente comum).
    A via principal é a casa de maior peso, sempre nas casas reais do mapa (Plácido). Uma casa quase nunca cabe num só signo:
    quando o signo de um planeta continua na porta da casa seguinte, essa casa recebe metade do peso dele. A casa que abre no
    signo do Sol e os ângulos também contam mais. Ver ferramentas/conferir-via.js. */
@@ -38,7 +38,7 @@
   const acharNo = r => r.motores.find(m => m.fam === 'tens' && root.LapisTextosChaves.aperta[m.o]) || null;
 
   function secao(r, ctx) {
-    const { L, NOMES, T, X, nome, date } = ctx; // T: textos da alma; X: textos das chaves
+    const { L, NOMES, T, X, date } = ctx; // T: textos da alma; X: textos das chaves
     const { P, H } = r;
     const NM = Object.assign({ terra: 'Terra', vulcano: 'Vulcano' }, NOMES);
     const ART = { sol: 'o Sol', lua: 'a Lua', terra: 'a Terra', nodoNorte: 'o Nodo Norte' };
@@ -83,15 +83,14 @@
 
     const ondeAlma = c.alma === 'vulcano' ? 'e com Vulcano, que caminha junto do Sol' : `e com ${com(c.alma)} em ${sg(c.lonAlma)}`;
     return `<section class="band soul" id="duaschaves"><div class="in" style="display:block">
- <h2>As duas chaves</h2>
- <p>${nome ? `${nome}, não` : 'Não'} vou me estender: guarde o que fizer sentido e deixe o resto descansar. Toda carta tem <b>duas chaves</b>. Uma é a da alma, que mostra para onde a vida chama você. A outra é a pessoal, que mostra como você já sabe viver. O trabalho é deixar que <b>a primeira conduza a segunda</b>.</p>
+ <h2>A sua carta esotérica</h2>
  <h3>A chave da alma</h3>
  <p>Tem a ver com <b>${S[c.sA]}</b>, o seu Ascendente, ${ondeAlma}. ${T.esoterico[c.sA].texto.replace(/^.*?\. /, '')}</p>
  <p>${X.alma[c.casaAlma]}</p>
  ${c.fronteira ? `<p>O seu Ascendente está no finzinho de ${S[c.sA]}. Leia também o que se diz de ${S[(c.sA + 1) % 12]}: poucos minutos de diferença na hora mudam o signo, e as duas qualidades se misturam.</p>` : ''}
  <h3>A chave pessoal</h3>
  <p>Tem a ver com o seu Sol em <b>${S[c.sS]}</b>, na sala ${c.casaSol}${c.pessoal === 'sol' ? '' : `, e com ${com(c.pessoal)}, que cuida dele em ${sg(c.lonPessoal)}, ${c.casaPessoal === c.casaSol ? 'na mesma sala' : `na sala ${c.casaPessoal}`}`}.${c.solPassa ? ` No seu mapa, ${S[c.sS]} passa pelas salas ${c.casaSol} e ${c.solPassa}, e por isso a sua força pessoal toca as duas.` : ''} ${X.sol[c.sS]} ${X.pessoal[c.casaPessoal]}</p>
- <h3>Como as duas conversam</h3>
+ <h3>Como as duas chaves conversam</h3>
  <p>${conv}</p>
  <h3>Por onde tudo passa: ${v.nome}</h3>
  <p>${v.texto}</p>
@@ -101,8 +100,6 @@
  <h3>O que pede união</h3>
  <p>${eTxt}</p>
  <ul class="pontos"><li>${e[0]}</li><li>${e[1]}</li></ul>
- <h3>Para refletir</h3>
- <p>${v.reflita}</p>
 </div></section>`;
   }
 

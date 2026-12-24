@@ -238,7 +238,7 @@
   }
 
   /* Desafios, dons e mestres com selo de símbolos. */
-  /* no: o aspecto que "As duas chaves" já explica; aqui ele não se repete. */
+  /* no: o aspecto que "A sua carta esotérica" já explica; aqui ele não se repete. */
   function tensoes(r, X, ctx, no) {
     const { L, NOMES, T, T2 } = ctx; const { P, H, sign } = r;
     const g = k => ctx.glyph(k), sg = k => ctx.sg(sign(k)), A = k => GLA[k] + '&#xFE0E;';
