@@ -69,19 +69,31 @@
     const [g, t, , oque, alma] = T[id];
     return `<div class="gl-v"><span class="g" aria-hidden="true">${g}&#xFE0E;</span><h3 id="info-h">${t}</h3><p>${oque}</p><p class="gl-alma">${alma}</p>${verTodas}</div>`;
   }
-  function lista() {
-    const o = [...ids].sort((a, b) => T[a][1].localeCompare(T[b][1], 'pt-BR'));
-    return `<div class="gl-v"><h3 id="info-h">Glossário</h3><p>Toque numa palavra para ver o que ela quer dizer.</p><div class="gl-l">${o.map(id => `<button type="button" data-gl="${id}">${T[id][1]}</button>`).join('')}</div></div>`;
-  }
+  const palavras = () => `<div class="gl-l">${[...ids].sort((a, b) => T[a][1].localeCompare(T[b][1], 'pt-BR')).map(id => `<button type="button" data-gl="${id}">${T[id][1]}</button>`).join('')}</div>`;
+  const lista = () => `<div class="gl-v"><h3 id="info-h">Glossário</h3><p>Toque numa palavra para ver o que ela quer dizer.</p>${palavras()}</div>`;
 
   let abrir = null;
   function mostrar(id) {
     if (root.LapisMedida) root.LapisMedida.track('glossario', { termo: id });
     abrir(verbete(id));
   }
-  /* rel: a leitura; abrirInfo: a janela de explicação do site. */
-  function attach(rel, abrirInfo) {
+  /* Na página inicial: a seção com todas as palavras e o link do rodapé. abrirInfo: a janela de explicação do site. */
+  function iniciar(abrirInfo) {
     abrir = abrirInfo;
+    const sec = document.querySelector('#glossario'), d = sec.querySelector('details');
+    d.insertAdjacentHTML('beforeend', palavras());
+    d.addEventListener('click', e => { const b = e.target.closest('[data-gl]'); if (b) mostrar(b.dataset.gl); });
+    document.querySelector('#info-body').addEventListener('click', e => {
+      if (e.target.closest('[data-gl-lista]')) abrir(lista());
+      else { const b = e.target.closest('[data-gl]'); if (b) mostrar(b.dataset.gl); }
+    });
+    /* Dentro de uma leitura a seção está escondida: abre a lista na janela, sem sair da leitura. */
+    document.querySelector('#gl-rodape').addEventListener('click', e => {
+      if (sec.offsetParent) d.open = true; else { e.preventDefault(); abrir(lista()); }
+    });
+  }
+  /* rel: a leitura. */
+  function attach(rel) {
     for (const p of rel.querySelectorAll(':scope > header, :scope > .summary, details.acc > section')) marcarParte(p);
     const alvo = rel.querySelector('details.acc > section .in') || rel.querySelector('details.acc > section');
     if (alvo && rel.querySelector('.gl')) alvo.insertAdjacentHTML('afterbegin', '<div class="gl-dica">Toque nas palavras com <span>pontinhos</span> para ver o que querem dizer. <button type="button" class="linkb" data-gl-lista>Ver o glossário</button></div>');
@@ -95,10 +107,6 @@
       const b = e.target.closest('.gl'); if (!b || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault(); mostrar(b.dataset.gl);
     });
-    document.querySelector('#info-body').addEventListener('click', e => {
-      if (e.target.closest('[data-gl-lista]')) abrir(lista());
-      else { const b = e.target.closest('[data-gl]'); if (b) mostrar(b.dataset.gl); }
-    });
   }
   /* Trecho refeito depois de a leitura estar pronta (troca de cidade). */
   function atualizar(el) { const p = el && el.closest('details.acc > section'); if (p) marcarParte(p, el); }
@@ -106,5 +114,5 @@
   /* Só leitura: os verbetes para a busca do site. */
   const busca = () => ids.map(id => ({ id, glifo: T[id][0], titulo: T[id][1], texto: [T[id][3], T[id][4]] }));
 
-  root.LapisGlossario = { attach, atualizar, busca };
+  root.LapisGlossario = { iniciar, attach, atualizar, busca };
 })(window);

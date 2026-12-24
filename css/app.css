@@ -699,6 +699,10 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .gl-v .gl-alma{border-left:3px solid var(--gold);padding-left:14px;font:italic 500 19px/1.45 var(--disp)}
 .gl-l{display:flex;flex-wrap:wrap;gap:8px}
 .gl-l button{background:var(--card2);color:inherit;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font:600 15px var(--sans);cursor:pointer}
+/* na leitura, a barra fixa de baixo não cobre os links do rodapé */
+body:has(#v-rel:not(.hidden)) .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.gl-sec{padding-block:clamp(32px,5vw,56px)}.gl-sec h2{font-size:clamp(26px,3vw,34px)}
+.gl-sec .gl-l{margin-top:14px}.gl-sec .gl-l button{background:var(--card)}
 dialog:has(.gl-v){max-height:min(80vh,680px);overflow-y:auto}
 @media print{.gl{text-decoration:none}.gl-dica{display:none}}
 
