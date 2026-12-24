@@ -6,6 +6,30 @@
    node ferramentas/conferir-destaques.js */
 (function (root) {
   const DESTAQUES = `
+[que seja inteiro o que você já é]
+o que, em você, [não tem preço]
+[Uma palavra verdadeira], dita na hora certa
+[Compreender de onde você veio]
+[O que você cria com o coração]
+[O sagrado, para você, se esconde nas tarefas simples]
+[se reconhece no espelho do outro]
+[cresce quando algo termina]
+[aprende por travessias]
+[pôr o que você sabe a serviço de algo maior]
+[Procure as pessoas que sonham o mesmo sonho]
+[trabalha longe dos olhos]
+no seu caso, [começa em você]
+passa pela [relação com o que é seu]
+[A sua mente é a ponte]
+[tudo volta à casa]
+passa pela [alegria]
+[Servir é a sua forma de amar]
+[passa pelos outros]
+[ele desce e volta a subir]
+passa pelos [ideais, pelos estudos, pela fé e pelas viagens]
+passa pelo [que você constrói à vista de todos]
+[passa pelo grupo]
+passa pelo [silêncio, pelos sonhos, pelo que não se explica]
 essência é [pioneira]
 essência é [de quem cultiva]
 essência é [mensageira]
@@ -297,17 +321,11 @@ cuidado é [mão na massa]
 cuidado é [presença leve]
 cuidado é [atenção]: lembrar
 cuidado é [silencioso]
-o conjunto. Como um rosto, a carta tem [uma expressão geral que se percebe de longe]
 um planeta que [fala mais alto], e a tradição
 o chamava de [regente da natividade]. Ele rege
 força especial ao [planeta mais alto do céu]
-o mestre que inicia: onde a vida é mais lenta e exigente, [forma-se a verdadeira autoridade]
-[os dons são os recursos] para atravessá-lo
 do mestre que inicia
-são como [as salas de uma casa]
 em casa aqui
-Ascendente como [a intenção da alma]
-Sol como [a personalidade]
 [o destino não é uma sentença]
 [Porta dos Homens]. A sua alma
 [Porta dos Deuses]. A sua alma
@@ -436,50 +454,6 @@ cada pessoa os sente [pelo seu planeta mais forte]
 ciclos de sete anos que [acompanham os ângulos de Saturno]
 [Os pontos grandes são os ritos maiores]
 [mudam a vida por dentro]
-nascimento é [a semente]
-trânsitos são [o tempo]
-[Nada aqui é destino fechado]
-[a cada aniversário, o Ascendente avança uma casa]
-essa sala é [o senhor do ano]
-Um ano de [recomeço centrado em você]
-Um ano [para os recursos]
-Um ano de [movimento, estudo e conversa]
-Um ano [voltado para as raízes]
-Um ano de [criação e de alegria]
-Um ano de [ajustes no cotidiano]
-Um ano [dos encontros]
-Um ano de [profundidade]:
-Um ano de [horizonte]:
-Um ano de [carreira e de visibilidade]
-Um ano de [amizades, grupos e projetos de futuro]
-Um ano de [recolhimento e de preparação]
-[Algo velho precisa ir]
-[aceite o convite, estude, viaje, diga sim]
-[Cresça com medida]
-[Plante grande]
-Bom tempo para [compromissos sérios]
-o mestre pedindo [foco e paciência]
-agora é [para durar]
-a mudança vem [com leveza]
-[Mude por escolha] antes
-[autêntico, já]
-[A intuição e a inspiração crescem]
-[Não decida no nevoeiro]
-Um [chamado espiritual ou artístico] pede
-[força de regeneração] está
-[Solte o controle e vá à raiz]
-[Uma morte simbólica e um renascimento]
-[Uma cura chega] por meio
-[Acolha-a com gentileza]
-[A ferida e o dom se encontram]. Você
-é ali que a vida [oferece mais] neste
-é ali que a vida pede [mais trabalho e mais verdade]
-uma lua nova potente: [uma semente plantada no escuro]
-lua cheia potente: [algo chega ao fim, se revela ou se completa]
-sentem [de algumas semanas antes a algumas semanas depois]
-[o tema, a área e uma sugestão]
-[muda de direção]
-o seu centro [fica mais protegido]
 Você [é a sua obra]
 [dar forma e valor aos seus talentos]
 passa [pela palavra, pelo ensino, pela troca e pelo movimento]
@@ -784,8 +758,6 @@ força para [regenerar com profundidade]
 para que ela [vire sabedoria]
 [facilita a cura]
 agora com [a chance de curá-la]
-[a assinatura de uma vida]
-diálogo [entre o Sol e a Lua] dentro
 [o desejo de pertencer, de cuidar e de ter um lugar no mundo]
 [a vontade de se elevar], de construir
 [a sabedoria da própria dor]

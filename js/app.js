@@ -9,7 +9,7 @@ const regionNames = (() => { try { return new Intl.DisplayNames(['pt-BR'], { typ
 const pad = n => String(n).padStart(2, '0');
 
 let CITIES = [], CANDS = [];
-const state = { kind: 'sol', i: 0, birthCity: null, homeCity: null, intencao: null, last: null };
+const state = { kind: 'sol', i: 0, birthCity: null, homeCity: null, intencao: null, momento: null, last: null };
 const STORE = 'lapis.v1';
 
 /* ---------- dados ---------- */
@@ -88,7 +88,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-kind
 
 /* ---------- formulário: uma pergunta por tela ---------- */
 const BASE = ['nome', 'data', 'hora', 'cidade', 'revisao'];
-const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: BASE, vocacao: BASE, kids: BASE, par: ['nome', 'data', 'hora', 'cidade', 'outro', 'revisao'] };
+const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: ['nome', 'data', 'hora', 'cidade', 'momento', 'revisao'], vocacao: BASE, kids: BASE, par: ['nome', 'data', 'hora', 'cidade', 'outro', 'revisao'] };
 /* leituras extras: glifo, título no formulário, módulo que desenha o relatório e mensagens de espera */
 const KINDS = {
   sol: { g: '☉', t: 'Leitura: onde passar meu aniversário' },
@@ -111,6 +111,16 @@ $('#intencoes').onclick = e => {
   for (const x of $('#intencoes').children) x.setAttribute('aria-pressed', 'false');
   b.setAttribute('aria-pressed', String(on));
   state.intencao = on ? b.dataset.k : null;
+};
+/* Ano pessoal: a pergunta do momento de vida. Fica só na memória da página: não é salva nem medida. */
+$('#momentos').innerHTML = Object.entries(LapisTextosAno.momento).map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="false">${v.nome}</button>`).join('');
+$('#momentos').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  for (const x of $('#momentos').children) x.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-pressed', String(on));
+  state.momento = on ? b.dataset.m : null;
+  $('#next').textContent = on ? 'Continuar' : 'Pular';
 };
 $('#semhora').onchange = () => {
   const s = $('#semhora').checked;
@@ -155,7 +165,7 @@ function renderQ() {
   const n = flow().length;
   $('#prog-fill').style.width = `${(state.i + 1) / n * 100}%`;
   $('#prog-txt').textContent = q === 'revisao' ? 'Último passo' : `Passo ${state.i + 1} de ${n}`;
-  $('#next').textContent = q === 'revisao' ? 'Ver minha leitura' : (q === 'nome' && !$('#nome').value ? 'Pular' : 'Continuar');
+  $('#next').textContent = q === 'revisao' ? 'Ver minha leitura' : ((q === 'nome' && !$('#nome').value) || (q === 'momento' && !state.momento) ? 'Pular' : 'Continuar');
   $('#form-err').textContent = '';
   if (q === 'revisao') renderReview();
   const inp = $(`.q[data-q="${q}"] input:not([type=checkbox])`);
@@ -166,6 +176,7 @@ function renderReview() {
   const d = $('#data').value ? $('#data').value.split('-').reverse().join('/') : '';
   const rows = [['nome', 'Nome', $('#nome').value || 'Sem nome'], ['data', 'Nascimento', d], ['hora', 'Hora', $('#semhora').checked ? 'Não sei' : $('#hora').value.replace(':', 'h')], ['cidade', 'Cidade', state.birthCity ? (state.birthCity.manual ? `${state.birthCity.name} (${state.birthCity.lat.toFixed(2)}°, ${state.birthCity.lon.toFixed(2)}°)` : `${state.birthCity.name}, ${state.birthCity.label}`) : '']];
   if (state.kind === 'par') rows.push(['outro', 'Outra pessoa', `${$('#nome2').value || 'Sem nome'}, ${$('#data2').value.split('-').reverse().join('/')}, ${$('#semhora2').checked ? 'hora desconhecida' : $('#hora2').value.replace(':', 'h')}, ${state.city2 ? state.city2.name : ''}`]);
+  if (state.kind === 'ano') rows.push(['momento', 'Você chega', state.momento ? LapisTextosAno.momento[state.momento].nome : 'Sem resposta']);
   if (state.kind === 'sol') rows.push(['intencao', 'Intenção', state.intencao ? RS.INTENCOES[state.intencao].nome : 'Equilíbrio'], ['intencao', 'Aniversário de', $('#ano').value], ['mora', 'Mora em', state.homeCity ? state.homeCity.name : 'Mesma de nascimento']);
   $('#review').innerHTML = rows.map(([q, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd><dd class="ed"><button type="button" data-go="${q}">Editar</button></dd>`).join('');
 }
@@ -361,7 +372,7 @@ async function compute() {
   await ready;
   await new Promise(r => setTimeout(r, 1500));
   try {
-    const b = birthInput();
+    const b = birthInput(); if (state.kind === 'ano') b.momento = state.momento;
     if (state.kind === 'sol') renderSol(b);
     else if (KINDS[state.kind].mod) window[KINDS[state.kind].mod].render(b, { $, esc, L, C, show, cands: CANDS, b2: state.kind === 'par' ? birthInput2() : null });
     else window.LapisAlma.render(b, { $, esc, L, C, show });
@@ -416,6 +427,7 @@ function bindReport() {
     casa: ic('<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'),
     mundo: ic('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'),
     chaves: ic('<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>'),
+    duaschaves: ic('<circle cx="7" cy="7" r="3.5"/><path d="M9.5 9.5 20 20M16 16l2.5-2.5"/><circle cx="17" cy="7" r="3.5"/><path d="M14.5 9.5 4 20M8 16l-2.5-2.5"/>'),
     alma: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
     quadro: ic('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>'),
     desenho: ic('<circle cx="12" cy="12" r="8.5" stroke-dasharray="2 2.4"/><path d="M5 7.5A8.5 8.5 0 0 1 20 9.5"/><circle cx="6.2" cy="7" r="1.3" fill="currentColor"/><circle cx="11" cy="3.6" r="1.3" fill="currentColor"/><circle cx="17" cy="5.2" r="1.3" fill="currentColor"/><circle cx="20.2" cy="10" r="1.3" fill="currentColor"/>'),

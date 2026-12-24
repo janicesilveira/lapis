@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1798088905">
+<link rel="stylesheet" href="css/app.css?v=1798090800">
 </head>
 <body>
 <header class="top">
@@ -103,11 +103,11 @@
      </div>
     </details>
     <details class="tool" name="leituras">
-     <summary><span class="mini-g tool-g" aria-hidden="true">♃&#xFE0E;</span><span class="tool-t"><span class="tool-n">Próximos 12 meses</span><h3>Ano pessoal</h3><span class="tool-d">O que os próximos 12 meses trazem para você, mês a mês.</span></span></summary>
+     <summary><span class="mini-g tool-g" aria-hidden="true">♃&#xFE0E;</span><span class="tool-t"><span class="tool-n">Próximos 12 meses</span><h3>Ano pessoal</h3><span class="tool-d">O chamado da sua alma para os próximos 12 meses, mês a mês.</span></span></summary>
      <div class="tool-b">
      <dl class="tool-dl">
-      <div><dt>Para que serve</dt><dd>Mostra o que os próximos doze meses trazem para você, mês a mês.</dd></div>
-      <div><dt>O que você recebe</dt><dd>O tema do ano pela profecção anual dos antigos, o senhor do ano, os grandes trânsitos com as datas, os eclipses e um calendário mês a mês com o que cada marco costuma trazer para a vida.</dd></div>
+      <div><dt>Para que serve</dt><dd>Ajuda você a viver os próximos doze meses com mais consciência, mês a mês.</dd></div>
+      <div><dt>O que você recebe</dt><dd>Uma leitura curta, que começa por uma pergunta: como você chega a este ano? Depois vêm o chamado da alma para o ano, os planetas como mestres e a luz de cada mês, com perguntas para contemplar. Não é previsão: fala do ser.</dd></div>
       <div><dt>O que você precisa saber</dt><dd>Dia, hora e cidade em que nasceu.</dd></div>
      </dl>
      <button class="cta alma" type="button" data-kind="ano">Começar esta leitura</button>
@@ -199,8 +199,9 @@
      <li>Regras de Alexandre Volguine e Ciro Discepolo, usadas no Brasil por Maricy Vogel: evitar o Ascendente do ano nas casas 1, 6 e 12 natais, evitar Sol, Marte e Saturno nessas casas e buscar o Sol e Júpiter nos ângulos.</li>
     </ul></div>
     <div><h3>Mapa da Alma</h3><ul>
-     <li>Ordem de leitura do geral para o particular: o desenho da carta, o temperamento, a tríade Sol, Lua e Ascendente, o mito da alma (mitologia grega e as portas do céu do neoplatonismo), os desafios e dons, as casas, e por fim o caminho da alma.</li>
+     <li>Ordem de leitura do geral para o particular: o desenho da carta, a análise esotérica, o temperamento, a tríade Sol, Lua e Ascendente, o mito da alma (mitologia grega e as portas do céu do neoplatonismo), os desafios e dons, as casas, e por fim o caminho da alma.</li>
      <li>Temperamento: Sol, Lua e Ascendente valem 3 pontos; Mercúrio, Vênus e Marte, 2; Júpiter, Saturno e Meio do Céu, 1. Temperamentos e humores na tradição de Hipócrates e Galeno, com Robert Ambelain e Tim LaHaye. Regentes esotéricos segundo Alice Bailey.</li>
+     <li>Análise esotérica: duas chaves, a da alma (Ascendente e regente esotérico) e a pessoal (Sol e regente comum), na linha do grupo LOGOS de astrologia esotérica. A via principal é a casa de maior peso, nas casas de Plácido; quando um signo passa por duas casas, o planeta conta também na seguinte, e os ângulos do mapa valem mais.</li>
     </ul></div>
     <div><h3>As outras leituras</h3><ul>
      <li>Em todas: o planeta que domina a carta (o regente da natividade da tradição: regências do Ascendente, do Sol e da Lua, ângulos, dignidade, aspectos e dispositor final) e o planeta mais alto do céu.</li>
@@ -311,6 +312,11 @@
      <label class="f" for="ano">Aniversário de</label>
      <select id="ano"></select>
     </div>
+    <div class="q" data-q="momento">
+     <p class="qh">Como você chega a este ano?</p>
+     <p class="qd">Escolha o que mais combina com você agora. A leitura muda de tom conforme a resposta, que não fica guardada em lugar nenhum.</p>
+     <div class="chips" id="momentos"></div>
+    </div>
     <div class="q" data-q="mora">
      <label class="qh" for="mora">Onde você mora hoje?</label>
      <p class="qd">Para mostrar como fica o seu ano se você não viajar. É opcional.</p>
@@ -359,35 +365,37 @@
 
 <footer class="foot"><div class="in"><span class="logo-s"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzr)"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg>Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span><a href="#glossario" id="gl-rodape">Glossário</a><a href="#" id="privacidade" hidden>Privacidade e cookies</a></div></footer>
 
-<script src="js/medida.js?v=1798088905"></script>
-<script src="js/numeros.js?v=1798088905"></script>
-<script src="js/vendor/astronomy.min.js?v=1798088905"></script>
-<script src="js/astro.js?v=1798088905"></script>
-<script src="js/rs.js?v=1798088905"></script>
-<script src="js/chart.js?v=1798088905"></script>
-<script src="js/texts-rs.js?v=1798088905"></script>
-<script src="js/texts-alma.js?v=1798088905"></script>
-<script src="js/texts-alma2.js?v=1798088905"></script>
-<script src="js/alma-extra.js?v=1798088905"></script>
-<script src="js/texts-mito.js?v=1798088905"></script>
-<script src="js/dominante.js?v=1798088905"></script>
-<script src="js/texts-ciclos.js?v=1798088905"></script>
-<script src="js/ciclos.js?v=1798088905"></script>
-<script src="js/texts-ano.js?v=1798088905"></script>
-<script src="js/ano.js?v=1798088905"></script>
-<script src="js/texts-vocacao.js?v=1798088905"></script>
-<script src="js/vocacao.js?v=1798088905"></script>
-<script src="js/texts-kids.js?v=1798088905"></script>
-<script src="js/kids.js?v=1798088905"></script>
-<script src="js/texts-par.js?v=1798088905"></script>
-<script src="js/par.js?v=1798088905"></script>
-<script src="js/alma.js?v=1798088905"></script>
-<script src="js/leitor.js?v=1798088905"></script>
-<script src="js/pdf.js?v=1798088905"></script>
-<script src="js/ritmo.js?v=1798088905"></script>
-<script src="js/glossario.js?v=1798088905"></script>
-<script src="js/busca.js?v=1798088905"></script>
-<script src="js/app.js?v=1798088905"></script>
-<script src="js/convite.js?v=1798088905"></script>
+<script src="js/medida.js?v=1798090800"></script>
+<script src="js/numeros.js?v=1798090800"></script>
+<script src="js/vendor/astronomy.min.js?v=1798090800"></script>
+<script src="js/astro.js?v=1798090800"></script>
+<script src="js/rs.js?v=1798090800"></script>
+<script src="js/chart.js?v=1798090800"></script>
+<script src="js/texts-rs.js?v=1798090800"></script>
+<script src="js/texts-alma.js?v=1798090800"></script>
+<script src="js/texts-alma2.js?v=1798090800"></script>
+<script src="js/alma-extra.js?v=1798090800"></script>
+<script src="js/texts-mito.js?v=1798090800"></script>
+<script src="js/dominante.js?v=1798090800"></script>
+<script src="js/texts-ciclos.js?v=1798090800"></script>
+<script src="js/ciclos.js?v=1798090800"></script>
+<script src="js/texts-ano.js?v=1798090800"></script>
+<script src="js/ano.js?v=1798090800"></script>
+<script src="js/texts-vocacao.js?v=1798090800"></script>
+<script src="js/vocacao.js?v=1798090800"></script>
+<script src="js/texts-kids.js?v=1798090800"></script>
+<script src="js/kids.js?v=1798090800"></script>
+<script src="js/texts-par.js?v=1798090800"></script>
+<script src="js/par.js?v=1798090800"></script>
+<script src="js/texts-chaves.js?v=1798090800"></script>
+<script src="js/chaves.js?v=1798090800"></script>
+<script src="js/alma.js?v=1798090800"></script>
+<script src="js/leitor.js?v=1798090800"></script>
+<script src="js/pdf.js?v=1798090800"></script>
+<script src="js/ritmo.js?v=1798090800"></script>
+<script src="js/glossario.js?v=1798090800"></script>
+<script src="js/busca.js?v=1798090800"></script>
+<script src="js/app.js?v=1798090800"></script>
+<script src="js/convite.js?v=1798090800"></script>
 </body>
 </html>

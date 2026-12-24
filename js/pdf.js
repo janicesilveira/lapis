@@ -191,8 +191,11 @@
       const blocos = [...rel.querySelectorAll(FONTES)].map(s => {
         const c = d.importNode(s, true);
         for (const t of c.querySelectorAll(TIRAR)) t.remove();
+        for (const x of c.querySelectorAll('details')) x.open = true; // no papel, nada fica recolhido
         for (const t of c.querySelectorAll('.wb-wheel')) t.classList.remove('hidden');
         for (const k of ['lendo', 'acc-h']) for (const t of c.querySelectorAll('.' + k)) t.classList.remove(k);
+        // o que fica fechado na tela ("Ver ...") vai aberto para o papel
+        for (const m of c.querySelectorAll('details.mais')) { const h = d.createElement('h3'); h.textContent = m.querySelector('summary').textContent.replace(/^Ver (a |as |o |os )?/, '').replace(/^./, x => x.toUpperCase()); m.querySelector('summary').remove(); m.replaceWith(h, ...m.childNodes); }
         // o fecho da leitura (perguntas e frase final) fica sempre junto, na mesma folha
         for (const q of c.querySelectorAll('.soul blockquote')) fechar(q);
         return c;
