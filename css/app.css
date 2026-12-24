@@ -605,10 +605,19 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .rito.tr-harm{border-top-color:#6f8a3a}
 .rito.tr-tens{border-top-color:#d2552c}
 .ecl-g{font-size:20px}
-.meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
-.mes{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.mes.agora{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,165,33,.3)}
-.mes h3{font-size:20px;margin:0 0 8px}.mes h3 span{color:var(--soft);font-size:15px;font-family:var(--sans)}
+.meses{display:grid;gap:10px;margin-top:12px}
+.mes{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0}
+.mes[open]{border-color:var(--gold)}
+.mes>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;cursor:pointer;border-radius:12px}
+.mes>summary::-webkit-details-marker{display:none}
+.mes>summary::after{display:none!important;content:none}
+.mes>summary:hover h3{color:var(--accent)}
+.mes>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mes-cab{flex:1;display:grid;gap:2px}
+.acc .mes:not([open]) .acc-i{transform:rotate(45deg);margin:-6px 6px 0 4px}
+.mes[open] .acc-i{transform:rotate(225deg);margin-top:6px}
+.mes-b{padding:2px 16px 14px}
+.mes h3{font-size:20px;margin:0}.mes h3 span{color:var(--soft);font-size:15px;font-family:var(--sans)}
 .mes ul{list-style:none;margin:0;padding:0}
 .mes li{display:flex;gap:8px;align-items:baseline;font-size:14.5px;line-height:1.4;padding:4px 0;border-top:1px dashed var(--line)}
 .mes li:first-child{border-top:0}
@@ -675,10 +684,9 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .dom-box h3{margin:0 0 4px}.dom-box p{margin:8px 0 0}
 .duo .dom-box{margin-top:0}
 @media(max-width:560px){.dom-box{flex-direction:column;gap:10px}.dom-g{width:52px;height:52px;font-size:26px}}
-.meses{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 .mes-x{display:block;font-size:14px;color:var(--soft);margin-top:3px;line-height:1.45}
 .mes li{padding:8px 0}
-.mes-tom{margin:-4px 0 6px;font-size:13.5px;color:var(--gold2);font-weight:600}
+.mes-tom{font-size:13.5px;color:var(--gold2);font-weight:600}
 #metodo .meth3{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:820px){#metodo .meth3{grid-template-columns:1fr}}
 /* aviso de cookies (LGPD) */
 .consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:620px;margin:0 auto;background:#0e1d5c;color:#fff;border:1px solid rgba(227,178,60,.5);border-radius:18px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:15px/1.5 var(--sans)}
@@ -809,5 +817,5 @@ p>.rot{margin-top:20px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 .acc p+.pontos{margin-top:12px}.acc p+h3,.acc .pontos+h3{margin-top:26px}.acc .bul+p,.acc .pontos+p{margin-top:16px}
 .band:not(.soul,.world,.sky) p :is(b,strong):not(.rot,.agora-b){color:var(--ink)}
 .bul.hb .ab{max-width:76px}
-.mes-lua{margin:-2px 0 8px;font-size:13px;color:var(--soft)}
+.mes-lua{margin:0 0 8px;font-size:13px;color:var(--soft)}
 .mes-luz{margin:0 0 6px;font-size:15px;line-height:1.5}

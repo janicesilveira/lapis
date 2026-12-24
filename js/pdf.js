@@ -191,6 +191,7 @@
       const blocos = [...rel.querySelectorAll(FONTES)].map(s => {
         const c = d.importNode(s, true);
         for (const t of c.querySelectorAll(TIRAR)) t.remove();
+        for (const x of c.querySelectorAll('details')) x.open = true; // no papel, nada fica recolhido
         for (const t of c.querySelectorAll('.wb-wheel')) t.classList.remove('hidden');
         for (const k of ['lendo', 'acc-h']) for (const t of c.querySelectorAll('.' + k)) t.classList.remove(k);
         // o fecho da leitura (perguntas e frase final) fica sempre junto, na mesma folha

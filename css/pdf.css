@@ -102,3 +102,4 @@ html,body{margin:0;background:#fff}
 /* ritmo de leitura */
 .pdf .pontos{max-width:none;gap:7px}
 .pdf .band.soul .rot,.pdf .band.soul p strong,.pdf .band.soul p b,.pdf .band.soul li strong,.pdf .band.soul .pontos b{color:#14183a}
+.pdf .mes>summary{min-height:0;padding:12px 16px 4px}.pdf .mes .acc-i{display:none}.pdf .mes[open]{border-color:var(--line)}
