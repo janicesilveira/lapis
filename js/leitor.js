@@ -4,7 +4,7 @@
   const synth = root.speechSynthesis;
   const ok = !!(synth && root.SpeechSynthesisUtterance);
   const SEL = 'h1, h2, h3, p, li, blockquote, figcaption, dt, dd';
-  const SKIP = '.dock, .leitor, .acc-next, .postab, .viewtog, .endbar, .btns, svg, button, .big3, .wb-wheel, .tl-svg, .ch-pick, #ch-man, .meta';
+  const SKIP = '.mais, .dock, .leitor, .acc-next, .postab, .viewtog, .endbar, .btns, svg, button, .big3, .wb-wheel, .tl-svg, .ch-pick, #ch-man, .meta';
   let blocks = [], idx = 0, parts = [], pi = 0, playing = false, rate = 1, voice = null, ui = null, rel = null, token = 0, ouvida = '', ouviu = false;
 
   /* Vozes em português, das mais humanas para as mais robóticas. */

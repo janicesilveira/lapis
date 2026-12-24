@@ -427,6 +427,7 @@ function bindReport() {
     casa: ic('<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'),
     mundo: ic('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'),
     chaves: ic('<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>'),
+    duaschaves: ic('<circle cx="7" cy="7" r="3.5"/><path d="M9.5 9.5 20 20M16 16l2.5-2.5"/><circle cx="17" cy="7" r="3.5"/><path d="M14.5 9.5 4 20M8 16l-2.5-2.5"/>'),
     alma: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
     quadro: ic('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>'),
     desenho: ic('<circle cx="12" cy="12" r="8.5" stroke-dasharray="2 2.4"/><path d="M5 7.5A8.5 8.5 0 0 1 20 9.5"/><circle cx="6.2" cy="7" r="1.3" fill="currentColor"/><circle cx="11" cy="3.6" r="1.3" fill="currentColor"/><circle cx="17" cy="5.2" r="1.3" fill="currentColor"/><circle cx="20.2" cy="10" r="1.3" fill="currentColor"/>'),

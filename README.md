@@ -14,5 +14,6 @@ Tudo é calculado no navegador de quem usa. Os dados de nascimento nunca são en
 - `data/cities.json`: municípios do Brasil (IBGE) e cidades do mundo com mais de 50 mil habitantes (GeoNames), com fusos IANA.
 - `data/chiron.json`: tabela de Quíron de 1900 a 2100, gerada com a Swiss Ephemeris.
 - `ferramentas/`: scripts que geram os dados e conferem o motor contra a Swiss Ephemeris (erro máximo abaixo de 1 minuto de arco).
+- `js/chaves.js` e `js/texts-chaves.js`: a parte "Análise esotérica" do Mapa da Alma. `node ferramentas/conferir-via.js` compara a escolha da via principal com cartas analisadas no blog do grupo LOGOS.
 - `js/ritmo.js`: quebra os parágrafos longos das leituras e põe em negrito o essencial. Texto novo: acrescentar o destaque na lista `DESTAQUES` e rodar `node ferramentas/conferir-destaques.js`.
 - `js/busca.js`: a busca do site. As leituras, as perguntas e o método são lidos da própria página inicial; o que for acrescentado lá já entra na busca. Para incluir artigos, carregue antes dela um script com `window.LAPIS_ARTIGOS = [{ titulo, resumo, texto, url, palavras }]`.
