@@ -809,4 +809,5 @@ p>.rot{margin-top:20px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 .acc p+.pontos{margin-top:12px}.acc p+h3,.acc .pontos+h3{margin-top:26px}.acc .bul+p,.acc .pontos+p{margin-top:16px}
 .band:not(.soul,.world,.sky) p :is(b,strong):not(.rot,.agora-b){color:var(--ink)}
 .bul.hb .ab{max-width:76px}
-.mes-vazio{margin:0;font-size:14.5px;line-height:1.45}
+.mes-lua{margin:-2px 0 8px;font-size:13px;color:var(--soft)}
+.mes-luz{margin:0 0 6px;font-size:15px;line-height:1.5}
