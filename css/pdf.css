@@ -98,3 +98,7 @@ html,body{margin:0;background:#fff}
 .pdf .salas.compact .door{width:32px;height:32px;font-size:18px}
 /* palavras do glossário: no papel não se toca nelas */
 .pdf .gl{text-decoration:none;padding:0;background:none}
+
+/* ritmo de leitura */
+.pdf .pontos{max-width:none;gap:7px}
+.pdf .band.soul .rot,.pdf .band.soul p strong,.pdf .band.soul p b,.pdf .band.soul li strong,.pdf .band.soul .pontos b{color:#14183a}

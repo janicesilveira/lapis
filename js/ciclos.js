@@ -111,9 +111,9 @@
     const evCard = (e, full) => `<article class="rito ${e.st}">
   <div class="rito-h"><span class="rito-g">${gl(e.pl)}</span><div><h3>${titulo(e)}</h3><p class="tag">${idadeTxt(e)} · ${quando(e)}${e.st === 'agora' ? ' · <b class="agora-b">em andamento</b>' : e.st === 'breve' ? ' · <b class="agora-b">chegando</b>' : ''}</p></div></div>
   <p>${texto(e)}</p>
-  ${full && e.k === 'sat0' ? `<p>O seu Saturno natal está em ${L.SIGNS[L.signOf(P.saturno.lon)]}: o mestre pede ${S[L.signOf(P.saturno.lon)].pede}.</p>` : ''}
+  ${full && e.k === 'sat0' ? `<p>O seu Saturno natal está em ${L.SIGNS[L.signOf(P.saturno.lon)]}: o mestre pede <b>${S[L.signOf(P.saturno.lon)].pede}</b>.</p>` : ''}
   ${casaTxt(e) ? `<p class="small">${casaTxt(e)}</p>` : ''}
-  ${full && D(e).atravessar ? `<p class="atr"><b>Como atravessar.</b> ${D(e).atravessar(e.n)}</p>` : ''}
+  ${full && D(e).atravessar ? `<p class="atr"><b class="rot">Como atravessar.</b> ${D(e).atravessar(e.n)}</p>` : ''}
  </article>`;
 
     const lista = ev.filter(e => !(e.k === 'jup0' && e.age > 90)).map(e => `<li class="${e.st}${isMaior(e) ? ' maior' : ''}"><span class="tl-age">${Math.floor(e.age)}</span><span class="tl-gl">${gl(e.pl)}</span><div><b>${titulo(e)}</b> <span class="tl-q">${quando(e)}</span><br><span class="small">${D(e).curto[0].toUpperCase() + D(e).curto.slice(1)}${e.st === 'agora' ? ' · em andamento' : e.st === 'breve' ? ' · chegando' : ''}</span></div></li>`).join('');
@@ -147,7 +147,8 @@
 <section class="band" id="ritmo"><div class="in">
  <h2>O relógio da vida</h2>
  <p>${T.intro}</p>
- <p>Saturno leva cerca de 29 anos e meio para dar a volta no céu, e por isso marca as grandes etapas: a cada sete anos, mais ou menos, ele faz um ângulo forte com o ponto onde estava quando você nasceu. Hoje ele está a ${Math.round(satAng)}° desse ponto, na fase de <b>${fase.nome.toLowerCase()}</b>. ${fase.txt}</p>
+ <p>Saturno leva cerca de 29 anos e meio para dar a volta no céu, e por isso marca as grandes etapas: a cada sete anos, mais ou menos, ele faz um ângulo forte com o ponto onde estava quando você nasceu.</p>
+ <p>Hoje ele está a ${Math.round(satAng)}° desse ponto, na fase de <b>${fase.nome.toLowerCase()}</b>. ${fase.txt}</p>
  <h3 style="margin-top:26px">O planeta que domina a sua carta</h3>
  <p>Os ciclos tocam todos, mas cada pessoa os sente pelo seu planeta mais forte. Quando um planeta lento passa sobre ele, a passagem soa mais alto.</p>
  ${root.LapisDom.bloco(DOM, R0, domCtx)}
@@ -177,8 +178,11 @@
 
 <section class="band soul" id="sintese"><div class="in" style="display:block">
  <h2>Síntese e perguntas para crescer</h2>
- <p>${feitos.length ? `Você já atravessou ${feitos.length === 1 ? 'um grande rito' : `${feitos.length} grandes ritos`}: ${feitos.map(tMin).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Cada um deixou uma marca e uma força.` : 'Os grandes ritos ainda estão à frente. A vida está preparando o terreno.'} ${prox ? `O próximo é ${tMin(prox)}, ${idadeTxt(prox)}. ${D(prox).atravessar ? D(prox).atravessar(prox.n) : ''}` : ''}</p>
- <p>Agora você vive a estação ${est(set.nome)}, na fase de ${fase.nome.toLowerCase()} do ciclo de Saturno. ${fase.txt}</p>
+ ${feitos.length ? `<p>Você já atravessou <b>${feitos.length === 1 ? 'um grande rito' : `${feitos.length} grandes ritos`}</b>:</p>
+ <ul class="pontos">${feitos.map(e => `<li><b>${titulo(e)}</b> (${idadeTxt(e)})</li>`).join('')}</ul>
+ <p>Cada um deixou uma marca e uma força.</p>` : '<p>Os grandes ritos ainda estão à frente. A vida está preparando o terreno.</p>'}
+ ${prox ? `<p><b class="rot">O próximo rito.</b> É ${tMin(prox)}, ${idadeTxt(prox)}. ${D(prox).atravessar ? D(prox).atravessar(prox.n) : ''}</p>` : ''}
+ <p><b class="rot">O seu momento.</b> Agora você vive a estação <b>${est(set.nome)}</b>, na fase de <b>${fase.nome.toLowerCase()}</b> do ciclo de Saturno. ${fase.txt}</p>
  <h3 style="margin-top:28px">Perguntas chave para crescer</h3>
  <ol class="perguntas">${T.perguntas.map(q => `<li>${q}</li>`).join('')}</ol>
  <blockquote>${T.semente}<cite>Lápis · Ciclos da vida</cite></blockquote>

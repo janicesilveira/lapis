@@ -48,10 +48,10 @@
     solar: 'Um eclipse solar é uma lua nova potente: uma semente plantada no escuro, que brota ao longo de seis meses.',
     lunar: 'Um eclipse lunar é uma lua cheia potente: algo chega ao fim, se revela ou se completa.',
     toca: 'Este eclipse cai perto {pt}, a {orb}° de distância: o tema {area} entra em virada.',
-    casa: 'Ele acontece na sua sala {n}, {campo}.'
+    casa: 'Ele acontece na sua <b>sala {n}</b> ({campo}).'
   };
-  T.jupCasa = 'Júpiter, o planeta que abre caminhos, passa pela sua sala {n}: {campo}. É ali que a vida oferece mais neste período.';
-  T.satCasa = 'Saturno, o mestre, passa pela sua sala {n}: {campo}. É ali que a vida pede mais trabalho e mais verdade.';
+  T.jupCasa = 'Júpiter, o planeta que abre caminhos, passa pela sua <b>sala {n}</b> ({campo}). É ali que a vida oferece mais neste período.';
+  T.satCasa = 'Saturno, o mestre, passa pela sua <b>sala {n}</b> ({campo}). É ali que a vida pede mais trabalho e mais verdade.';
   T.perguntas = [
     'O que eu quero que este ano tenha feito por mim quando ele terminar?',
     'Que porta está se abrindo, e o que eu preciso largar para passar por ela?',
