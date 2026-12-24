@@ -52,6 +52,24 @@
 
   T.nodo = 'Quando o Nodo de uma pessoa toca um planeta pessoal da outra, a astrologia esotérica fala em laço de alma: um encontro que parece marcado. O Nodo Norte aponta para o que a relação veio construir; o Nodo Sul, para uma familiaridade antiga, como se vocês já se conhecessem.';
   T.compostoIntro = 'O mapa composto junta os dois céus num só, pelo ponto médio de cada planeta. Ele não descreve nenhum de vocês: descreve a relação, como um terceiro ser com vida própria. O Sol composto mostra o propósito do encontro.';
+  /* "A quem este encontro serve": o signo do Sol composto. */
+  T.serve = [
+    'Este encontro serve <b>ao que ainda não começou</b>. Juntos, vocês têm a coragem que falta a cada um a sós, e ela fica mais bonita quando abre caminho para outros.',
+    'Este encontro serve <b>ao que precisa de tempo para crescer</b>. Juntos, vocês dão chão às coisas, e a alma pede que esse chão seja partilhado, e não cercado.',
+    'Este encontro serve <b>à conversa entre os diferentes</b>. Juntos, vocês traduzem um mundo para o outro, e a alma pede que a palavra aproxime mais do que explique.',
+    'Este encontro serve <b>a quem precisa de abrigo</b>. Juntos, vocês fazem casa, e a alma pede que a porta dessa casa saiba se abrir.',
+    'Este encontro serve <b>à alegria</b>. Juntos, vocês acendem luz, e a alma pede que ninguém precise se apagar para o outro brilhar.',
+    'Este encontro serve <b>ao cuidado silencioso</b>. Juntos, vocês melhoram o que tocam, e a alma pede que a mesma paciência valha para as falhas um do outro.',
+    'Este encontro serve <b>à paz que é justa</b>. Juntos, vocês procuram a medida, e a alma pede verdade antes da harmonia.',
+    'Este encontro serve <b>ao que precisa renascer</b>. Juntos, vocês vão ao fundo, e a alma pede que um não segure o outro lá embaixo: desçam e subam de mãos dadas.',
+    'Este encontro serve <b>à busca</b>. Juntos, vocês enxergam mais longe, e a alma pede que o caminho seja vivido hoje, e não só sonhado.',
+    'Este encontro serve <b>a uma obra que fica</b>. Juntos, vocês constroem, e a alma pede que o afeto não vire tarefa.',
+    'Este encontro serve <b>a algo maior do que vocês dois</b>. Juntos, vocês pensam no futuro de muitos, e a alma pede que sobre calor para quem está ao lado.',
+    'Este encontro serve <b>à compaixão</b>. Juntos, vocês sentem o que não se diz, e a alma pede que cada um saiba onde termina e onde o outro começa.'
+  ];
+  /* O que a alma de cada um traz, pelo Ascendente. Completa "traz ...". */
+  T.almaTraz = ['a coragem de dar o primeiro passo', 'a calma de quem sabe ficar', 'a leveza de quem sabe perguntar', 'o colo', 'o calor do coração', 'o cuidado com o que é frágil', 'o dom de ver os dois lados', 'a verdade que não foge do escuro', 'a fé no caminho', 'a firmeza de quem cumpre', 'a liberdade de ser diferente', 'a ternura que não julga'];
+  T.almaFim = 'Nenhum dos dois veio para completar o outro. Cada um veio lembrar ao outro o que ele já é.';
   T.perguntas = [
     'O que eu admiro no outro que também existe em mim, esperando para ser vivido?',
     'O que me irrita no outro, e que parte minha isso revela?',

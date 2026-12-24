@@ -65,6 +65,11 @@
     const onPl = x => x.pl.slice(0, 3).map(p => `${gl(p.k)}\u00a0${p.onde === 'mc' ? `${NM[p.k]} no Meio do Céu` : p.onde === 'c10' ? `${NM[p.k]} na sala 10` : `${NM[p.k]} no Ascendente`}`).join(' · ');
     const cityCard = (x, i) => `<li><span class="tl-age">${i + 1}</span><div><b>${esc(x.c.name)}</b> <span class="tl-q">${esc(x.c.label)}</span><br><span class="small">${onPl(x)}</span></div></li>`;
 
+    // a quem o trabalho serve: Ascendente e regente esotérico (Vulcano anda com o Sol; a Terra é o ponto oposto a ele)
+    const [gk, gNome] = T.guia[sA];
+    const casaGuia = gk === 'vulcano' ? r.casa.sol : gk === 'terra' ? L.houseOf(L.norm(P.sol.lon + 180), H.cusps) : r.casa[gk];
+    const une = casaGuia === casaReg ? T.serveUne.mesma : T.serveUne.outra.replace('{n}', casaReg);
+
     // quando
     const now = new Date(), end = new Date(now.getTime() + 5 * YEAR);
     const qd = quando(L, P, H, reg, now, end);
@@ -149,6 +154,9 @@
 <section class="band soul" id="caminho"><div class="in" style="display:block">
  <h2>A vocação da alma</h2>
  <p>${T.transformar}</p>
+ <p><b class="rot">A quem o seu trabalho serve.</b> ${T.serve[sA]}</p>
+ <p>Essa é a chave da alma, que vem do seu Ascendente em ${L.SIGNS[sA]}. Para Alice Bailey, quem a guarda é ${gNome}, e no seu mapa ela trabalha na sala ${casaGuia}, ${T.serveSala[casaGuia]}.</p>
+ <p>${une}</p>
  <p><b class="rot">Para onde a alma caminha.</b> O Nodo Norte em ${L.SIGNS[sign('nodoNorte')]}, na sala ${r.casa.nodoNorte} (${TA.casa[r.casa.nodoNorte].campo}). ${TA.nodo[sign('nodoNorte')]}</p>
  ${P.quiron ? `<p><b class="rot">A ferida que vira ofício.</b> ${TA.quiron[r.casa.quiron]} Muitos encontram a vocação justamente aí, como o centauro Quíron, que curava os outros com a sabedoria da própria dor.</p>` : ''}
  <p><b class="rot">A intenção da alma.</b> ${T2.lema[sA]}</p>

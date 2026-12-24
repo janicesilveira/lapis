@@ -127,6 +127,7 @@
 <section class="band soul" id="sintese"><div class="in" style="display:block">
  <h2>Para os pais</h2>
  <p>${T.pais}</p>
+ <p><b class="rot">Para lembrar no dia a dia.</b> ${T.frasePais[sS]}</p>
  <ul class="pontos"><li><b>O que ${nm} traz:</b> ${S[sS].oferece}.</li><li><b>O que a vida vai pedir dela, com o tempo:</b> ${S[sS].pede}.</li><li><b>A direção em que a alma quer crescer (Nodo Norte em ${L.SIGNS[sign('nodoNorte')]}):</b> ${S[sign('nodoNorte')].oferece}.</li></ul>
  <h3 style="margin-top:28px">Perguntas para quem cuida</h3>
  <ol class="perguntas">${T.perguntas.map(q => `<li>${q}</li>`).join('')}</ol>

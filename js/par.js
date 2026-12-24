@@ -120,6 +120,8 @@ ${A.H && B.H ? `<section class="band" id="casas2"><div class="in">
  <p><b class="rot">Sol composto em ${S[sc].nome}.</b> ${S[sc].sol.replace(/^Sua essência/, 'A essência desta relação')}</p>
  <p><b class="rot">Lua composta em ${S[lc].nome}.</b> O que nutre a relação e a faz sentir em casa: <b>${S[lc].oferece}</b>. Quando isso falta, os dois se sentem longe, mesmo estando perto.</p>
  <p><b class="rot">Vênus composta em ${S[vc].nome}.</b> O afeto entre vocês se expressa com <b>${S[vc].oferece}</b>.</p>
+ <p><b class="rot">A quem este encontro serve.</b> ${T.serve[sc]}</p>
+ ${A.H && B.H ? `<p>${sA('asc') === sB('asc') ? `As duas almas entram na vida pela mesma porta, ${S[sA('asc')].nome}, e trazem o mesmo dom: ${T.almaTraz[sA('asc')]}.` : `Pelo Ascendente, a alma de ${nA === 'Você' ? 'você' : nA} traz ${T.almaTraz[sA('asc')]}, e a de ${nB}, ${T.almaTraz[sB('asc')]}.`} ${T.almaFim}</p>` : ''}
  ${lacos.length ? `<h3 style="margin-top:22px">Laços de alma</h3><p>${T.nodo}</p><ul class="pontos">${lacos.slice(0, 3).map(t => `<li>${t.replace(/^(.*?):/, '<b>$1:</b>')}</li>`).join('')}</ul>` : ''}
 </div></section>
 

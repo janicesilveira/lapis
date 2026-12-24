@@ -96,6 +96,41 @@
     netuno: { harm: 'inspiração no trabalho', tens: 'névoa: não decida às pressas', conj: 'chamado espiritual ou artístico' },
     plutao: { harm: 'poder de regeneração', tens: 'morte e renascimento profissional', conj: 'transformação profunda da vocação' }
   };
+  /* "A quem o seu trabalho serve": o Ascendente é a chave da alma, e o seu regente esotérico (Alice Bailey) mostra por onde ela trabalha.
+     guia: [planeta, como aparece no texto]. */
+  T.guia = [['mercurio', 'Mercúrio'], ['vulcano', 'Vulcano, que caminha junto do Sol'], ['venus', 'Vênus'], ['netuno', 'Netuno'], ['sol', 'o próprio Sol'], ['lua', 'a Lua'], ['urano', 'Urano'], ['marte', 'Marte'], ['terra', 'a Terra, o ponto oposto ao Sol'], ['saturno', 'Saturno'], ['jupiter', 'Júpiter'], ['plutao', 'Plutão']];
+  T.serve = [
+    'O seu trabalho serve <b>a quem ainda não se atreveu</b>. Você abre a trilha, e o que a alma pede é que a coragem venha de uma ideia clara, para que outros possam passar depois.',
+    'O seu trabalho serve <b>a quem precisa ver para crer</b>. Você dá corpo ao que era só valor ou beleza, e o que a alma pede é que a matéria, nas suas mãos, deixe passar luz.',
+    'O seu trabalho serve <b>a quem está separado</b>: duas pessoas, duas ideias, dois mundos. Você é ponte, e o que a alma pede é que a palavra una em vez de apenas circular.',
+    'O seu trabalho serve <b>a quem está sem abrigo</b>, por fora ou por dentro. Você sabe acolher, e o que a alma pede é que esse colo se alargue para além dos seus.',
+    'O seu trabalho serve <b>a quem esqueceu a própria luz</b>. Você aquece, e o que a alma pede é que o seu brilho acenda o dos outros, em vez de pedir que olhem para ele.',
+    'O seu trabalho serve <b>ao que está nascendo e ainda é frágil</b>. Você cuida do detalhe, e o que a alma pede é lembrar que, por trás da tarefa, há uma vida sendo guardada.',
+    'O seu trabalho serve <b>a quem perdeu a medida do outro</b>. Você escuta os dois lados, e o que a alma pede é uma justiça que liberte, e não só uma paz que agrade.',
+    'O seu trabalho serve <b>a quem atravessa o escuro</b>. Você não se assusta com o fundo, e o que a alma pede é que essa força, já vencida em você, ajude outros a sair de lá.',
+    'O seu trabalho serve <b>a quem perdeu o rumo</b>. Você enxerga longe, e o que a alma pede é que a visão desça ao chão e vire caminho para os pés de alguém.',
+    'O seu trabalho serve <b>a quem precisa de um chão firme</b>. Você sabe subir, e o que a alma pede é que, lá do alto, você se lembre do vale e volte com o que viu.',
+    'O seu trabalho serve <b>a muitos, inclusive a quem você nunca vai conhecer</b>. Você pensa no conjunto, e o que a alma pede é que a ideia chegue como água, a quem tem sede.',
+    'O seu trabalho serve <b>a quem sofre sem saber dizer</b>. Você sente com o outro, e o que a alma pede é que a compaixão tenha margem, para curar sem se afogar.'
+  ];
+  T.serveSala = [null,
+    'a da presença: antes de qualquer tarefa, o que serve é o modo como você está inteiro diante de alguém',
+    'a do valor: o que você tem e sabe fazer está nas suas mãos para circular, e não para provar quanto você vale',
+    'a da palavra: uma conversa, uma aula, um texto simples podem carregar mais alma do que um grande projeto',
+    'a das raízes: a obra de fora só se sustenta quando a casa de dentro está habitada',
+    'a da criação: o que você faz com alegria verdadeira serve mais do que aquilo que faz para ser visto',
+    'a do serviço: o sagrado se esconde no gesto repetido, no cuidado com o corpo e no ofício bem feito',
+    'a do encontro: é diante de alguém, um de cada vez, que o seu trabalho encontra o seu motivo',
+    'a da entrega: o seu ofício toca o que termina e recomeça, e pede que você também saiba soltar',
+    'a da busca de sentido: o que você faz precisa responder a um para quê, e ajudar outros a fazerem a mesma pergunta',
+    'a da obra no mundo: a responsabilidade diante de todos é, para você, o próprio caminho espiritual',
+    'a dos ideais: a sua obra cresce entre companheiros, a serviço de algo que não é de ninguém',
+    'a do silêncio: uma parte do seu serviço ninguém vê, e talvez seja a mais importante'
+  ];
+  T.serveUne = {
+    mesma: 'O regente do seu Meio do Céu mora nessa mesma sala. A profissão e o serviço da alma passam pela mesma porta, e o que se pede é distinguir, a cada passo, qual dos dois está conduzindo.',
+    outra: 'O regente do seu Meio do Céu mora em outra sala, a {n}: ali a vocação ganha forma e nome. A profissão é o corpo, e este serviço é o sentido. Repare no que muda em você quando os dois se falam.'
+  };
   T.transformar = 'Para Bailey, a vocação da alma não é um cargo, é uma qualidade de serviço. Ela aparece quando o que você faz bem (os talentos), o que o mundo precisa (o Meio do Céu) e o que a alma veio aprender (o Nodo Norte) se encontram.';
   T.perguntas = [
     'O que eu faço que me faz perder a noção do tempo?',

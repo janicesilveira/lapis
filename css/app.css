@@ -563,15 +563,16 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .set p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.45;padding-right:18px}
 .ritos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
 .rito{background:var(--card);border:1px solid var(--line);border-top:3px solid rgba(217,165,33,.7);border-radius:var(--r);padding:20px 22px}
-.rito.passado{opacity:.8}
+.rito.passado{opacity:.94}
 .rito.agora{border-top-color:#d2552c;box-shadow:0 0 0 2px rgba(210,85,44,.25)}
 .rito-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
 .rito-g{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3557cf,#142a78);color:#ffd56a;font-size:22px}
-.rito h3{margin:0 0 2px;font-size:19px}
+.rito h3{margin:0 0 2px;font-size:23px}
 .rito .tag{margin:0}
 .rito p{margin:8px 0 0}
 .agora-b{color:#d2552c}
 .atr{border-left:3px solid var(--gold);padding-left:12px}
+.atr+.atr{margin-top:20px}
 .tl-wrap{overflow-x:auto;margin:18px 0 8px;-webkit-overflow-scrolling:touch}
 .tl-svg{width:100%;min-width:640px;height:auto;font-family:var(--sans)}
 .tl-grid{stroke:var(--line);stroke-width:1}
@@ -808,11 +809,11 @@ dialog:has(.gl-v){max-height:min(80vh,680px);overflow-y:auto}
 .pontos li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .pontos.duas{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .t .pontos{font-size:15.5px;margin:10px 0 0}
-.rot{display:block;margin-bottom:2px;color:var(--accent);font-size:1.06em}
+.rot{display:block;margin-bottom:5px;color:var(--accent);font-size:1.24em;line-height:1.3}
 .soul .rot,.soul .pontos b,.soul p strong,.soul p b,.soul li strong{color:var(--gold-l)}
 .t p.cont,.summary p.cont,.bul .cont,.pontos .cont{display:block;margin-top:.65em}
 .bul.hb li>div>b:first-child{display:block;margin-bottom:2px}
-p>.rot{margin-top:20px}.dom-box p>.rot,.atr>.rot{margin-top:0}
+p>.rot{margin-top:28px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 .rot-p{font-size:0}
 .acc p+.pontos{margin-top:12px}.acc p+h3,.acc .pontos+h3{margin-top:26px}.acc .bul+p,.acc .pontos+p{margin-top:16px}
 .band:not(.soul,.world,.sky) p :is(b,strong):not(.rot,.agora-b){color:var(--ink)}
@@ -827,3 +828,13 @@ p>.rot{margin-top:20px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 .mais[open]{padding-bottom:18px}
 .mais .qtab-wrap{margin-top:4px}
 .acc[open] .mais:not([open])>summary::after{transform:none}
+/* tamanhos do texto nas leituras, só na tela (o papel tem os seus em pdf.css): título da parte, subtítulo, rótulo e texto em degraus claros */
+#v-rel{font-size:17.5px}
+#v-rel :is(.soul,.acc) h3{font-size:clamp(25px,2.7vw,30px)}
+#v-rel :is(.t,.rito,.sala,.dom-box) h3{font-size:23px}
+#v-rel .salas.compact .sala h3{font-size:19px}
+#v-rel .summary h3{font-size:15.5px}
+#v-rel :is(.t p:not(.tag,.small),.t .pontos,.summary p){font-size:17px}
+#v-rel .small{font-size:16px}
+#v-rel .tag{font-size:15px}
+#v-rel .set p{font-size:15.5px}
