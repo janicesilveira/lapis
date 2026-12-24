@@ -1,4 +1,4 @@
-/* Lápis — relatório Vocação da Alma: o chamado (MC e sala 10), os talentos, onde florescer (relocação), quando agir e o caminho da alma. */
+/* Lápis — relatório Vocação da Alma: o chamado (MC e sala 10), os talentos, onde florescer (relocação), os tempos da vocação e a quem o trabalho serve. */
 (function (root) {
   const DAY = 864e5, YEAR = 365.2425 * DAY;
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -65,11 +65,25 @@
     const onPl = x => x.pl.slice(0, 3).map(p => `${gl(p.k)}\u00a0${p.onde === 'mc' ? `${NM[p.k]} no Meio do Céu` : p.onde === 'c10' ? `${NM[p.k]} na sala 10` : `${NM[p.k]} no Ascendente`}`).join(' · ');
     const cityCard = (x, i) => `<li><span class="tl-age">${i + 1}</span><div><b>${esc(x.c.name)}</b> <span class="tl-q">${esc(x.c.label)}</span><br><span class="small">${onPl(x)}</span></div></li>`;
 
+    // a quem o trabalho serve: Ascendente e regente esotérico (Vulcano anda com o Sol; a Terra é o ponto oposto a ele)
+    const [gk, gNome] = T.guia[sA];
+    const casaGuia = gk === 'vulcano' ? r.casa.sol : gk === 'terra' ? L.houseOf(L.norm(P.sol.lon + 180), H.cusps) : r.casa[gk];
+    const une = casaGuia === casaReg ? T.serveUne.mesma : T.serveUne.outra.replace('{n}', casaReg);
+
     // quando
     const now = new Date(), end = new Date(now.getTime() + 5 * YEAR);
     const qd = quando(L, P, H, reg, now, end);
+    const prox = qd.find(q => q.fam !== 'tens');
     const qPt = k => k === 'mc' ? 'o seu Meio do Céu' : k === 'sol' ? 'o seu Sol' : `${NM[k]}, regente do seu Meio do Céu`;
-    const qList = qd.map(q => `<li class="${q.fam === 'harm' ? 'maior' : q.fam === 'tens' ? 'breve' : 'agora'}"><span class="tl-age">${q.datas[0].getUTCFullYear()}</span><span class="tl-gl">${gl(q.pl)}</span><div><b>${NM[q.pl]} ${TY.asp[q.key]} ${qPt(q.pt)}</b>`.replace(' a o ', ' ao ') + ` <span class="tl-q">${q.datas.length > 1 && q.datas[q.datas.length - 1] - q.datas[0] > 40 * DAY ? `de ${mesAno(q.datas[0])} a ${mesAno(q.datas[q.datas.length - 1])}` : `em ${mesAno(q.datas[0])}`}</span><br><span class="small">${T.quando[q.pl][q.fam][0].toUpperCase() + T.quando[q.pl][q.fam].slice(1)}</span></div></li>`).join('');
+    // a palavra da passagem e a pergunta; na lista, cada pergunta aparece uma vez só
+    const feitas = new Set();
+    const qTxt = (q, umaVez) => {
+      const w = T.quando[q.pl][q.fam], W = w[0].toUpperCase() + w.slice(1), p = T.quandoPerg[q.pl][['mc', 'sol'].includes(q.pt) ? q.pt : 'reg'];
+      if (umaVez && feitas.has(p)) return W;
+      if (umaVez) feitas.add(p);
+      return `${W}: ${p}`;
+    };
+    const qList = qd.map(q => `<li class="${q.fam === 'harm' ? 'maior' : q.fam === 'tens' ? 'breve' : 'agora'}"><span class="tl-age">${q.datas[0].getUTCFullYear()}</span><span class="tl-gl">${gl(q.pl)}</span><div><b>${NM[q.pl]} ${TY.asp[q.key]} ${qPt(q.pt)}</b>`.replace(' a o ', ' ao ') + ` <span class="tl-q">${q.datas.length > 1 && q.datas[q.datas.length - 1] - q.datas[0] > 40 * DAY ? `de ${mesAno(q.datas[0])} a ${mesAno(q.datas[q.datas.length - 1])}` : `em ${mesAno(q.datas[0])}`}</span><br><span class="small">${qTxt(q, true)}</span></div></li>`).join('');
     // Júpiter e Saturno na sala 10
     const passa10 = ['jupiter', 'saturno'].map(pl => {
       const inn = L.hits(pl, [H.cusps[9]], now, end, 2)[0].filter(d => L.diff(L.lonAt(pl, new Date(d.getTime() + 3 * DAY)), H.cusps[9]) > 0);
@@ -98,7 +112,7 @@
 <div class="summary"><div class="box">
  <div><h3>O chamado</h3><p>${lista(camposSet.slice(0, 3))}.</p></div>
  <div><h3>Onde florescer</h3><p>${br.length ? `No Brasil, ${lista(br.slice(0, 3).map(x => esc(x.c.name)))}.` : ''} ${mundo.length ? `No mundo, ${lista(mundo.slice(0, 2).map(x => esc(x.c.name)))}.` : ''}</p></div>
- <div><h3>Quando</h3><p>${qd.find(q => q.fam !== 'tens') ? `A próxima janela é em ${mesAno(qd.find(q => q.fam !== 'tens').datas[0])}: ${T.quando[qd.find(q => q.fam !== 'tens').pl][qd.find(q => q.fam !== 'tens').fam]}.` : 'Os próximos anos pedem paciência e preparo.'}</p></div>
+ <div><h3>O próximo encontro com o céu</h3><p>${prox ? `Em ${mesAno(prox.datas[0])}, ${NM[prox.pl]} conversa com ${qPt(prox.pt)}. ${qTxt(prox)}` : 'O céu não empurra nos próximos anos: a atenção parte de você.'}</p></div>
 </div></div>
 
 <section class="band" id="chamado"><div class="in">
@@ -141,23 +155,28 @@
 </div></section>
 
 <section class="band" id="quando" style="background:var(--card)"><div class="in">
- <h2>Quando agir</h2>
+ <h2>Os tempos da vocação</h2>
  <p>${T.quandoIntro} ${passa10}</p>
- ${qList ? `<ol class="tl">${qList}</ol>` : '<p>Nenhum trânsito lento forte toca esses pontos nos próximos cinco anos: é tempo de construir com constância.</p>'}
+ ${qList ? `<ol class="tl">${qList}</ol>` : '<p>Nenhum planeta lento toca esses pontos nos próximos cinco anos. O céu não empurra, e a constância parte de você.</p>'}
 </div></section>
 
 <section class="band soul" id="caminho"><div class="in" style="display:block">
  <h2>A vocação da alma</h2>
+ <h3>A quem o seu trabalho serve</h3>
+ <p>${T.serve[sA]}</p>
+ <p>Essa é a chave da alma, que vem do seu Ascendente em ${L.SIGNS[sA]}. Para Alice Bailey, quem a guarda é ${gNome}, e no seu mapa ela trabalha na sala ${casaGuia}, ${T.serveSala[casaGuia]}.</p>
+ <p>${une}</p>
+ <p>${T2.lema[sA]}</p>
+ <h3 style="margin-top:24px">Onde tudo se encontra</h3>
  <p>${T.transformar}</p>
  <p><b class="rot">Para onde a alma caminha.</b> O Nodo Norte em ${L.SIGNS[sign('nodoNorte')]}, na sala ${r.casa.nodoNorte} (${TA.casa[r.casa.nodoNorte].campo}). ${TA.nodo[sign('nodoNorte')]}</p>
  ${P.quiron ? `<p><b class="rot">A ferida que vira ofício.</b> ${TA.quiron[r.casa.quiron]} Muitos encontram a vocação justamente aí, como o centauro Quíron, que curava os outros com a sabedoria da própria dor.</p>` : ''}
- <p><b class="rot">A intenção da alma.</b> ${T2.lema[sA]}</p>
- <p><b class="rot">Como se transformar.</b> Plutão, na sala ${r.casa.plutao}, mostra onde a carreira passa por mortes e renascimentos: <b>${TA.casa[r.casa.plutao].campo}</b>. Quando algo acaba ali, não é fracasso, é muda de pele.</p>
+ <p><b class="rot">Como se transformar.</b> Plutão, na sala ${r.casa.plutao}, mostra onde o trabalho pede desapego: <b>${TA.casa[r.casa.plutao].campo}</b>. Quando uma forma termina ali, não é fracasso, é muda de pele.</p>
 </div></section>
 
 <section class="band soul" id="sintese"><div class="in" style="display:block">
  <h2>Síntese e perguntas para crescer</h2>
- <ul class="pontos"><li><b>O seu chamado</b> aponta para ${lista(camposSet.slice(0, 3))}.</li><li><b>Você trabalha melhor</b> ${({ fogo: 'com entusiasmo e autonomia', terra: 'com método e resultado concreto', ar: 'com troca de ideias e variedade', agua: 'com vínculo e sentido' })[e1]}.</li><li><b>O céu favorece</b> ${br.length ? esc(br[0].c.name) : 'a sua cidade'}${mundo.length ? ` e, fora do Brasil, ${esc(mundo[0].c.name)}` : ''}.</li>${qd.find(q => q.fam !== 'tens') ? `<li><b>A próxima janela</b> abre em ${mesAno(qd.find(q => q.fam !== 'tens').datas[0])}.</li>` : ''}</ul>
+ <ul class="pontos"><li><b>O seu chamado</b> aponta para ${lista(camposSet.slice(0, 3))}.</li><li><b>Você trabalha melhor</b> ${({ fogo: 'com entusiasmo e autonomia', terra: 'com método e resultado concreto', ar: 'com troca de ideias e variedade', agua: 'com vínculo e sentido' })[e1]}.</li><li><b>O céu da sua vocação fica mais à vista</b> em ${br.length ? esc(br[0].c.name) : 'a sua cidade'}${mundo.length ? ` e, fora do Brasil, em ${esc(mundo[0].c.name)}` : ''}.</li><li><b>O seu trabalho serve</b> ${T.serve[sA].match(/<b>(.*?)<\/b>/)[1]}.</li></ul>
  <h3 style="margin-top:28px">Perguntas chave para crescer</h3>
  <ol class="perguntas">${T.perguntas.map(q => `<li>${q}</li>`).join('')}</ol>
  <blockquote>${T.semente.replace(/ \(.*\)$/, '')}<cite>Khalil Gibran, O Profeta</cite></blockquote>

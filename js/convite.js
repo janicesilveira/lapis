@@ -10,7 +10,7 @@
     sol: { msg: 'Seu aniversário está chegando! Olha que interessante: este site mostra em que cidade passar a data para começar bem o seu novo ano. É grátis.', feito: 'Alguém que você ama faz aniversário logo? Mande esta leitura de presente.' },
     par: { msg: 'Vamos fazer juntos? Este site lê dois mapas lado a lado e mostra o que um desperta no outro. É grátis.', feito: 'Conhece outra dupla que ia gostar de se ler? Casal, amigos, irmãos: mande para eles.' },
     kids: { msg: 'Achei a sua cara. É o mapa da criança, escrito para quem cuida dela: o jeito de ser, do que ela precisa e como aprende. Sem rótulos e grátis.', feito: 'Tem alguém com criança pequena por perto? Mande o Astro Kids para essa família.' },
-    vocacao: { msg: 'Pensei em você nessa fase de mudança. Este site faz uma leitura sobre vocação: o seu chamado, os seus talentos e os melhores momentos para agir. É grátis.', feito: 'Tem alguém diante de uma escolha de trabalho? Esta leitura pode chegar em boa hora.' },
+    vocacao: { msg: 'Pensei em você nessa fase de mudança. Este site faz uma leitura sobre vocação: o seu chamado, os seus talentos e a quem o seu trabalho serve. É grátis.', feito: 'Tem alguém diante de uma escolha de trabalho? Esta leitura pode chegar em boa hora.' },
     ciclos: { msg: 'Acho que isto conversa com o seu momento. É uma leitura dos ciclos da vida, com as datas das grandes passagens. É grátis.', feito: 'Conhece alguém que está virando uma página? Mande os Ciclos da vida.' },
     ano: { msg: 'Para os seus planos: este site mostra o tema dos seus próximos 12 meses, mês a mês. É grátis.', feito: 'Quem mais está fazendo planos? Mande o Ano pessoal para essa pessoa.' }
   };
