@@ -1,5 +1,4 @@
-/* Lápis — textos do relatório Vocação da Alma.
-   Regra para texto novo: falar do ser e do que a alma aprende, nunca do que vai acontecer (nada de previsão, sorte ou promessa). */
+/* Lápis — textos do relatório Vocação da Alma. */
 (function (root) {
   const T = {};
 
@@ -46,11 +45,11 @@
     mercurio: 'Mercúrio na sala 10 faz da palavra e da inteligência o seu instrumento de trabalho.',
     venus: 'Vênus na sala 10 traz graça, diplomacia e talento para a beleza no trabalho.',
     marte: 'Marte na sala 10 dá ambição e coragem: você precisa conquistar o seu lugar com as próprias mãos.',
-    jupiter: 'Júpiter na sala 10 pede uma obra que tenha sentido: a vocação tem a ver com ensinar, orientar e ampliar.',
-    saturno: 'Saturno na sala 10 constrói devagar uma autoridade sólida. O tempo, aqui, não é atraso: é o mestre que ensina o ofício por dentro.',
-    urano: 'Urano na sala 10 pede uma carreira livre e original. Cada mudança de rumo pergunta o que é essência e o que era só costume.',
+    jupiter: 'Júpiter na sala 10 abre portas e traz reconhecimento: a vocação tem a ver com ensinar, orientar e ampliar.',
+    saturno: 'Saturno na sala 10 constrói devagar uma autoridade sólida. O sucesso vem com o tempo, e dura.',
+    urano: 'Urano na sala 10 pede uma carreira livre e original. Mudanças de rumo fazem parte do caminho.',
     netuno: 'Netuno na sala 10 traz uma vocação de inspiração, arte ou serviço espiritual. O cuidado é não se perder em ilusões.',
-    plutao: 'Plutão na sala 10 dá força de transformação e poder. A vocação se purifica quando a ambição dá lugar ao propósito.',
+    plutao: 'Plutão na sala 10 dá força de transformação e poder. A vocação passa por crises que renovam.',
     quiron: 'Quíron na sala 10 transforma uma ferida ligada ao reconhecimento em vocação de cura e ensino.',
     nodoNorte: 'O Nodo Norte na sala 10 diz que a alma veio para assumir um lugar no mundo, com responsabilidade.'
   };
@@ -81,31 +80,22 @@
 
   /* Signo na porta da sala 2: talentos e dinheiro, pelo elemento. */
   T.casa2 = {
-    fogo: 'O seu valor circula quando você tem iniciativa e coragem de se lançar. O seu talento maior é inspirar.',
-    terra: 'O seu valor circula pelo trabalho paciente e pelo que é concreto. O seu talento maior é construir valor que dura.',
-    ar: 'O seu valor circula pelas ideias, pela palavra e pelas conexões. O seu talento maior é ligar pessoas e saberes.',
-    agua: 'O seu valor circula pelo cuidado, pela intuição e pela confiança. O seu talento maior é perceber o que o outro precisa.'
+    fogo: 'O dinheiro vem pela iniciativa e pela coragem de se lançar. O seu talento maior é inspirar.',
+    terra: 'O dinheiro vem pelo trabalho paciente e pelo que é concreto. O seu talento maior é construir valor que dura.',
+    ar: 'O dinheiro vem pelas ideias, pela palavra e pelas conexões. O seu talento maior é ligar pessoas e saberes.',
+    agua: 'O dinheiro vem pelo cuidado, pela intuição e pela confiança. O seu talento maior é perceber o que o outro precisa.'
   };
 
-  T.ondeIntro = 'O mesmo céu do seu nascimento, visto de outra cidade, muda de lugar nas casas. Na relocação, procuramos as cidades onde os planetas da vocação ficam no alto do céu, perto do Meio do Céu ou dentro da sala 10. O lugar não muda quem você é: ele põe à vista uma parte sua que, em casa, trabalha mais escondida.';
+  T.ondeIntro = 'O mesmo céu do seu nascimento, visto de outra cidade, muda de lugar nas casas. Na relocação, procuramos as cidades onde os planetas de sucesso e de sentido ficam no alto do céu, perto do Meio do Céu ou dentro da sala 10. Ali a sua vocação tende a ganhar mais visibilidade.';
   T.ondePl = { sol: 'o Sol, o brilho próprio', jupiter: 'Júpiter, a expansão', venus: 'Vênus, o talento e o prazer', mercurio: 'Mercúrio, a palavra', lua: 'a Lua, o público', saturno: 'Saturno, a autoridade', marte: 'Marte, a força de conquista' };
-  T.quandoIntro = 'O tempo da vocação também tem estações. Júpiter amplia o sentido, Saturno amadurece, Urano desperta. As datas abaixo não anunciam acontecimentos: mostram quando, nos próximos cinco anos, o céu conversa com o seu Meio do Céu, o regente dele e o seu Sol, e que pergunta cada mestre traz.';
-  /* Em cada passagem: a palavra vem do planeta e do aspecto; a pergunta, do planeta e do ponto tocado (mc, sol ou regente do Meio do Céu). */
+  T.quandoIntro = 'O tempo da vocação também tem estações. Júpiter abre as portas, Saturno consolida, Urano muda o rumo. Estes são os momentos dos próximos cinco anos em que o céu toca o seu Meio do Céu, o regente dele e o seu Sol.';
   T.quando = {
-    jupiter: { harm: 'confiança', tens: 'medida', conj: 'abertura' },
-    saturno: { harm: 'maturidade', tens: 'prova interior', conj: 'compromisso' },
-    urano: { harm: 'renovação', tens: 'despertar', conj: 'liberdade' },
-    netuno: { harm: 'inspiração', tens: 'escuta', conj: 'entrega' },
-    plutao: { harm: 'raiz', tens: 'desapego', conj: 'purificação' }
+    jupiter: { harm: 'janela de oportunidade', tens: 'crescimento com excesso', conj: 'grande abertura de portas' },
+    saturno: { harm: 'consolidação e reconhecimento', tens: 'prova e ajuste de rumo', conj: 'colheita do esforço e nova responsabilidade' },
+    urano: { harm: 'mudança bem-vinda', tens: 'virada de carreira', conj: 'despertar vocacional' },
+    netuno: { harm: 'inspiração no trabalho', tens: 'névoa: não decida às pressas', conj: 'chamado espiritual ou artístico' },
+    plutao: { harm: 'poder de regeneração', tens: 'morte e renascimento profissional', conj: 'transformação profunda da vocação' }
   };
-  T.quandoPerg = {
-    jupiter: { mc: 'que sentido maior a sua obra pode servir?', sol: 'você quer crescer por dentro ou só ocupar mais espaço?', reg: 'o que no seu ofício já está pronto para ser partilhado?' },
-    saturno: { mc: 'que responsabilidade é realmente sua?', sol: 'quem é você sem o esforço de ser alguém?', reg: 'a que você quer ser fiel, um dia depois do outro?' },
-    urano: { mc: 'que lugar no mundo combina com quem você já é?', sol: 'que imagem de si ficou pequena para você?', reg: 'que costume já pode dar lugar à intuição?' },
-    netuno: { mc: 'o que você faria como oferenda, sem assinar?', sol: 'o que é visão da alma, e o que é só desejo de fugir?', reg: 'o que há de sagrado no que você faz?' },
-    plutao: { mc: 'tirando o cargo e o nome, o que da sua obra fica?', sol: 'o que em você permanece quando a ambição descansa?', reg: 'que força antiga pode voltar ao seu ofício?' }
-  };
-
   /* "A quem o seu trabalho serve": o Ascendente é a chave da alma, e o seu regente esotérico (Alice Bailey) mostra por onde ela trabalha.
      guia: [planeta, como aparece no texto]. */
   T.guia = [['mercurio', 'Mercúrio'], ['vulcano', 'Vulcano, que caminha junto do Sol'], ['venus', 'Vênus'], ['netuno', 'Netuno'], ['sol', 'o próprio Sol'], ['lua', 'a Lua'], ['urano', 'Urano'], ['marte', 'Marte'], ['terra', 'a Terra, o ponto oposto ao Sol'], ['saturno', 'Saturno'], ['jupiter', 'Júpiter'], ['plutao', 'Plutão']];
@@ -145,8 +135,8 @@
   T.perguntas = [
     'O que eu faço que me faz perder a noção do tempo?',
     'Que dor do mundo me toca tanto que eu gostaria de ajudar a curar?',
-    'Se ninguém precisasse saber que fui eu, que trabalho eu ainda faria?',
-    'A quem serve o que eu faço hoje, e que pequeno passo o deixaria mais verdadeiro?'
+    'Se o dinheiro não fosse problema, o que eu estaria fazendo daqui a cinco anos?',
+    'Que primeiro passo pequeno eu posso dar neste mês?'
   ];
   T.semente = 'O trabalho é o amor tornado visível. (Khalil Gibran)';
 

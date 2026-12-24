@@ -94,7 +94,7 @@ const KINDS = {
   sol: { g: '☉', t: 'Leitura: onde passar meu aniversário' },
   alma: { g: '☽', t: 'Leitura: quem eu sou, meu Mapa da Alma' },
   ano: { g: '♃', t: 'Leitura: o meu ano pessoal', mod: 'LapisAno', msgs: ['Posicionando os planetas de hoje…', 'Contando a profecção do seu ano…', 'Procurando os trânsitos exatos…', 'Calculando os eclipses…'] },
-  vocacao: { g: '♑', t: 'Leitura: a vocação da minha alma', mod: 'LapisVocacao', hora: true, msgs: ['Posicionando os planetas…', 'Subindo ao Meio do Céu…', 'Visitando as cidades onde a vocação floresce…', 'Ouvindo os tempos da vocação…'] },
+  vocacao: { g: '♑', t: 'Leitura: a vocação da minha alma', mod: 'LapisVocacao', hora: true, msgs: ['Posicionando os planetas…', 'Subindo ao Meio do Céu…', 'Visitando as cidades onde a vocação floresce…', 'Procurando as janelas dos próximos anos…'] },
   kids: { g: '☽', t: 'Leitura: Astro Kids, o mapa da criança', mod: 'LapisKids', crianca: true, msgs: ['Posicionando os planetas…', 'Ouvindo a Lua da criança…', 'Procurando os dons…', 'Marcando as passagens da infância…'] },
   par: { g: '♀', t: 'Leitura: encontro de almas', mod: 'LapisPar', msgs: ['Posicionando os dois céus…', 'Comparando os elementos…', 'Procurando o que um desperta no outro…', 'Desenhando o mapa da relação…'] },
   ciclos: { g: '♄', t: 'Leitura: os ciclos da minha vida', mod: 'LapisCiclos', msgs: ['Posicionando os planetas…', 'Seguindo Saturno pelas décadas…', 'Procurando as datas exatas…', 'Marcando os ritos de passagem…'] }
