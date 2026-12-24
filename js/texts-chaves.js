@@ -19,53 +19,6 @@
     'Está na sala 12, a do silêncio. A sua alma trabalha longe dos olhos, no recolhimento, na oração, no cuidado com quem sofre. O que ninguém vê em você é, muitas vezes, o mais importante.'
   ];
 
-  /* O Ascendente como dom ainda novo: o que a alma veio experimentar (blog LOGOS, "O Signo Ascendente para a Astrologia Esotérica" e textos dos signos). */
-  T.dom = [
-    'O dom que a alma traz é o <b>começo consciente</b>. Não é a pressa de chegar antes: é a ideia clara que se acende e só então vira gesto. Cada vez que você pensa antes de avançar, sem perder o fogo, abre uma passagem que outros também poderão usar.',
-    'O dom que a alma traz é o <b>olhar que ilumina a matéria</b>. Ele amadurece devagar, nas mãos, no corpo e no que você cultiva. Quando o desejo de ter se aquieta, o que era só coisa passa a mostrar a sua beleza, e você descobre que já estava em meio à fartura.',
-    'O dom que a alma traz é a <b>ponte entre dois mundos</b>. Você sente em si duas vozes, e por muito tempo parece que é preciso escolher uma delas. O que a alma pede é que as duas se reconheçam como irmãs. Aí a sua palavra deixa de correr e começa a aproximar.',
-    'O dom que a alma traz é a <b>casa iluminada</b>. Primeiro ela abriga você, os seus, a memória. Depois pede janelas. Sentir tanto deixa de ser peso quando vira acolhimento, e o amor que era de poucos descobre que pode ser de muitos sem se gastar.',
-    'O dom que a alma traz é um <b>centro que irradia</b>. Não é o papel principal: é a presença calma de quem sabe quem é. Quando você não precisa mais provar o seu valor, a sua luz esquenta sem ofuscar, e as pessoas se lembram da luz delas.',
-    'O dom que a alma traz é a <b>gestação</b>. Algo cresce em você em silêncio, sem pressa e sem plateia. As suas mudanças são lentas e suaves, e nem por isso menores. O corpo, os hábitos e os sentimentos são o barro dessa obra: pedem cuidado, não castigo.',
-    'O dom que a alma traz é a <b>pausa que encontra o caminho do meio</b>. O que por fora parece hesitação pode ser, por dentro, um lugar de escuta. Quando você suporta esse silêncio sem correr para agradar, a escolha amadurece sozinha, e costuma ser justa.',
-    'O dom que a alma traz é a <b>coragem de olhar o escuro</b>. A decepção, no seu caminho, muitas vezes é o primeiro passo: cai o que era engano e fica o que é verdadeiro. A batalha é por dentro, e se vence de joelhos, com humildade, mais do que com força.',
-    'O dom que a alma traz é a <b>direção</b>. Você precisa de uma meta que valha a vida, e cada meta alcançada mostra outra, mais alta. O segredo é que a flecha seja uma só, e que o caminho até ela seja feito com pensamentos e palavras que não ferem ninguém.',
-    'O dom que a alma traz é a <b>subida que termina em volta</b>. Você conhece o esforço, a pedra, a solidão do alto. O que a alma pede é que, ao ver a luz lá em cima, você se vire para o vale. O que foi conquistado só se completa quando serve a quem ainda sobe.',
-    'O dom que a alma traz é a <b>água que se reparte</b>. Por muito tempo parece que você procura a fonte: a ideia certa, o grupo certo. Um dia percebe que a água já corre em você. O trabalho é derrubar paredes e deixar que ela chegue a quem tem sede.',
-    'O dom que a alma traz é a <b>compaixão que compreende</b>. Você sente o que não foi dito, e isso pode pesar como se a dor fosse sua. O que a alma pede é um passo a mais: compreender. Quando você entende uma dor sem se afogar nela, alguma coisa já começa a se curar, em você e no outro.'
-  ];
-  /* O signo onde está o regente esotérico: o modo como ele trabalha. Completa "Em {signo}, {regente} ...". */
-  T.tom = [
-    'trabalha abrindo caminho: a alma pede o primeiro passo, e a compreensão chega andando',
-    'trabalha com paciência: a alma pede tempo, raiz, e um valor que se possa tocar',
-    'trabalha pela palavra: a alma pede perguntas, encontros e ideias que circulem',
-    'trabalha pelo sentimento: a alma pede intimidade, memória e um lugar onde se possa baixar a guarda',
-    'trabalha pelo coração: a alma pede que você se mostre com verdade, sem representar',
-    'trabalha no detalhe: a alma pede cuidado, ordem e a humildade de aprender com o pequeno',
-    'trabalha pela relação: a alma pede medida, beleza e justiça no trato com o outro',
-    'trabalha em profundidade: a alma pede que se vá até a raiz, e que se solte o que já terminou',
-    'trabalha pelo sentido: a alma pede horizonte, e um ideal que se possa viver',
-    'trabalha com o tempo: a alma pede compromisso, estrutura e a palavra cumprida',
-    'trabalha pelo que é comum a todos: a alma pede liberdade, amizade e um olhar para o futuro',
-    'trabalha pela entrega: a alma pede silêncio, confiança e um coração sem muros'
-  ];
-  T.geracao = '{A} passa anos no mesmo signo, e por isso essa tônica é partilhada por toda uma geração. A sala é o que faz dela algo só seu.';
-  /* Como reconhecer a chave girando, pela casa do regente esotérico. Completa "Você reconhece que ela gira ...". */
-  T.gira = [null,
-    'quando chega a um lugar sem armadura e alguém, só por isso, também relaxa',
-    'quando dá ou recebe sem fazer contas, e nada falta por dentro',
-    'quando uma conversa comum toca em algo verdadeiro, e os dois saem dela diferentes',
-    'quando uma velha história da família deixa de doer e vira compreensão',
-    'quando perde a noção do tempo fazendo algo que ninguém pediu',
-    'quando uma tarefa simples, feita com atenção, traz uma paz que os grandes planos não trazem',
-    'quando ouve alguém até o fim e descobre, na fala do outro, algo sobre si',
-    'quando solta o que segurava com força e, em vez do vazio, encontra alívio',
-    'quando aquilo em que acredita muda o seu jeito de viver, e não só o seu jeito de falar',
-    'quando o reconhecimento deixa de ser o motivo, e o trabalho fica até melhor',
-    'quando está entre pessoas que querem o mesmo bem, e ninguém precisa ser o centro',
-    'quando fica em silêncio e sai dele com mais ternura do que entrou'
-  ];
-
   /* A chave pessoal: a qualidade do signo solar. */
   T.sol = [
     'Você sabe começar. A coragem vem antes da explicação, e é bonito que seja assim.',
@@ -174,22 +127,34 @@
   /* A ponte: o signo intermediário entre o signo do Sol e o seu oposto. Lista de Alice Bailey, Astrologia Esotérica, tabela que abre o
      capítulo de Câncer (p. 332-333); Peixes não tem um signo só. Bailey avisa que essas relações amadurecem tarde no caminho:
      apresentar como horizonte, nunca como etapa já alcançada. Os textos de Áries, Libra, Sagitário, Aquário e Peixes são leitura nossa. */
+  // s: signo que faz a ponte; por: por que é ele; vai: o que faz pelo signo do Sol; chega: como leva ao signo oposto
   T.ponte = [
-    [9, 'Ele dá paciência e altura ao impulso: quem aprende a subir devagar descobre que não sobe só para si.'],
-    [8, 'Ele dá um ideal ao desejo: quando há para onde olhar, fica mais fácil soltar o que se tem.'],
-    [6, 'Ele dá a balança: pesar com calma, sem se prender à aparência, até saber qual é a direção.'],
-    [4, 'Ele dá consciência ao que você herdou: a memória da família vira um dom que é seu.'],
-    [7, 'Ele dá verdade ao brilho: cada ilusão que cai abre mais espaço para os outros no seu coração.'],
-    [10, 'Ele tira a obra do canto da oficina: o cuidado que era de poucos encontra um sentido que é de muitos.'],
-    [2, 'Ele dá a conversa: os dois lados da balança se reconhecem como irmãos, e a escolha deixa de ser perda.'],
-    [4, 'Ele dá um centro: no meio da crise, um "eu sou" tranquilo, que não precisa lutar para existir.'],
-    [11, 'Ele dá compaixão à flecha: a meta deixa de ser chegar e passa a ser levar alguém junto.'],
-    [7, 'Ele dá profundidade à subida: a prova que tira o orgulho devolve o coração.'],
-    [5, 'Ele dá mãos à visão: o ideal vira cuidado concreto, no pequeno, com quem está perto.'],
+    { s: 9, por: 'Áries é a primeira faísca, e uma faísca se apaga depressa se não tem para onde ir. Bailey diz que Áries se volta para Capricórnio: o fogo que começa procura a montanha, onde aprende a durar.',
+      vai: 'dá paciência e altura ao impulso, que passa a servir a um propósito e não só à vontade do momento', chega: 'quem sobe devagar percebe que não sobe só para si, e essa responsabilidade abre espaço para o outro, que é o que Libra ensina' },
+    { s: 8, por: 'Touro tem uma força enorme, e às vezes avança de olhos fechados atrás do que deseja. Para Bailey, é Sagitário que lhe dá direção: o arqueiro que levanta o olhar e mostra um alvo além da posse.',
+      vai: 'dá um ideal ao desejo, e a teimosia vira firmeza', chega: 'com algo maior no horizonte, fica possível soltar o que se tem, que é a prova de Escorpião' },
+    { s: 6, por: 'Gêmeos se move sem parar entre duas margens. Para Bailey, esse movimento caminha para Libra, a balança, que põe os dois irmãos frente a frente e faz com que se escutem.',
+      vai: 'dá uma pausa à mente, que pesa com calma em vez de pular de uma ideia para outra', chega: 'quando os dois lados estão em paz, nasce uma direção só, e a flecha de Sagitário pode partir' },
+    { s: 4, por: 'Câncer guarda a memória, a família, o sentir de muitos. Para Bailey, essa visão do todo se expressa em Leão, onde alguém finalmente diz "eu". É como na parábola dos talentos: primeiro se herda, depois se toma consciência do que se herdou.',
+      vai: 'tira o sentimento da concha e faz da herança um dom com o seu nome', chega: 'só quem sabe o que tem pode multiplicá-lo e pô-lo a serviço no alto da montanha, em Capricórnio' },
+    { s: 7, por: 'Leão é a luz do "eu sou", e uma luz forte pode ofuscar quem a carrega. Para Bailey, é Escorpião que a liberta: na prova, cai a imagem que se fez de si e fica o que é verdadeiro.',
+      vai: 'troca o brilho que precisa de aplauso por uma presença que não teme a sombra', chega: 'sem o peso da própria imagem, sobra lugar para os outros, e o coração se abre ao grupo de Aquário' },
+    { s: 10, por: 'Virgem guarda uma luz e cuida dela em silêncio, como o artesão na oficina ou a mãe que espera o filho. Para Bailey, a luz que Virgem esconde é a mesma que, em Aquário, ilumina o mundo. Aquário é quem carrega a água e a leva a quem tem sede. Por isso é ele que abre a porta da oficina.',
+      vai: 'alivia a carga de ter que deixar tudo perfeito: o que foi cuidado com tanto esmero já pode ser dado, e o cuidado vira serviço', chega: 'quem tem Peixes por horizonte sente a dor de todos e pode se perder nela. Aquário dá a essa compaixão uma mente clara e um gesto: ver do que o outro precisa e repartir a água, sem se afogar' },
+    { s: 2, por: 'Libra pesa os dois lados e pode ficar parada entre eles. Para Bailey, Libra põe em relação os dois irmãos de Gêmeos: a balança encontra sentido quando os opostos conversam, e não quando ficam iguais.',
+      vai: 'troca a dúvida pela conversa, e o que parecia rivalidade se revela parentesco', chega: 'quem já não teme perder um dos lados consegue escolher, e a escolha é a coragem que Áries traz' },
+    { s: 4, por: 'Escorpião luta, desce, perde o que não era verdadeiro. Para Bailey, essa batalha prepara a libertação de Leão: no fim da prova aparece um "eu sou" que não precisa mais lutar para existir.',
+      vai: 'dá um centro no meio da crise, um lugar em você que a tempestade não alcança', chega: 'a partir desse centro a luz deixa de ser ameaça, e a vida pode repousar na paz de Touro' },
+    { s: 11, por: 'Sagitário persegue um alvo, e quando o alcança vê outro. Para Bailey, essa busca amadurece em Peixes: quem procurava a verdade para si passa a usá-la para salvar o que sofre.',
+      vai: 'dá compaixão à flecha: a meta deixa de ser chegar e passa a ser levar alguém junto', chega: 'a certeza se torna escuta, e volta a haver lugar para a pergunta e para o diálogo de Gêmeos' },
+    { s: 7, por: 'Capricórnio sobe, e na subida pode endurecer. Para Bailey, ele leva até o fim a obra que Escorpião começou: antes do topo é preciso ter vencido, por dentro, a ambição e o orgulho.',
+      vai: 'transforma a ambição em aspiração, e o impedimento em pedra que sustenta a casa', chega: 'a prova que tira o orgulho devolve o coração, e com ele se pode descer e acolher, como Câncer acolhe' },
+    { s: 5, por: 'Aquário vê longe e quer levar água a todos, mas uma ideia sem forma escorre entre os dedos. Virgem é quem faz o vaso. Para Bailey, os dois se ajudam: Virgem prepara em silêncio o que Aquário reparte, e Aquário alivia Virgem do peso que ela carrega.',
+      vai: 'dá mãos à visão, e o ideal vira cuidado concreto com quem está perto', chega: 'no serviço simples o coração se aquece, e a humanidade inteira ganha um rosto e um nome, como Leão pede' },
     null
   ];
-  T.ponteTxt = '<b>A ponte: {signo}.</b> Entre {sol} e {oposto}, Alice Bailey vê um terceiro signo que ajuda a aproximar os dois. {txt}';
-  T.pontePeixes = '<b>A ponte: todos os signos.</b> Para Alice Bailey, Peixes não tem um só signo que ajude a aproximar os opostos: recolhe um pouco de cada um. Nada do que você viveu foi em vão, e tudo pode virar compaixão.';
+  T.ponteTxt = 'Entre {sol} e {oposto}, Alice Bailey coloca um terceiro signo, que ajuda os dois a se encontrarem. {por}';
+  T.pontePeixes = 'Entre os outros signos e os seus opostos, Alice Bailey coloca um terceiro, que ajuda os dois a se encontrarem. Peixes é o fim da roda e não tem um só: recolhe um pouco de cada signo. Nada do que você viveu foi em vão. É dessa colheita que a compaixão aprende a ter forma, e a forma é o que Virgem ensina.';
 
   /* A Terra, sempre oposta ao Sol: a casa onde a luz do Sol ganha chão. Completa "O propósito vira vida concreta ...". */
   T.chao = [null,
@@ -199,15 +164,6 @@
     'numa obra que os outros podem ver e usar', 'entre amigos, num projeto que é de muitos', 'no silêncio, no recolhimento e no cuidado com quem sofre'];
   T.chaoTxt = '<b>Onde isso ganha chão: a sala {n}.</b> A Terra fica sempre diante do Sol: ali, o propósito vira vida concreta {txt}.';
 
-  /* A união vivida: um parágrafo por eixo (blog LOGOS, os pares de opostos e a casa 7). */
-  T.uniao = [
-    'Na vida de todo dia, essa união aparece quando você consegue dizer "eu quero" e perguntar "e você?" na mesma conversa. O impulso ganha ordem, o equilíbrio ganha iniciativa. Não é ceder nem vencer: é agir com o outro dentro do gesto.',
-    'Na vida de todo dia, essa união aparece quando você cuida do que tem sem medo de perder. A experiência dá firmeza ao que é profundo, e a profundidade limpa o desejo do que era só apego. O que fica é o que tem raiz.',
-    'Na vida de todo dia, essa união aparece quando a pergunta e a resposta deixam de brigar. A palavra dispersa ganha rumo, o ideal rígido ganha escuta. Você pode ter uma convicção e, ainda assim, continuar aprendendo.',
-    'Na vida de todo dia, essa união aparece quando a firmeza não endurece e o cuidado não prende. O sentimento ganha estrutura, a ambição aprende a repartir. A casa e a obra deixam de disputar você.',
-    'Na vida de todo dia, essa união é como o coração, que se contrai e se expande. Há a hora de estar em si e a hora de se dar, e uma não existe sem a outra. Quem sabe quem é pode servir a muitos sem se perder.',
-    'Na vida de todo dia, essa união aparece quando você cuida de alguém sem corrigir e sente com alguém sem se perder. O serviço ganha ternura, e a sensibilidade ganha uma forma que a protege. As mãos sabem o que fazer, e o coração sabe por quê.'
-  ];
   /* A síntese: a alma dá o sentido, a personalidade dá os meios, e a via principal é o lugar do encontro. */
   T.sintese = 'O seu Ascendente em {asc} dá o <b>para quê</b>. O seu Sol em {sol} dá o <b>como</b>. A personalidade não é inimiga da alma: é a ferramenta que ela usa. E o lugar onde as duas se encontram, no seu mapa, é este: <b>{via}</b>. {fecho}';
   T.sinteseIgual = 'O seu Ascendente e o seu Sol, os dois em {sol}, dão ao mesmo tempo o <b>para quê</b> e o <b>como</b>. A personalidade não é inimiga da alma: é a ferramenta que ela usa. E o lugar onde as duas se encontram, no seu mapa, é este: <b>{via}</b>. {fecho}';
