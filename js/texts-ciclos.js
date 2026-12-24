@@ -80,6 +80,17 @@
       txt: n => `A cada 12 anos, Júpiter volta ao seu lugar e abre um novo ciclo de crescimento, fé e expansão. ${['', 'Aos 12 anos, a criança se abre para o mundo.', 'Aos 24, chega a fome de horizonte, estudo e viagem.', 'Aos 36, a vida pede mais sentido e generosidade.', 'Aos 48, a experiência vira sabedoria compartilhada.', 'Aos 60, a fé se renova.', 'Aos 72, a gratidão amplia o olhar.', 'Aos 84, a alma colhe a sua fé.'][n] || ''}` }
   };
 
+  /* O que cada grande rito pede que se solte (n: qual das voltas de Saturno). */
+  T.soltar = {
+    sat0: n => n === 1 ? 'A vida que os outros imaginaram para você. Agradeça por ela, porque foi abrigo, e deixe-a ficar para trás. A alma só assina o que é seu.'
+      : n === 2 ? 'A necessidade de ainda provar. O que você construiu já fala por si, e a alma quer usar as mãos para abençoar, e não mais para segurar.'
+        : 'Quase tudo, menos o amor. O nome, a obra e a própria história podem descansar: a alma leva só o que virou essência.',
+    ura180: () => 'A imagem que você fez de si para ter lugar entre os outros. Ela teve o seu papel, e quem mora atrás dela é mais livre. Não é a vida que ficou errada: é a roupa que ficou pequena.',
+    net90: () => 'O sonho que era só da personalidade. A alma não tira o ideal, tira o enfeite, até que reste aquilo em que você acredita sem precisar de prova.',
+    plu90: () => 'O controle. A alma não teme esse fogo, porque sabe que ele só consome a forma. O que você é de verdade atravessa e continua.',
+    qui0: () => 'A pressa de ficar sem ferida. Ela não precisa sumir para que haja inteireza em você. É por essa fresta que a compaixão passa, primeiro para você, depois para os outros.'
+  };
+
   T.agoraNada = 'Neste momento, nenhum grande ciclo está tocando o seu mapa. É um tempo de integração: viver o que as últimas passagens abriram.';
   T.casa = 'Acontece na sua <b>sala {n}</b> ({campo}): é nessa área da vida que a passagem se faz sentir.';
   T.perguntas = [

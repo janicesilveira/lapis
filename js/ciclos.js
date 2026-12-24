@@ -113,6 +113,7 @@
   <p>${texto(e)}</p>
   ${full && e.k === 'sat0' ? `<p>O seu Saturno natal está em ${L.SIGNS[L.signOf(P.saturno.lon)]}: o mestre pede <b>${S[L.signOf(P.saturno.lon)].pede}</b>.</p>` : ''}
   ${casaTxt(e) ? `<p class="small">${casaTxt(e)}</p>` : ''}
+  ${full && T.soltar[e.k] ? `<p class="atr"><b class="rot">O que a alma pede que se solte.</b> ${T.soltar[e.k](e.n)}</p>` : ''}
   ${full && D(e).atravessar ? `<p class="atr"><b class="rot">Como atravessar.</b> ${D(e).atravessar(e.n)}</p>` : ''}
  </article>`;
 

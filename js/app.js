@@ -555,6 +555,9 @@ function renderSol(b) {
     return `<div class="t"><span class="g">${C.vs(C.GL[t.planeta])} ${TR.aspGlifo[t.aspecto]} ${PONTO_GL[t.ponto].length > 1 ? `<small style="font:700 20px var(--sans)">${PONTO_GL[t.ponto]}</small>` : C.vs(PONTO_GL[t.ponto])}</span><h3>${RS.NOMES[t.planeta]} ${TR.aspNome[t.aspecto]} ${PONTO_CURTO[t.ponto]}</h3><p class="tag">${tx.titulo}</p><p>${tx[fam]}, tocando ${TR.ponto[t.ponto]}.</p></div>`;
   }).join('') || `<div class="t"><h3>Um ano sem grandes trânsitos</h3><p>Nenhum planeta lento toca com força os pontos principais do seu mapa neste retorno. É um ano para consolidar e escolher com liberdade.</p></div>`;
 
+  // o que a alma pede no ano: Ascendente do ano e regente esotérico (Vulcano anda com o Sol; a Terra é o ponto oposto a ele)
+  const [gk, gNome] = window.LapisTextosVocacao.guia[ascSign];
+  const casaGuia = L.houseOf(gk === 'vulcano' ? r.rsP.sol.lon : gk === 'terra' ? L.norm(r.rsP.sol.lon + 180) : r.rsP[gk].lon, best.houses.cusps);
   const domRS = (() => {
     if (!window.LapisDom) return '';
     const H = best.houses, P = r.rsP, sign = k => L.signOf(P[k].lon), casa = {};
@@ -654,6 +657,8 @@ function renderSol(b) {
   <p><b class="rot">${esc(tema.tema)}.</b> ${esc(tema.texto)}</p>
   <p><b class="rot">O tom do ano.</b> ${esc(TR.ascSigno[ascSign])}</p>
   <p><b class="rot">O convite para a sua alma.</b> ${esc(TR.almaAno[TR.elemento[sunSign]])}</p>
+  <p><b class="rot">O que a alma pede neste ano.</b> ${TR.chave[ascSign]}</p>
+  <p>Para Alice Bailey, quem guarda a porta de ${L.SIGNS[ascSign]} é ${gNome}. Em ${esc(best.city.name)}, ela se abre ${TR.chaveSala[casaGuia]}.</p>
  </div>
  <blockquote>${esc(tema.semente)}<cite>Frase-semente para guardar durante o ano</cite></blockquote>
 </div></section>

@@ -81,6 +81,21 @@
   };
 
   T.pais = 'Khalil Gibran escreveu, em O Profeta, que os filhos não são nossos: são filhos da vida, que anseia por si mesma. Os pais são o arco, e a criança, a flecha. O mapa ajuda a entender a direção dessa flecha, nunca a decidir por ela.';
+  /* Uma frase para quem cuida, pelo signo do Sol. Sem termos técnicos. */
+  T.frasePais = [
+    'Quando essa criança teimar em ir na frente, lembre que ela não está fugindo de você: está aprendendo a confiar na própria coragem, e olha para trás para ver se você ficou.',
+    'Quando essa criança demorar, demore um pouco com ela: é nesse passo lento que ela guarda o mundo por dentro.',
+    'Quando essa criança perguntar pela décima vez, escute a pergunta que mora atrás da pergunta: quase sempre ela quer saber se você está ali.',
+    'Quando essa criança cuidar de todos, cuide dela sem que precise pedir: quem acolhe tão cedo também precisa de um colo onde descansar.',
+    'Quando essa criança disser "olha para mim", olhe de verdade: ela não pede aplauso, pede para existir no seu olhar.',
+    'Quando essa criança se zangar por ter errado, mostre que o seu amor não mudou de tamanho: é assim que ela aprende a se tratar com carinho.',
+    'Quando essa criança disser que tanto faz, espere um pouco: ajudá-la a dizer o que quer é um dos maiores presentes que você pode dar.',
+    'Quando essa criança se calar, fique por perto sem forçar a porta: ela abre para quem sabe esperar do lado de fora.',
+    'Quando essa criança quiser ir longe, vá com ela até onde der: quem teve companhia no começo do caminho leva essa confiança consigo.',
+    'Quando essa criança parecer grande demais para a idade, convide-a para brincar: ela precisa saber que é amada também quando não ajuda em nada.',
+    'Quando essa criança fizer tudo de outro jeito, tente ver com os olhos dela antes de corrigir: ali há um mundo novo pedindo licença para existir.',
+    'Quando essa criança parecer longe, não a chame com pressa: ela volta dos seus mundos trazendo algo bonito, e gosta de ter para quem contar.'
+  ];
   T.passIntro = 'Algumas passagens do céu acontecem na mesma idade para todas as crianças. Saber quando elas chegam ajuda a acolher as mudanças de humor e de interesse.';
   T.perguntas = [
     'Do que o meu filho ou a minha filha precisa para se sentir em casa no mundo?',
