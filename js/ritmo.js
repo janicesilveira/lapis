@@ -321,14 +321,10 @@ cuidado é [mão na massa]
 cuidado é [presença leve]
 cuidado é [atenção]: lembrar
 cuidado é [silencioso]
-o conjunto. Como um rosto, a carta tem [uma expressão geral que se percebe de longe]
 um planeta que [fala mais alto], e a tradição
 o chamava de [regente da natividade]. Ele rege
 força especial ao [planeta mais alto do céu]
-o mestre que inicia: onde a vida é mais lenta e exigente, [forma-se a verdadeira autoridade]
-[os dons são os recursos] para atravessá-lo
 do mestre que inicia
-são como [as salas de uma casa]
 em casa aqui
 [o destino não é uma sentença]
 [Porta dos Homens]. A sua alma
@@ -805,8 +801,6 @@ força para [regenerar com profundidade]
 para que ela [vire sabedoria]
 [facilita a cura]
 agora com [a chance de curá-la]
-[a assinatura de uma vida]
-diálogo [entre o Sol e a Lua] dentro
 [o desejo de pertencer, de cuidar e de ter um lugar no mundo]
 [a vontade de se elevar], de construir
 [a sabedoria da própria dor]

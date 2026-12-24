@@ -34,6 +34,9 @@
     };
   }
 
+  /* O nó: o aspecto tenso de maior peso entre um planeta pessoal e um lento. */
+  const acharNo = r => r.motores.find(m => m.fam === 'tens' && root.LapisTextosChaves.aperta[m.o]) || null;
+
   function secao(r, ctx) {
     const { L, NOMES, T, X, nome, date } = ctx; // T: textos da alma; X: textos das chaves
     const { P, H } = r;
@@ -66,7 +69,7 @@
     const seg = c.segunda ? ` Logo atrás vem outra via, quase com a mesma força: ${X.via[c.segunda].nome}. As duas se misturam na sua vida.` : '';
 
     // nó
-    const no = r.motores.find(m => m.fam === 'tens' && X.aperta[m.o]);
+    const no = acharNo(r);
     let noTxt = `<p>${X.semNo}</p>`;
     if (no) {
       const ap = X.aperta[no.o], pr = X.precisa[no.p];
@@ -103,5 +106,5 @@
 </div></section>`;
   }
 
-  root.LapisChaves = { calcular, secao };
+  root.LapisChaves = { calcular, secao, no: acharNo };
 })(typeof window !== 'undefined' ? window : globalThis);

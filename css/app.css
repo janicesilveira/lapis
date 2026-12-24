@@ -810,3 +810,11 @@ p>.rot{margin-top:20px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 .acc p+.pontos{margin-top:12px}.acc p+h3,.acc .pontos+h3{margin-top:26px}.acc .bul+p,.acc .pontos+p{margin-top:16px}
 .band:not(.soul,.world,.sky) p :is(b,strong):not(.rot,.agora-b){color:var(--ink)}
 .bul.hb .ab{max-width:76px}
+
+/* detalhe opcional dentro de uma parte da leitura */
+.mais{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:0 18px;background:var(--card)}
+.mais>summary{padding:14px 0;font-size:16px;align-items:center;min-height:48px}
+.mais>summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mais[open]{padding-bottom:18px}
+.mais .qtab-wrap{margin-top:4px}
+.acc[open] .mais:not([open])>summary::after{transform:none}
