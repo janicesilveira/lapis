@@ -21,18 +21,34 @@
 
   /* A chave pessoal: a qualidade do signo solar. */
   T.sol = [
-    'Você sabe começar. A coragem vem antes da explicação, e é bonito que seja assim, desde que alguém mais caiba no caminho.',
-    'Você sabe ficar. Dá corpo às coisas, cuida, sustenta, e precisa lembrar que segurança não é o mesmo que posse.',
-    'Você sabe ligar as coisas. A mente corre, pergunta, faz pontes, e precisa de vez em quando pousar numa só margem.',
-    'Você sabe cuidar. Sente o clima de uma casa antes de entrar nela, e precisa lembrar que proteger não é fechar a porta.',
-    'Você sabe aquecer. Quando o coração está presente, os outros se acendem, e o que se pede é que a luz não dependa do aplauso.',
-    'Você sabe discernir. Vê o detalhe que falta, serve com inteligência, e precisa ter consigo a mesma paciência que tem com o trabalho.',
-    'Você sabe ouvir os dois lados. Busca o justo e o belo, e chega uma hora em que é preciso escolher, mesmo sem agradar a todos.',
-    'Você sabe ir ao fundo. Não se contenta com a superfície, e a mesma força que desconfia é a que, um dia, regenera.',
-    'Você sabe apontar para longe. Tem fé e fome de horizonte, e precisa cuidar para que a próxima meta não apague a de hoje.',
-    'Você sabe subir. Tem paciência, tem método, e precisa se perguntar, de tempos em tempos, para quem é essa montanha.',
-    'Você sabe ver adiante. Pensa no conjunto e no futuro, e precisa lembrar que a humanidade começa em quem está ao lado.',
-    'Você sabe sentir com o outro. A fronteira é fina, a compaixão é grande, e às vezes falta saber onde você termina e o outro começa.'
+    'Você sabe começar. A coragem vem antes da explicação, e é bonito que seja assim.',
+    'Você sabe ficar. Dá corpo às coisas, cuida, sustenta.',
+    'Você sabe ligar as coisas. A mente corre, pergunta, faz pontes.',
+    'Você sabe cuidar. Sente o clima de uma casa antes de entrar nela.',
+    'Você sabe aquecer. Quando o coração está presente, os outros se acendem.',
+    'Você sabe discernir. Vê o detalhe que falta e serve com inteligência.',
+    'Você sabe ouvir os dois lados. Busca o justo e o belo.',
+    'Você sabe ir ao fundo. Não se contenta com a superfície.',
+    'Você sabe apontar para longe. Tem fé e fome de horizonte.',
+    'Você sabe subir. Tem paciência e tem método.',
+    'Você sabe ver adiante. Pensa no conjunto e no futuro.',
+    'Você sabe sentir com o outro. A fronteira é fina e a compaixão é grande.'
+  ];
+  /* A mesma força em dois usos: [quando age por hábito, quando a alma conduz]. As duas vivem em todos: nunca dizer em qual a pessoa está.
+     Do trabalho interior de cada signo no blog LOGOS (série dos trabalhos de Hércules e textos dos signos). */
+  T.passagem = [
+    ['a ação sai antes do pensamento, e uma palavra apressada pode ferir', 'a mente se recolhe primeiro, e o impulso vira uma ideia que abre caminho para outros'],
+    ['o desejo nasce da falta, e segurança se confunde com posse', 'a vontade nasce do que já é pleno, e as mãos podem se abrir'],
+    ['há sempre algo mais interessante do outro lado', 'você reconhece no outro uma parte sua, e a palavra passa a unir'],
+    ['a casa vira concha, e o apego se disfarça de cuidado', 'a casa vira um lugar de luz, com a porta aberta para mais gente'],
+    ['a luz fica à espera do aplauso', 'o seu centro é firme, e por isso cabe mais gente em volta dele'],
+    ['a atenção vira crítica, e a primeira pessoa a sofrer com ela é você', 'você serve ao que está mais perto, com a paciência de quem guarda algo que ainda vai nascer'],
+    ['a escolha é adiada para não desagradar', 'a dúvida vira pausa, e do silêncio vem a força para escolher'],
+    ['a sombra é combatida de frente, e cresce', 'a sombra é trazida à luz com humildade, e a força que ela prendia volta para você'],
+    ['são muitas flechas ao mesmo tempo, e a próxima meta apaga a de hoje', 'é uma flecha só, e o ideal desce ao chão em pensamentos e palavras justos'],
+    ['o topo vale mais do que o motivo da subida', 'você chega ao alto, vê a luz e volta ao vale para ajudar quem ainda sobe'],
+    ['a humanidade inteira cabe na ideia, e quem está ao lado fica esperando', 'você deixa de procurar a água e percebe que já pode reparti-la'],
+    ['a dor do mundo entra sem pedir licença, e você se perde nela', 'sentir vira compreender, e o que você compreende já começa a se curar']
   ];
 
   /* A chave pessoal: a casa do regente comum do Sol. */
@@ -108,6 +124,34 @@
     ['Leão dá a Aquário o calor de um rosto e de um nome.', 'Aquário dá a Leão um motivo maior do que ele mesmo.'],
     ['Virgem dá a Peixes discernimento, para não se perder em mil emoções.', 'Peixes dá a Virgem compaixão, para que o cuidado não vire cobrança.']
   ];
+  /* A ponte: o signo intermediário entre o signo do Sol e o seu oposto. Lista de Alice Bailey, Astrologia Esotérica, tabela que abre o
+     capítulo de Câncer (p. 332-333); Peixes não tem um signo só. Bailey avisa que essas relações amadurecem tarde no caminho:
+     apresentar como horizonte, nunca como etapa já alcançada. Os textos de Áries, Libra, Sagitário, Aquário e Peixes são leitura nossa. */
+  T.ponte = [
+    [9, 'Ele dá paciência e altura ao impulso: quem aprende a subir devagar descobre que não sobe só para si.'],
+    [8, 'Ele dá um ideal ao desejo: quando há para onde olhar, fica mais fácil soltar o que se tem.'],
+    [6, 'Ele dá a balança: pesar com calma, sem se prender à aparência, até saber qual é a direção.'],
+    [4, 'Ele dá consciência ao que você herdou: a memória da família vira um dom que é seu.'],
+    [7, 'Ele dá verdade ao brilho: cada ilusão que cai abre mais espaço para os outros no seu coração.'],
+    [10, 'Ele tira a obra do canto da oficina: o cuidado que era de poucos encontra um sentido que é de muitos.'],
+    [2, 'Ele dá a conversa: os dois lados da balança se reconhecem como irmãos, e a escolha deixa de ser perda.'],
+    [4, 'Ele dá um centro: no meio da crise, um "eu sou" tranquilo, que não precisa lutar para existir.'],
+    [11, 'Ele dá compaixão à flecha: a meta deixa de ser chegar e passa a ser levar alguém junto.'],
+    [7, 'Ele dá profundidade à subida: a prova que tira o orgulho devolve o coração.'],
+    [5, 'Ele dá mãos à visão: o ideal vira cuidado concreto, no pequeno, com quem está perto.'],
+    null
+  ];
+  T.ponteTxt = '<b>A ponte: {signo}.</b> Entre {sol} e {oposto}, Alice Bailey vê um terceiro signo que ajuda a aproximar os dois. {txt}';
+  T.pontePeixes = '<b>A ponte: todos os signos.</b> Para Alice Bailey, Peixes não tem um só signo que ajude a aproximar os opostos: recolhe um pouco de cada um. Nada do que você viveu foi em vão, e tudo pode virar compaixão.';
+
+  /* A Terra, sempre oposta ao Sol: a casa onde a luz do Sol ganha chão. Completa "O propósito vira vida concreta ...". */
+  T.chao = [null,
+    'no seu corpo e no seu modo de chegar', 'no que você faz com os seus dons e com os seus bens', 'nas conversas e nos aprendizados de todo dia',
+    'dentro de casa, com os seus e com a sua história', 'no que você cria e ama sem pedir nada em troca', 'no trabalho simples e no cuidado com o corpo',
+    'diante de alguém, numa relação de verdade', 'no que você aceita soltar e transformar', 'numa fé e num saber que você vive, e não só defende',
+    'numa obra que os outros podem ver e usar', 'entre amigos, num projeto que é de muitos', 'no silêncio, no recolhimento e no cuidado com quem sofre'];
+  T.chaoTxt = '<b>Onde isso ganha chão: a sala {n}.</b> A Terra fica sempre diante do Sol: ali, o propósito vira vida concreta {txt}.';
+
   T.eixoAtivo = 'O seu Sol está em {sol} e o seu Ascendente em {asc}, dois signos opostos que se completam. É uma grande oportunidade: a carta já traz as duas metades, e a tarefa é uni-las, com a alma à frente.';
   T.eixoIgual = 'O seu Sol e o seu Ascendente estão no mesmo signo, {sol}. A força é grande e vai numa só direção. O que equilibra vem do signo oposto, {oposto}, que você costuma encontrar nos outros antes de achar em si.';
   T.eixoOutro = 'Para que {sol} se abra à alma, procure o seu complemento, {oposto}. Não é virar outra pessoa: é deixar entrar o que falta.';
