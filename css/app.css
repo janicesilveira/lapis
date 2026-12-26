@@ -839,27 +839,6 @@ p>.rot{margin-top:28px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 #v-rel .tag{font-size:15px}
 #v-rel .set p{font-size:15.5px}
 
-/* figuras da Vocação da Alma (js/figuras.js) */
-.fig-v{--t:var(--ink);--s:var(--soft);--o:#d9a521;--r:var(--line);--az:var(--accent);--at:var(--warn);--f:var(--card);margin:20px auto 26px;max-width:440px}
-.soul .fig-v{--t:#fff;--s:#c3c9ea;--o:#ffd56a;--r:rgba(255,255,255,.3);--az:#9fb3ff;--at:#ff9d88;--f:#142a78}
-.fig-v svg{display:block;width:100%;height:auto}
-.fig-v figcaption{font-size:15px;line-height:1.5;color:var(--s);text-align:center;margin-top:10px;text-wrap:balance}
-.fig-v :is(.fv-b,.fv-s,.fv-i,.fv-n0,.fv-n1,.fv-ab,.fv-c){font:14px var(--sans);fill:var(--s)}
-.fig-v .fv-b{font-weight:700;font-size:15px;fill:var(--t)}
-.fig-v .fv-i{font:italic 17px var(--disp);fill:var(--o)}
-.fig-v .fv-g{font-size:23px;fill:var(--t)}
-.fig-v .fv-ab{font-weight:700;fill:var(--o)}
-.fig-v .fv-n1{font-weight:700;fill:var(--t)}
-.fig-v .fv-c{font-weight:700;fill:#14183a}
-.fig-v .fv-l{fill:none;stroke:var(--r);stroke-width:1.5}
-.fig-v .fv-l2{fill:none;stroke:var(--az);stroke-width:2.2;stroke-linecap:round}
-.fig-v .fv-arco{fill:none;stroke:var(--o);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.fig-v .fv-t{fill:none;stroke:var(--t);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fig-v .fv-ponto,.fig-v .fv-centro{fill:var(--o)}
-.fig-v :is(.fv-selo,.fv-anel){fill:var(--f);stroke:var(--o);stroke-width:2}
-.fig-v .fv-selo2{fill:var(--f);stroke:var(--az);stroke-width:2}
-.fig-v .fv-off{fill:none;stroke:var(--r);stroke-width:1.2}
-.fig-v .fv-on{fill:var(--o);fill-opacity:.28;stroke:var(--o);stroke-width:1.6}
-.fig-v .fv-tri,.fig-v .fv-roda,.fig-v .fv-copa{fill:var(--o);fill-opacity:.1;stroke:var(--o);stroke-width:1.6}
-.fig-v .fv-flui{stroke:var(--o);stroke-width:2.4}
-.fig-v .fv-atrito{stroke:var(--at);stroke-width:2.4;stroke-dasharray:7 5}
+/* símbolos pequenos nos títulos da Vocação (js/figuras.js) */
+.simb{width:20px;height:20px;margin-right:10px;vertical-align:-2px;fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.soul .simb{stroke:var(--gold-l)}
