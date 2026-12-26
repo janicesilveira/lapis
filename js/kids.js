@@ -78,14 +78,14 @@
  <p>${T.domIntro}</p>
  <div class="dom-box"><span class="dom-g">${gl(d1)}</span><div>
   <h3>${NM[d1]}: uma criança ${D1.adj}</h3>
-  <p class="tag">${NM[d1]} em ${L.SIGNS[sign(d1)]}${H ? `, na sala ${r.casa[d1]}` : ''}</p>
+  <p class="tag">${NM[d1]} em ${L.SIGNS[sign(d1)]}${H ? `, na casa ${r.casa[d1]}` : ''}</p>
   <p><b>Por que esse planeta:</b> ${domPorque}.</p>
   <p>${D1.txt}</p>
   <p><b class="rot">Do que precisa.</b> ${D1.precisa}</p>
   <p><b class="rot">Um cuidado.</b> ${D1.cuidado}</p>
  </div></div>
  <p style="margin-top:18px"><b class="rot">A segunda voz: ${NM[d2]}.</b> ${D2.txt.replace(/^Uma criança \S+ /, `Logo depois vem ${NM[d2]}, que acrescenta um traço ${D2.adj.replace(/a$/, 'o').replace('solaro', 'solar').replace('lunaro', 'lunar').replace('mercurialo', 'mercurial')}: `)}</p>
- ${H ? `<p>Na <b>sala ${r.casa[d1]}</b> (${TA.casa[r.casa[d1]].campo}) é onde essa força mais aparece na vida dela.</p>` : ''}
+ ${H ? `<p>Na <b>casa ${r.casa[d1]}</b> (${TA.casa[r.casa[d1]].campo}) é onde essa força mais aparece na vida dela.</p>` : ''}
  ${DOM.alto ? `<p><b class="rot">No alto do céu: ${NM[DOM.alto.k]}.</b> O planeta mais alto do mapa, perto do Meio do Céu, é aquele que os outros vão notar primeiro nela, e que tende a guiar o que ela vai querer ser quando crescer. ${DOM.alto.k === d1 ? 'É o mesmo planeta que dá o tom à carta: uma marca forte.' : `Ele traz um traço ${T.dom[DOM.alto.k].adj.replace(/a$/, 'o').replace(/^(solar|lunar|mercurial)o$/, '$1')}: ${T.dom[DOM.alto.k].txt.replace(/^Uma criança \S+ /, '').replace(/^(é|tem) /, m => m)}`}</p>` : ''}
 </div></section>
 
@@ -105,7 +105,7 @@
   <li><span class="ab" aria-hidden="true">${gl('mercurio')}</span><div><b>Como aprende.</b> ${T.mercurio[elOf('mercurio')]} ${E.aprender}</div></li>
   <li><span class="ab" aria-hidden="true">${gl('venus')}</span><div><b>O que encanta.</b> ${T.venus[elOf('venus')]}</div></li>
   <li><span class="ab" aria-hidden="true">${gl('marte')}</span><div><b>A energia.</b> ${T.marte[elOf('marte')]}</div></li>
-  <li><span class="ab" aria-hidden="true">${gl('jupiter')}</span><div><b>Onde a alegria cresce.</b> Júpiter em ${L.SIGNS[sign('jupiter')]} traz <b>${S[sign('jupiter')].oferece}</b>.${H ? ` Está na sala ${r.casa.jupiter}: ${TA.casa[r.casa.jupiter].campo}. É ali que a vida sorri para ${nm}.` : ''}</div></li>
+  <li><span class="ab" aria-hidden="true">${gl('jupiter')}</span><div><b>Onde a alegria cresce.</b> Júpiter em ${L.SIGNS[sign('jupiter')]} traz <b>${S[sign('jupiter')].oferece}</b>.${H ? ` Está na casa ${r.casa.jupiter}: ${TA.casa[r.casa.jupiter].campo}. É ali que a vida sorri para ${nm}.` : ''}</div></li>
  </ul>
 </div></section>
 

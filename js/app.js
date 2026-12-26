@@ -366,7 +366,7 @@ function birthInput() {
 }
 async function compute() {
   show('v-wait');
-  const msgs = KINDS[state.kind].msgs || ['Posicionando os planetas…', 'Calculando as casas…', state.kind === 'sol' ? 'Procurando o instante do retorno do Sol…' : 'Contando os elementos…', state.kind === 'sol' ? 'Visitando as cidades…' : 'Abrindo as 12 salas…'];
+  const msgs = KINDS[state.kind].msgs || ['Posicionando os planetas…', 'Calculando as casas…', state.kind === 'sol' ? 'Procurando o instante do retorno do Sol…' : 'Contando os elementos…', state.kind === 'sol' ? 'Visitando as cidades…' : 'Abrindo as 12 casas…'];
   let i = 0; $('#wait-msg').textContent = msgs[0];
   const timer = setInterval(() => { $('#wait-msg').textContent = msgs[++i % msgs.length]; }, 700);
   await ready;
@@ -408,7 +408,7 @@ function planetInfo(k, ctx) {
   const casa = ctx.houses ? L.houseOf(p.lon, ctx.houses.cusps) : null;
   let txt = k === 'sol' ? S.sol : k === 'lua' ? S.lua : `${NOMES[k]} em ${S.nome} oferece ${S.oferece} e pede ${S.pede}.`;
   if (k === 'nodoNorte') txt = TA.nodo[sg];
-  const sala = casa ? `<p><b>Sala ${casa}, ${TA.casa[casa].nome.toLowerCase()}:</b> ${TA.casa[casa].campo}. ${ctx.rs ? 'Neste ano, é aqui que se move' : 'É aqui que se vive'} ${PAPEL[k] || NOMES[k]}.</p>` : '';
+  const sala = casa ? `<p><b>Casa ${casa}, ${TA.casa[casa].nome.toLowerCase()}:</b> ${TA.casa[casa].campo}. ${ctx.rs ? 'Neste ano, é aqui que se move' : 'É aqui que se vive'} ${PAPEL[k] || NOMES[k]}.</p>` : '';
   return `<span class="g">${C.vs(C.GL[k])}</span><h3 id="info-h">${NOMES[k]} em ${S.nome}</h3><p class="tag">${L.fmt(p.lon)}${p.retro && !['nodoNorte', 'sol', 'lua'].includes(k) ? ' · retrógrado, voltado para dentro' : ''} · ${PAPEL[k] || ''}</p><p>${txt}</p>${sala}`;
 }
 function openInfo(html) { $('#info-body').innerHTML = html; const d = $('#info'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
@@ -632,7 +632,7 @@ function renderSol(b) {
 
 <section class="band" id="chaves" style="padding-top:0"><div class="in">
  <h2>O mapa do ano em quatro chaves</h2>
- <p>Em cada cidade, os planetas do ano caem em salas diferentes da vida. <span class="noprint">Escolha a cidade. </span>Veja onde o ano pede o seu coração, a sua energia, o seu esforço e onde ele abre portas.</p>
+ <p>Em cada cidade, os planetas do ano caem em casas diferentes da vida. <span class="noprint">Escolha a cidade. </span>Veja onde o ano pede o seu coração, a sua energia, o seu esforço e onde ele abre portas.</p>
  <div class="ch-pick">
   <label for="ch-sel">Cidade</label>
   <select id="ch-sel">${chOpts.map((x, i) => `<option value="${i}">${esc(x.city.name)}${x.city.manual ? '' : ', ' + esc(x.city.label)} · nota ${x.score}</option>`).join('')}</select>
@@ -679,7 +679,7 @@ function renderSol(b) {
 function chaves(P, H) {
   const casa = k => L.houseOf(P[k].lon, H.cusps);
   const campo = n => TA.casa[n].campo;
-  const sala = n => `Sala ${n}, ${TA.casa[n].nome.toLowerCase()}`;
+  const sala = n => `Casa ${n}, ${TA.casa[n].nome.toLowerCase()}`;
   const reg = TA && window.LapisTextosAlma2 ? window.LapisTextosAlma2.regente[L.signOf(H.asc)] : 'sol';
   const nL = casa('lua'), nR = casa(reg), nS = casa('saturno'), nJ = casa('jupiter');
   return [

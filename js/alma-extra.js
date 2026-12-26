@@ -86,7 +86,7 @@
     const gP = k => k === 'asc' ? 'AC' : k === 'mc' ? 'MC' : g(k);
     const fmtEl = o => ordem(o).map(k => `<b>${ELN[k]}</b> ${o[k]}%`).join(' · ');
     const linha = (rot, dado) => `<tr><th scope="row">${rot}</th><td>${dado}</td></tr>`;
-    const casaDe = k => H ? ` · sala ${r.casa[k]}` : '';
+    const casaDe = k => H ? ` · casa ${r.casa[k]}` : '';
     const lunar = r.fase ? ` · ${r.fase.nome}` : '';
     const dig = [...X.fortes.map(d => `${nomeP(d.k)} em ${L.SIGNS[sign(d.k)]} <b>${d.t === 'dom' ? 'em domicílio' : (['lua', 'venus'].includes(d.k) ? 'exaltada' : 'exaltado')}</b>`), ...X.fracos.map(d => `${nomeP(d.k)} em ${L.SIGNS[sign(d.k)]} <b>${d.t === 'exi' ? 'em exílio' : 'em queda'}</b>`)].join(' · ') || 'Nenhum planeta pessoal em domicílio, exaltação, exílio ou queda';
     const tab = `<div class="qtab-wrap"><table class="qtab">
@@ -95,7 +95,7 @@
   ${H ? linha('<span class="qg">AC</span>Ascendente', `<b>${L.fmt(H.asc)}</b>${X.regAsc ? ` · regente: ${NOMES[X.regAsc]}` : ''}`) : ''}
   ${H ? linha('<span class="qg">MC</span>Meio do Céu', `<b>${L.fmt(H.mc)}</b>`) : ''}
   ${linha('<span class="qg">△</span>Elementos dos planetas', fmtEl(X.el))}
-  ${X.elc ? linha('<span class="qg">⌂</span>Elementos das salas', fmtEl(X.elc)) : ''}
+  ${X.elc ? linha('<span class="qg">⌂</span>Elementos das casas', fmtEl(X.elc)) : ''}
   ${linha('<span class="qg">✦</span>Ritmo dominante', ordem(X.md).map(k => `<b>${MDN[k]}</b> ${X.md[k]}%`).join(' · '))}
   ${linha('<span class="qg">☯</span>Polaridade', `<b>Yang</b> ${X.yang}% · <b>Yin</b> ${100 - X.yang}%`)}
   ${linha('<span class="qg">♛</span>Dignidades', dig)}
@@ -121,14 +121,14 @@
     ];
     if (X.elc) {
       const ec = ordem(X.elc)[0];
-      if (X.elc[e4] >= 30) itens.push(['Compensação:', `o elemento que falta no temperamento aparece nas salas da vida (${ELN[e4].toLowerCase()} ${X.elc[e4]}% por sala). O que não vem por natureza é aprendido pela experiência.`]);
-      else itens.push(['Onde a vida acontece:', `as salas de ${ELN[ec].toLowerCase()} concentram ${X.elc[ec]}% dos planetas.`]);
+      if (X.elc[e4] >= 30) itens.push(['Compensação:', `o elemento que falta no temperamento aparece nas casas da vida (${ELN[e4].toLowerCase()} ${X.elc[e4]}% por casa). O que não vem por natureza é aprendido pela experiência.`]);
+      else itens.push(['Onde a vida acontece:', `as casas de ${ELN[ec].toLowerCase()} concentram ${X.elc[ec]}% dos planetas.`]);
     }
     if (X.hemi) {
       const h = X.hemi;
       itens.push(['Hemisfério:', h.leste >= 6 ? `${h.leste} de 10 planetas no lado leste. Você se autodetermina e faz o próprio caminho.` : h.oeste >= 6 ? `${h.oeste} de 10 planetas no lado oeste. A vida se faz no encontro e na resposta aos outros.` : 'os planetas se dividem entre o leste e o oeste: autonomia e encontro em equilíbrio.']);
       itens.push(['Céu de cima ou de baixo:', h.acima >= 6 ? `${h.acima} planetas acima do horizonte. A vida pede presença no mundo, nos outros e na sociedade.` : h.abaixo >= 6 ? `${h.abaixo} planetas abaixo do horizonte. A vida se constrói por dentro, no pessoal e no íntimo, antes de aparecer.` : 'equilíbrio entre a vida interior e a vida pública.']);
-      for (const [c, ks] of h.cheias.slice(0, 3)) itens.push([`Sala ${c}, ${T.casa[c].nome.toLowerCase()}:`, `${ks.map(k => NOMES[k]).join(', ')}. Um campo muito ativado: ${T.casa[c].campo}.`]);
+      for (const [c, ks] of h.cheias.slice(0, 3)) itens.push([`Casa ${c}, ${T.casa[c].nome.toLowerCase()}:`, `${ks.map(k => NOMES[k]).join(', ')}. Um campo muito ativado: ${T.casa[c].campo}.`]);
     }
     itens.push([`Configuração ${X.padrao.nome}:`, `${X.padrao.txt}.${X.padrao.nome !== 'Respingo' ? ` O vazio fica ${/^entre /.test(X.padrao.vazio) ? X.padrao.vazio : 'em ' + X.padrao.vazio}, e é para lá que a vida empurra você a se desenvolver.` : ''}`]);
     return `<section class="band" id="campos" style="padding-top:0"><div class="in">
@@ -139,7 +139,7 @@
 
   function desafiosDons(r, X, ctx) {
     const { L, NOMES, T, T2 } = ctx; const { P, H, sign } = r;
-    const desaf = X.tq.slice(0, 2).map(t => [`T-quadrada ${NOMES[t.a]}–${NOMES[t.b]} com ${NOMES[t.apice]} no ápice:`, `A tensão entre ${T.planetaPapel[t.a]} e ${T.planetaPapel[t.b]} se resolve pelo ponto do ápice, ${T.planetaPapel[t.apice]}. O ponto de liberação fica em ${L.SIGNS[L.signOf(t.livre)]}${H ? `, na sala ${L.houseOf(t.livre, H.cusps)} (${T.casa[L.houseOf(t.livre, H.cusps)].campo})` : ''}: desenvolver essa área alivia o peso.`]);
+    const desaf = X.tq.slice(0, 2).map(t => [`T-quadrada ${NOMES[t.a]}–${NOMES[t.b]} com ${NOMES[t.apice]} no ápice:`, `A tensão entre ${T.planetaPapel[t.a]} e ${T.planetaPapel[t.b]} se resolve pelo ponto do ápice, ${T.planetaPapel[t.apice]}. O ponto de liberação fica em ${L.SIGNS[L.signOf(t.livre)]}${H ? `, na casa ${L.houseOf(t.livre, H.cusps)} (${T.casa[L.houseOf(t.livre, H.cusps)].campo})` : ''}: desenvolver essa área alivia o peso.`]);
     for (const d of X.fracos) desaf.push([`${NOMES[d.k]} em ${L.SIGNS[sign(d.k)]}, ${d.t === 'exi' ? 'em exílio' : 'em queda'}`, `(${T.planetaPapel[d.k]}). ${T2.dignTexto[d.t]}`]);
     const tens = r.motores.filter(m => m.fam === 'tens').slice(0, 2);
     for (const m of tens) desaf.push([`${NOMES[m.p]} ${NOMEASP[m.key]} ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
@@ -147,7 +147,7 @@
     for (const d of X.fortes) dons.push([`${NOMES[d.k]} em ${L.SIGNS[sign(d.k)]}, ${d.t === 'dom' ? 'em domicílio' : 'em exaltação'}`, `(${T.planetaPapel[d.k]}): um recurso natural, que funciona com força e sem esforço.`]);
     if (X.regAsc && P[X.regAsc] && H) {
       const c = r.casa[X.regAsc] || L.houseOf(P[X.regAsc].lon, H.cusps);
-      dons.push([`${NOMES[X.regAsc]}, regente do mapa, na sala ${c}:`, `O planeta que governa o Ascendente mostra onde a vida encontra força e direção: ${T.casa[c].campo}.`]);
+      dons.push([`${NOMES[X.regAsc]}, regente do mapa, na casa ${c}:`, `O planeta que governa o Ascendente mostra onde a vida encontra força e direção: ${T.casa[c].campo}.`]);
     }
     for (const m of r.motores.filter(m => m.fam === 'harm').slice(0, 2)) dons.push([`${NOMES[m.p]} ${NOMEASP[m.key]} ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
     if (r.finais.length) dons.push(['Quem sustenta a carta:', r.finais.map(k => T2.dispositor[k]).join(' ')]);
@@ -214,7 +214,7 @@
     }
     if (r.fase) it.push([`${r.fase.nome}:`, r.fase.texto]);
     if (r.H) it.push([r.diurno ? 'Carta diurna:' : 'Carta noturna:', T2.seita[r.diurno ? 'dia' : 'noite']]);
-    if (r.fortuna) it.push(['Parte da Fortuna:', `em ${L.SIGNS[L.signOf(r.fortuna.lon)]}, na sala ${r.fortuna.casa}. ${T2.fortuna[r.fortuna.casa]}`]);
+    if (r.fortuna) it.push(['Parte da Fortuna:', `em ${L.SIGNS[L.signOf(r.fortuna.lon)]}, na casa ${r.fortuna.casa}. ${T2.fortuna[r.fortuna.casa]}`]);
     return bul(it);
   }
 
@@ -228,13 +228,13 @@
     ]);
   }
 
-  /* Texto de abertura das salas: onde a vida acontece (elementos por casa). */
+  /* Texto de abertura das casas: onde a vida acontece (elementos por casa). */
   function salasIntro(r, X) {
     if (!X.elc) return '';
     const e4 = ordem(X.el)[3], ec = ordem(X.elc)[0];
     return X.elc[e4] >= 30
-      ? `<p>O elemento que falta no temperamento aparece nas salas da vida: ${ELN[e4].toLowerCase()} reúne ${X.elc[e4]}% dos planetas por sala. O que não vem por natureza, a experiência ensina.</p>`
-      : `<p>As salas de ${ELN[ec].toLowerCase()} concentram ${X.elc[ec]}% dos planetas: é nesse tipo de experiência que a sua vida mais acontece.</p>`;
+      ? `<p>O elemento que falta no temperamento aparece nas casas da vida: ${ELN[e4].toLowerCase()} reúne ${X.elc[e4]}% dos planetas por casa. O que não vem por natureza, a experiência ensina.</p>`
+      : `<p>As casas de ${ELN[ec].toLowerCase()} concentram ${X.elc[ec]}% dos planetas: é nesse tipo de experiência que a sua vida mais acontece.</p>`;
   }
 
   /* Desafios, dons e mestres com selo de símbolos. */
@@ -242,7 +242,7 @@
   function tensoes(r, X, ctx, no) {
     const { L, NOMES, T, T2 } = ctx; const { P, H, sign } = r;
     const g = k => ctx.glyph(k), sg = k => ctx.sg(sign(k)), A = k => GLA[k] + '&#xFE0E;';
-    const desaf = X.tq.slice(0, 2).map(t => [`${g(t.a)}${A('oposicao')}${g(t.b)}<br>${A('quadratura')}${g(t.apice)}`, `T-quadrada ${NOMES[t.a]}, ${NOMES[t.b]} e ${NOMES[t.apice]}:`, `Três forças que se apertam: ${T.planetaPapel[t.a]}, ${T.planetaPapel[t.b]} e ${T.planetaPapel[t.apice]}. O ponto de liberação fica em ${L.SIGNS[L.signOf(t.livre)]}${H ? `, na sala ${L.houseOf(t.livre, H.cusps)} (${T.casa[L.houseOf(t.livre, H.cusps)].campo})` : ''}: desenvolver essa área alivia o peso.`]);
+    const desaf = X.tq.slice(0, 2).map(t => [`${g(t.a)}${A('oposicao')}${g(t.b)}<br>${A('quadratura')}${g(t.apice)}`, `T-quadrada ${NOMES[t.a]}, ${NOMES[t.b]} e ${NOMES[t.apice]}:`, `Três forças que se apertam: ${T.planetaPapel[t.a]}, ${T.planetaPapel[t.b]} e ${T.planetaPapel[t.apice]}. O ponto de liberação fica em ${L.SIGNS[L.signOf(t.livre)]}${H ? `, na casa ${L.houseOf(t.livre, H.cusps)} (${T.casa[L.houseOf(t.livre, H.cusps)].campo})` : ''}: desenvolver essa área alivia o peso.`]);
     const usados = new Set(X.tq.slice(0, 2).flatMap(t => [[t.a, t.b].sort().join(), [t.a, t.apice].sort().join(), [t.b, t.apice].sort().join()]));
     if (no) usados.add([no.p, no.o].sort().join());
     for (const m of r.motores.filter(m => m.fam === 'tens' && !usados.has([m.p, m.o].sort().join())).slice(0, 2)) desaf.push([`${g(m.p)}${A(m.key)}${g(m.o)}`, `${NOMES[m.p]} em ${NOMEASP[m.key]} com ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
@@ -276,7 +276,7 @@
     ps.push(p1);
     if (r.fase) ps.push(`<b class="rot">${r.fase.nome}.</b> ${r.fase.texto}`);
     if (r.H) ps.push(`<b class="rot">${r.diurno ? 'Uma carta diurna.' : 'Uma carta noturna.'}</b> ${T2.seita[r.diurno ? 'dia' : 'noite']}`);
-    if (r.fortuna) ps.push(`<b class="rot">A Parte da Fortuna.</b> O ponto que os antigos calculavam (unindo Sol, Lua e Ascendente) cai em <b>${L.SIGNS[L.signOf(r.fortuna.lon)]}, na sala ${r.fortuna.casa}</b>. ${T2.fortuna[r.fortuna.casa]}`);
+    if (r.fortuna) ps.push(`<b class="rot">A Parte da Fortuna.</b> O ponto que os antigos calculavam (unindo Sol, Lua e Ascendente) cai em <b>${L.SIGNS[L.signOf(r.fortuna.lon)]}, na casa ${r.fortuna.casa}</b>. ${T2.fortuna[r.fortuna.casa]}`);
     return ps.map((p, i) => `<p>${p}</p>${i ? '' : hemi}`).join('');
   }
 

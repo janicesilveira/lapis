@@ -46,7 +46,7 @@
     // casas sobrepostas
     const sobre = (P, H, quem) => H ? ['sol', 'lua', 'venus', 'marte', 'jupiter', 'saturno'].map(k => ({ k, casa: L.houseOf(P[k].lon, H.cusps), quem })) : [];
     const BemA = sobre(B.P, A.H), AemB = sobre(A.P, B.H);
-    const casaLi = (x, dono, hospede) => `<li><span class="ab" aria-hidden="true">${gl(x.k)}</span><div><b>${({ sol: 'O Sol', lua: 'A Lua' })[x.k] || NM[x.k]} de ${hospede} ${T.casaPl[x.k]} a sala ${x.casa} de ${dono}.</b> ${TA.casa[x.casa].campo.replace(/^./, c => c.toUpperCase())}.</div></li>`;
+    const casaLi = (x, dono, hospede) => `<li><span class="ab" aria-hidden="true">${gl(x.k)}</span><div><b>${({ sol: 'O Sol', lua: 'A Lua' })[x.k] || NM[x.k]} de ${hospede} ${T.casaPl[x.k]} a casa ${x.casa} de ${dono}.</b> ${TA.casa[x.casa].campo.replace(/^./, c => c.toUpperCase())}.</div></li>`;
 
     // laços nodais
     const lacos = [];
@@ -109,7 +109,7 @@
 
 ${A.H && B.H ? `<section class="band" id="casas2"><div class="in">
  <h2>Onde um mora no outro</h2>
- <p>Os planetas de uma pessoa caem nas salas do mapa da outra. É ali que cada um sente a presença do outro com mais força.</p>
+ <p>Os planetas de uma pessoa caem nas casas do mapa da outra. É ali que cada um sente a presença do outro com mais força.</p>
  <div class="cols2"><div><h3>${NB} na vida de ${nA === 'Você' ? 'você' : nA}</h3><ul class="bul hb">${BemA.slice(0, 4).map(x => casaLi(x, nA === 'Você' ? 'você' : nA, nB)).join('')}</ul></div>
  <div><h3>${nA} na vida de ${nB}</h3><ul class="bul hb">${AemB.slice(0, 4).map(x => casaLi(x, nB, nA === 'Você' ? 'você' : nA)).join('')}</ul></div></div>
 </div></section>` : ''}

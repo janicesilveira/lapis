@@ -54,7 +54,7 @@
   function bloco(D, r, ctx, opts = {}) {
     const { L, NM, gl, TA } = ctx, d = TX[D.d1], d2 = TX[D.d2];
     const quem = opts.quem ? `${opts.quem}: ` : '';
-    const casa = k => r.H ? `, na sala ${r.casa[k]} (${TA.casa[r.casa[k]].nome.toLowerCase()})` : '';
+    const casa = k => r.H ? `, na casa ${r.casa[k]} (${TA.casa[r.casa[k]].nome.toLowerCase()})` : '';
     const alto = D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', colado ao Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
     return `<div class="dom-box"><span class="dom-g">${gl(D.d1)}</span><div>
   <h3>${quem}${NM[D.d1]} domina a carta</h3>

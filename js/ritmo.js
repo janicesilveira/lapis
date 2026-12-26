@@ -19,8 +19,6 @@ a responsabilidade diante de todos é, para você, [o próprio caminho espiritua
 [entre companheiros], a serviço
 [uma parte do seu serviço ninguém vê]
 Essa é [a chave da alma], que vem
-[A profissão é o corpo, e este serviço é o sentido.]
-[distinguir, a cada passo, qual dos dois está conduzindo]
 comece por [habitar por inteiro o que você já é]
 comece por [separar o que você tem do que você é]
 comece por [uma conversa verdadeira]
@@ -358,8 +356,8 @@ o Sol é [o sol da probabilidade]
 Ascendente é [o sol da possibilidade]
 [O possível nem sempre é o provável]
 Sol [se integra ao seu signo complementar]
-a sala 12 guarda [o que a alma já foi]
-a sala 1 aponta [o que ela está se tornando]
+a casa 12 guarda [o que a alma já foi]
+a casa 1 aponta [o que ela está se tornando]
 [Diga o essencial] sem atropelar
 [Escute até o fim] antes
 [Diga o que sente] antes

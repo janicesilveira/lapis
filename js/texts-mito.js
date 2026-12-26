@@ -7,7 +7,7 @@
 
   /* As duas portas do céu (Porfírio e Macróbio). */
   M.portas = 'Na tradição neoplatônica que Porfírio e Macróbio transmitiram, o céu tem duas portas no solstício. Câncer é a <b>Porta dos Homens</b>, por onde a alma desce à matéria para nascer. Capricórnio é a <b>Porta dos Deuses</b>, por onde ela sobe de volta ao alto.';
-  M.portaCasa = 'No seu mapa, a porta de descida (Câncer) se abre na sala {d}, {cd}: é ali que a alma se encarna, cria raízes e aprende a pertencer. A porta de subida (Capricórnio) fica na sala {s}, {cs}: é ali que a vida pede elevação, responsabilidade e sentido.';
+  M.portaCasa = 'No seu mapa, a porta de descida (Câncer) se abre na casa {d}, {cd}: é ali que a alma se encarna, cria raízes e aprende a pertencer. A porta de subida (Capricórnio) fica na casa {s}, {cs}: é ali que a vida pede elevação, responsabilidade e sentido.';
   M.portaLuminar = {
     3: 'Você tem {quem} em Câncer, bem na Porta dos Homens. A sua alma conhece de perto a descida: o desejo de pertencer, de cuidar e de ter um lugar no mundo.',
     9: 'Você tem {quem} em Capricórnio, bem na Porta dos Deuses. A sua alma carrega a memória da subida: a vontade de se elevar, de construir algo que dure e de dar sentido ao esforço.'

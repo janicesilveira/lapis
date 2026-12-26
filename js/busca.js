@@ -68,7 +68,7 @@
       const nome = COM_ARTIGO[k] || C.NM[k], rege = T2 ? T.signo.filter((_, i) => T2.regente[i] === k).map(s => s.nome) : [];
       tema(C.vs(C.GL[k]), C.NM[k], par(`No mapa, ${nome} fala sobre ${T.planetaPapel[k]}.`, rege.length && `Na astrologia tradicional, é quem cuida de ${rege.join(' e de ')}.`, 'O signo mostra o jeito como isso se expressa em você, e a casa mostra em que área da vida acontece. O Mapa da Alma conta os dois.'), 'planeta astro');
     }
-    T.casa.forEach((c, i) => { if (c) tema(String(i), `Casa ${i}: ${c.nome.charAt(0).toLowerCase() + c.nome.slice(1)}`, par(`Nas leituras do Lápis, as casas também se chamam salas. Esta é a sala ${i}: ${c.campo}.`, c.texto), `sala casa casas ${P_CASA[i] || ''}`); });
+    T.casa.forEach((c, i) => { if (c) tema(String(i), `Casa ${i}: ${c.nome.charAt(0).toLowerCase() + c.nome.slice(1)}`, par(`O campo desta casa: ${c.campo}.`, c.texto), `sala casa casas ${P_CASA[i] || ''}`); });
     for (const e of Object.values(T.elemento)) tema('✦', `Elemento ${e.nome.toLowerCase()}`, par(`${e.nome}: ${e.funcao}.`, e.tempTexto, e.falta), 'elementos temperamento ' + e.temp);
     return out;
   }

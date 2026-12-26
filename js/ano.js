@@ -95,7 +95,7 @@
     }
     ingressos.sort((a, c) => a.date - c.date);
 
-    // a sala que concentra o ano, quando uma delas pesa bem mais que as outras
+    // a casa que concentra o ano, quando uma delas pesa bem mais que as outras
     const fio = (() => {
       if (!H || !tr.length) return null;
       const s = Array(13).fill(0); let tudo = 0;
@@ -104,7 +104,7 @@
       return s[n] / tudo >= 0.4 ? n : null;
     })();
 
-    // o aniversário cai dentro destes meses: ali o ano muda de sala
+    // o aniversário cai dentro destes meses: ali o ano muda de casa
     let niver = new Date(Date.UTC(now.getUTCFullYear(), b.local.m - 1, b.local.d));
     if (niver <= now) niver = new Date(Date.UTC(now.getUTCFullYear() + 1, b.local.m - 1, b.local.d));
     const proxima = casaAno % 12 + 1;
@@ -123,7 +123,7 @@
  </article>`;
     };
 
-    // mês a mês: a luz do signo em que o Sol caminha, a sala que ela ilumina e o chamado principal
+    // mês a mês: a luz do signo em que o Sol caminha, a casa que ela ilumina e o chamado principal
     const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
     const vez = (lista, c) => lista[c.i++ % lista.length];
     const cont = { mesma: { i: 0 }, solar: { i: 0 }, lunar: { i: 0 } }, ditos = new Set(), salas = new Set(), perto = new Set();
@@ -146,7 +146,7 @@
       }
       linhas.sort((a, c) => a.d - c.d);
       const temEclipse = linhas.some(x => x.e);
-      meses.push(`<details class="mes"${i === 0 ? ' open' : ''}><summary><span class="mes-cab"><h3>${MESL[m0.getMonth()]} <span>${m0.getFullYear()}</span></h3><span class="mes-tom">${cs ? `Sala ${cs}, a ${T.sala[cs]}` : `Luz de ${L.SIGNS[sg]}`}${temEclipse ? ' · com eclipse' : ''}</span></span><span class="acc-i" aria-hidden="true"></span></summary><div class="mes-b"><p class="mes-lua">Sol em ${L.SIGNS[sg]} até o dia ${new Date(troca.getTime() - DAY).getDate()}${luaCheia < m1 ? ` · lua cheia no dia ${luaCheia.getDate()}` : ''}</p><p class="mes-luz">${T.luz[sg]}${frase ? ' ' + frase : ''}</p>${linhas.length ? `<ul>${linhas.map(x => `<li><span class="mes-g">${x.g}</span><span>${x.txt}<span class="mes-x">${x.tag}, dia ${x.d.getDate()}</span></span></li>`).join('')}</ul>` : ''}</div></details>`);
+      meses.push(`<details class="mes"${i === 0 ? ' open' : ''}><summary><span class="mes-cab"><h3>${MESL[m0.getMonth()]} <span>${m0.getFullYear()}</span></h3><span class="mes-tom">${cs ? `Casa ${cs}, a ${T.sala[cs]}` : `Luz de ${L.SIGNS[sg]}`}${temEclipse ? ' · com eclipse' : ''}</span></span><span class="acc-i" aria-hidden="true"></span></summary><div class="mes-b"><p class="mes-lua">Sol em ${L.SIGNS[sg]} até o dia ${new Date(troca.getTime() - DAY).getDate()}${luaCheia < m1 ? ` · lua cheia no dia ${luaCheia.getDate()}` : ''}</p><p class="mes-luz">${T.luz[sg]}${frase ? ' ' + frase : ''}</p>${linhas.length ? `<ul>${linhas.map(x => `<li><span class="mes-g">${x.g}</span><span>${x.txt}<span class="mes-x">${x.tag}, dia ${x.d.getDate()}</span></span></li>`).join('')}</ul>` : ''}</div></details>`);
     }
 
     // as duas chaves: a da alma (Ascendente e regente esotérico) e a pessoal (Sol e regente comum)
@@ -155,10 +155,10 @@
     const wA = peso(['asc', eso]), wP = peso(['sol', comum]);
     const chama = !wA && !wP ? 'nenhuma' : wA > 1.5 * wP ? 'alma' : wP > 1.5 * wA ? 'pessoal' : 'ambas';
 
-    // Júpiter e Saturno: a sala de agora e, se mudar para ficar, a próxima
+    // Júpiter e Saturno: a casa de agora e, se mudar para ficar, a próxima
     const caminho = (pl, textos) => {
       const fim = L.houseOf(L.lonAt(pl, end), H.cusps), entra = ingressos.filter(x => x.pl === pl && x.casa === fim && !x.ret).pop();
-      return `<p>${textos[casasPl[pl]]} É o que ${T.pl[pl]} ensina na sala ${casasPl[pl]}, a ${T.sala[casasPl[pl]]}.</p>${fim !== casasPl[pl] && entra ? `<p>A partir de ${mesNome(entra.date)}, na sala ${fim}, a ${T.sala[fim]}: ${textos[fim].replace(/^<b>./, x => x.toLowerCase())}</p>` : ''}`;
+      return `<p>${textos[casasPl[pl]]} É o que ${T.pl[pl]} ensina na casa ${casasPl[pl]}, a ${T.sala[casasPl[pl]]}.</p>${fim !== casasPl[pl] && entra ? `<p>A partir de ${mesNome(entra.date)}, na casa ${fim}, a ${T.sala[fim]}: ${textos[fim].replace(/^<b>./, x => x.toLowerCase())}</p>` : ''}`;
     };
 
     // a resposta da pessoa: "Como você chega a este ano?"
@@ -167,7 +167,7 @@
     const artigo = k => ({ sol: 'o Sol', lua: 'a Lua', terra: 'a Terra', vulcano: 'Vulcano' })[k] || NM[k];
     const wheel = UI.wheelBlock(Pnow, H, { label: 'O céu de hoje sobre as suas casas' });
     UI.setCtx({ planets: Pnow, houses: H, rs: true, file: `Ano pessoal ${start.getUTCFullYear()}${b.nome ? ' - ' + b.nome : ''}.pdf`,
-      card: { kicker: 'Ano pessoal', nome: b.nome, title: `Um ano de ${CURTO[casaAno - 1]}`, sub: `Senhor do ano: ${NM[senhor]} · sala ${casaAno}`, seed: T.semente, planets: Pnow, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
+      card: { kicker: 'Ano pessoal', nome: b.nome, title: `Um ano de ${CURTO[casaAno - 1]}`, sub: `Senhor do ano: ${NM[senhor]} · casa ${casaAno}`, seed: T.semente, planets: Pnow, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
 
     $('#v-rel').innerHTML = `
 <header class="rhero sky" id="topo"><canvas class="stars" aria-hidden="true"></canvas>
@@ -175,16 +175,16 @@
   <div>
    <p class="kicker">Ano pessoal${nome ? ' · ' + nome : ''} · ${mesAno(start)} a ${mesAno(mesDe(pula + 11))}</p>
    <h1>Um ano de ${CURTO[casaAno - 1]}</h1>
-   <p class="lead">Aos ${idade} anos, você está na <strong>sala ${casaAno}</strong>, a ${T.sala[casaAno]}. Quem guia o ano é <strong>${artigo(senhor)}</strong>.</p>
+   <p class="lead">Aos ${idade} anos, você está na <strong>casa ${casaAno}</strong>, a ${T.sala[casaAno]}. Quem guia o ano é <strong>${artigo(senhor)}</strong>.</p>
    <p class="meta">Nascimento em ${String(b.local.d).padStart(2, '0')}/${String(b.local.m).padStart(2, '0')}/${b.local.y}, ${esc(b.city.name)}. A mandala mostra os planetas de hoje sobre as casas do seu mapa.</p>
   </div>
   ${wheel}
  </div>
 </header>
 <div class="summary"><div class="box">
- <div><h3>Onde a alma trabalha</h3><p>Sala ${casaAno}, a ${T.sala[casaAno]}, até ${dia(niver)}.</p></div>
- <div><h3>Onde ela se abre</h3><p>${H ? `Sala ${casasPl.jupiter}, a ${T.sala[casasPl.jupiter]}, com Júpiter.` : `Na luz de ${L.SIGNS[L.signOf(Pnow.jupiter.lon)]}, com Júpiter.`}</p></div>
- <div><h3>Onde ela amadurece</h3><p>${H ? `Sala ${casasPl.saturno}, a ${T.sala[casasPl.saturno]}, com Saturno.` : `Na luz de ${L.SIGNS[L.signOf(Pnow.saturno.lon)]}, com Saturno.`}</p></div>
+ <div><h3>Onde a alma trabalha</h3><p>Casa ${casaAno}, a ${T.sala[casaAno]}, até ${dia(niver)}.</p></div>
+ <div><h3>Onde ela se abre</h3><p>${H ? `Casa ${casasPl.jupiter}, a ${T.sala[casasPl.jupiter]}, com Júpiter.` : `Na luz de ${L.SIGNS[L.signOf(Pnow.jupiter.lon)]}, com Júpiter.`}</p></div>
+ <div><h3>Onde ela amadurece</h3><p>${H ? `Casa ${casasPl.saturno}, a ${T.sala[casasPl.saturno]}, com Saturno.` : `Na luz de ${L.SIGNS[L.signOf(Pnow.saturno.lon)]}, com Saturno.`}</p></div>
 </div></div>
 ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a hora de nascimento, esta leitura não mostra casas, Ascendente e Meio do Céu, e a profecção parte do signo do Sol.</p>' : ''}
 
@@ -204,7 +204,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <h3>Onde ela amadurece</h3>
  ${caminho('saturno', T.sat)}` : ''}
  ${fio ? `<h3>A via do ano</h3>
- <p>No seu caso, quase todos os chamados passam pela <b>sala ${fio}, a ${T.sala[fio]}</b>. ${T.fio[fio]}</p>` : ''}
+ <p>No seu caso, quase todos os chamados passam pela <b>casa ${fio}, a ${T.sala[fio]}</b>. ${T.fio[fio]}</p>` : ''}
  <h3>A sua nota de base</h3>
  <p>Enquanto o céu se move, algo em você permanece. O planeta que domina a sua carta é <b>${artigo(DOM.d1)}</b>: ${T.nota[DOM.d1]}.${DOM.alto && DOM.alto.k !== DOM.d1 ? ` No alto do céu está <b>${artigo(DOM.alto.k)}</b>: ${T.nota[DOM.alto.k]}.` : ''} Volte a essa nota quando precisar se lembrar de si.</p>
 </div></section>
@@ -217,7 +217,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
 
 <section class="band" id="meses"><div class="in">
  <h2>A luz de cada mês</h2>
- <p>A cada mês o Sol ilumina uma sala sua. <span class="noprint">Toque num mês para abrir. </span>Leia cada um a seu tempo. Se puder, guarde alguns minutos de silêncio na <b>lua cheia</b>, quando essa luz é mais plena.</p>${mo ? `\n <p>${mo.meses}</p>` : ''}
+ <p>A cada mês o Sol ilumina uma casa sua. <span class="noprint">Toque num mês para abrir. </span>Leia cada um a seu tempo. Se puder, guarde alguns minutos de silêncio na <b>lua cheia</b>, quando essa luz é mais plena.</p>${mo ? `\n <p>${mo.meses}</p>` : ''}
  <p class="noprint"><button type="button" class="linkb" id="meses-todos" aria-expanded="false">Abrir todos os meses</button></p>
  <div class="meses">${meses.join('')}</div>
 </div></section>
@@ -228,7 +228,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
  <ol class="perguntas"><li>${T.pergSala[casaAno]}</li>${mo ? `<li>${mo.pergunta}</li>` : top ? `<li>${T.pergPl[top.pl]}</li>` : ''}</ol>
  <blockquote>${T2.lema[H ? sA : sS]}<cite>Lema da alma, a partir de Alice Bailey</cite></blockquote>
  <p>${T.semente}</p>
- <p class="small">Trânsitos de Júpiter a Plutão e de Quíron, com datas exatas. Eclipses e luas cheias pelo Astronomy Engine. A sala do ano vem da profecção, técnica de Vettius Valens (século II)${H ? '' : ', contada aqui a partir do signo do Sol'}. A leitura segue a astrologia da alma de Alice Bailey.</p>
+ <p class="small">Trânsitos de Júpiter a Plutão e de Quíron, com datas exatas. Eclipses e luas cheias pelo Astronomy Engine. A casa do ano vem da profecção, técnica de Vettius Valens (século II)${H ? '' : ', contada aqui a partir do signo do Sol'}. A leitura segue a astrologia da alma de Alice Bailey.</p>
 </div></section>
 
 <section class="band endbar sky"><canvas class="stars" aria-hidden="true"></canvas><div class="in">

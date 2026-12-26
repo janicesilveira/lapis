@@ -173,7 +173,7 @@
 
 <section class="band" id="ritos" style="background:var(--card)"><div class="in">
  <h2>Os grandes ritos de passagem</h2>
- <p>Algumas passagens mudam a vida por dentro. Elas acontecem em idades parecidas para todas as pessoas, mas cada uma as vive no seu próprio mapa, na sua própria sala.</p>
+ <p>Algumas passagens mudam a vida por dentro. Elas acontecem em idades parecidas para todas as pessoas, mas cada uma as vive no seu próprio mapa, na sua própria casa.</p>
  <div class="ritos">${maiores.map(e => evCard(e, true)).join('')}</div>
 </div></section>
 
