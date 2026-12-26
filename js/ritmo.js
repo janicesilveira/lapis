@@ -19,8 +19,6 @@ a responsabilidade diante de todos é, para você, [o próprio caminho espiritua
 [entre companheiros], a serviço
 [uma parte do seu serviço ninguém vê]
 Essa é [a chave da alma], que vem
-[A profissão é o corpo, e este serviço é o sentido.]
-[distinguir, a cada passo, qual dos dois está conduzindo]
 comece por [habitar por inteiro o que você já é]
 comece por [separar o que você tem do que você é]
 comece por [uma conversa verdadeira]

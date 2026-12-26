@@ -36,6 +36,76 @@
     return out.sort((a, b) => a.datas[0] - b.datas[0]);
   }
 
+  /* A vocação vista pela alma: o Ascendente (o que a alma veio ser) encontra o seu destino no Meio do Céu, e as relações
+     mais fortes da carta são citadas com signo, sala e distância do ponto exato. */
+  const LENTOS = ['jupiter', 'saturno', 'urano', 'netuno', 'plutao'], NUM = ['', '', '', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez'];
+  function pelaAlma(r, L, T, TA, NM, sA, sM, sS) {
+    const { P, H, casa } = r, S = L.SIGNS;
+    const ART = { sol: 'o Sol', lua: 'a Lua', terra: 'a Terra', vulcano: 'Vulcano', nodoNorte: 'o Nodo Norte', asc: 'o Ascendente', mc: 'o Meio do Céu' };
+    const com = k => ART[k] || NM[k], cap = s => s[0].toUpperCase() + s.slice(1);
+    const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
+    const ao = s => s.startsWith('o ') ? 'ao ' + s.slice(2) : s.startsWith('a ') ? 'à ' + s.slice(2) : 'a ' + s;
+    const lon = k => k === 'terra' ? L.norm(P.sol.lon + 180) : k === 'vulcano' ? P.sol.lon : P[k].lon;
+    const ceu = k => k === 'vulcano' || k === 'terra' ? 'sol' : k; // Vulcano e a Terra são lidos pelo Sol
+    const casaDe = k => L.houseOf(lon(k), H.cusps), em = k => `em ${S[L.signOf(lon(k))]}, na sala ${casaDe(k)}`;
+    const alma = T.guia[sA][0], obra = T.guia[sM][0], comum = root.LapisTextosAlma2.regente[sM];
+
+    // os dois regentes do Meio do Céu
+    const guardas = obra === comum
+      ? `Aqui o regente comum e o esotérico são o mesmo: <b>${com(obra)}</b>, ${em(obra)}. A profissão e o sentido dela passam pela mesma porta, e o que muda é a intenção com que você a abre. O sentido da sua obra ${T.sentido[casaDe(obra)]}.`
+      : `<b>${cap(com(comum))}</b>, o regente comum, está ${em(comum)}: por ali a profissão ganha forma. <b>${cap(com(obra))}</b>, o regente esotérico, ${obra === 'vulcano' ? `caminha junto do Sol, ${em(obra)}` : `está ${em(obra)}`}: por ali ela ganha alma.${Math.abs(casaDe(obra) - casaDe(comum)) === 6 ? ' As duas salas ficam frente a frente no mapa: o que se vê em uma se alimenta do que se prepara na outra.' : ''} O sentido da sua obra ${T.sentido[casaDe(obra)]}.`;
+    let tipo = 'mesma';
+    if (lon(alma) !== lon(obra)) { const a = L.aspect(lon(alma), lon(obra)); tipo = !a ? 'nenhuma' : ['trigono', 'sextil'].includes(a.key) ? 'fluida' : a.key; }
+    const encontro = T.encontro[tipo].replace('{A}', cap(com(alma))).replace('{b}', com(obra));
+
+    // relações que marcam a carta
+    const itens = [], DEZ = ['sol', 'lua', 'mercurio', 'venus', 'marte', ...LENTOS];
+    const cheias = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => [n, DEZ.filter(k => casa[k] === n)]).filter(x => x[1].length > 2).sort((a, b) => b[1].length - a[1].length);
+    const cheia = cheias[0];
+    if (cheia) itens.push(`<b>${NUM[cheia[1].length]} planetas na sala ${cheia[0]}: ${lista(cheia[1].map(com))}.</b> ${T.oficina[cheia[0]]}`);
+    const alto = [...DEZ, 'quiron', 'nodoNorte'].filter(k => casa[k] === 10).slice(0, 4);
+    if (alto.length) itens.push(`<b>No alto do mapa, na sala 10: ${lista(alto.map(com))}.</b> ${alto.map(k => `${alto.length > 1 ? cap(com(k)) + ' traz' : 'Traz'} ${T.alto[k]}.`).join(' ')}`);
+    const peso = k => k === ceu(alma) ? 3 : k === ceu(obra) || k === comum ? 2.5 : ['sol', 'lua', 'asc', 'mc'].includes(k) ? 2 : k === 'saturno' ? 1.5 : 1;
+    const junto = (a, b) => [ceu(alma), ceu(obra)].includes(a) && [ceu(alma), ceu(obra)].includes(b) && a !== b; // já dito acima
+    const NOMEASP = { conjuncao: 'em conjunção', sextil: 'em sextil', quadratura: 'em quadratura', trigono: 'em trígono', oposicao: 'em oposição' };
+    const usados = {}; let citados = 0;
+    for (const x of r.asp.map(x => ({ x, p: (peso(x.p1) + peso(x.p2)) / (x.orb + 1) * (x.tipo === 'tens' ? 1.2 : 1) })).sort((a, b) => b.p - a.p).map(o => o.x)) {
+      if (citados === 4) break;
+      const { p1, p2, key } = x, ang = ['asc', 'mc'].includes(p2) ? p2 : null, flui = x.tipo !== 'tens';
+      const exato = Math.round(x.orb) < 1 ? 'menos de 1 grau' : Math.round(x.orb) === 1 ? '1 grau' : `${Math.round(x.orb)} graus`;
+      let txt;
+      if (ang) {
+        if (usados[ang] || (ang === 'mc' && casa[p1] === 10)) continue;
+        const modo = key === 'oposicao' ? (ang === 'asc' ? 'oposicaoAsc' : 'oposicaoMc') : x.tipo === 'harm' ? 'fluida' : key;
+        txt = `${ang === 'asc' ? T.rumo[p1] : `${cap(com(p1))} traz ${T.alto[p1]}.`}${usados[modo] ? '' : ' ' + T.angulo[modo]}`; usados[ang] = usados[modo] = 1;
+      } else {
+        const t = T.liga[`${p1}+${p2}`]; // pares de planetas lentos são da geração e ficam de fora
+        if (!t || junto(p1, p2) || (key === 'conjuncao' && cheia && casa[p1] === cheia[0] && casa[p2] === cheia[0])) continue;
+        txt = t[flui ? 1 : 0];
+      }
+      const alvo = com(p2) + (ang ? ` em ${S[L.signOf(H[ang])]}` : '');
+      itens.push(`<b>${cap(com(p1))} ${NOMEASP[key]} ${key === 'oposicao' ? ao(alvo) : 'com ' + alvo}</b> (${ang ? `${NM[p1]} ${em(p1)}` : `${NM[p1]} ${em(p1)}; ${NM[p2]} ${em(p2)}`}; a ${exato} do ponto exato). ${txt}`); citados++;
+    }
+
+    const na4 = DEZ.filter(k => casa[k] === 4), pd = T.pedra[casa.saturno];
+    const antes = `<h3>O destino dessa essência: Meio do Céu em ${S[sM]}</h3>
+ <p>Na astrologia esotérica, a essência que nasce na sala 1 encontra o seu melhor destino na sala 10. O seu Ascendente em ${S[sA]} diz o que a alma veio ser. O seu Meio do Céu em ${S[sM]} diz em que obra isso pode tomar corpo.</p>
+ <ul class="pontos"><li><b>Quando a ambição conduz:</b> ${T.obra[sM][0]}.</li><li><b>Quando a alma conduz:</b> ${T.obra[sM][1]}.</li></ul>
+ <h3>Quem cuida da sua obra</h3>
+ <p>${guardas}</p>
+ <p>${encontro}</p>
+ <h3>Da raiz ao fruto</h3>
+ <p>A sala 4 guarda o talento que veio com você, e a sala 10 faz dele uma ação consciente. ${T.raiz[sM]}${na4.length ? ` Na sua sala 4 ${na4.length > 1 ? 'estão' : 'está'} ${lista(na4.map(com))}: também essa herança pede para virar obra.` : ''}</p>
+ ${itens.length ? `<h3>As relações que marcam a sua carta</h3>
+ <ul class="pontos relacoes">${itens.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+ <h3>A pedra angular: Saturno na sala ${casa.saturno}</h3>
+ <p>Saturno é o regente natural da vocação, e a dificuldade que ele traz é uma oportunidade de parar e escutar o coração antes de seguir. Costumamos ver nos outros o que ele guarda em nós.</p>
+ <ul class="pontos"><li><b>O que pode aparecer fora:</b> ${pd[0]}.</li><li><b>O que é seu e quer nascer:</b> ${pd[1]}.</li></ul>`;
+    const quem = (T.serve[sA].match(/<b>(.*?)<\/b>/) || [])[1];
+    const fim = `Vista pela alma, a sua vocação é servir <b>${quem}</b>, ${T.obra[sM][2]}, com ${T.jeito[sS]}. O Ascendente em ${S[sA]} dá o <b>para quê</b>, o Meio do Céu em ${S[sM]} dá <b>a obra</b>, e o Sol em ${S[sS]} dá <b>o modo</b> de fazê-la.`;
+    return { antes, fim };
+  }
+
   function render(b, u) {
     const { $, esc, L, C } = u;
     const T = root.LapisTextosVocacao, TA = root.LapisTextosAlma, T2 = root.LapisTextosAlma2, TY = root.LapisTextosAno, UI = root.LapisUI;
@@ -68,7 +138,7 @@
     // a quem o trabalho serve: Ascendente e regente esotérico (Vulcano anda com o Sol; a Terra é o ponto oposto a ele)
     const [gk, gNome] = T.guia[sA];
     const casaGuia = gk === 'vulcano' ? r.casa.sol : gk === 'terra' ? L.houseOf(L.norm(P.sol.lon + 180), H.cusps) : r.casa[gk];
-    const une = casaGuia === casaReg ? T.serveUne.mesma : T.serveUne.outra.replace('{n}', casaReg);
+    const visao = pelaAlma(r, L, T, TA, NM, sA, sM, sS);
 
     // quando
     const now = new Date(), end = new Date(now.getTime() + 5 * YEAR);
@@ -154,13 +224,19 @@
 <section class="band soul" id="caminho"><div class="in" style="display:block">
  <h2>A vocação da alma</h2>
  <p>${T.transformar}</p>
- <p><b class="rot">A quem o seu trabalho serve.</b> ${T.serve[sA]}</p>
+ <h3>A quem o seu trabalho serve</h3>
+ <p>${T.serve[sA]}</p>
  <p>Essa é a chave da alma, que vem do seu Ascendente em ${L.SIGNS[sA]}. Para Alice Bailey, quem a guarda é ${gNome}, e no seu mapa ela trabalha na sala ${casaGuia}, ${T.serveSala[casaGuia]}.</p>
- <p>${une}</p>
- <p><b class="rot">Para onde a alma caminha.</b> O Nodo Norte em ${L.SIGNS[sign('nodoNorte')]}, na sala ${r.casa.nodoNorte} (${TA.casa[r.casa.nodoNorte].campo}). ${TA.nodo[sign('nodoNorte')]}</p>
- ${P.quiron ? `<p><b class="rot">A ferida que vira ofício.</b> ${TA.quiron[r.casa.quiron]} Muitos encontram a vocação justamente aí, como o centauro Quíron, que curava os outros com a sabedoria da própria dor.</p>` : ''}
- <p><b class="rot">A intenção da alma.</b> ${T2.lema[sA]}</p>
- <p><b class="rot">Como se transformar.</b> Plutão, na sala ${r.casa.plutao}, mostra onde a carreira passa por mortes e renascimentos: <b>${TA.casa[r.casa.plutao].campo}</b>. Quando algo acaba ali, não é fracasso, é muda de pele.</p>
+ ${visao.antes}
+ <h3>Para onde a alma caminha</h3>
+ <p>O Nodo Norte em ${L.SIGNS[sign('nodoNorte')]}, na sala ${r.casa.nodoNorte} (${TA.casa[r.casa.nodoNorte].campo}). ${TA.nodo[sign('nodoNorte')]}</p>
+ ${P.quiron ? `<h3>A ferida que vira ofício</h3><p>${TA.quiron[r.casa.quiron]} Muitos encontram a vocação justamente aí, como o centauro Quíron, que curava os outros com a sabedoria da própria dor.</p>` : ''}
+ <h3>Como se transformar</h3>
+ <p>Plutão, na sala ${r.casa.plutao}, mostra onde a carreira passa por mortes e renascimentos: <b>${TA.casa[r.casa.plutao].campo}</b>. Quando algo acaba ali, não é fracasso, é muda de pele.</p>
+ <h3>Onde tudo se encontra</h3>
+ <p>${visao.fim}</p>
+ <p>${T2.lema[sA]}</p>
+ <p class="small">Esta parte segue Alice Bailey, em <em>Astrologia Esotérica</em>, e os estudos do blog Logos, sobretudo <a href="https://logosastrologiaesotericaport.blogspot.com/2018/12/a-casa-10.html" target="_blank" rel="noopener">A casa 10</a>. As frases são leitura do Lápis.</p>
 </div></section>
 
 <section class="band soul" id="sintese"><div class="in" style="display:block">
