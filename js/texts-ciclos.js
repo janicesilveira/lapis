@@ -92,7 +92,7 @@
   };
 
   T.agoraNada = 'Neste momento, nenhum grande ciclo está tocando o seu mapa. É um tempo de integração: viver o que as últimas passagens abriram.';
-  T.casa = 'Acontece na sua <b>sala {n}</b> ({campo}): é nessa área da vida que a passagem se faz sentir.';
+  T.casa = 'Acontece na sua <b>casa {n}</b> ({campo}): é nessa área da vida que a passagem se faz sentir.';
   T.perguntas = [
     'O que, na minha vida, ainda é escolha dos outros e precisa virar escolha minha?',
     'Que porta eu sinto que está se fechando, e que porta se abre ao lado dela?',

@@ -3,7 +3,7 @@
   const T = {};
 
   T.intro = 'Vocação vem do latim vocare, chamar. Não é só o que você faz para viver: é <b>aquilo que a vida chama você a ser e a oferecer</b>. No mapa:';
-  T.introPontos = [['O chamado', 'aparece no alto do céu (no Meio do Céu e na sala 10).'], ['O trabalho de cada dia', 'mora na sala 6.'], ['Os talentos e o valor que você dá a eles', 'moram na sala 2.']];
+  T.introPontos = [['O chamado', 'aparece no alto do céu (no Meio do Céu e na casa 10).'], ['O trabalho de cada dia', 'mora na casa 6.'], ['Os talentos e o valor que você dá a eles', 'moram na casa 2.']];
   T.introFim = 'E por trás de tudo está a pergunta que Alice Bailey fazia: <b>a que serviço a alma veio?</b>';
 
   /* Campos de trabalho por signo (para MC, Sol e regente do MC). */
@@ -24,34 +24,34 @@
 
   /* Regente do Meio do Céu nas casas. */
   T.regCasa = [null,
-    'O regente do seu Meio do Céu está na sala 1: a vocação passa pela sua própria pessoa. Você é a sua obra; o seu jeito de ser é o seu cartão de visita.',
-    'O regente do seu Meio do Céu está na sala 2: a vocação se realiza ao dar forma e valor aos seus talentos, e o trabalho tende a ter ligação direta com recursos e dinheiro.',
-    'O regente do seu Meio do Céu está na sala 3: a vocação passa pela palavra, pelo ensino, pela troca e pelo movimento.',
-    'O regente do seu Meio do Céu está na sala 4: a vocação tem raiz na casa, na família ou na origem. Trabalhar em casa ou com o que é seu pode ser o caminho.',
-    'O regente do seu Meio do Céu está na sala 5: a vocação pede criação, alegria e expressão pessoal. Trabalho sem coração não serve.',
-    'O regente do seu Meio do Céu está na sala 6: a vocação se cumpre no serviço, no ofício bem feito e na arte do cuidado diário.',
-    'O regente do seu Meio do Céu está na sala 7: a vocação acontece com o outro: sociedades, clientes, parcerias e atendimento.',
-    'O regente do seu Meio do Céu está na sala 8: a vocação mexe com o que é profundo: crises, recursos alheios, psicologia e transformação.',
-    'O regente do seu Meio do Céu está na sala 9: a vocação pede horizonte: ensinar, viajar, publicar, buscar sentido.',
-    'O regente do seu Meio do Céu está na própria sala 10: a vocação é forte e clara, e pede visibilidade e responsabilidade pública.',
-    'O regente do seu Meio do Céu está na sala 11: a vocação se cumpre em grupo, em redes e em projetos que servem ao futuro coletivo.',
-    'O regente do seu Meio do Céu está na sala 12: a vocação tem algo de oculto ou espiritual. Hospitais, retiros, arte silenciosa e serviço aos que sofrem.'
+    'O regente do seu Meio do Céu está na casa 1: a vocação passa pela sua própria pessoa. Você é a sua obra; o seu jeito de ser é o seu cartão de visita.',
+    'O regente do seu Meio do Céu está na casa 2: a vocação se realiza ao dar forma e valor aos seus talentos, e o trabalho tende a ter ligação direta com recursos e dinheiro.',
+    'O regente do seu Meio do Céu está na casa 3: a vocação passa pela palavra, pelo ensino, pela troca e pelo movimento.',
+    'O regente do seu Meio do Céu está na casa 4: a vocação tem raiz na casa, na família ou na origem. Trabalhar em casa ou com o que é seu pode ser o caminho.',
+    'O regente do seu Meio do Céu está na casa 5: a vocação pede criação, alegria e expressão pessoal. Trabalho sem coração não serve.',
+    'O regente do seu Meio do Céu está na casa 6: a vocação se cumpre no serviço, no ofício bem feito e na arte do cuidado diário.',
+    'O regente do seu Meio do Céu está na casa 7: a vocação acontece com o outro: sociedades, clientes, parcerias e atendimento.',
+    'O regente do seu Meio do Céu está na casa 8: a vocação mexe com o que é profundo: crises, recursos alheios, psicologia e transformação.',
+    'O regente do seu Meio do Céu está na casa 9: a vocação pede horizonte: ensinar, viajar, publicar, buscar sentido.',
+    'O regente do seu Meio do Céu está na própria casa 10: a vocação é forte e clara, e pede visibilidade e responsabilidade pública.',
+    'O regente do seu Meio do Céu está na casa 11: a vocação se cumpre em grupo, em redes e em projetos que servem ao futuro coletivo.',
+    'O regente do seu Meio do Céu está na casa 12: a vocação tem algo de oculto ou espiritual. Hospitais, retiros, arte silenciosa e serviço aos que sofrem.'
   ];
 
-  /* Planetas na sala 10. */
+  /* Planetas na casa 10. */
   T.na10 = {
-    sol: 'O Sol na sala 10 pede que você brilhe em público: a carreira é parte da sua identidade.',
-    lua: 'A Lua na sala 10 traz uma vocação de cuidado e contato com o público, e uma carreira que muda por fases.',
-    mercurio: 'Mercúrio na sala 10 faz da palavra e da inteligência o seu instrumento de trabalho.',
-    venus: 'Vênus na sala 10 traz graça, diplomacia e talento para a beleza no trabalho.',
-    marte: 'Marte na sala 10 dá ambição e coragem: você precisa conquistar o seu lugar com as próprias mãos.',
-    jupiter: 'Júpiter na sala 10 abre portas e traz reconhecimento: a vocação tem a ver com ensinar, orientar e ampliar.',
-    saturno: 'Saturno na sala 10 constrói devagar uma autoridade sólida. O sucesso vem com o tempo, e dura.',
-    urano: 'Urano na sala 10 pede uma carreira livre e original. Mudanças de rumo fazem parte do caminho.',
-    netuno: 'Netuno na sala 10 traz uma vocação de inspiração, arte ou serviço espiritual. O cuidado é não se perder em ilusões.',
-    plutao: 'Plutão na sala 10 dá força de transformação e poder. A vocação passa por crises que renovam.',
-    quiron: 'Quíron na sala 10 transforma uma ferida ligada ao reconhecimento em vocação de cura e ensino.',
-    nodoNorte: 'O Nodo Norte na sala 10 diz que a alma veio para assumir um lugar no mundo, com responsabilidade.'
+    sol: 'O Sol na casa 10 pede que você brilhe em público: a carreira é parte da sua identidade.',
+    lua: 'A Lua na casa 10 traz uma vocação de cuidado e contato com o público, e uma carreira que muda por fases.',
+    mercurio: 'Mercúrio na casa 10 faz da palavra e da inteligência o seu instrumento de trabalho.',
+    venus: 'Vênus na casa 10 traz graça, diplomacia e talento para a beleza no trabalho.',
+    marte: 'Marte na casa 10 dá ambição e coragem: você precisa conquistar o seu lugar com as próprias mãos.',
+    jupiter: 'Júpiter na casa 10 abre portas e traz reconhecimento: a vocação tem a ver com ensinar, orientar e ampliar.',
+    saturno: 'Saturno na casa 10 constrói devagar uma autoridade sólida. O sucesso vem com o tempo, e dura.',
+    urano: 'Urano na casa 10 pede uma carreira livre e original. Mudanças de rumo fazem parte do caminho.',
+    netuno: 'Netuno na casa 10 traz uma vocação de inspiração, arte ou serviço espiritual. O cuidado é não se perder em ilusões.',
+    plutao: 'Plutão na casa 10 dá força de transformação e poder. A vocação passa por crises que renovam.',
+    quiron: 'Quíron na casa 10 transforma uma ferida ligada ao reconhecimento em vocação de cura e ensino.',
+    nodoNorte: 'O Nodo Norte na casa 10 diz que a alma veio para assumir um lugar no mundo, com responsabilidade.'
   };
 
   /* Elemento dominante: o modo de trabalhar. */
@@ -62,23 +62,23 @@
     agua: 'Com água forte, você trabalha por vínculo. Precisa sentir que o que faz cuida de alguém e tem alma.'
   };
 
-  /* Signo na porta da sala 6: o trabalho de cada dia. */
+  /* Signo na porta da casa 6: o trabalho de cada dia. */
   T.casa6 = [
-    'Com Áries na porta da sala 6, o dia a dia pede ritmo rápido, iniciativa e tarefas que tenham começo e fim.',
-    'Com Touro na porta da sala 6, o dia a dia pede constância, conforto e tempo: você rende melhor sem pressa.',
-    'Com Gêmeos na porta da sala 6, o dia a dia pede variedade, conversa e várias tarefas ao mesmo tempo.',
-    'Com Câncer na porta da sala 6, o dia a dia pede um ambiente acolhedor, quase familiar, para render.',
-    'Com Leão na porta da sala 6, o dia a dia pede reconhecimento e espaço para pôr o seu toque pessoal no que faz.',
-    'Com Virgem na porta da sala 6, o ofício é um caminho de aperfeiçoamento: método, cuidado e utilidade.',
-    'Com Libra na porta da sala 6, o dia a dia pede harmonia, beleza no ambiente e trabalho em parceria.',
-    'Com Escorpião na porta da sala 6, o dia a dia pede profundidade e foco total; tarefas superficiais cansam.',
-    'Com Sagitário na porta da sala 6, o dia a dia pede liberdade, movimento e um sentido maior para cada tarefa.',
-    'Com Capricórnio na porta da sala 6, o dia a dia pede estrutura, metas claras e responsabilidade.',
-    'Com Aquário na porta da sala 6, o dia a dia pede autonomia, horários flexíveis e espaço para inovar.',
-    'Com Peixes na porta da sala 6, o dia a dia pede um trabalho com alma, sensível, e pausas para recarregar.'
+    'Com Áries na porta da casa 6, o dia a dia pede ritmo rápido, iniciativa e tarefas que tenham começo e fim.',
+    'Com Touro na porta da casa 6, o dia a dia pede constância, conforto e tempo: você rende melhor sem pressa.',
+    'Com Gêmeos na porta da casa 6, o dia a dia pede variedade, conversa e várias tarefas ao mesmo tempo.',
+    'Com Câncer na porta da casa 6, o dia a dia pede um ambiente acolhedor, quase familiar, para render.',
+    'Com Leão na porta da casa 6, o dia a dia pede reconhecimento e espaço para pôr o seu toque pessoal no que faz.',
+    'Com Virgem na porta da casa 6, o ofício é um caminho de aperfeiçoamento: método, cuidado e utilidade.',
+    'Com Libra na porta da casa 6, o dia a dia pede harmonia, beleza no ambiente e trabalho em parceria.',
+    'Com Escorpião na porta da casa 6, o dia a dia pede profundidade e foco total; tarefas superficiais cansam.',
+    'Com Sagitário na porta da casa 6, o dia a dia pede liberdade, movimento e um sentido maior para cada tarefa.',
+    'Com Capricórnio na porta da casa 6, o dia a dia pede estrutura, metas claras e responsabilidade.',
+    'Com Aquário na porta da casa 6, o dia a dia pede autonomia, horários flexíveis e espaço para inovar.',
+    'Com Peixes na porta da casa 6, o dia a dia pede um trabalho com alma, sensível, e pausas para recarregar.'
   ];
 
-  /* Signo na porta da sala 2: talentos e dinheiro, pelo elemento. */
+  /* Signo na porta da casa 2: talentos e dinheiro, pelo elemento. */
   T.casa2 = {
     fogo: 'O dinheiro vem pela iniciativa e pela coragem de se lançar. O seu talento maior é inspirar.',
     terra: 'O dinheiro vem pelo trabalho paciente e pelo que é concreto. O seu talento maior é construir valor que dura.',
@@ -86,7 +86,7 @@
     agua: 'O dinheiro vem pelo cuidado, pela intuição e pela confiança. O seu talento maior é perceber o que o outro precisa.'
   };
 
-  T.ondeIntro = 'O mesmo céu do seu nascimento, visto de outra cidade, muda de lugar nas casas. Na relocação, procuramos as cidades onde os planetas de sucesso e de sentido ficam no alto do céu, perto do Meio do Céu ou dentro da sala 10. Ali a sua vocação tende a ganhar mais visibilidade.';
+  T.ondeIntro = 'O mesmo céu do seu nascimento, visto de outra cidade, muda de lugar nas casas. Na relocação, procuramos as cidades onde os planetas de sucesso e de sentido ficam no alto do céu, perto do Meio do Céu ou dentro da casa 10. Ali a sua vocação tende a ganhar mais visibilidade.';
   T.ondePl = { sol: 'o Sol, o brilho próprio', jupiter: 'Júpiter, a expansão', venus: 'Vênus, o talento e o prazer', mercurio: 'Mercúrio, a palavra', lua: 'a Lua, o público', saturno: 'Saturno, a autoridade', marte: 'Marte, a força de conquista' };
   T.quandoIntro = 'O tempo da vocação também tem estações. Júpiter abre as portas, Saturno consolida, Urano muda o rumo. Estes são os momentos dos próximos cinco anos em que o céu toca o seu Meio do Céu, o regente dele e o seu Sol.';
   T.quando = {
@@ -137,8 +137,8 @@
   T.semente = 'O trabalho é o amor tornado visível. (Khalil Gibran)';
 
   /* ---- A vocação vista pela alma ----
-     Base: blog LOGOS, "A casa 10" (a essência da sala 1 encontra o seu destino na 10; o talento herdado da 4 vira ação consciente na 10;
-     o regente esotérico do Meio do Céu completa a chave do Ascendente; Saturno como oportunidade e o hábito de projetar a sua sala no outro),
+     Base: blog LOGOS, "A casa 10" (a essência da casa 1 encontra o seu destino na 10; o talento herdado da 4 vira ação consciente na 10;
+     o regente esotérico do Meio do Céu completa a chave do Ascendente; Saturno como oportunidade e o hábito de projetar a sua casa no outro),
      "O poder dos 4 ângulos" (planeta no ângulo é lente de aumento) e Alice Bailey, Astrologia Esotérica (regentes esotéricos).
      As frases são leitura nossa. Dois usos de cada força, sem dizer em qual a pessoa está, e nada de previsão. */
 
@@ -158,7 +158,7 @@
     ['a entrega não tem margem, e você se perde naquilo que queria salvar', 'a compaixão ganha forma, e o que você compreende já começa a curar', 'dando forma à compaixão']
   ];
 
-  /* O regente esotérico do Meio do Céu, pela sala: o sentido por trás da profissão. Completa "O sentido da sua obra ...". */
+  /* O regente esotérico do Meio do Céu, pela casa: o sentido por trás da profissão. Completa "O sentido da sua obra ...". */
   T.sentido = [null,
     'está no seu modo de ser: o que você realiza é a sua presença, tornada visível',
     'está em reconhecer o que tem valor de verdade e fazer com que isso circule',
@@ -200,7 +200,7 @@
     'A sua raiz está em Virgem: você já nasceu com olhar atento e mãos que sabem fazer. Esse dom, sozinho, pode se fechar na crítica. Em Peixes, no alto, ele se entrega, e o ofício bem feito vira compaixão.'
   ];
 
-  /* Um planeta na sala 10 ou ligado ao Meio do Céu: o que ele dá à obra, visto pela alma. */
+  /* Um planeta na casa 10 ou ligado ao Meio do Céu: o que ele dá à obra, visto pela alma. */
   T.alto = {
     sol: 'a consciência de si no lugar mais visível: a sua obra ilumina quando você não precisa provar nada com ela',
     lua: 'a memória e o cuidado a serviço de todos: um hábito antigo de proteger que pode amadurecer em vocação',
@@ -272,7 +272,7 @@
     'marte+plutao': ['A força é imensa e pode querer controlar. Posta a serviço da alma, ela limpa, reconstrói e protege.', 'Há em você uma energia que não desiste. Ela serve à alma quando transforma sem dominar.']
   };
 
-  /* Sala com três planetas ou mais: a oficina da alma. */
+  /* Casa com três planetas ou mais: a oficina da alma. */
   T.oficina = [null,
     'A sua pessoa é o instrumento. O trabalho interior sobre o temperamento vem antes de qualquer obra, e já é parte dela.',
     'O valor é a matéria que você trabalha: dons, recursos, merecimento. O que circula nas suas mãos cresce.',
@@ -288,7 +288,7 @@
     'O silêncio é a sua oficina. Muito do que você realiza se prepara longe dos olhos, e pede recolhimento para nascer.'
   ];
 
-  /* Saturno, regente natural da sala 10, pela sala onde está: a dificuldade como pedra angular. [o que se vê nos outros, o que é seu]. */
+  /* Saturno, regente natural da casa 10, pela casa onde está: a dificuldade como pedra angular. [o que se vê nos outros, o que é seu]. */
   T.pedra = [null,
     ['pessoas duras, que parecem julgar você logo na chegada', 'uma presença firme, que não precisa de armadura'],
     ['quem controla os recursos ou não reconhece o seu valor', 'a certeza calma do que você vale'],

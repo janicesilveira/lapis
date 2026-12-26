@@ -356,8 +356,8 @@ o Sol é [o sol da probabilidade]
 Ascendente é [o sol da possibilidade]
 [O possível nem sempre é o provável]
 Sol [se integra ao seu signo complementar]
-a sala 12 guarda [o que a alma já foi]
-a sala 1 aponta [o que ela está se tornando]
+a casa 12 guarda [o que a alma já foi]
+a casa 1 aponta [o que ela está se tornando]
 [Diga o essencial] sem atropelar
 [Escute até o fim] antes
 [Diga o que sente] antes

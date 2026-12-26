@@ -72,7 +72,7 @@
     agua: 'Para uma alma de água, o ano é atravessado pela sensibilidade. A água conhece os outros por dentro: o trabalho do ano é proteger essa porosidade sem fechar a fonte.'
   };
 
-  /* "O que a alma pede neste ano": o Ascendente do ano e o seu regente esotérico (Alice Bailey), na sala onde ele cai. */
+  /* "O que a alma pede neste ano": o Ascendente do ano e o seu regente esotérico (Alice Bailey), na casa onde ele cai. */
   T.chave = [
     'Neste ano a alma pede <b>uma coragem que saiba por quê</b>. O impulso é seu; a direção, deixe que venha de um lugar mais quieto.',
     'Neste ano a alma pede <b>um desejo mais limpo</b>. O que você quer não é errado, só precisa ser olhado até mostrar o que há por trás dele.',
@@ -88,10 +88,10 @@
     'Neste ano a alma pede <b>entrega com os pés no chão</b>. Sentir com o outro é o seu dom, e voltar para si também faz parte dele.'
   ];
   T.chaveSala = [null,
-    'na sala 1, a da presença: comece por habitar por inteiro o que você já é', 'na sala 2, a do valor: comece por separar o que você tem do que você é', 'na sala 3, a da palavra: comece por uma conversa verdadeira',
-    'na sala 4, a das raízes: comece pela casa que você leva por dentro', 'na sala 5, a da criação: comece pelo que faz o seu coração brincar', 'na sala 6, a do serviço: comece pelo gesto que você repete todos os dias',
-    'na sala 7, a do encontro: comece por olhar de verdade quem está à sua frente', 'na sala 8, a das transformações: comece por abrir a mão do que já terminou', 'na sala 9, a da busca de sentido: comece por perguntar para quê',
-    'na sala 10, a da obra no mundo: comece por lembrar a quem o seu trabalho serve', 'na sala 11, a dos ideais: comece por quem sonha o mesmo sonho', 'na sala 12, a do silêncio: comece por alguns minutos sem explicar nada'
+    'na casa 1, a da presença: comece por habitar por inteiro o que você já é', 'na casa 2, a do valor: comece por separar o que você tem do que você é', 'na casa 3, a da palavra: comece por uma conversa verdadeira',
+    'na casa 4, a das raízes: comece pela casa que você leva por dentro', 'na casa 5, a da criação: comece pelo que faz o seu coração brincar', 'na casa 6, a do serviço: comece pelo gesto que você repete todos os dias',
+    'na casa 7, a do encontro: comece por olhar de verdade quem está à sua frente', 'na casa 8, a das transformações: comece por abrir a mão do que já terminou', 'na casa 9, a da busca de sentido: comece por perguntar para quê',
+    'na casa 10, a da obra no mundo: comece por lembrar a quem o seu trabalho serve', 'na casa 11, a dos ideais: comece por quem sonha o mesmo sonho', 'na casa 12, a do silêncio: comece por alguns minutos sem explicar nada'
   ];
 
   if (typeof module !== 'undefined') module.exports = T; else root.LapisTextosRS = T;

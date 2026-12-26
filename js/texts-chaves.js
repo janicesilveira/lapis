@@ -5,18 +5,18 @@
 
   /* A chave da alma: a casa do regente esotérico do Ascendente. */
   T.alma = [null,
-    'Está na sala 1, a da própria presença. A sua alma não pede que você vá longe: pede que seja inteiro o que você já é quando entra num lugar. O seu jeito de estar diante dos outros é o trabalho.',
-    'Está na sala 2, a do valor. A sua alma aprende com o que você tem, com o que ganha e com o que perde. A pergunta por trás do dinheiro e dos bens é sempre a mesma: o que, em você, não tem preço?',
-    'Está na sala 3, a da palavra. A sua alma trabalha nas conversas de todo dia, no que você lê, escreve, escuta e ensina. Uma palavra verdadeira, dita na hora certa, vale mais do que um grande gesto.',
-    'Está na sala 4, a das raízes. A sua alma trabalha para dentro, na casa, na família e na memória. Compreender de onde você veio, sem se prender ali, já é caminho espiritual.',
-    'Está na sala 5, a da criação. A sua alma quer dar à luz alguma coisa: uma obra, um filho, uma alegria. O que você cria com o coração, e não para agradar, é o que abre a porta.',
-    'Está na sala 6, a do serviço. A sua alma trabalha no que é pequeno e diário: o ofício, o corpo, o cuidado. O sagrado, para você, se esconde nas tarefas simples.',
-    'Está na sala 7, a do encontro. A sua alma se reconhece no espelho do outro. Uma relação honesta vale, para você, por muitos anos de busca solitária.',
-    'Está na sala 8, a das transformações. A sua alma cresce quando algo termina. As perdas e as crises, por mais que doam, foram os seus portais, e talvez você já saiba disso.',
-    'Está na sala 9, a da busca de sentido. A sua alma aprende por travessias: um estudo que muda tudo, uma viagem que é iniciação, uma fé que morre para que outra nasça. Os seus ideais não são enfeite, são direção.',
-    'Está na sala 10, a da obra no mundo. A sua alma pede responsabilidade diante dos outros. Não se trata de fama, mas de pôr o que você sabe a serviço de algo maior.',
-    'Está na sala 11, a dos amigos e dos ideais. A sua alma trabalha em grupo. Procure as pessoas que sonham o mesmo sonho: com elas, o que era só seu passa a ser de muitos.',
-    'Está na sala 12, a do silêncio. A sua alma trabalha longe dos olhos, no recolhimento, na oração, no cuidado com quem sofre. O que ninguém vê em você é, muitas vezes, o mais importante.'
+    'Está na casa 1, a da própria presença. A sua alma não pede que você vá longe: pede que seja inteiro o que você já é quando entra num lugar. O seu jeito de estar diante dos outros é o trabalho.',
+    'Está na casa 2, a do valor. A sua alma aprende com o que você tem, com o que ganha e com o que perde. A pergunta por trás do dinheiro e dos bens é sempre a mesma: o que, em você, não tem preço?',
+    'Está na casa 3, a da palavra. A sua alma trabalha nas conversas de todo dia, no que você lê, escreve, escuta e ensina. Uma palavra verdadeira, dita na hora certa, vale mais do que um grande gesto.',
+    'Está na casa 4, a das raízes. A sua alma trabalha para dentro, na casa, na família e na memória. Compreender de onde você veio, sem se prender ali, já é caminho espiritual.',
+    'Está na casa 5, a da criação. A sua alma quer dar à luz alguma coisa: uma obra, um filho, uma alegria. O que você cria com o coração, e não para agradar, é o que abre a porta.',
+    'Está na casa 6, a do serviço. A sua alma trabalha no que é pequeno e diário: o ofício, o corpo, o cuidado. O sagrado, para você, se esconde nas tarefas simples.',
+    'Está na casa 7, a do encontro. A sua alma se reconhece no espelho do outro. Uma relação honesta vale, para você, por muitos anos de busca solitária.',
+    'Está na casa 8, a das transformações. A sua alma cresce quando algo termina. As perdas e as crises, por mais que doam, foram os seus portais, e talvez você já saiba disso.',
+    'Está na casa 9, a da busca de sentido. A sua alma aprende por travessias: um estudo que muda tudo, uma viagem que é iniciação, uma fé que morre para que outra nasça. Os seus ideais não são enfeite, são direção.',
+    'Está na casa 10, a da obra no mundo. A sua alma pede responsabilidade diante dos outros. Não se trata de fama, mas de pôr o que você sabe a serviço de algo maior.',
+    'Está na casa 11, a dos amigos e dos ideais. A sua alma trabalha em grupo. Procure as pessoas que sonham o mesmo sonho: com elas, o que era só seu passa a ser de muitos.',
+    'Está na casa 12, a do silêncio. A sua alma trabalha longe dos olhos, no recolhimento, na oração, no cuidado com quem sofre. O que ninguém vê em você é, muitas vezes, o mais importante.'
   ];
 
   /* A chave pessoal: a qualidade do signo solar. */
@@ -162,7 +162,7 @@
     'dentro de casa, com os seus e com a sua história', 'no que você cria e ama sem pedir nada em troca', 'no trabalho simples e no cuidado com o corpo',
     'diante de alguém, numa relação de verdade', 'no que você aceita soltar e transformar', 'numa fé e num saber que você vive, e não só defende',
     'numa obra que os outros podem ver e usar', 'entre amigos, num projeto que é de muitos', 'no silêncio, no recolhimento e no cuidado com quem sofre'];
-  T.chaoTxt = '<b>Onde isso ganha chão: a sala {n}.</b> A Terra fica sempre diante do Sol: ali, o propósito vira vida concreta {txt}.';
+  T.chaoTxt = '<b>Onde isso ganha chão: a casa {n}.</b> A Terra fica sempre diante do Sol: ali, o propósito vira vida concreta {txt}.';
 
   /* A síntese: a alma dá o sentido, a personalidade dá os meios, e a via principal é o lugar do encontro. */
   T.sintese = 'O seu Ascendente em {asc} dá o <b>para quê</b>. O seu Sol em {sol} dá o <b>como</b>. A personalidade não é inimiga da alma: é a ferramenta que ela usa. E o lugar onde as duas se encontram, no seu mapa, é este: <b>{via}</b>. {fecho}';

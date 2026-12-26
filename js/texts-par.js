@@ -47,7 +47,7 @@
   };
   T.asp = { conjuncao: 'em conjunção com', sextil: 'em sextil com', quadratura: 'em quadratura com', trigono: 'em trígono com', oposicao: 'em oposição a' };
 
-  /* Casas: onde os planetas de um caem nas salas do outro. */
+  /* Casas: onde os planetas de um caem nas casas do outro. */
   T.casaPl = { sol: 'ilumina', lua: 'aquece', venus: 'embeleza', marte: 'agita', saturno: 'estrutura e testa', jupiter: 'expande' };
 
   T.nodo = 'Quando o Nodo de uma pessoa toca um planeta pessoal da outra, a astrologia esotérica fala em laço de alma: um encontro que parece marcado. O Nodo Norte aponta para o que a relação veio construir; o Nodo Sul, para uma familiaridade antiga, como se vocês já se conhecessem.';

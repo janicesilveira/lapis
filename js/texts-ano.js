@@ -6,7 +6,7 @@
 (function (root) {
   const T = {};
 
-  /* As salas como campos de consciência. Completa "a sala 6, a ...". */
+  /* As casas como campos de consciência. Completa "a casa 6, a ...". */
   T.sala = [null, 'da presença', 'do valor', 'da palavra', 'das raízes', 'da criação', 'do serviço', 'do encontro', 'da transformação', 'da busca de sentido', 'da obra no mundo', 'dos ideais', 'do silêncio'];
 
   /* Profecção anual (Vettius Valens, século II) lida como o campo onde a alma trabalha neste ano. */
@@ -57,7 +57,7 @@
     saturno: 'Ele é o senhor das portas, o mestre que oferece oportunidade a quem aceita responsabilidade. Ensina que limite também é forma, e que sem forma a luz não pousa.'
   };
 
-  /* Uma sala que concentra os chamados: a via do ano. */
+  /* Uma casa que concentra os chamados: a via do ano. */
   T.fio = [null,
     'Seja qual for o assunto de fora, a pergunta de dentro é uma só: quem é você, antes de qualquer resposta?', 'Seja qual for o assunto de fora, a pergunta de dentro é uma só: o que em você não tem preço?', 'Seja qual for o assunto de fora, a pergunta de dentro é uma só: que verdade pede a sua voz?',
     'Seja qual for o assunto de fora, a pergunta de dentro é uma só: onde você se sente em casa em si?', 'Seja qual for o assunto de fora, a pergunta de dentro é uma só: o que quer nascer por meio de você?', 'Seja qual for o assunto de fora, a pergunta de dentro é uma só: a quem serve o que você faz?',
@@ -65,7 +65,7 @@
     'Seja qual for o assunto de fora, a pergunta de dentro é uma só: que obra leva a assinatura da sua alma?', 'Seja qual for o assunto de fora, a pergunta de dentro é uma só: com quem você partilha o mesmo ideal?', 'Seja qual for o assunto de fora, a pergunta de dentro é uma só: o que o silêncio sabe a seu respeito?'
   ];
 
-  /* Júpiter (onde a alma se abre) e Saturno (onde ela amadurece) pelas salas. */
+  /* Júpiter (onde a alma se abre) e Saturno (onde ela amadurece) pelas casas. */
   T.jup = [null,
     '<b>Quando você se permite ser</b>, sem encolher para caber.', '<b>Quando você reconhece a abundância que já existe</b>, e a deixa circular.', '<b>Quando você aprende com humildade</b> e ensina com simplicidade.', '<b>Na intimidade da sua casa interior</b>, onde nada precisa ser provado.',
     '<b>Pela alegria</b>. Criar, para você, é uma forma de oração.', '<b>Pelas mãos</b>. O amor cabe inteiro numa tarefa bem feita.', '<b>Diante do outro</b>, quando você o vê como alma também.', '<b>Na confiança</b>, quando você deixa de vigiar o que sente.',
@@ -141,7 +141,7 @@
     saturno: 'Saturno reencontra o lugar que ocupava quando você nasceu. A alma pergunta, com seriedade e amor: esta vida que você construiu é sua?'
   };
 
-  /* Mês a mês: a luz do signo em que o Sol caminha e a sala que ela ilumina. */
+  /* Mês a mês: a luz do signo em que o Sol caminha e a casa que ela ilumina. */
   T.luz = [
     'É o <b>primeiro impulso</b>, a hora em que a alma decide nascer.', 'O <b>olho se abre</b>, e a matéria se revela sagrada.', 'Dois irmãos conversam em você: <b>o que passa e o que fica</b>.', 'A alma constrói <b>um abrigo</b> para morar no mundo.',
     'O <b>coração desperta</b> e sabe quem é.', 'Algo divino <b>cresce em segredo</b>, no que é humilde.', 'Entre uma respiração e outra, os opostos se olham. É o tempo da <b>pausa</b>.', 'Na <b>prova</b>, a alma se descobre mais forte do que o medo.',
@@ -151,7 +151,7 @@
     'Como é estar em si, sem nenhum papel?', 'O que continuaria tendo valor se ninguém mais o visse?', 'Antes de falar, escute de onde vem a voz.', 'Agradeça aos que vieram antes, e sinta-se livre.',
     'Que alegria é só sua, e pede espaço?', 'Escolha um gesto de todo dia e faça-o como quem reza.', 'O que você vê no outro que também mora em você?', 'Fique ao lado do que se transforma, sem apressar.',
     'Para onde aponta o seu desejo mais limpo?', 'O que na sua obra é oferta, e o que ainda é prova?', 'Por que futuro o seu coração já trabalha?', 'Dê ao silêncio alguns minutos por dia, sem pedir nada.'];
-  T.mesmaSala = ['A sala é a mesma do mês anterior. Escute se algo amadureceu ali.', 'A sala se repete. Fique um pouco mais, há camadas aqui.', 'A sala não muda. Muda quem olha.'];
+  T.mesmaSala = ['A casa é a mesma do mês anterior. Escute se algo amadureceu ali.', 'A casa se repete. Fique um pouco mais, há camadas aqui.', 'A casa não muda. Muda quem olha.'];
 
   /* Eclipses: solar, a luz de fora se cala; lunar, a memória se cala. */
   T.solar = ['No eclipse solar, a luz de fora se cala por um instante. Acenda a de dentro.', 'De novo o Sol se cobre. O que em você continua brilhando sem ele?', 'Mais uma vez a luz se recolhe, e a alma aprende a ver no escuro.'];
@@ -164,7 +164,7 @@
   /* O que cada ponto é em você. */
   T.ser = { sol: 'quem você é', lua: 'a sua memória', mercurio: 'a sua mente', venus: 'o seu amor', marte: 'a sua vontade', jupiter: 'a sua fé', saturno: 'a sua maturidade', asc: 'o chamado da alma', mc: 'a sua vocação' };
 
-  /* Para refletir: a pergunta da sala do ano. */
+  /* Para refletir: a pergunta da casa do ano. */
   T.pergSala = [null,
     'O que muda em você quando não precisa ser ninguém?', 'O que você continua segurando por medo, e não por amor?', 'Que palavra sua ainda não teve coragem de nascer?', 'O que você herdou que já pode agradecer, e devolver?',
     'O que você criaria se ninguém fosse olhar?', 'O que há de sagrado no que você faz todos os dias?', 'Em que relação você consegue aparecer por inteiro?', 'O que já terminou, e você ainda carrega?',

@@ -19,20 +19,20 @@
     { nome: 'Peixes', sol: 'Sua essência é mística: dissolver fronteiras, sentir o todo, servir pela compaixão e pela arte.', lua: 'Você absorve o que os outros sentem como uma esponja. Precisa de silêncio, água e espiritualidade para se limpar.', asc: 'Você chega ao mundo com suavidade e empatia. As pessoas confiam em você sem saber por quê.', oferece: 'compaixão e imaginação', pede: 'limites e chão', pergunta: 'O que é seu e o que é do outro naquilo que você sente?' }
   ];
 
-  /* As 12 salas da vida: o campo de experiência de cada casa, na linha de Howard Sasportas. */
+  /* As 12 casas da vida: o campo de experiência de cada casa, na linha de Howard Sasportas. */
   T.casa = [null,
-    { nome: 'A porta de entrada', campo: 'o corpo, a aparência e o jeito de começar as coisas', texto: 'É a sala onde você se apresenta. Fala do corpo, da vitalidade e da maneira espontânea de reagir à vida.' },
-    { nome: 'O cofre', campo: 'os recursos, o dinheiro e o senso de valor próprio', texto: 'É a sala do que você possui e do que você vale. Inclui talentos, bens e a segurança que a terra dá.' },
-    { nome: 'A sala de estudos', campo: 'a mente, a palavra, os irmãos e o entorno próximo', texto: 'É a sala da comunicação do dia a dia: aprender, escrever, conversar, transitar pelo bairro e pela cidade.' },
-    { nome: 'O porão das raízes', campo: 'a casa, a família, a origem e a memória ancestral', texto: 'É a sala mais íntima e mais funda. Guarda a herança emocional da família e o lugar onde você se recolhe.' },
-    { nome: 'O jardim', campo: 'o amor, a criatividade, o prazer e os filhos', texto: 'É a sala onde o coração brinca e cria. Fala de romances, de filhos, de arte e de tudo o que fazemos por alegria.' },
-    { nome: 'A oficina', campo: 'o trabalho diário, a saúde, os hábitos e o serviço', texto: 'É a sala do cotidiano: rotina, corpo, ofício e a arte de colocar a vida em ordem para servir bem.' },
-    { nome: 'A sala de encontro', campo: 'o casamento, as parcerias e os inimigos declarados', texto: 'É a sala do outro. Mostra o que buscamos e o que projetamos em quem caminha ao nosso lado.' },
-    { nome: 'A câmara secreta', campo: 'as crises, a sexualidade, as heranças e a transformação', texto: 'É a sala da intimidade profunda e do que é partilhado. Fala de morte e renascimento simbólicos.' },
-    { nome: 'O templo', campo: 'a filosofia, a fé, as viagens longas e o ensino superior', texto: 'É a sala da busca de sentido. Abre a visão para outras culturas, outras ideias e o sagrado.' },
-    { nome: 'O alto da torre', campo: 'a carreira, a vocação, a reputação e o lugar no mundo', texto: 'É a sala mais visível do mapa. Mostra o que você veio realizar diante dos outros.' },
-    { nome: 'O salão dos amigos', campo: 'os amigos, os grupos, os ideais e os projetos de futuro', texto: 'É a sala da tribo e dos sonhos coletivos. Fala de pertencimento e de colaboração.' },
-    { nome: 'O santuário', campo: 'o inconsciente, o retiro, a espiritualidade e o que fica oculto', texto: 'É a sala do bastidor da alma. Guarda o que não mostramos, o que herdamos sem saber e a ligação com o todo.' }
+    { nome: 'A porta de entrada', campo: 'o corpo, a aparência e o jeito de começar as coisas', texto: 'É a casa onde você se apresenta. Fala do corpo, da vitalidade e da maneira espontânea de reagir à vida.' },
+    { nome: 'O cofre', campo: 'os recursos, o dinheiro e o senso de valor próprio', texto: 'É a casa do que você possui e do que você vale. Inclui talentos, bens e a segurança que a terra dá.' },
+    { nome: 'A biblioteca', campo: 'a mente, a palavra, os irmãos e o entorno próximo', texto: 'É a casa da comunicação do dia a dia: aprender, escrever, conversar, transitar pelo bairro e pela cidade.' },
+    { nome: 'O porão das raízes', campo: 'a casa, a família, a origem e a memória ancestral', texto: 'É a casa mais íntima e mais funda. Guarda a herança emocional da família e o lugar onde você se recolhe.' },
+    { nome: 'O jardim', campo: 'o amor, a criatividade, o prazer e os filhos', texto: 'É a casa onde o coração brinca e cria. Fala de romances, de filhos, de arte e de tudo o que fazemos por alegria.' },
+    { nome: 'A oficina', campo: 'o trabalho diário, a saúde, os hábitos e o serviço', texto: 'É a casa do cotidiano: rotina, corpo, ofício e a arte de colocar a vida em ordem para servir bem.' },
+    { nome: 'O encontro', campo: 'o casamento, as parcerias e os inimigos declarados', texto: 'É a casa do outro. Mostra o que buscamos e o que projetamos em quem caminha ao nosso lado.' },
+    { nome: 'A câmara secreta', campo: 'as crises, a sexualidade, as heranças e a transformação', texto: 'É a casa da intimidade profunda e do que é partilhado. Fala de morte e renascimento simbólicos.' },
+    { nome: 'O templo', campo: 'a filosofia, a fé, as viagens longas e o ensino superior', texto: 'É a casa da busca de sentido. Abre a visão para outras culturas, outras ideias e o sagrado.' },
+    { nome: 'O alto da torre', campo: 'a carreira, a vocação, a reputação e o lugar no mundo', texto: 'É a casa mais visível do mapa. Mostra o que você veio realizar diante dos outros.' },
+    { nome: 'O salão dos amigos', campo: 'os amigos, os grupos, os ideais e os projetos de futuro', texto: 'É a casa da tribo e dos sonhos coletivos. Fala de pertencimento e de colaboração.' },
+    { nome: 'O santuário', campo: 'o inconsciente, o retiro, a espiritualidade e o que fica oculto', texto: 'É a casa do bastidor da alma. Guarda o que não mostramos, o que herdamos sem saber e a ligação com o todo.' }
   ];
   T.planetaPapel = { sol: 'o seu propósito', lua: 'as suas emoções e necessidades', mercurio: 'a sua mente e a sua palavra', venus: 'o seu jeito de amar e de dar valor', marte: 'a sua coragem e o seu desejo', jupiter: 'a sua fé e o seu crescimento', saturno: 'as suas lições e a sua disciplina', urano: 'a sua originalidade', netuno: 'a sua sensibilidade e os seus sonhos', plutao: 'o seu poder de transformação', quiron: 'a sua ferida e o seu dom de cura', nodoNorte: 'o seu caminho de crescimento' };
 
@@ -127,7 +127,7 @@
     ['sentir-se de fora, mesmo entre amigos', 'poucos laços, fiéis, a serviço de algo que é de todos'],
     ['isolar-se com uma culpa que não tem nome', 'o silêncio como retiro, e não como prisão']
   ];
-  /* As duas maneiras de viver uma sala cheia: onde ela prende e onde liberta (casas no blog LOGOS). */
+  /* As duas maneiras de viver uma casa cheia: onde ela prende e onde liberta (casas no blog LOGOS). */
   T.salaDois = [null,
     ['girar em torno de si', 'dar corpo ao que a alma veio começar'],
     ['ter para se sentir em segurança', 'saber o que vale e deixar circular'],
@@ -147,11 +147,11 @@
   T.plutaoCasa = [null,
     'Plutão na porta de entrada: uma presença intensa que assusta e atrai. A sombra é o medo do próprio poder.',
     'Plutão no cofre: o valor próprio passa por crises e reconstruções. A sombra é o apego ou a culpa em relação ao dinheiro.',
-    'Plutão na sala de estudos: palavras com força de transformação. A sombra são segredos e pensamentos obsessivos.',
+    'Plutão na biblioteca: palavras com força de transformação. A sombra são segredos e pensamentos obsessivos.',
     'Plutão no porão das raízes: há histórias de família não contadas. A sombra mora na herança emocional dos antepassados.',
     'Plutão no jardim: amores e criações intensos, que transformam. A sombra é o controle no lugar da entrega.',
     'Plutão na oficina: o corpo e o trabalho como campo de transformação. A sombra é a compulsão por controle e perfeição.',
-    'Plutão na sala de encontro: relações que transformam a fundo. A sombra é projetar o próprio poder no outro.',
+    'Plutão no encontro: relações que transformam a fundo. A sombra é projetar o próprio poder no outro.',
     'Plutão na câmara secreta: profundidade e capacidade de renascer. A sombra é o medo de perder o controle e a confiança.',
     'Plutão no templo: crenças que morrem e renascem. A sombra é o fanatismo ou a descrença ferida.',
     'Plutão no alto da torre: vocação de transformar o coletivo. A sombra é a luta por poder e reconhecimento.',

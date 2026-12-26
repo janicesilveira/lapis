@@ -60,11 +60,11 @@
     // via
     const v = X.via[c.via];
     const partes = [];
-    if (c.moram.length) partes.push(`Na sala ${c.via} do seu mapa ${c.moram.length > 1 ? 'estão' : 'está'} ${lista(c.moram.map(com))}.`);
-    if (c.passam.length) partes.push(`Ela abre em ${S[c.porta]}, o mesmo signo onde ${c.passam.length > 1 ? 'estão' : 'está'} ${lista(c.passam.map(com))}, na sala ${(c.via + 10) % 12 + 1}. Um signo passa por duas salas, e assim o que você vive em uma continua na outra.`);
+    if (c.moram.length) partes.push(`Na casa ${c.via} do seu mapa ${c.moram.length > 1 ? 'estão' : 'está'} ${lista(c.moram.map(com))}.`);
+    if (c.passam.length) partes.push(`Ela abre em ${S[c.porta]}, o mesmo signo onde ${c.passam.length > 1 ? 'estão' : 'está'} ${lista(c.passam.map(com))}, na casa ${(c.via + 10) % 12 + 1}. Um signo passa por duas casas, e assim o que você vive em uma continua na outra.`);
     else if (c.porta === c.sS && !c.moram.includes('sol')) partes.push(`Ela abre em ${S[c.sS]}, o signo do seu Sol.`);
     const perto = c.perto.filter(k => !c.passam.includes(k));
-    if (perto.length) { const q = lista(perto.map(com)); partes.push(`${q[0].toUpperCase() + q.slice(1)} ${perto.length > 1 ? 'ficam' : 'fica'} bem junto da porta desta sala, e por isso ${perto.length > 1 ? 'falam' : 'fala'} alto nela.`); }
+    if (perto.length) { const q = lista(perto.map(com)); partes.push(`${q[0].toUpperCase() + q.slice(1)} ${perto.length > 1 ? 'ficam' : 'fica'} bem junto da porta desta casa, e por isso ${perto.length > 1 ? 'falam' : 'fala'} alto nela.`); }
     const porque = partes.join(' ');
     const seg = c.segunda ? ` Logo atrás vem outra via, quase com a mesma força: ${X.via[c.segunda].nome}. As duas se misturam na sua vida.` : '';
 
@@ -84,16 +84,16 @@
     const pt = X.ponte[c.sS], casaTerra = L.houseOf(lonTerra, H.cusps);
     let ponte = `<h3>A ponte: todos os signos</h3><p>${X.pontePeixes}</p>`;
     if (pt) {
-      // onde a ponte está no mapa: a sala que abre nesse signo (ou a que o contém) e os planetas que estão nele
+      // onde a ponte está no mapa: a casa que abre nesse signo (ou a que o contém) e os planetas que estão nele
       const abre = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(n => L.signOf(H.cusps[n - 1]) === pt.s);
       const nela = ['sol', 'lua', 'mercurio', 'venus', 'marte', 'jupiter', 'saturno', 'urano', 'netuno', 'plutao'].filter(k => L.signOf(P[k].lon) === pt.s);
       const sala = abre.length ? abre[0] : L.houseOf(pt.s * 30 + 15, H.cusps);
-      const onde = `${S[pt.s]} ${abre.length ? 'abre' : 'fica dentro d'}${abre.length ? ' ' : ''}a sala ${sala} (${T.casa[sala].campo})${nela.length ? `, e nele ${nela.length > 1 ? 'estão' : 'está'} ${lista(nela.map(k => com(k) + (casa(k) !== sala ? `, na sala ${casa(k)}` : '')))}` : ''}`;
+      const onde = `${S[pt.s]} ${abre.length ? 'abre' : 'fica dentro d'}${abre.length ? ' ' : ''}a casa ${sala} (${T.casa[sala].campo})${nela.length ? `, e nele ${nela.length > 1 ? 'estão' : 'está'} ${lista(nela.map(k => com(k) + (casa(k) !== sala ? `, na casa ${casa(k)}` : '')))}` : ''}`;
       ponte = `<h3>A ponte: ${S[pt.s]}</h3>
  <p>${X.ponteTxt.replace('{sol}', S[c.sS]).replace('{oposto}', S[op]).replace('{por}', pt.por)}</p>
  <ul class="pontos"><li><b>O que ${S[pt.s]} faz por ${S[c.sS]}:</b> ${pt.vai}.</li><li><b>Como ele leva a ${S[op]}:</b> ${pt.chega}.</li><li><b>No seu mapa:</b> ${onde}. É por aí que você encontra essa ajuda.</li></ul>`;
     }
-    // com Ascendente em Sagitário a Terra já é a chave da alma, e a sala dela foi dita lá
+    // com Ascendente em Sagitário a Terra já é a chave da alma, e a casa dela foi dita lá
     const chao = c.alma === 'terra' ? '' : `<li>${X.chaoTxt.replace('{n}', casaTerra).replace('{txt}', X.chao[casaTerra])}</li>`;
 
     const ondeAlma = c.alma === 'vulcano' ? 'e com Vulcano, que caminha junto do Sol' : `e com ${com(c.alma)} em ${sg(c.lonAlma)}`;
@@ -104,7 +104,7 @@
  <p>${X.alma[c.casaAlma]}</p>
  ${c.fronteira ? `<p>O seu Ascendente está no finzinho de ${S[c.sA]}. Leia também o que se diz de ${S[(c.sA + 1) % 12]}: poucos minutos de diferença na hora mudam o signo, e as duas qualidades se misturam.</p>` : ''}
  <h3>A chave pessoal</h3>
- <p>Tem a ver com o seu Sol em <b>${S[c.sS]}</b>, na sala ${c.casaSol}${c.pessoal === 'sol' ? '' : `, e com ${com(c.pessoal)}, que cuida dele em ${sg(c.lonPessoal)}, ${c.casaPessoal === c.casaSol ? 'na mesma sala' : `na sala ${c.casaPessoal}`}`}.${c.solPassa ? ` No seu mapa, ${S[c.sS]} passa pelas salas ${c.casaSol} e ${c.solPassa}, e por isso a sua força pessoal toca as duas.` : ''} ${X.sol[c.sS]} ${X.pessoal[c.casaPessoal]}</p>
+ <p>Tem a ver com o seu Sol em <b>${S[c.sS]}</b>, na casa ${c.casaSol}${c.pessoal === 'sol' ? '' : `, e com ${com(c.pessoal)}, que cuida dele em ${sg(c.lonPessoal)}, ${c.casaPessoal === c.casaSol ? 'na mesma casa' : `na casa ${c.casaPessoal}`}`}.${c.solPassa ? ` No seu mapa, ${S[c.sS]} passa pelas casas ${c.casaSol} e ${c.solPassa}, e por isso a sua força pessoal toca as duas.` : ''} ${X.sol[c.sS]} ${X.pessoal[c.casaPessoal]}</p>
  <ul class="pontos"><li><b>Quando age por hábito:</b> ${X.passagem[c.sS][0]}.</li><li><b>Quando a alma conduz:</b> ${X.passagem[c.sS][1]}.</li></ul>
  <h3>Como as duas chaves conversam</h3>
  <p>${conv}</p>
