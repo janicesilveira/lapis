@@ -1,4 +1,4 @@
-/* Lápis — páginas de artigo: céu do topo, ouvir em voz alta e mandar para alguém. */
+/* Lápis — páginas de artigo: céu do topo e mandar para alguém. */
 (function (root) {
   /* O mesmo céu da página inicial, parado. */
   for (const cv of document.querySelectorAll('canvas.stars')) {
@@ -19,7 +19,6 @@
   const titulo = art.querySelector('h1').textContent, slug = art.dataset.slug;
   const medir = (n, p) => { if (root.LapisMedida) root.LapisMedida.track(n, p); };
   medir('artigo_aberto', { artigo: slug });
-  root.LapisLeitor.attach(art);
 
   /* No celular abre a lista de aplicativos do aparelho; no computador, o WhatsApp. */
   document.getElementById('art-mandar').onclick = async () => {

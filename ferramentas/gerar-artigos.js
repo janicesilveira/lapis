@@ -97,7 +97,7 @@ const cartao = (a, base) => `<li><a class="art-c" href="${base}${a.slug}/"><span
 
 function artigo(a) {
   return pagina({
-    titulo: a.titulo, resumo: a.resumo, url: `artigos/${a.slug}/`, tipo: 'article', base: '../../', scripts: ['leitor', 'artigo'],
+    titulo: a.titulo, resumo: a.resumo, url: `artigos/${a.slug}/`, tipo: 'article', base: '../../', scripts: ['artigo'],
     main: `<main id="artigo" data-slug="${a.slug}">
 <article>
 <header class="art-h sky"><canvas class="stars" aria-hidden="true"></canvas><div class="narrow">

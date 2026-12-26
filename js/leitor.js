@@ -44,7 +44,7 @@
     const r = el.getBoundingClientRect();
     if (r.top < 90 || r.bottom > innerHeight - 170) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     const sec = el.closest('details.acc'); const t = sec && sec.querySelector('.acc-t');
-    ui.querySelector('.lt-s').textContent = t ? t.textContent : rel.id === 'artigo' ? 'Artigo' : 'Início';
+    ui.querySelector('.lt-s').textContent = t ? t.textContent : 'Início';
     const sid = sec ? sec.id.replace('acc-', '') : 'inicio';
     if (sid !== ouvida && window.LapisMedida) { ouvida = sid; LapisMedida.track('trecho_ouvido', { secao: sid }); }
   }
@@ -124,7 +124,7 @@
           obs.disconnect(); if (ui.classList.contains('hidden')) dica(true);
         }, { rootMargin: '0px 0px -60% 0px' });
         obs.observe(alvo);
-      } else if (alvo) dica(true); // no artigo não há partes, e a dica não se aplica
+      } else dica(true);
     }
     ui.querySelector('.lt-vel').onclick = e => { const v = [1, 1.25, 1.5, 0.85]; rate = v[(v.indexOf(rate) + 1) % v.length]; e.currentTarget.textContent = String(rate).replace('.', ',') + '×'; if (playing) { parts = parts.slice(pi); pi = 0; tocar(); } };
     // tocar num parágrafo: ouvir a partir dali
@@ -139,7 +139,7 @@
     });
   }
   function aviso(t) { const a = ui.querySelector('.lt-s'); const old = a.textContent; a.textContent = t; setTimeout(() => { if (a.textContent === t) marcarTitulo(); }, 2500); }
-  function marcarTitulo() { const el = blocks[idx]; const d = el && el.closest('details.acc'); const t = d && d.querySelector('.acc-t'); ui.querySelector('.lt-s').textContent = t ? t.textContent : rel.id === 'artigo' ? 'Artigo' : 'Início'; }
+  function marcarTitulo() { const el = blocks[idx]; const d = el && el.closest('details.acc'); const t = d && d.querySelector('.acc-t'); ui.querySelector('.lt-s').textContent = t ? t.textContent : 'Início'; }
   function dica(on) {
     let c = rel.querySelector('.ouvir-dica');
     if (!on) { if (c) c.remove(); try { localStorage.setItem('lapis-dica-ouvir', '1'); } catch { } return; }

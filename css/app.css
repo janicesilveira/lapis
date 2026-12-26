@@ -865,5 +865,4 @@ p>.rot{margin-top:28px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 .art-fim h2{font-size:clamp(28px,3.6vw,38px)}
 #artigo .lead,#artigos-lista .lead{margin-bottom:18px}
 body:has(#artigo) .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-#artigo.leitor-on .art-t :is(p,li,h2,blockquote){cursor:pointer}
 .art-h~.band,#artigos-lista .band{padding-top:clamp(36px,5vw,60px)}
