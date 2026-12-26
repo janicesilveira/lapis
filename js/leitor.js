@@ -1,4 +1,6 @@
-/* Lápis — leitura em voz alta do relatório (Web Speech API, no próprio aparelho).
+/* DESLIGADO em 26/12/2026: o index.html não carrega este arquivo. Guardado para quando houver uma voz melhor.
+   Para religar, voltar a carregá-lo antes de js/pdf.js; o app.js já o procura.
+   Lápis — leitura em voz alta do relatório (Web Speech API, no próprio aparelho).
    Play, pausa, avançar e voltar trecho, velocidade, e tocar em qualquer parágrafo para ouvir dali. */
 (function (root) {
   const synth = root.speechSynthesis;

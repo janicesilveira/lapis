@@ -1,7 +1,7 @@
 /* Lápis — busca do site: leituras, signos, planetas, casas, glossário, perguntas e a leitura que estiver aberta.
    Tudo acontece no aparelho; o que a pessoa digita não é enviado nem guardado.
 
-   Artigos (futuro): basta um script, carregado antes deste, que preencha
+   Artigos: js/artigos.js, montado por ferramentas/gerar-artigos.js e carregado antes deste, preenche
      window.LAPIS_ARTIGOS = [{ titulo, resumo, texto, url, palavras }]
    e o grupo "Artigos" aparece sozinho nos resultados. Só titulo e url são obrigatórios. */
 (function (root) {

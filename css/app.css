@@ -842,3 +842,27 @@ p>.rot{margin-top:28px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 /* símbolos pequenos nos títulos da Vocação (js/figuras.js) */
 .simb{width:20px;height:20px;margin-right:10px;vertical-align:-2px;fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .soul .simb{stroke:var(--gold-l)}
+
+/* artigos: lista e página de leitura (montadas por ferramentas/gerar-artigos.js) */
+.art-l{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.art-c{display:flex;gap:16px;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;transition:border-color .15s}
+.art-c:hover{border-color:var(--gold)}
+.art-c b{font:600 clamp(21px,2.4vw,25px)/1.15 var(--disp)}
+.art-c small{font-size:13.5px;color:var(--soft);margin-top:4px}
+.art-tema{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.art-todos{display:inline-block;margin-top:14px;padding:12px 0;font-weight:600}
+.top a.pill{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.art-h{padding:clamp(28px,5vw,60px) max(5vw,18px) clamp(36px,5vw,60px)}
+.art-h h1{color:#fff;font-size:clamp(38px,5.4vw,60px);text-wrap:balance}
+.art-h .meta{margin:0}
+.art-volta{display:inline-block;color:#dfe3f7;text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;margin-bottom:18px}
+.art-t{font-size:18.5px;line-height:1.75}
+.art-t h2{font-size:clamp(27px,3.2vw,34px);line-height:1.15;margin:1.5em 0 .5em}
+.art-t blockquote{margin:1.6em 0}
+.art-t .pontos{gap:12px;margin-bottom:1.3em}.art-t .pontos li::before{top:.7em}
+.art-pratica{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:26px clamp(20px,4vw,32px) 14px;margin:2.2em 0}
+.art-pratica h2{margin-top:0}
+.art-fim h2{font-size:clamp(28px,3.6vw,38px)}
+#artigo .lead,#artigos-lista .lead{margin-bottom:18px}
+body:has(#artigo) .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.art-h~.band,#artigos-lista .band{padding-top:clamp(36px,5vw,60px)}
