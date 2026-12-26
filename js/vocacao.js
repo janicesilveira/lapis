@@ -40,7 +40,7 @@
      mais fortes da carta são citadas com signo e casa; o grau só entra quando a ligação é quase exata. */
   const LENTOS = ['jupiter', 'saturno', 'urano', 'netuno', 'plutao'], NUM = ['', '', '', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez'];
   function pelaAlma(r, L, T, TA, NM, sA, sM, sS) {
-    const { P, H, casa } = r, S = L.SIGNS;
+    const { P, H, casa } = r, S = L.SIGNS, F = root.LapisFiguras;
     const ART = { sol: 'o Sol', lua: 'a Lua', terra: 'a Terra', vulcano: 'Vulcano', nodoNorte: 'o Nodo Norte', asc: 'o Ascendente', mc: 'o Meio do Céu' };
     const com = k => ART[k] || NM[k], cap = s => s[0].toUpperCase() + s.slice(1);
     const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
@@ -68,7 +68,7 @@
     const peso = k => k === ceu(alma) ? 3 : k === ceu(obra) || k === comum ? 2.5 : ['sol', 'lua', 'asc', 'mc'].includes(k) ? 2 : k === 'saturno' ? 1.5 : 1;
     const junto = (a, b) => [ceu(alma), ceu(obra)].includes(a) && [ceu(alma), ceu(obra)].includes(b) && a !== b; // já dito acima
     const NOMEASP = { conjuncao: 'em conjunção', sextil: 'em sextil', quadratura: 'em quadratura', trigono: 'em trígono', oposicao: 'em oposição' };
-    const usados = {}; let citados = 0;
+    const usados = {}, linhas = []; let citados = 0;
     for (const x of r.asp.map(x => ({ x, p: (peso(x.p1) + peso(x.p2)) / (x.orb + 1) * (x.tipo === 'tens' ? 1.2 : 1) })).sort((a, b) => b.p - a.p).map(o => o.x)) {
       if (citados === 4) break;
       const { p1, p2, key } = x, ang = ['asc', 'mc'].includes(p2) ? p2 : null, flui = x.tipo !== 'tens';
@@ -83,21 +83,29 @@
         txt = t[flui ? 1 : 0];
       }
       const alvo = com(p2) + (ang ? ` em ${S[L.signOf(H[ang])]}` : '');
-      itens.push(`<b>${cap(com(p1))} ${NOMEASP[key]} ${key === 'oposicao' ? ao(alvo) : 'com ' + alvo}</b> (${ang ? `${NM[p1]} ${em(p1)}` : `${NM[p1]} ${em(p1)}; ${NM[p2]} ${em(p2)}`}). ${x.orb < 1 ? 'É uma ligação quase exata, das mais fortes da carta. ' : ''}${txt}`); citados++;
+      itens.push(`<b>${cap(com(p1))} ${NOMEASP[key]} ${key === 'oposicao' ? ao(alvo) : 'com ' + alvo}</b> (${ang ? `${NM[p1]} ${em(p1)}` : `${NM[p1]} ${em(p1)}; ${NM[p2]} ${em(p2)}`}). ${x.orb < 1 ? 'É uma ligação quase exata, das mais fortes da carta. ' : ''}${txt}`); citados++; linhas.push([p1, p2, flui]);
     }
 
+    const naRoda = {}; // só o que o texto cita
+    for (const k of [...(cheia ? cheia[1] : []), ...alto, ...linhas.flat().filter(k => typeof k === 'string')]) naRoda[k] = ['asc', 'mc'].includes(k) ? H[k] : P[k].lon;
+    const reg = k => ({ k, nome: cap(com(k)), signo: L.signOf(lon(k)), casa: casaDe(k) });
     const na4 = DEZ.filter(k => casa[k] === 4), pd = T.pedra[casa.saturno];
     const antes = `<h3>O destino dessa essência: Meio do Céu em ${S[sM]}</h3>
  <p>Na astrologia esotérica, a essência que nasce na casa 1 encontra o seu melhor destino na casa 10. O seu Ascendente em ${S[sA]} diz o que a alma veio ser. O seu Meio do Céu em ${S[sM]} diz em que obra isso pode tomar corpo.</p>
+ ${F.destino(S, sA, sM)}
  <ul class="pontos"><li><b>Quando a ambição conduz:</b> ${T.obra[sM][0]}.</li><li><b>Quando a alma conduz:</b> ${T.obra[sM][1]}.</li></ul>
  <h3>Quem cuida da sua obra</h3>
+ ${F.guardas(S, sM, reg(comum), reg(obra))}
  <p>${guardas}</p>
  <p>${encontro}</p>
  <h3>Da raiz ao fruto</h3>
+ ${F.arvore(S, (sM + 6) % 12, sM)}
  <p>A casa 4 guarda o talento que veio com você, e a casa 10 faz dele uma ação consciente. ${T.raiz[sM]}${na4.length ? ` Na sua casa 4 ${na4.length > 1 ? 'estão' : 'está'} ${lista(na4.map(com))}: também essa herança pede para virar obra.` : ''}</p>
  ${itens.length ? `<h3>As relações que marcam a sua carta</h3>
+ ${F.relacoes(H, naRoda, linhas, [...(cheia ? [cheia[0]] : []), ...(alto.length ? [10] : [])])}
  <ul class="pontos relacoes">${itens.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
  <h3>A pedra angular: Saturno na casa ${casa.saturno}</h3>
+ ${F.arco(casa.saturno)}
  <p>Saturno é o regente natural da vocação, e a dificuldade que ele traz é uma oportunidade de parar e escutar o coração antes de seguir. Costumamos ver nos outros o que ele guarda em nós.</p>
  <ul class="pontos"><li><b>O que pode aparecer fora:</b> ${pd[0]}.</li><li><b>O que é seu e quer nascer:</b> ${pd[1]}.</li></ul>`;
     const quem = (T.serve[sA].match(/<b>(.*?)<\/b>/) || [])[1];
@@ -110,6 +118,7 @@
     const T = root.LapisTextosVocacao, TA = root.LapisTextosAlma, T2 = root.LapisTextosAlma2, TY = root.LapisTextosAno, UI = root.LapisUI;
     const r = root.LapisAlma.compute(b);
     const { P, H, sign } = r;
+    const F = root.LapisFiguras;
     const NM = C.NM, gl = k => C.vs(C.GL[k]), S = TA.signo;
     const sM = L.signOf(H.mc), sS = sign('sol'), sA = L.signOf(H.asc);
     const reg = T2.regente[sM], casaReg = r.casa[reg];
@@ -179,6 +188,7 @@
  <h2>O chamado</h2>
  <p>${T.intro}</p>
  <ul class="pontos">${T.introPontos.map(([a, t]) => `<li><b>${a}</b> ${t}</li>`).join('')}</ul>
+ ${F.trabalho(L.SIGNS, sM, s6, s2)}
  <p>${T.introFim}</p>
  <h3 style="margin-top:24px">O que o seu mapa mostra</h3>
  <p>${TA.mc[sM]}</p>
@@ -228,11 +238,13 @@
  <p>Essa é a chave da alma, que vem do seu Ascendente em ${L.SIGNS[sA]}. Para Alice Bailey, quem a guarda é ${gNome}, e no seu mapa ela trabalha na casa ${casaGuia}, ${T.serveSala[casaGuia]}.</p>
  ${visao.antes}
  <h3>Para onde a alma caminha</h3>
+ ${F.nodos(L.SIGNS, (sign('nodoNorte') + 6) % 12, (r.casa.nodoNorte + 5) % 12 + 1, sign('nodoNorte'), r.casa.nodoNorte)}
  <p>O Nodo Norte em ${L.SIGNS[sign('nodoNorte')]}, na casa ${r.casa.nodoNorte} (${TA.casa[r.casa.nodoNorte].campo}). ${TA.nodo[sign('nodoNorte')]}</p>
  ${P.quiron ? `<h3>A ferida que vira ofício</h3><p>${TA.quiron[r.casa.quiron]} Muitos encontram a vocação justamente aí, como o centauro Quíron, que curava os outros com a sabedoria da própria dor.</p>` : ''}
  <h3>Como se transformar</h3>
  <p>Plutão, na casa ${r.casa.plutao}, mostra onde a carreira passa por mortes e renascimentos: <b>${TA.casa[r.casa.plutao].campo}</b>. Quando algo acaba ali, não é fracasso, é muda de pele.</p>
  <h3>Onde tudo se encontra</h3>
+ ${F.encontro(L.SIGNS, sA, sM, sS)}
  <p>${visao.fim}</p>
  <p>${T2.lema[sA]}</p>
 </div></section>
