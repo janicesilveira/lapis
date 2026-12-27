@@ -81,7 +81,7 @@
     const casa = k => r.H ? `, na casa ${r.casa[k]} (${TA.casa[r.casa[k]].nome.toLowerCase()})` : '';
     const pj = opts.angular && D.perto, J = pj && ANGULO[pj.a], X = pj && LENTE[pj.k];
     const alto = pj ? `<p><b class="rot">Planeta angular: ${NM[pj.k]} em conjunção com ${J[0]}.</b> Um planeta em conjunção com um dos quatro ângulos do mapa ganha força, como sob uma lente de aumento. ${J[1]}.</p>
- <ul class="pontos"><li><b>Quando o hábito conduz:</b> ${X[0]}.</li><li><b>Quando a alma conduz:</b> ${X[1]}.</li></ul>` : D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', em conjunção com o Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
+ <ul class="pontos"><li><b>No automático, repetindo o que já conhece:</b> ${X[0]}.</li><li><b>Com consciência, a serviço de algo maior:</b> ${X[1]}.</li></ul>` : D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', em conjunção com o Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
     return `<div class="dom-box"><span class="dom-g">${gl(D.d1)}</span><div>
   <h3>${quem}${NM[D.d1]} domina a carta</h3>
   <p class="tag">${NM[D.d1]} em ${L.SIGNS[r.sign(D.d1)]}${casa(D.d1)}</p>

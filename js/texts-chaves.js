@@ -34,7 +34,7 @@
     'Você sabe ver adiante. Pensa no conjunto e no futuro.',
     'Você sabe sentir com o outro. A fronteira é fina e a compaixão é grande.'
   ];
-  /* A mesma força em dois usos: [quando age por hábito, quando a alma conduz]. As duas vivem em todos: nunca dizer em qual a pessoa está.
+  /* A mesma força em dois usos: [no automático da personalidade, repetindo o conhecido; com consciência, a serviço de algo maior]. As duas vivem em todos: nunca dizer em qual a pessoa está.
      Do trabalho interior de cada signo no blog LOGOS (série dos trabalhos de Hércules e textos dos signos). */
   T.passagem = [
     ['a ação sai antes do pensamento, e uma palavra apressada pode ferir', 'a mente se recolhe primeiro, e o impulso vira uma ideia que abre caminho para outros'],

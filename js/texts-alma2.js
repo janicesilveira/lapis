@@ -41,7 +41,7 @@
     },
     lua: {
       jupiter: 'As suas emoções são generosas e protetoras. Há fé que nutre, e a capacidade de acolher quem chega como quem abre a casa inteira.',
-      saturno: 'As suas emoções aprenderam cedo a se conter. Quando o hábito conduz, vem a pergunta "por que eu?". Quando a alma conduz, a solidão ganha nobreza: você descobre o que é seu, solta o que não é e oferece a si o cuidado que dá aos outros.',
+      saturno: 'As suas emoções aprenderam cedo a se conter. No automático, elas repetem uma velha defesa e perguntam "por que eu?". Vividas com consciência, a solidão ganha nobreza: você descobre o que é seu, solta o que não é e oferece a si o cuidado que dá aos outros.',
       urano: 'As suas emoções precisam de espaço e de ar. Você se sente sufocada ou sufocado em vínculos que prendem, e o desafio é conciliar liberdade e pertencimento.',
       netuno: 'As suas emoções são oceânicas: você sente o que os outros sentem. É um dom de empatia e intuição que pede proteção, limites e tempo de silêncio.',
       plutao: 'As suas emoções não conhecem meio-termo. Os vínculos são totais e as perdas, profundas. É a alma que aprende, como na lenda da fênix, que sentir até o fundo também regenera.',

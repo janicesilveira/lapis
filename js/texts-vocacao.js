@@ -142,7 +142,7 @@
      "O poder dos 4 ângulos" (planeta no ângulo é lente de aumento) e Alice Bailey, Astrologia Esotérica (regentes esotéricos).
      As frases são leitura nossa. Dois usos de cada força, sem dizer em qual a pessoa está, e nada de previsão. */
 
-  /* Meio do Céu: [quando a ambição conduz, quando a alma conduz, a obra em poucas palavras (completa "servir a quem..., ")]. */
+  /* Meio do Céu: [quando a ambição age sozinha; com consciência, a obra em poucas palavras (completa "servir a quem..., ")]. */
   T.obra = [
     ['a pressa de chegar primeiro escolhe o caminho, e cada obra vira uma disputa', 'a ação nasce de uma ideia clara, e o que você começa abre passagem para outras pessoas', 'abrindo caminhos onde ainda não havia'],
     ['a obra serve para juntar e garantir, e o medo de perder decide por você', 'a matéria é trabalhada com amor até deixar passar beleza, e o que você constrói alimenta mais gente', 'dando forma e beleza ao que tem valor'],
@@ -279,7 +279,7 @@
     'A palavra e o aprendizado são a sua oficina. É conversando, estudando e ensinando que a alma ganha forma.',
     'A origem é a sua oficina. O que você compreende da própria história sustenta tudo o que faz fora de casa.',
     'A criação é a sua oficina. O coração pede para dar à luz algo seu, e a autenticidade é o seu ofício.',
-    'O serviço é a sua oficina. É no trabalho de cada dia, no corpo e no cuidado com o que parece pequeno, que a alma se constrói. Sob o hábito, isso vira cobrança sem descanso; sob a alma, vira amor em ação.',
+    'O serviço é a sua oficina. É no trabalho de cada dia, no corpo e no cuidado com o que parece pequeno, que a alma se constrói. No automático, isso vira cobrança sem descanso; com consciência, vira amor em ação.',
     'O encontro é a sua oficina. O outro mostra a você quem você é, e a obra nasce entre dois.',
     'A transformação é a sua oficina. Você trabalha com o que termina, com o que é partilhado e com o que renasce.',
     'A busca de sentido é a sua oficina. Estudar, viajar por dentro e por fora e partilhar uma visão são o seu trabalho mais verdadeiro.',

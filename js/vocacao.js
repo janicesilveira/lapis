@@ -89,7 +89,7 @@
     const na4 = DEZ.filter(k => casa[k] === 4), pd = T.pedra[casa.saturno];
     const antes = `<h3>${I('destino')}O destino dessa essência: Meio do Céu em ${S[sM]}</h3>
  <p>Na astrologia esotérica, a essência que nasce na casa 1 encontra o seu melhor destino na casa 10. O seu Ascendente em ${S[sA]} diz o que a alma veio ser. O seu Meio do Céu em ${S[sM]} diz em que obra isso pode tomar corpo.</p>
- <ul class="pontos"><li><b>Quando a ambição conduz:</b> ${T.obra[sM][0]}.</li><li><b>Quando a alma conduz:</b> ${T.obra[sM][1]}.</li></ul>
+ <ul class="pontos"><li><b>Quando a ambição age sozinha:</b> ${T.obra[sM][0]}.</li><li><b>Com consciência, a serviço de algo maior:</b> ${T.obra[sM][1]}.</li></ul>
  <h3>${I('guardas')}Quem cuida da sua obra</h3>
  <p>${guardas}</p>
  <p>${encontro}</p>

@@ -105,7 +105,7 @@
  ${c.fronteira ? `<p>O seu Ascendente está no finzinho de ${S[c.sA]}. Leia também o que se diz de ${S[(c.sA + 1) % 12]}: poucos minutos de diferença na hora mudam o signo, e as duas qualidades se misturam.</p>` : ''}
  <h3>A chave pessoal</h3>
  <p>Tem a ver com o seu Sol em <b>${S[c.sS]}</b>, na casa ${c.casaSol}${c.pessoal === 'sol' ? '' : `, e com ${com(c.pessoal)}, que cuida dele em ${sg(c.lonPessoal)}, ${c.casaPessoal === c.casaSol ? 'na mesma casa' : `na casa ${c.casaPessoal}`}`}.${c.solPassa ? ` No seu mapa, ${S[c.sS]} passa pelas casas ${c.casaSol} e ${c.solPassa}, e por isso a sua força pessoal toca as duas.` : ''} ${X.sol[c.sS]} ${X.pessoal[c.casaPessoal]}</p>
- <ul class="pontos"><li><b>Quando age por hábito:</b> ${X.passagem[c.sS][0]}.</li><li><b>Quando a alma conduz:</b> ${X.passagem[c.sS][1]}.</li></ul>
+ <ul class="pontos"><li><b>No automático, repetindo o que já conhece:</b> ${X.passagem[c.sS][0]}.</li><li><b>Com consciência, a serviço de algo maior:</b> ${X.passagem[c.sS][1]}.</li></ul>
  <h3>Como as duas chaves conversam</h3>
  <p>${conv}</p>
  <h3>Por onde tudo passa: ${v.nome}</h3>

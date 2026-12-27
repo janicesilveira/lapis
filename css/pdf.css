@@ -93,6 +93,7 @@ html,body{margin:0;background:#fff}
 .pdf .legend{color:var(--soft)}
 /* salas da carta */
 .pdf .salas.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pdf .salas.casas{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pdf .salas.compact .sala{padding:14px}
 .pdf .salas.compact .sala-h{gap:10px;align-items:flex-start}
 .pdf .salas.compact .door{width:32px;height:32px;font-size:18px}

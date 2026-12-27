@@ -103,12 +103,23 @@
     const ASP = { conjuncao: 'em conjunção com', oposicao: 'em oposição a', quadratura: 'em quadratura com', trigono: 'em trígono com', sextil: 'em sextil com' };
 
     // casas
+    const com1 = k => ({ sol: 'o Sol', lua: 'a Lua' })[k] || NOMES[k];
     const salas = H ? T.casa.slice(1).reduce((o, c, i) => {
       const n = i + 1;
       const dentro = ORDEM.filter(k => r.casa[k] === n);
       const porta = L.signOf(H.cusps[i]);
       if (!dentro.length) { o.vazias += `<li><b>${n}. ${c.nome}, cúspide em ${S[porta].nome}:</b> ${c.campo}. Aqui a vida pede ${S[porta].oferece}.</li>`; return o; }
-      o.cheias += `<div class="sala${dentro.length >= 2 ? ' cheia' : ''}"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p>${dentro.length >= 2 ? '<span class="hot">casa em destaque</span>' : ''}</div><span class="door" title="Signo na cúspide: ${L.SIGNS[porta]}">${C.vs(C.SG[porta])}</span></div><ul class="plist">${dentro.map(k => `<li><span class="pg">${glyph(k)}</span><span><b>${NOMES[k]} em ${L.SIGNS[sign(k)]}</b> · ${T.planetaPapel[k]}</span></li>`).join('')}</ul>${dentro.length >= 2 && !(CH && CH.via === n) ? `<p class="small" style="margin-top:10px"><b>Prende:</b> ${T.salaDois[n][0]}. <b>Liberta:</b> ${T.salaDois[n][1]}.</p>` : ''}</div>`;
+      // cada casa habitada: o campo, o tom da cúspide, os planetas agrupados por signo e a casa para onde o regente leva
+      const TC = root.LapisTextosCasas, reg = T2.regente[porta], cr = r.casa[reg], ord = ['sol', 'lua', 'mercurio', 'venus', 'marte', 'jupiter', 'saturno', 'urano', 'netuno', 'plutao'].filter(k => dentro.includes(k));
+      const grupos = [...new Set(ord.map(sign))].map(g => [g, ord.filter(k => sign(k) === g)]);
+      const planeta = (k, txt) => `<li><span class="pg">${glyph(k)}</span><span><b>${NOMES[k]} em ${L.SIGNS[sign(k)]}.</b> ${txt}</span></li>`;
+      const matiz = ([g, ks]) => `<li class="matiz"><span class="pg">${C.vs(C.SG[g])}</span><span><b>${ks.length > 1 ? 'O matiz dos ' + ['', '', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete'][ks.length] : 'O matiz'}:</b> ${g === porta ? `${S[g].nome} é também o signo da cúspide, e por isso o tom desta casa soa em dobro.` : `em ${S[g].nome}, ${TC.matiz[g]}`}</span></li>`;
+      o.cheias += `<div class="sala${dentro.length >= 2 ? ' cheia' : ''}"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p>${dentro.length >= 2 ? '<span class="hot">casa em destaque</span>' : ''}</div><span class="door" title="Signo na cúspide: ${L.SIGNS[porta]}">${C.vs(C.SG[porta])}</span></div>
+ <p>${TC.campo[n]}</p>
+ <p><b>O tom:</b> ${S[porta].nome} na cúspide ${TC.tom[porta]}. ${TC.elo[n][ELS[porta % 4]]}</p>
+ <ul class="plist">${grupos.map(g => g[1].map(k => planeta(k, TC.planeta[k][n])).join('') + matiz(g)).join('')}${['quiron', 'nodoNorte'].filter(k => dentro.includes(k)).map(k => planeta(k, TC.remete[k])).join('')}</ul>
+ <p><b>Para onde leva:</b> ${cr === n ? `${com1(reg)}, regente da cúspide, está nesta mesma casa. O que nasce aqui amadurece aqui, e por isso este campo pesa mais na sua vida.` : `${com1(reg)}, regente da cúspide, está na casa ${cr}. O que se aprende aqui pede para ser vivido ${TC.leva[cr]}.`}</p>
+ ${dentro.length >= 2 && !(CH && CH.via === n) ? `<p><b>Prende:</b> ${T.salaDois[n][0]}. <b>Liberta:</b> ${T.salaDois[n][1]}.</p>` : ''}</div>`;
       return o;
     }, { cheias: '', vazias: '' }) : T.casa.slice(1).map((c, i) => `<div class="sala"><div class="sala-h"><b>${i + 1}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div></div>`).join('');
 
@@ -204,7 +215,7 @@ ${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.Lapis
  <h2>As áreas da vida</h2>
  <p>O signo mostra a qualidade, e a casa mostra <b>onde a alma pratica</b>. Estas são as suas casas habitadas.</p>
  ${XA.salasIntro(r, X, xctx)}
- ${H ? `<div class="salas compact">${salas.cheias}</div>${salas.vazias ? mais('Ver as casas sem planetas', `<ul class="pontos">${salas.vazias}</ul>`) : ''}` : `<div class="salas compact">${salas}</div>`}
+ ${H ? `<div class="salas compact casas">${salas.cheias}</div>${salas.vazias ? mais('Ver as casas sem planetas', `<ul class="pontos">${salas.vazias}</ul>`) : ''}` : `<div class="salas compact">${salas}</div>`}
  <h3 style="margin-top:28px">Vocação e trabalho</h3>
  ${H ? `<ul class="pontos"><li><b>O chamado (Meio do Céu):</b> ${T.mc[sM].charAt(0).toLowerCase() + T.mc[sM].slice(1)}</li><li><b>No dia a dia (casa 6):</b> com a cúspide em ${L.SIGNS[L.signOf(H.cusps[5])]}, o seu jeito de trabalhar pede <b>${S[L.signOf(H.cusps[5])].oferece}</b>.</li></ul>` : '<p>A vocação se lê no Meio do Céu, que depende da hora de nascimento.</p>'}
  <h3>Amor e encontro</h3>
