@@ -127,10 +127,40 @@ $('#semhora').onchange = () => {
   $('#hora').disabled = s; $('#semhora-note').classList.toggle('hidden', !s);
 };
 
+/* Data de nascimento em três campos (dia, mês e ano escrito). O campo oculto #data ou #data2 guarda AAAA-MM-DD, ou fica vazio enquanto a data não vale. */
+const partesData = id => ['dia', 'mes', 'ano'].map(p => $(`#${id}-${p}`));
+function erroData(id) {
+  const [dia, mes, ano] = partesData(id), d = +dia.value, m = +mes.value, y = +ano.value;
+  if (!dia.value) return [dia, 'Escreva o dia do nascimento.'];
+  if (d < 1 || d > 31) return [dia, 'O dia precisa estar entre 1 e 31.'];
+  if (!m) return [mes, 'Escolha o mês do nascimento.'];
+  if (ano.value.length < 4) return [ano, 'Escreva o ano com os quatro números, como 1958.'];
+  if (y < 1900 || y > 2100) return [ano, 'O ano precisa estar entre 1900 e 2100.'];
+  if (d > new Date(y, m, 0).getDate()) return [dia, `Esse dia não existe em ${mes.selectedOptions[0].text} de ${y}. Confira o dia, o mês e o ano.`];
+  return null;
+}
+function porData(id, iso) {
+  const [y, m, d] = iso ? iso.split('-') : ['', '', ''], [dia, mes, ano] = partesData(id);
+  $('#' + id).value = iso; dia.value = d && +d; mes.value = m && +m; ano.value = y;
+}
+/* devolve a mensagem de erro, ou '' se a data vale, e leva o cursor ao campo que falta */
+function conferirData(id) {
+  const e = erroData(id); if (!e) return '';
+  e[0].focus(); return e[1];
+}
+const porExtenso = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} de ${$('#data-mes').options[m].text} de ${y}`; };
+for (const id of ['data', 'data2']) {
+  const [dia, mes, ano] = partesData(id);
+  for (const el of [dia, mes, ano]) el.addEventListener('input', () => {
+    if (el !== mes) el.value = el.value.replace(/\D/g, '');
+    $('#' + id).value = erroData(id) ? '' : `${ano.value}-${pad(+mes.value)}-${pad(+dia.value)}`;
+  });
+}
+
 /* Astro Kids: as perguntas falam da criança, e os dados do adulto ficam guardados à parte. */
 const QTXT = {}, KTXT = {
   nome: ['Qual é o nome da criança?', 'O nome aparece no relatório. Pode deixar em branco.', 'Primeiro nome da criança'],
-  data: ['Em que dia a criança nasceu?', 'Dia, mês e ano.'],
+  data: ['Em que dia a criança nasceu?', 'Toque em cada quadro. O ano você escreve direto, com os quatro números.'],
   hora: ['E a que horas?', 'A hora da certidão ou da maternidade. Ela define o Ascendente e as casas.'],
   cidade: ['Em que cidade a criança nasceu?', 'Comece a digitar e escolha na lista.']
 };
@@ -144,10 +174,10 @@ function setKidsForm(on) {
   }
   if (on && !adultStash) {
     adultStash = { nome: $('#nome').value, data: $('#data').value, hora: $('#hora').value, semhora: $('#semhora').checked, city: state.birthCity, cidade: $('#cidade').value };
-    $('#nome').value = ''; $('#data').value = ''; $('#hora').value = ''; $('#semhora').checked = false; $('#semhora').onchange(); state.birthCity = null; $('#cidade').value = ''; $('#cidade-info').textContent = '';
+    $('#nome').value = ''; porData('data', ''); $('#hora').value = ''; $('#semhora').checked = false; $('#semhora').onchange(); state.birthCity = null; $('#cidade').value = ''; $('#cidade-info').textContent = '';
   } else if (!on && adultStash) {
     const a = adultStash; adultStash = null;
-    $('#nome').value = a.nome; $('#data').value = a.data; $('#hora').value = a.hora; $('#semhora').checked = a.semhora; $('#semhora').onchange(); state.birthCity = a.city; $('#cidade').value = a.cidade; $('#cidade-info').textContent = '';
+    $('#nome').value = a.nome; porData('data', a.data); $('#hora').value = a.hora; $('#semhora').checked = a.semhora; $('#semhora').onchange(); state.birthCity = a.city; $('#cidade').value = a.cidade; $('#cidade-info').textContent = '';
   }
 }
 async function startForm(kind) {
@@ -168,14 +198,14 @@ function renderQ() {
   $('#next').textContent = q === 'revisao' ? 'Ver minha leitura' : ((q === 'nome' && !$('#nome').value) || (q === 'momento' && !state.momento) ? 'Pular' : 'Continuar');
   $('#form-err').textContent = '';
   if (q === 'revisao') renderReview();
-  const inp = $(`.q[data-q="${q}"] input:not([type=checkbox])`);
+  const inp = $(`.q[data-q="${q}"] input:not([type=checkbox]):not([type=hidden])`);
   if (inp && matchMedia('(pointer:fine)').matches) setTimeout(() => inp.focus(), 60);
 }
 $('#nome').oninput = () => { if (flow()[state.i] === 'nome') $('#next').textContent = $('#nome').value ? 'Continuar' : 'Pular'; };
 function renderReview() {
-  const d = $('#data').value ? $('#data').value.split('-').reverse().join('/') : '';
+  const d = $('#data').value ? porExtenso($('#data').value) : '';
   const rows = [['nome', 'Nome', $('#nome').value || 'Sem nome'], ['data', 'Nascimento', d], ['hora', 'Hora', $('#semhora').checked ? 'Não sei' : $('#hora').value.replace(':', 'h')], ['cidade', 'Cidade', state.birthCity ? (state.birthCity.manual ? `${state.birthCity.name} (${state.birthCity.lat.toFixed(2)}°, ${state.birthCity.lon.toFixed(2)}°)` : `${state.birthCity.name}, ${state.birthCity.label}`) : '']];
-  if (state.kind === 'par') rows.push(['outro', 'Outra pessoa', `${$('#nome2').value || 'Sem nome'}, ${$('#data2').value.split('-').reverse().join('/')}, ${$('#semhora2').checked ? 'hora desconhecida' : $('#hora2').value.replace(':', 'h')}, ${state.city2 ? state.city2.name : ''}`]);
+  if (state.kind === 'par') rows.push(['outro', 'Outra pessoa', `${$('#nome2').value || 'Sem nome'}, ${porExtenso($('#data2').value)}, ${$('#semhora2').checked ? 'hora desconhecida' : $('#hora2').value.replace(':', 'h')}, ${state.city2 ? state.city2.name : ''}`]);
   if (state.kind === 'ano') rows.push(['momento', 'Você chega', state.momento ? LapisTextosAno.momento[state.momento].nome : 'Sem resposta']);
   if (state.kind === 'sol') rows.push(['intencao', 'Intenção', state.intencao ? RS.INTENCOES[state.intencao].nome : 'Equilíbrio'], ['intencao', 'Aniversário de', $('#ano').value], ['mora', 'Mora em', state.homeCity ? state.homeCity.name : 'Mesma de nascimento']);
   $('#review').innerHTML = rows.map(([q, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd><dd class="ed"><button type="button" data-go="${q}">Editar</button></dd>`).join('');
@@ -191,8 +221,7 @@ $('#form').onsubmit = e => {
 };
 function validate(q) {
   if (q === 'data') {
-    if (!$('#data').value) return 'Informe a data de nascimento.';
-    const y = +$('#data').value.slice(0, 4); if (y < 1900 || y > 2100) return 'A data precisa estar entre 1900 e 2100.';
+    const e = conferirData('data'); if (e) return e;
     if (!anoTocado) { const now = new Date(), md = $('#data').value.slice(5); const passed = md < `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`; $('#ano').value = String(yearNow + (passed ? 1 : 0)); }
   }
   if (q === 'hora') {
@@ -202,8 +231,7 @@ function validate(q) {
   }
   if (q === 'cidade' && !state.birthCity) return 'Escolha a cidade na lista que aparece ao digitar.';
   if (q === 'outro') {
-    if (!$('#data2').value) return 'Informe o dia em que a outra pessoa nasceu.';
-    const y2 = +$('#data2').value.slice(0, 4); if (y2 < 1900 || y2 > 2100) return 'A data precisa estar entre 1900 e 2100.';
+    const e = conferirData('data2'); if (e) return e;
     if (!$('#semhora2').checked && !$('#hora2').value) return 'Informe a hora ou marque "Não sei a hora".';
     if (!state.city2) return 'Escolha a cidade da outra pessoa na lista que aparece ao digitar.';
   }
@@ -347,7 +375,7 @@ async function restore() {
   if (!s) return;
   await ready;
   const find = a => a && CITIES.find(c => c.name === a[0] && c.region === a[1]);
-  $('#nome').value = s.nome || ''; $('#data').value = s.data || ''; $('#hora').value = s.hora || '';
+  $('#nome').value = s.nome || ''; porData('data', s.data || ''); $('#hora').value = s.hora || '';
   $('#semhora').checked = !!s.semhora; $('#semhora').onchange();
   if (s.cidade && s.cidade.m) { const m = s.cidade; setManualCity({ name: m.name, region: '~', label: 'coordenadas', lat: m.lat, lon: m.lon, tz: m.tz, near: m.near, manual: true, cand: false, br: false, key: fold(m.name) }); }
   const bc = !(s.cidade && s.cidade.m) && find(s.cidade); if (bc) { state.birthCity = bc; $('#cidade').value = `${bc.name}, ${bc.label}`; }

@@ -15,13 +15,14 @@ const LEITURAS = ['sol', 'alma', 'ano', 'vocacao', 'kids', 'par', 'ciclos'].filt
     await pg.goto('http://localhost:8765/');
     await pg.evaluate(k => LapisUI.startForm(k), kind);
     const cidade = async (id, n) => { await pg.fill(id, n); await pg.waitForSelector(id + '-list li'); await pg.press(id, 'Enter'); };
+    const data = async (id, iso) => { const [y, m, d] = iso.split('-').map(Number); await pg.fill(id + '-dia', String(d)); await pg.selectOption(id + '-mes', String(m)); await pg.fill(id + '-ano', String(y)); };
     for (let i = 0; i < 12; i++) {
       const q = await pg.$eval('.q:not(.hidden)', e => e.dataset.q);
       if (q === 'nome') await pg.fill('#nome', 'Maria Conceição');
-      if (q === 'data') await pg.fill('#data', kind === 'kids' ? '2019-05-14' : '1983-03-23');
+      if (q === 'data') await data('#data', kind === 'kids' ? '2019-05-14' : '1983-03-23');
       if (q === 'hora') { if (semhora) await pg.check('#semhora'); else await pg.fill('#hora', '07:00'); }
       if (q === 'cidade') await cidade('#cidade', 'Porto Alegre');
-      if (q === 'outro') { await pg.fill('#nome2', 'João'); await pg.fill('#data2', '1974-12-29'); if (semhora) await pg.check('#semhora2'); else await pg.fill('#hora2', '04:20'); await cidade('#cidade2', 'São Paulo'); }
+      if (q === 'outro') { await pg.fill('#nome2', 'João'); await data('#data2', '1974-12-29'); if (semhora) await pg.check('#semhora2'); else await pg.fill('#hora2', '04:20'); await cidade('#cidade2', 'São Paulo'); }
       await pg.evaluate(() => document.querySelector('#next').click());
       if (q === 'revisao') break;
     }

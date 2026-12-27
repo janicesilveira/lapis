@@ -866,3 +866,9 @@ p>.rot{margin-top:28px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 #artigo .lead,#artigos-lista .lead{margin-bottom:18px}
 body:has(#artigo) .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .art-h~.band,#artigos-lista .band{padding-top:clamp(36px,5vw,60px)}
+
+/* data de nascimento em três campos */
+.nasc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.3fr);gap:12px}
+.nasc label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:16px}
+.nasc input,.nasc select{font-weight:400;height:58px}
+@media (max-width:480px){.nasc{gap:8px}.nasc input,.nasc select{padding-inline:12px}}
