@@ -831,6 +831,20 @@ p>.rot{margin-top:28px}.dom-box p>.rot,.atr>.rot{margin-top:0}
 .mais>summary{padding:14px 0;font-size:16px;align-items:center;min-height:48px}
 .mais>summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .mais[open]{padding-bottom:18px}
+.casa-v{margin-top:10px}
+.casa-v>summary{gap:14px;padding:14px 0}
+.casa-v .cv-n{font:600 30px/1 var(--disp);color:var(--gold2);min-width:1.1em}
+.casa-v .cv-t{flex:1;display:grid;gap:2px}
+.casa-v .cv-t b{font:600 19px/1.2 var(--disp)}
+.casa-v .cv-t .tag{font-size:13.5px;font-weight:400}
+.casa-v .cv-e{margin-top:4px;font-weight:400;font-size:15.5px;line-height:1.45}
+.pano{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.pano>div{border:1px dashed var(--line);border-radius:14px;padding:10px 6px;text-align:center;display:grid;gap:3px;align-content:start}
+.pano>.on{border:1px solid rgba(217,165,33,.7);background:var(--card)}
+.pano b{font:600 22px/1 var(--disp);color:var(--gold2)}
+.pano .pn-n{font-size:12px;line-height:1.25}
+.pano .pn-g{font:17px/1.3 'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif;color:var(--accent)}
+@media(min-width:760px){.pano{grid-template-columns:repeat(6,minmax(0,1fr))}.pano .pn-n{font-size:13.5px}}
 .mais .qtab-wrap{margin-top:4px}
 .acc[open] .mais:not([open])>summary::after{transform:none}
 /* tamanhos do texto nas leituras, só na tela (o papel tem os seus em pdf.css): título da parte, subtítulo, rótulo e texto em degraus claros */

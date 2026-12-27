@@ -104,11 +104,25 @@
 
     // casas
     const com1 = k => ({ sol: 'o Sol', lua: 'a Lua' })[k] || NOMES[k];
+    // casa em silêncio: o que ela diz sem planetas, o tom da cúspide e onde estão os dois regentes (o comum e o da alma)
+    const silencio = (n, c, porta) => {
+      const TC = root.LapisTextosCasas, k1 = T2.regente[porta], k2 = T.esoterico[porta].regente, oposta = L.houseOf(L.norm(P.sol.lon + 180), H.cusps);
+      const casaDe = k => k === 'terra' ? oposta : k === 'vulcano' ? r.casa.sol : r.casa[k], nome = k => k === 'terra' ? 'a Terra' : k === 'vulcano' ? 'Vulcano (que a tradição coloca junto do Sol)' : com1(k);
+      const cap1 = t => t[0].toUpperCase() + t.slice(1), a = casaDe(k1), e = casaDe(k2);
+      const quem = k1 === k2 ? `${cap1(nome(k1))} é o regente comum e também o da alma. Está na casa ${a}: é ${TC.leva[a]} que você vive esta casa, e é ali que ela ganha sentido.`
+        : a === e ? `${cap1(nome(k1))}, o regente comum, e ${nome(k2)}, o regente da alma, estão na casa ${a}: é ${TC.leva[a]} que você vive esta casa, e é ali que ela ganha sentido.`
+          : `${cap1(nome(k1))}, o regente comum, está na casa ${a}: você vive esta casa ${TC.leva[a]}. ${cap1(nome(k2))}, o regente da alma, está na casa ${e}: ela ganha sentido ${TC.leva[e]}.`;
+      return `<details class="mais casa-v"><summary data-t="${n}. ${c.nome}, cúspide em ${S[porta].nome}"><span class="cv-n">${n}</span><span class="cv-t"><b>${c.nome}</b><span class="tag">${c.campo}</span><span class="cv-e">${TC.silencio[n][0]}</span></span></summary>
+ <p>${TC.silencio[n][1]}</p>
+ <p><b>O tom:</b> ${S[porta].nome} na cúspide ${TC.tom[porta]}. ${TC.elo[n][ELS[porta % 4]]}</p>
+ <p><b>Quem cuida dela:</b> ${quem}</p>
+ ${oposta === n ? `<p>${TC.terraAqui}</p>` : ''}${(r.casa.nodoNorte + 5) % 12 + 1 === n ? `<p>${TC.nodoSul}</p>` : ''}</details>`;
+    };
     const salas = H ? T.casa.slice(1).reduce((o, c, i) => {
       const n = i + 1;
       const dentro = ORDEM.filter(k => r.casa[k] === n);
       const porta = L.signOf(H.cusps[i]);
-      if (!dentro.length) { o.vazias += `<li><b>${n}. ${c.nome}, cúspide em ${S[porta].nome}:</b> ${c.campo}. Aqui a vida pede ${S[porta].oferece}.</li>`; return o; }
+      if (!dentro.length) { o.silencio.push(n); o.vazias += silencio(n, c, porta); return o; }
       // cada casa habitada: o campo, o tom da cúspide, os planetas agrupados por signo e a casa para onde o regente leva
       const TC = root.LapisTextosCasas, reg = T2.regente[porta], cr = r.casa[reg], ord = ['sol', 'lua', 'mercurio', 'venus', 'marte', 'jupiter', 'saturno', 'urano', 'netuno', 'plutao'].filter(k => dentro.includes(k));
       const grupos = [...new Set(ord.map(sign))].map(g => [g, ord.filter(k => sign(k) === g)]);
@@ -121,7 +135,19 @@
  <p><b>Para onde leva:</b> ${cr === n ? `${com1(reg)}, regente da cúspide, está nesta mesma casa. O que nasce aqui amadurece aqui, e por isso este campo pesa mais na sua vida.` : `${com1(reg)}, regente da cúspide, está na casa ${cr}. O que se aprende aqui pede para ser vivido ${TC.leva[cr]}.`}</p>
  ${dentro.length >= 2 && !(CH && CH.via === n) ? `<p><b>Prende:</b> ${T.salaDois[n][0]}. <b>Liberta:</b> ${T.salaDois[n][1]}.</p>` : ''}</div>`;
       return o;
-    }, { cheias: '', vazias: '' }) : T.casa.slice(1).map((c, i) => `<div class="sala"><div class="sala-h"><b>${i + 1}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div></div>`).join('');
+    }, { cheias: '', vazias: '', silencio: [] }) : T.casa.slice(1).map((c, i) => `<div class="sala"><div class="sala-h"><b>${i + 1}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div></div>`).join('');
+
+    // panorâmica: as doze casas num olhar, e o que as casas em silêncio formam juntas
+    const pano = H ? (() => {
+      const TC = root.LapisTextosCasas, v = salas.silencio, NUM = ['', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
+      const quadro = `<div class="pano" role="list" aria-label="As doze casas do seu mapa">${T.casa.slice(1).map((c, i) => { const ks = ORDEM.filter(k => r.casa[k] === i + 1); return `<div role="listitem" class="${ks.length ? 'on' : ''}"><b>${i + 1}</b><span class="pn-n">${c.nome}</span><span class="pn-g" role="img" aria-label="${ks.length ? ks.map(k => NOMES[k]).join(', ') : 'em silêncio'}">${ks.length ? ks.map(glyph).join(' ') : '·'}</span></div>`; }).join('')}</div>`;
+      const frase = v.length ? `<p>Na sua carta, <b>${NUM[12 - v.length]} casas têm moradores</b> no céu do seu nascimento, e <b>${NUM[v.length]} ${v.length > 1 ? 'estão' : 'está'} em silêncio</b>. Todas fazem parte de você.</p>` : '';
+      const tri = Object.values(TC.triade).map(([cs, nm, tx]) => ({ cs, nm, tx, em: cs.filter(n => v.includes(n)) })).sort((a, b) => b.em.length - a.em.length)[0];
+      const outra = tri.cs.find(n => !tri.em.includes(n));
+      const junto = tri.em.length === 3 ? `<p><b>O que elas formam juntas:</b> as três casas ${tri.nm} (${tri.cs[0]}, ${tri.cs[1]} e ${tri.cs[2]}) estão em silêncio. ${tri.tx}</p>`
+        : tri.em.length === 2 ? `<p><b>O que elas formam juntas:</b> duas das três casas ${tri.nm} (${tri.em[0]} e ${tri.em[1]}) estão em silêncio. ${tri.tx} A outra, a casa ${outra}, é habitada, e é por ela que você chega às duas.</p>` : '';
+      return { quadro: quadro + frase, vazias: v.length ? `<h3 id="silencio" style="margin-top:30px">As casas em silêncio</h3><p>${TC.panorama[0]}</p><p>${TC.panorama[1]}</p>${junto}${salas.vazias}` : '' };
+    })() : null;
 
     const ELG = { fogo: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 3L18 17H2Z" fill="none" stroke="#d2552c" stroke-width="2"/></svg>', terra: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 17L18 3H2Z M4.5 9H15.5" fill="none" stroke="#6f8a3a" stroke-width="2"/></svg>', ar: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 3L18 17H2Z M4.5 11H15.5" fill="none" stroke="#c9a227" stroke-width="2"/></svg>', agua: '<svg class="elg" viewBox="0 0 20 20"><path d="M10 17L18 3H2Z" fill="none" stroke="#2f6fd0" stroke-width="2"/></svg>' };
     const bar = (lbl, v, max, cls = '') => `<div class="ebar"><span>${ELG[cls.replace('el-', '')] || ''}${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.round(v / max * 100)}%"></i></div><b>${Math.round(v / r.total * 100)}%</b></div>`;
@@ -213,9 +239,10 @@ ${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.Lapis
 
 <section class="band" id="vida"><div class="in">
  <h2>As áreas da vida</h2>
- <p>O signo mostra a qualidade, e a casa mostra <b>onde a alma pratica</b>. Estas são as suas casas habitadas.</p>
+ <p>O signo mostra a qualidade, e a casa mostra <b>onde a alma pratica</b>. </p>
+ ${H ? pano.quadro : ''}
  ${XA.salasIntro(r, X, xctx)}
- ${H ? `<div class="salas compact casas">${salas.cheias}</div>${salas.vazias ? mais('Ver as casas sem planetas', `<ul class="pontos">${salas.vazias}</ul>`) : ''}` : `<div class="salas compact">${salas}</div>`}
+ ${H ? `<h3 style="margin-top:26px">As casas habitadas</h3><div class="salas compact casas">${salas.cheias}</div>${pano.vazias}` : `<div class="salas compact">${salas}</div>`}
  <h3 style="margin-top:28px">Vocação e trabalho</h3>
  ${H ? `<ul class="pontos"><li><b>O chamado (Meio do Céu):</b> ${T.mc[sM].charAt(0).toLowerCase() + T.mc[sM].slice(1)}</li><li><b>No dia a dia (casa 6):</b> com a cúspide em ${L.SIGNS[L.signOf(H.cusps[5])]}, o seu jeito de trabalhar pede <b>${S[L.signOf(H.cusps[5])].oferece}</b>.</li></ul>` : '<p>A vocação se lê no Meio do Céu, que depende da hora de nascimento.</p>'}
  <h3>Amor e encontro</h3>

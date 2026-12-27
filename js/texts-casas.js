@@ -56,6 +56,33 @@
     'a água dá amplidão: o que se vive se expande para além do que se explica.'
   ];
 
+  /* As casas em silêncio (sem planetas): [o essencial, o que o silêncio diz]. Não dizer que a alma "já resolveu" aquela casa. */
+  T.panorama = ['Uma casa sem planetas <b>não é uma casa sem vida</b>. O planeta mostra onde a consciência é chamada a trabalhar com mais força. Na casa em silêncio nenhuma voz se impõe: quem fala ali é o signo da cúspide, e você a vive com mais liberdade.',
+    'Duas chaves abrem cada uma. O <b>regente comum</b> do signo mostra onde você a vive. O <b>regente da alma</b>, na lista de Alice Bailey, mostra onde ela ganha sentido. E toda casa desperta quando o céu passa por ela: a cada ano, o Sol a ilumina durante algumas semanas.'];
+  T.silencio = [null,
+    ['Você é mais do que a imagem que passa.', 'Nenhum planeta fala por você na chegada. É o próprio Ascendente que se apresenta, sem intermediário, e a alma pode vestir o corpo com simplicidade.'],
+    ['O valor existe antes de ser provado.', 'O ter e o valer não chamam atenção para si. Por isso vale perguntar de vez em quando o que sustenta você de verdade, antes que uma falta faça a pergunta.'],
+    ['A palavra também nasce do silêncio.', 'A mente de todo dia trabalha sem alarde. Uma conversa simples, um irmão ou um caminho conhecido podem trazer a resposta que se procurava longe.'],
+    ['A raiz sustenta sem aparecer.', 'A origem age por baixo, como a raiz que ninguém vê. O silêncio aqui convida a visitar a própria história por escolha, com gratidão, e não só quando ela dói.'],
+    ['A alegria não precisa de motivo.', 'O coração cria sem que nada o obrigue. O que nasce aqui é gratuito, e por isso pede que você reserve lugar para o que não serve para nada além de dar vida.'],
+    ['O sagrado cabe num dia comum.', 'O cuidado com o corpo e com a rotina acontece sem pedir licença. O silêncio convida a pôr presença no gesto repetido, para que ele não vire só costume.'],
+    ['O outro é um mistério, e não uma tarefa.', 'Casa 7 em silêncio não quer dizer solidão. O encontro chega sem um roteiro já escrito, e é o signo da cúspide que mostra a qualidade que você procura no outro e guarda em si.'],
+    ['O que termina também cuida de você.', 'As mudanças profundas trabalham em segredo. O silêncio aqui pede confiança: soltar uma forma antiga aos poucos, sem esperar que a vida peça de uma vez.'],
+    ['A fé pode ser uma pergunta aberta.', 'A busca de sentido não se anuncia. O horizonte se abre quando você o procura: um estudo, uma viagem ou uma oração escolhidos por amor, e não por dever.'],
+    ['A obra fala mais do que o cargo.', 'Casa 10 em silêncio não quer dizer falta de vocação. O Meio do Céu continua a chamar, e o faz pela qualidade do seu signo, e não por um papel já definido.'],
+    ['A alma tem companheiros, mesmo de longe.', 'O laço com os grupos e com o futuro é livre. Você pode escolher a quem se juntar pelo ideal, sem que a tribo diga quem você é.'],
+    ['No silêncio, o invisível se deixa ouvir.', 'O mundo interior fica quieto, como um lago sem vento. O recolhimento não se impõe, e por isso é um presente que você se dá: alguns minutos sem som já abrem esta casa.']
+  ];
+  /* As três casas de cada elemento, vistas em conjunto. */
+  T.triade = {
+    fogo: [[1, 5, 9], 'do fogo', 'São os lugares da presença, da criação e da fé. A chama arde baixa e constante, e pede que você a alimente por escolha: um gesto seu, algo criado com alegria, um horizonte.'],
+    terra: [[2, 6, 10], 'da terra', 'São os lugares do valor, do ofício e da obra. O mundo concreto não é o centro do barulho, e pede que você lhe dê forma de propósito, para que o que vive dentro encontre chão.'],
+    ar: [[3, 7, 11], 'do ar', 'São os lugares da palavra, do encontro e do ideal partilhado. A troca não acontece sozinha, e pede que você abra a janela: perguntar, ouvir, juntar-se a alguém.'],
+    agua: [[4, 8, 12], 'da água', 'São os lugares da raiz, da entrega e do recolhimento. A água corre por baixo da terra, sem ruído, e pede que você desça até ela por escolha: visitar a própria história, soltar o que pesa, ficar em silêncio.']
+  };
+  T.terraAqui = '<b>A Terra está aqui.</b> Ela fica sempre diante do Sol, e mostra onde o propósito ganha chão. Nenhum planeta fala nesta casa, mas é nela que a sua luz se torna vida.';
+  T.nodoSul = '<b>O Nodo Sul está aqui.</b> É a bagagem da alma: o que você já conhece bem neste campo, e que serve melhor quando é oferecido do que quando é guardado.';
+
   /* Para onde leva: a casa onde está o regente da cúspide. */
   T.leva = [null, 'no corpo e no seu modo de estar presente', 'no que você valoriza e faz render', 'na palavra e nas conversas de perto', 'dentro de casa, com os seus',
     'no que você cria e ama', 'no trabalho e no cuidado de cada dia', 'no encontro com o outro', 'no que você partilha e solta', 'no estudo, na fé e na busca de sentido',
