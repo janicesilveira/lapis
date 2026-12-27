@@ -150,7 +150,7 @@
       dons.push([`${NOMES[X.regAsc]}, regente do mapa, na casa ${c}:`, `O planeta que governa o Ascendente mostra onde a vida encontra força e direção: ${T.casa[c].campo}.`]);
     }
     for (const m of r.motores.filter(m => m.fam === 'harm').slice(0, 2)) dons.push([`${NOMES[m.p]} ${NOMEASP[m.key]} ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
-    if (r.finais.length) dons.push(['Quem sustenta a carta:', r.finais.map(k => T2.dispositor[k]).join(' ')]);
+    if (r.finais.length) dons.push(['Quem sustenta a carta:', T2.sustenta(r.finais, r.donoUnico)]);
     return `<section class="band" id="desafios" style="background:var(--card)"><div class="in cols">
  <div><h2>Os desafios centrais</h2>${desaf.length ? bul(desaf) : '<p>Não há tensões fortes concentradas na sua carta. Os desafios vêm mais das escolhas do que do destino.</p>'}</div>
  <div><h2>Os dons</h2>${bul(dons)}</div>
@@ -256,7 +256,7 @@
       if (ks.length) dons.push([ks.map(k => g(k) + sg(k)).join(' '), `${lista(ks.map(k => `${NOMES[k]} em ${L.SIGNS[sign(k)]}`))}, ${tp === 'dom' ? 'em domicílio' : 'em exaltação'}:`, T2.dignTexto[tp]]);
     }
     for (const m of r.motores.filter(m => m.fam === 'harm').slice(0, 2)) dons.push([`${g(m.p)}${A(m.key)}${g(m.o)}`, `${NOMES[m.p]} em ${NOMEASP[m.key]} com ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
-    if (r.finais.length) dons.push([r.finais.map(g).join(' '), 'Quem sustenta a carta:', r.finais.map(k => T2.dispositor[k]).join(' ')]);
+    if (r.finais.length) dons.push([r.finais.map(g).join(' '), 'Quem sustenta a carta:', T2.sustenta(r.finais, r.donoUnico)]);
     return { desaf, dons };
   }
 

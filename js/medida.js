@@ -58,11 +58,11 @@
 
   /* Tempo de leitura por seção: conta enquanto a seção está aberta e visível na tela. */
   let obs = null, tempos = {}, vis = {}, produto = '';
-  function relatorio(rel, kind) {
+  function relatorio(rel, kind, repetida) {
     enviarTempos();
     produto = kind; tempos = {}; vis = {};
-    track('leitura_' + kind, { produto: kind });
-    if (root.LapisNumeros) root.LapisNumeros.leitura(kind);
+    if (!repetida) track('leitura_' + kind, { produto: kind }); // reabrir a mesma leitura não conta de novo
+    if (!repetida && root.LapisNumeros) root.LapisNumeros.leitura(kind);
     if (obs) obs.disconnect();
     if (!('IntersectionObserver' in root)) return;
     obs = new IntersectionObserver(es => { const t = performance.now(); for (const e of es) { const id = e.target.id; if (e.isIntersecting) vis[id] = t; else if (vis[id]) { tempos[id] = (tempos[id] || 0) + (t - vis[id]); delete vis[id]; } } }, { rootMargin: '-45% 0px -45% 0px' });

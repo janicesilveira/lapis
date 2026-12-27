@@ -27,7 +27,7 @@
     if (T2.regente[sign('lua')] === d1) m.push('rege a Lua');
     if (angDist(d1) <= 8) m.push('está colado a um dos ângulos do céu');
     const dg = T2.dign[d1]; if (dg && (dg.dom.includes(sign(d1)) || dg.exa.includes(sign(d1)))) m.push(`está forte em ${L.SIGNS[sign(d1)]}`);
-    if (r.finais && r.finais.includes(d1)) m.push('é o dispositor final (aquele a quem os outros planetas "respondem")');
+    if (r.donoUnico && r.finais.includes(d1)) m.push('é o dispositor final (aquele a quem os outros planetas "respondem")');
     const porque = m.length ? m.join(', ').replace(/, ([^,]*)$/, ' e $1') : 'reúne mais ligações com os pontos centrais do mapa';
     // o mais alto: acima do horizonte (casas 7 a 12), mais perto do Meio do Céu
     let alto = null;

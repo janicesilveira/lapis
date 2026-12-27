@@ -872,3 +872,13 @@ body:has(#artigo) .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .nasc label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:16px}
 .nasc input,.nasc select{font-weight:400;height:58px}
 @media (max-width:480px){.nasc{gap:8px}.nasc input,.nasc select{padding-inline:12px}}
+
+/* continuar a última leitura */
+.continuar{max-width:760px;margin:26px auto 0;text-align:center}
+#cont-abrir{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:14px 20px;border:1px solid rgba(255,213,106,.55);border-radius:18px;background:rgba(7,12,38,.55);color:#fff;font:inherit;text-align:left;cursor:pointer}
+#cont-abrir:hover{background:rgba(7,12,38,.8)}
+#cont-abrir:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+#cont-abrir small{display:block;font-size:14px;color:#ffd56a}
+#cont-abrir b{font-size:18px}
+#cont-abrir i{font-style:normal;font-size:28px;color:#ffd56a}
+.continuar .linkb{color:#dfe3f7;min-height:44px;padding:6px 10px}

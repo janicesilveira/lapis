@@ -80,10 +80,10 @@ const nowH = L.houses(new Date(), -23.55, -46.63);
 
 $('#wait-wheel').innerHTML = C.mandala({ planets: nowP, houses: nowH, label: 'Mandala do céu' });
 for (const cv of $$('#v-inicio canvas.stars')) stars(cv);
-$('#home-link').onclick = e => { e.preventDefault(); show('v-inicio'); };
-$('#btn-new').onclick = () => { show('v-inicio'); setTimeout(() => $('#leituras').scrollIntoView(), 50); };
+$('#home-link').onclick = e => { e.preventDefault(); irInicio(); };
+$('#btn-new').onclick = () => { irInicio(); setTimeout(() => $('#leituras').scrollIntoView(), 50); };
 $('#btn-start-top').onclick = () => $('#leituras').scrollIntoView({ behavior: 'smooth' });
-document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); if (m) { show('v-inicio'); setTimeout(() => { const t = document.getElementById('mais'); if (t) t.scrollIntoView({ block: 'start' }); }, 30); } });
+document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); if (m) { irInicio(); setTimeout(() => { const t = document.getElementById('mais'); if (t) t.scrollIntoView({ block: 'start' }); }, 30); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b && !b.closest('#v-rel')) startForm(b.dataset.kind); });
 
 /* ---------- formulário: uma pergunta por tela ---------- */
@@ -180,15 +180,112 @@ function setKidsForm(on) {
     $('#nome').value = a.nome; porData('data', a.data); $('#hora').value = a.hora; $('#semhora').checked = a.semhora; $('#semhora').onchange(); state.birthCity = a.city; $('#cidade').value = a.cidade; $('#cidade-info').textContent = '';
   }
 }
+/* ---------- botão voltar do aparelho ----------
+   Cada tela vira uma entrada no histórico do navegador: { v: tela, kind, i: passo, sid: esta visita, rel: número da leitura aberta }. */
+const SID = Math.random().toString(36).slice(2);
+let relAberta = 0, corrida = 0, homeY = 0, toqueLink = 0;
+const visivel = () => ['v-inicio', 'v-form', 'v-wait', 'v-rel'].find(v => !$('#' + v).classList.contains('hidden'));
+const marcar = (st, trocar) => history[trocar ? 'replaceState' : 'pushState'](Object.assign({ sid: SID }, st), '', location.pathname);
+function irInicio() {
+  corrida++;
+  const ja = visivel() === 'v-inicio';
+  show('v-inicio'); mostrarGuardada();
+  if (!ja) marcar({ v: 'inicio' });
+}
+document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) toqueLink = Date.now(); }, true);
+addEventListener('popstate', e => {
+  // um link interno (#mais, #metodo…) também dispara este evento, mas não muda de tela
+  if (!e.state && Date.now() - toqueLink < 400) { toqueLink = 0; return; }
+  const st = e.state || { v: 'inicio' }, antes = visivel();
+  corrida++;
+  for (const d of $$('dialog[open]')) d.close();
+  if (st.v === 'form') { abrirForm(st.kind, st.sid === SID ? st.i : 0); return; }
+  if (st.v === 'rel') {
+    if (st.sid === SID && st.rel === relAberta) { state.kind = st.kind; show('v-rel'); return; }
+    if (abrirGuardada(st.kind, true)) return;
+  }
+  if (antes !== 'v-inicio') { show('v-inicio'); mostrarGuardada(); window.scrollTo({ top: homeY, behavior: 'instant' }); }
+});
+
+/* ---------- a última leitura, para continuar depois ----------
+   Guardada só neste aparelho. A da criança e a de duas pessoas ficam só enquanto a aba está aberta, e a resposta de "Como você chega a este ano?" nunca é guardada. */
+const LEITURA = 'lapis.leitura';
+const cidadeCurta = c => c && (c.manual ? { m: 1, name: c.name, lat: c.lat, lon: c.lon, tz: c.tz, near: c.near } : [c.name, c.region]);
+function cidadeInteira(a) {
+  if (!a) return null;
+  if (a.m) return { name: a.name, region: '~', label: 'coordenadas', lat: a.lat, lon: a.lon, tz: a.tz, near: a.near, manual: true, cand: false, br: false, key: fold(a.name) };
+  return CITIES.find(c => c.name === a[0] && c.region === a[1]) || null;
+}
+const nomeCidade = c => !c ? '' : c.manual ? c.name : `${c.name}, ${c.label}`;
+function guardarLeitura() {
+  const k = state.kind, s = { kind: k, nome: $('#nome').value, data: $('#data').value, hora: $('#hora').value, semhora: $('#semhora').checked, cidade: cidadeCurta(state.birthCity) };
+  if (k === 'sol') Object.assign(s, { mora: cidadeCurta(state.homeCity), intencao: state.intencao, ano: $('#ano').value });
+  if (k === 'par') Object.assign(s, { nome2: $('#nome2').value, data2: $('#data2').value, hora2: $('#hora2').value, semhora2: $('#semhora2').checked, cidade2: cidadeCurta(state.city2) });
+  const soAba = k === 'par' || !!KINDS[k].crianca;
+  try { sessionStorage.setItem(LEITURA, JSON.stringify(s)); if (!soAba) localStorage.setItem(LEITURA, JSON.stringify(s)); } catch { }
+}
+function lerGuardada() {
+  for (const onde of ['sessionStorage', 'localStorage']) {
+    try { const s = JSON.parse(window[onde].getItem(LEITURA) || 'null'); if (s && Object.hasOwn(KINDS, s.kind) && s.data && s.cidade) return s; } catch { }
+  }
+  return null;
+}
+const TITULO = { sol: 'Onde passar meu aniversário', alma: 'Mapa da Alma', ano: 'Ano pessoal', vocacao: 'Vocação da Alma', kids: 'Astro Kids', par: 'Encontro de almas', ciclos: 'Ciclos da vida' };
+function mostrarGuardada() {
+  const s = lerGuardada(), box = $('#continuar');
+  box.classList.toggle('hidden', !s); if (!s) return;
+  const nomes = [s.nome, s.nome2].map(n => (n || '').trim()).filter(Boolean).join(' e ');
+  $('#cont-t').textContent = TITULO[s.kind] + (nomes ? ` · ${nomes}` : '');
+}
+/* Refaz a leitura guardada. Devolve false se não há nenhuma (ou se a guardada é de outro tipo). */
+function abrirGuardada(kind, trocar) {
+  const s = lerGuardada(); if (!s || (kind && s.kind !== kind)) return false;
+  const vez = ++corrida;
+  homeY = visivel() === 'v-inicio' ? scrollY : homeY;
+  show('v-wait');
+  if (!trocar) marcar({ v: 'rel', kind: s.kind, rel: relAberta + 1 });
+  (async () => {
+    await restore(); await ready;
+    if (vez !== corrida) return;
+    state.kind = s.kind; setKidsForm(!!KINDS[s.kind].crianca);
+    const cid = cidadeInteira(s.cidade), cid2 = cidadeInteira(s.cidade2);
+    if (!cid || (s.kind === 'par' && !cid2)) { show('v-inicio'); marcar({ v: 'inicio' }, true); return; }
+    $('#nome').value = s.nome || ''; porData('data', s.data); $('#hora').value = s.hora || ''; $('#semhora').checked = !!s.semhora; $('#semhora').onchange();
+    state.birthCity = cid; $('#cidade').value = nomeCidade(cid);
+    if (s.kind === 'sol') {
+      state.homeCity = cidadeInteira(s.mora); $('#mora').value = nomeCidade(state.homeCity);
+      state.intencao = s.intencao || null; for (const x of $('#intencoes').children) x.setAttribute('aria-pressed', String(x.dataset.k === state.intencao));
+      if ([...$('#ano').options].some(o => o.value === s.ano)) { $('#ano').value = s.ano; anoTocado = true; }
+    }
+    if (s.kind === 'par') { $('#nome2').value = s.nome2 || ''; porData('data2', s.data2); $('#hora2').value = s.hora2 || ''; $('#semhora2').checked = !!s.semhora2; $('#semhora2').onchange(); state.city2 = cid2; $('#cidade2').value = nomeCidade(cid2); }
+    compute({ repetida: true });
+  })();
+  return true;
+}
+$('#cont-abrir').onclick = () => abrirGuardada();
+$('#cont-apagar').onclick = () => {
+  try { sessionStorage.removeItem(LEITURA); localStorage.removeItem(LEITURA); localStorage.removeItem(STORE); } catch { }
+  location.reload();
+};
+
 async function startForm(kind) {
-  state.kind = kind; state.i = 0;
+  if (visivel() === 'v-inicio') homeY = scrollY;
+  corrida++;
+  marcar({ v: 'form', kind, i: 0 });
+  await abrirForm(kind, 0);
+}
+async function abrirForm(kind, i) {
+  state.kind = kind; state.i = Math.min(i, FLOW[kind].length - 1);
+  const vez = corrida;
   show('v-form');
   $('#toolbadge').className = 'toolbadge ' + kind;
   $('#toolbadge').innerHTML = `<span class="g">${KINDS[kind].g}&#xFE0E;</span> ${KINDS[kind].t}`;
   await restore();
+  if (vez !== corrida) return;
   setKidsForm(!!KINDS[kind].crianca);
   renderQ();
 }
+function irPasso(i) { state.i = i; marcar({ v: 'form', kind: state.kind, i }); renderQ(); }
 function renderQ() {
   const q = flow()[state.i];
   for (const d of $$('.q')) d.classList.toggle('hidden', d.dataset.q !== q);
@@ -210,14 +307,14 @@ function renderReview() {
   if (state.kind === 'sol') rows.push(['intencao', 'Intenção', state.intencao ? RS.INTENCOES[state.intencao].nome : 'Equilíbrio'], ['intencao', 'Aniversário de', $('#ano').value], ['mora', 'Mora em', state.homeCity ? state.homeCity.name : 'Mesma de nascimento']);
   $('#review').innerHTML = rows.map(([q, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd><dd class="ed"><button type="button" data-go="${q}">Editar</button></dd>`).join('');
 }
-$('#review').onclick = e => { const b = e.target.closest('[data-go]'); if (b) { state.i = flow().indexOf(b.dataset.go); renderQ(); } };
-$('#back').onclick = () => { if (state.i > 0) { state.i--; renderQ(); } else show('v-inicio'); };
+$('#review').onclick = e => { const b = e.target.closest('[data-go]'); if (b) irPasso(flow().indexOf(b.dataset.go)); };
+$('#back').onclick = () => history.back();
 $('#form').onsubmit = e => {
   e.preventDefault();
   const err = validate(flow()[state.i]);
   if (err) { $('#form-err').textContent = err; return; }
-  if (state.i < flow().length - 1) { state.i++; renderQ(); return; }
-  save(); compute();
+  if (state.i < flow().length - 1) { irPasso(state.i + 1); return; }
+  save(); marcar({ v: 'rel', kind: state.kind, rel: relAberta + 1 }); compute();
 };
 function validate(q) {
   if (q === 'data') {
@@ -392,13 +489,16 @@ function birthInput() {
   const c = state.birthCity;
   return { nome: $('#nome').value.trim(), local: { y, m, d, hh, mm }, semhora, city: c, lat: c.lat, lon: c.lon, date: L.zonedToUtc(y, m, d, hh, mm, c.tz) };
 }
-async function compute() {
+/* Quem chama já deixou a entrada da leitura no histórico; aqui ela só recebe o número. */
+async function compute({ repetida = false } = {}) {
+  const vez = ++corrida;
   show('v-wait');
   const msgs = KINDS[state.kind].msgs || ['Posicionando os planetas…', 'Calculando as casas…', state.kind === 'sol' ? 'Procurando o instante do retorno do Sol…' : 'Contando os elementos…', state.kind === 'sol' ? 'Visitando as cidades…' : 'Abrindo as 12 casas…'];
   let i = 0; $('#wait-msg').textContent = msgs[0];
   const timer = setInterval(() => { $('#wait-msg').textContent = msgs[++i % msgs.length]; }, 700);
   await ready;
-  await new Promise(r => setTimeout(r, 1500));
+  await new Promise(r => setTimeout(r, repetida ? 400 : 1500));
+  if (vez !== corrida) { clearInterval(timer); return; } // a pessoa voltou enquanto calculava
   try {
     const b = birthInput(); if (state.kind === 'ano') b.momento = state.momento;
     if (state.kind === 'sol') renderSol(b);
@@ -406,10 +506,11 @@ async function compute() {
     else window.LapisAlma.render(b, { $, esc, L, C, show });
     show('v-rel');
     bindReport();
-    if (window.LapisMedida) LapisMedida.relatorio($('#v-rel'), state.kind);
+    marcar({ v: 'rel', kind: state.kind, rel: ++relAberta }, true); guardarLeitura();
+    if (window.LapisMedida) LapisMedida.relatorio($('#v-rel'), state.kind, repetida);
   } catch (e) {
     console.error(e);
-    show('v-form'); $('#form-err').textContent = 'Não consegui calcular com esses dados. Confira a data, a hora e a cidade.';
+    show('v-form'); state.i = flow().length - 1; renderQ(); marcar({ v: 'form', kind: state.kind, i: state.i }, true); $('#form-err').textContent = 'Não consegui calcular com esses dados. Confira a data, a hora e a cidade.';
   } finally { clearInterval(timer); }
 }
 
@@ -434,6 +535,10 @@ function wheelBlock(planets, houses, opts = {}) {
 function planetInfo(k, ctx) {
   const p = ctx.planets[k]; const sg = L.signOf(p.lon); const S = TA.signo[sg];
   const casa = ctx.houses ? L.houseOf(p.lon, ctx.houses.cusps) : null;
+  if (ctx.crianca) {
+    const K = window.LapisTextosKids, t = k === 'sol' ? K.sol[sg] : k === 'lua' ? K.lua[sg] : `Traz ${S.oferece}.`;
+    return `<span class="g">${C.vs(C.GL[k])}</span><h3 id="info-h">${NOMES[k]} em ${S.nome}</h3><p class="tag">${L.fmt(p.lon)} · ${K.papel[k] || ''}</p><p>${t}</p>${casa ? `<p><b>Casa ${casa}:</b> ${K.casa[casa]}. É nesse campo da vida que isso mais aparece.</p>` : ''}`;
+  }
   let txt = k === 'sol' ? S.sol : k === 'lua' ? S.lua : `${NOMES[k]} em ${S.nome} oferece ${S.oferece} e pede ${S.pede}.`;
   if (k === 'nodoNorte') txt = TA.nodo[sg];
   const sala = casa ? `<p><b>Casa ${casa}, ${TA.casa[casa].nome.toLowerCase()}:</b> ${TA.casa[casa].campo}. ${ctx.rs ? 'Neste ano, é aqui que se move' : 'É aqui que se vive'} ${PAPEL[k] || NOMES[k]}.</p>` : '';
@@ -799,8 +904,10 @@ async function shareCard(c) {
   center(c.kicker, 230, '600 34px Manrope, sans-serif', '#ffd56a');
   let y = wrap(c.title, 340, '600 104px "EB Garamond", serif', '#ffffff', 920, 104);
   wrap(c.sub, y + 10, '500 36px Manrope, sans-serif', '#dfe3f7', 900, 48);
-  wrap(`“${c.seed}”`, 1560, 'italic 500 62px "EB Garamond", serif', '#ffffff', 900, 72);
-  center(c.nome ? `${c.nome} · astrologia da alma` : 'astrologia da alma', 1840, '500 30px Manrope, sans-serif', '#aeb7e3');
+  y = wrap(`“${c.seed}”`, 1530, 'italic 500 62px "EB Garamond", serif', '#ffffff', 900, 72);
+  center(c.nome ? `${c.nome} · astrologia da alma` : 'astrologia da alma', y + 14, '500 30px Manrope, sans-serif', '#aeb7e3');
+  center('Faça o seu, é grátis', y + 82, '600 32px Manrope, sans-serif', '#ffd56a');
+  center('janicesilveira.github.io/lapis', y + 128, '600 36px Manrope, sans-serif', '#ffffff');
   const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
   const file = new File([blob], 'lapis-cartao.png', { type: 'image/png' });
   try {
@@ -821,5 +928,12 @@ async function downloadPdf(filename, btn) {
   catch (e) { console.error(e); toast('Não consegui gerar o PDF. Tente de novo em um computador.'); }
   finally { btn.disabled = false; btn.innerHTML = old; }
 }
+/* Ao recarregar a página numa leitura, ela volta sozinha; nos outros casos, começa na página inicial. */
+mostrarGuardada();
+{
+  const st = history.state;
+  if (!(st && st.v === 'rel' && !location.search && abrirGuardada(st.kind, true))) marcarInicio();
+}
+function marcarInicio() { if (history.state && history.state.v) history.replaceState({ v: 'inicio', sid: SID }, ''); }
 window.LapisUI = { startForm, downloadPdf, shareCard, esc, show, state, toast, wheelBlock, setCtx: c => { reportCtx = c; } };
 }

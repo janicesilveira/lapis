@@ -132,6 +132,15 @@
     saturno: 'Saturno é o dono final do seu mapa: tudo converge para a responsabilidade e o tempo. A sua obra se constrói devagar e fica.'
   };
 
+  /* Quem sustenta a carta. Só um planeta pode ser o dono final; se há mais de um no próprio signo, o comando é partilhado. */
+  const FORCA = { sol: ['o Sol', 'o propósito'], lua: ['a Lua', 'o sentir e a memória'], mercurio: ['Mercúrio', 'a mente e a palavra'], venus: ['Vênus', 'o amor e o valor'], marte: ['Marte', 'a coragem e o desejo'], jupiter: ['Júpiter', 'a fé e o sentido'], saturno: ['Saturno', 'a responsabilidade e o tempo'] };
+  T.sustenta = (finais, unico) => {
+    if (unico) return T.dispositor[finais[0]];
+    const f = finais.map(k => `${FORCA[k][0]} (${FORCA[k][1]})`);
+    if (f.length === 1) return `Uma parte da sua carta se apoia em ${f[0]}, forte no próprio signo. Os outros planetas se sustentam entre si, em círculo, sem um dono único. A alma pede que essa força sirva ao conjunto, sem querer decidir tudo.`;
+    return `O comando da sua carta é partilhado entre ${f.slice(0, -1).join(', ')} e ${f[f.length - 1]}. Cada um está forte no próprio signo, e nenhum manda sozinho. A alma pede que você os faça conversar, para que a força de um não cale a do outro.`;
+  };
+
   /* Parte da Fortuna por casa. */
   T.fortuna = [null,
     'A sua fortuna está no próprio corpo e na iniciativa: a sorte aparece quando você se apresenta.',

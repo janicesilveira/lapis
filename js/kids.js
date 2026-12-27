@@ -36,7 +36,7 @@
     const idade = (now - b.date) / YEAR;
     const DOM = root.LapisDom.calc(L, r, root.LapisTextosAlma2), d1 = DOM.d1, d2 = DOM.d2, D1 = T.dom[d1], D2 = T.dom[d2], domPorque = DOM.porque;
     const wheel = UI.wheelBlock(P, H, { label: 'Mandala do mapa da criança' });
-    UI.setCtx({ planets: P, houses: H, rs: false, file: `Astro Kids${b.nome ? ' - ' + b.nome : ''}.pdf`,
+    UI.setCtx({ planets: P, houses: H, rs: false, crianca: true, file: `Astro Kids${b.nome ? ' - ' + b.nome : ''}.pdf`,
       card: { kicker: 'Astro Kids', nome: b.nome, title: `${S[sS].nome} · ${S[sL].nome}${H ? ' · ' + S[sA].nome : ''}`, sub: `Uma alma de ${T.el[e1].nome}`, seed: T.semente[sS], planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
 
     const bar = (lbl, e) => `<div class="ebar"><span>${lbl}</span><div class="bar"><i class="el-${e}" style="width:${Math.round(r.el[e] / Math.max(...Object.values(r.el)) * 100)}%"></i></div><b>${pct(e)}%</b></div>`;
@@ -85,7 +85,7 @@
   <p><b class="rot">Um cuidado.</b> ${D1.cuidado}</p>
  </div></div>
  <p style="margin-top:18px"><b class="rot">A segunda voz: ${NM[d2]}.</b> ${D2.txt.replace(/^Uma criança \S+ /, `Logo depois vem ${NM[d2]}, que acrescenta um traço ${D2.adj.replace(/a$/, 'o').replace('solaro', 'solar').replace('lunaro', 'lunar').replace('mercurialo', 'mercurial')}: `)}</p>
- ${H ? `<p>Na <b>casa ${r.casa[d1]}</b> (${TA.casa[r.casa[d1]].campo}) é onde essa força mais aparece na vida dela.</p>` : ''}
+ ${H ? `<p>Na <b>casa ${r.casa[d1]}</b> (${T.casa[r.casa[d1]]}) é onde essa força mais aparece na vida dela.</p>` : ''}
  ${DOM.alto ? `<p><b class="rot">No alto do céu: ${NM[DOM.alto.k]}.</b> O planeta mais alto do mapa, perto do Meio do Céu, é aquele que os outros vão notar primeiro nela, e que tende a guiar o que ela vai querer ser quando crescer. ${DOM.alto.k === d1 ? 'É o mesmo planeta que dá o tom à carta: uma marca forte.' : `Ele traz um traço ${T.dom[DOM.alto.k].adj.replace(/a$/, 'o').replace(/^(solar|lunar|mercurial)o$/, '$1')}: ${T.dom[DOM.alto.k].txt.replace(/^Uma criança \S+ /, '').replace(/^(é|tem) /, m => m)}`}</p>` : ''}
 </div></section>
 
@@ -105,7 +105,7 @@
   <li><span class="ab" aria-hidden="true">${gl('mercurio')}</span><div><b>Como aprende.</b> ${T.mercurio[elOf('mercurio')]} ${E.aprender}</div></li>
   <li><span class="ab" aria-hidden="true">${gl('venus')}</span><div><b>O que encanta.</b> ${T.venus[elOf('venus')]}</div></li>
   <li><span class="ab" aria-hidden="true">${gl('marte')}</span><div><b>A energia.</b> ${T.marte[elOf('marte')]}</div></li>
-  <li><span class="ab" aria-hidden="true">${gl('jupiter')}</span><div><b>Onde a alegria cresce.</b> Júpiter em ${L.SIGNS[sign('jupiter')]} traz <b>${S[sign('jupiter')].oferece}</b>.${H ? ` Está na casa ${r.casa.jupiter}: ${TA.casa[r.casa.jupiter].campo}. É ali que a vida sorri para ${nm}.` : ''}</div></li>
+  <li><span class="ab" aria-hidden="true">${gl('jupiter')}</span><div><b>Onde a alegria cresce.</b> Júpiter em ${L.SIGNS[sign('jupiter')]} traz <b>${S[sign('jupiter')].oferece}</b>.${H ? ` Está na casa ${r.casa.jupiter}: ${T.casa[r.casa.jupiter]}. É ali que a vida sorri para ${nm}.` : ''}</div></li>
  </ul>
 </div></section>
 
