@@ -25,14 +25,14 @@
     if (H && T2.regente[L.signOf(H.asc)] === d1) m.push('rege o Ascendente');
     if (T2.regente[sign('sol')] === d1) m.push('rege o Sol');
     if (T2.regente[sign('lua')] === d1) m.push('rege a Lua');
-    if (angDist(d1) <= 8) m.push('está colado a um dos ângulos do céu');
+    if (angDist(d1) <= 8) m.push('é angular (em conjunção com um dos quatro ângulos do mapa)');
     const dg = T2.dign[d1]; if (dg && (dg.dom.includes(sign(d1)) || dg.exa.includes(sign(d1)))) m.push(`está forte em ${L.SIGNS[sign(d1)]}`);
     if (r.donoUnico && r.finais.includes(d1)) m.push('é o dispositor final (aquele a quem os outros planetas "respondem")');
     const porque = m.length ? m.join(', ').replace(/, ([^,]*)$/, ' e $1') : 'reúne mais ligações com os pontos centrais do mapa';
     // o mais alto: acima do horizonte (casas 7 a 12), mais perto do Meio do Céu
     let alto = null;
     if (H) for (const k of PL) { if (r.casa[k] < 7) continue; const d = Math.abs(L.diff(P[k].lon, H.mc)); if (!alto || d < alto.d) alto = { k, d }; }
-    // planeta colado a um dos quatro ângulos: o mais próximo, até 8 graus
+    // planeta em conjunção com um dos quatro ângulos: o mais próximo, até 8 graus
     let perto = null;
     if (H) for (const k of PL) for (const [a, lon] of [['asc', H.asc], ['mc', H.mc], ['dc', L.norm(H.asc + 180)], ['fc', L.norm(H.mc + 180)]]) { const d = Math.abs(L.diff(P[k].lon, lon)); if (d <= 8 && (!perto || d < perto.d)) perto = { k, a, d }; }
     return { lista, d1, d2: lista[1], porque, alto, perto, sc };
@@ -51,13 +51,13 @@
     plutao: { adj: 'plutoniana', outro: 'A carta é plutoniana: intensidade, profundidade e força para renascer das crises. O desafio é soltar o controle.', txt: 'A carta é plutoniana: intensidade, profundidade e poder de transformação marcam você. Você renasce das crises.', sombra: 'O desafio é soltar o controle e confiar no processo.', alto: 'Plutão no alto do céu dá força de transformação pública: a sua obra passa por crises que renovam.' }
   };
 
-  /* Os quatro ângulos como janelas e o planeta perto deles como lente de aumento (blog LOGOS, "Investigando o poder dos 4 ângulos").
+  /* O planeta angular como lente de aumento (blog LOGOS, "Investigando o poder dos 4 ângulos").
      Os dois usos de cada planeta valem para todos: nunca dizer em qual a pessoa está. */
-  const JANELA = {
-    asc: ['ao Ascendente', 'a janela do ser, por onde a alma aspira a ser quem veio ser'],
-    fc: ['ao Fundo do Céu', 'a janela da raiz, por onde a alma entra na casa, na família e na herança'],
-    dc: ['ao Descendente', 'a janela do encontro, por onde a alma procura lugar junto do outro'],
-    mc: ['ao Meio do Céu', 'a janela do serviço, por onde o que amadureceu por dentro chega aos outros']
+  const ANGULO = {
+    asc: ['o Ascendente', 'No Ascendente, a alma aspira a ser quem veio ser'],
+    fc: ['o Fundo do Céu', 'No Fundo do Céu, a alma entra na forma: a família, a casa e a herança'],
+    dc: ['o Descendente', 'No Descendente, a alma procura lugar junto do outro'],
+    mc: ['o Meio do Céu', 'No Meio do Céu, o que amadureceu por dentro vira serviço aos outros']
   };
   const LENTE = {
     sol: ['a luz quer ser vista', 'a luz mostra o caminho a quem está perto'],
@@ -72,16 +72,16 @@
     plutao: ['a mão se fecha para não perder', 'só cai o que já não tinha sentido, e o essencial fica']
   };
 
-  const INTRO = 'Todo mapa tem um planeta que fala mais alto, e a tradição o chamava de regente da natividade. Ele rege o Ascendente, o Sol ou a Lua, está forte no próprio signo, colado a um ângulo do céu ou ligado a muitos pontos. Os antigos também davam força especial ao planeta mais alto do céu, perto do Meio do Céu: ele "domina" a carta e marca o que a vida torna visível.';
+  const INTRO = 'Todo mapa tem um planeta que fala mais alto, e a tradição o chamava de regente da natividade. Ele rege o Ascendente, o Sol ou a Lua, está forte no próprio signo, em conjunção com um ângulo do mapa ou ligado a muitos pontos. Os antigos também davam força especial ao planeta mais alto do céu, perto do Meio do Céu: ele "domina" a carta e marca o que a vida torna visível.';
 
   /* Bloco HTML para as leituras de adultos. ctx: { L, NM, gl, TA, nome? } */
   function bloco(D, r, ctx, opts = {}) {
     const { L, NM, gl, TA } = ctx, d = TX[D.d1], d2 = TX[D.d2];
     const quem = opts.quem ? `${opts.quem}: ` : '';
     const casa = k => r.H ? `, na casa ${r.casa[k]} (${TA.casa[r.casa[k]].nome.toLowerCase()})` : '';
-    const pj = opts.janela && D.perto, J = pj && JANELA[pj.a], X = pj && LENTE[pj.k];
-    const alto = pj ? `<p><b class="rot">Uma lente de aumento: ${NM[pj.k]} junto ${J[0]}.</b> Os quatro ângulos do mapa são como janelas, e um planeta perto de uma delas aparece maior. Esta é ${J[1]}.</p>
- <ul class="pontos"><li><b>Quando o hábito conduz:</b> ${X[0]}.</li><li><b>Quando a alma conduz:</b> ${X[1]}.</li></ul>` : D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', colado ao Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
+    const pj = opts.angular && D.perto, J = pj && ANGULO[pj.a], X = pj && LENTE[pj.k];
+    const alto = pj ? `<p><b class="rot">Planeta angular: ${NM[pj.k]} em conjunção com ${J[0]}.</b> Um planeta em conjunção com um dos quatro ângulos do mapa ganha força, como sob uma lente de aumento. ${J[1]}.</p>
+ <ul class="pontos"><li><b>Quando o hábito conduz:</b> ${X[0]}.</li><li><b>Quando a alma conduz:</b> ${X[1]}.</li></ul>` : D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', em conjunção com o Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
     return `<div class="dom-box"><span class="dom-g">${gl(D.d1)}</span><div>
   <h3>${quem}${NM[D.d1]} domina a carta</h3>
   <p class="tag">${NM[D.d1]} em ${L.SIGNS[r.sign(D.d1)]}${casa(D.d1)}</p>

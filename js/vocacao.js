@@ -52,7 +52,7 @@
 
     // os dois regentes do Meio do Céu
     const guardas = obra === comum
-      ? `Aqui o regente comum e o esotérico são o mesmo: <b>${com(obra)}</b>, ${em(obra)}. A profissão e o sentido dela passam pela mesma porta, e o que muda é a intenção com que você a abre. O sentido da sua obra ${T.sentido[casaDe(obra)]}.`
+      ? `Aqui o regente comum e o esotérico são o mesmo: <b>${com(obra)}</b>, ${em(obra)}. A profissão e o sentido dela passam pelo mesmo planeta, e o que muda é a intenção com que você o vive. O sentido da sua obra ${T.sentido[casaDe(obra)]}.`
       : `<b>${cap(com(comum))}</b>, o regente comum, está ${em(comum)}: por ali a profissão ganha forma. <b>${cap(com(obra))}</b>, o regente esotérico, ${obra === 'vulcano' ? `caminha junto do Sol, ${em(obra)}` : `está ${em(obra)}`}: por ali ela ganha alma.${Math.abs(casaDe(obra) - casaDe(comum)) === 6 ? ' As duas casas ficam frente a frente no mapa: o que se vê em uma se alimenta do que se prepara na outra.' : ''} O sentido da sua obra ${T.sentido[casaDe(obra)]}.`;
     let tipo = 'mesma';
     if (lon(alma) !== lon(obra)) { const a = L.aspect(lon(alma), lon(obra)); tipo = !a ? 'nenhuma' : ['trigono', 'sextil'].includes(a.key) ? 'fluida' : a.key; }
@@ -185,7 +185,7 @@
  <p>${TA.mc[sM]}</p>
  <p>${T.regCasa[casaReg]}</p>
  <p>No seu mapa, o regente é <b>${NM[reg]}</b>, em ${L.SIGNS[sign(reg)]}: <b>${S[sign(reg)].oferece}</b> são as qualidades que ele traz para o seu trabalho.</p>
- ${na10.length ? `<ul class="pontos">${na10.map(k => T.na10[k]).filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>` : `<p>A sua casa 10 está vazia de planetas, o que não é falta: o chamado fala pelo signo na porta e pelo regente, e a carreira tem mais liberdade para ser construída do seu jeito.</p>`}
+ ${na10.length ? `<ul class="pontos">${na10.map(k => T.na10[k]).filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>` : `<p>A sua casa 10 está vazia de planetas, o que não é falta: o chamado fala pelo signo da cúspide e pelo regente, e a carreira tem mais liberdade para ser construída do seu jeito.</p>`}
  <h3 style="margin-top:24px">O planeta que domina e o mais alto do céu</h3>
  <p>Na astrologia de vocação, o planeta mais alto do céu, perto do Meio do Céu, mostra o que o mundo vê em você; o planeta que domina a carta mostra a força que você leva para qualquer trabalho.</p>
  ${root.LapisDom.bloco(DOM, r, domCtx, { curto: true })}
@@ -200,7 +200,7 @@
  <h2>Talentos e jeito de trabalhar</h2>
  <p><b class="rot">O seu modo.</b> ${T.modo[e1]} ${TA.marte[sign('marte')]}</p>
  <p><b class="rot">O trabalho de cada dia.</b> ${T.casa6[s6]}${ORDEM.filter(k => r.casa[k] === 6).length ? ` Na sua casa 6 moram ${lista(ORDEM.filter(k => r.casa[k] === 6).map(k => NM[k]))}: o ofício diário é um lugar central da sua vida.` : ''}</p>
- <p><b class="rot">Talentos e dinheiro.</b> Com ${L.SIGNS[s2]} na porta da casa 2: ${T.casa2[EL[s2 % 4]].charAt(0).toLowerCase() + T.casa2[EL[s2 % 4]].slice(1)}${ORDEM.filter(k => r.casa[k] === 2).length ? ` ${lista(ORDEM.filter(k => r.casa[k] === 2).map(k => NM[k]))} na casa 2 ${ORDEM.filter(k => r.casa[k] === 2).length > 1 ? 'reforçam' : 'reforça'} esse tema.` : ''}</p>
+ <p><b class="rot">Talentos e dinheiro.</b> Com a cúspide da casa 2 em ${L.SIGNS[s2]}: ${T.casa2[EL[s2 % 4]].charAt(0).toLowerCase() + T.casa2[EL[s2 % 4]].slice(1)}${ORDEM.filter(k => r.casa[k] === 2).length ? ` ${lista(ORDEM.filter(k => r.casa[k] === 2).map(k => NM[k]))} na casa 2 ${ORDEM.filter(k => r.casa[k] === 2).length > 1 ? 'reforçam' : 'reforça'} esse tema.` : ''}</p>
  <p><b class="rot">O mestre do ofício.</b> Saturno, na casa ${r.casa.saturno}, mostra onde a maestria se constrói com o tempo: <b>${TA.casa[r.casa.saturno].campo}</b>. Liz Greene lembra que é ali, no ponto mais difícil, que se forma a verdadeira autoridade.</p>
 </div></section>
 

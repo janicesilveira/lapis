@@ -62,23 +62,23 @@
     agua: 'Com água forte, você trabalha por vínculo. Precisa sentir que o que faz cuida de alguém e tem alma.'
   };
 
-  /* Signo na porta da casa 6: o trabalho de cada dia. */
+  /* Signo na cúspide da casa 6: o trabalho de cada dia. */
   T.casa6 = [
-    'Com Áries na porta da casa 6, o dia a dia pede ritmo rápido, iniciativa e tarefas que tenham começo e fim.',
-    'Com Touro na porta da casa 6, o dia a dia pede constância, conforto e tempo: você rende melhor sem pressa.',
-    'Com Gêmeos na porta da casa 6, o dia a dia pede variedade, conversa e várias tarefas ao mesmo tempo.',
-    'Com Câncer na porta da casa 6, o dia a dia pede um ambiente acolhedor, quase familiar, para render.',
-    'Com Leão na porta da casa 6, o dia a dia pede reconhecimento e espaço para pôr o seu toque pessoal no que faz.',
-    'Com Virgem na porta da casa 6, o ofício é um caminho de aperfeiçoamento: método, cuidado e utilidade.',
-    'Com Libra na porta da casa 6, o dia a dia pede harmonia, beleza no ambiente e trabalho em parceria.',
-    'Com Escorpião na porta da casa 6, o dia a dia pede profundidade e foco total; tarefas superficiais cansam.',
-    'Com Sagitário na porta da casa 6, o dia a dia pede liberdade, movimento e um sentido maior para cada tarefa.',
-    'Com Capricórnio na porta da casa 6, o dia a dia pede estrutura, metas claras e responsabilidade.',
-    'Com Aquário na porta da casa 6, o dia a dia pede autonomia, horários flexíveis e espaço para inovar.',
-    'Com Peixes na porta da casa 6, o dia a dia pede um trabalho com alma, sensível, e pausas para recarregar.'
+    'Com a cúspide da casa 6 em Áries, o dia a dia pede ritmo rápido, iniciativa e tarefas que tenham começo e fim.',
+    'Com a cúspide da casa 6 em Touro, o dia a dia pede constância, conforto e tempo: você rende melhor sem pressa.',
+    'Com a cúspide da casa 6 em Gêmeos, o dia a dia pede variedade, conversa e várias tarefas ao mesmo tempo.',
+    'Com a cúspide da casa 6 em Câncer, o dia a dia pede um ambiente acolhedor, quase familiar, para render.',
+    'Com a cúspide da casa 6 em Leão, o dia a dia pede reconhecimento e espaço para pôr o seu toque pessoal no que faz.',
+    'Com a cúspide da casa 6 em Virgem, o ofício é um caminho de aperfeiçoamento: método, cuidado e utilidade.',
+    'Com a cúspide da casa 6 em Libra, o dia a dia pede harmonia, beleza no ambiente e trabalho em parceria.',
+    'Com a cúspide da casa 6 em Escorpião, o dia a dia pede profundidade e foco total; tarefas superficiais cansam.',
+    'Com a cúspide da casa 6 em Sagitário, o dia a dia pede liberdade, movimento e um sentido maior para cada tarefa.',
+    'Com a cúspide da casa 6 em Capricórnio, o dia a dia pede estrutura, metas claras e responsabilidade.',
+    'Com a cúspide da casa 6 em Aquário, o dia a dia pede autonomia, horários flexíveis e espaço para inovar.',
+    'Com a cúspide da casa 6 em Peixes, o dia a dia pede um trabalho com alma, sensível, e pausas para recarregar.'
   ];
 
-  /* Signo na porta da casa 2: talentos e dinheiro, pelo elemento. */
+  /* Signo na cúspide da casa 2: talentos e dinheiro, pelo elemento. */
   T.casa2 = {
     fogo: 'O dinheiro vem pela iniciativa e pela coragem de se lançar. O seu talento maior é inspirar.',
     terra: 'O dinheiro vem pelo trabalho paciente e pelo que é concreto. O seu talento maior é construir valor que dura.',

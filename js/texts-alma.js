@@ -21,7 +21,7 @@
 
   /* As 12 casas da vida: o campo de experiência de cada casa, na linha de Howard Sasportas. */
   T.casa = [null,
-    { nome: 'A porta de entrada', campo: 'o corpo, a aparência e o jeito de começar as coisas', texto: 'É a casa onde você se apresenta. Fala do corpo, da vitalidade e da maneira espontânea de reagir à vida.' },
+    { nome: 'A presença', campo: 'o corpo, a aparência e o jeito de começar as coisas', texto: 'É a casa onde você se apresenta. Fala do corpo, da vitalidade e da maneira espontânea de reagir à vida.' },
     { nome: 'O cofre', campo: 'os recursos, o dinheiro e o senso de valor próprio', texto: 'É a casa do que você possui e do que você vale. Inclui talentos, bens e a segurança que a terra dá.' },
     { nome: 'A biblioteca', campo: 'a mente, a palavra, os irmãos e o entorno próximo', texto: 'É a casa da comunicação do dia a dia: aprender, escrever, conversar, transitar pelo bairro e pela cidade.' },
     { nome: 'O porão das raízes', campo: 'a casa, a família, a origem e a memória ancestral', texto: 'É a casa mais íntima e mais funda. Guarda a herança emocional da família e o lugar onde você se recolhe.' },
@@ -145,7 +145,7 @@
 
   /* A sombra: Plutão por casa. */
   T.plutaoCasa = [null,
-    'Plutão na porta de entrada: uma presença intensa que assusta e atrai. A sombra é o medo do próprio poder.',
+    'Plutão na casa da presença: uma presença intensa que assusta e atrai. A sombra é o medo do próprio poder.',
     'Plutão no cofre: o valor próprio passa por crises e reconstruções. A sombra é o apego ou a culpa em relação ao dinheiro.',
     'Plutão na biblioteca: palavras com força de transformação. A sombra são segredos e pensamentos obsessivos.',
     'Plutão no porão das raízes: há histórias de família não contadas. A sombra mora na herança emocional dos antepassados.',

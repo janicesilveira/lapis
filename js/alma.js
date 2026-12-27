@@ -107,8 +107,8 @@
       const n = i + 1;
       const dentro = ORDEM.filter(k => r.casa[k] === n);
       const porta = L.signOf(H.cusps[i]);
-      if (!dentro.length) { o.vazias += `<li><b>${n}. ${c.nome}, com ${S[porta].nome} na porta:</b> ${c.campo}. Aqui a vida pede ${S[porta].oferece}.</li>`; return o; }
-      o.cheias += `<div class="sala${dentro.length >= 2 ? ' cheia' : ''}"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p>${dentro.length >= 2 ? '<span class="hot">casa em destaque</span>' : ''}</div><span class="door" title="Signo na porta: ${L.SIGNS[porta]}">${C.vs(C.SG[porta])}</span></div><ul class="plist">${dentro.map(k => `<li><span class="pg">${glyph(k)}</span><span><b>${NOMES[k]} em ${L.SIGNS[sign(k)]}</b> · ${T.planetaPapel[k]}</span></li>`).join('')}</ul>${dentro.length >= 2 && !(CH && CH.via === n) ? `<p class="small" style="margin-top:10px"><b>Prende:</b> ${T.salaDois[n][0]}. <b>Liberta:</b> ${T.salaDois[n][1]}.</p>` : ''}</div>`;
+      if (!dentro.length) { o.vazias += `<li><b>${n}. ${c.nome}, cúspide em ${S[porta].nome}:</b> ${c.campo}. Aqui a vida pede ${S[porta].oferece}.</li>`; return o; }
+      o.cheias += `<div class="sala${dentro.length >= 2 ? ' cheia' : ''}"><div class="sala-h"><b>${n}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p>${dentro.length >= 2 ? '<span class="hot">casa em destaque</span>' : ''}</div><span class="door" title="Signo na cúspide: ${L.SIGNS[porta]}">${C.vs(C.SG[porta])}</span></div><ul class="plist">${dentro.map(k => `<li><span class="pg">${glyph(k)}</span><span><b>${NOMES[k]} em ${L.SIGNS[sign(k)]}</b> · ${T.planetaPapel[k]}</span></li>`).join('')}</ul>${dentro.length >= 2 && !(CH && CH.via === n) ? `<p class="small" style="margin-top:10px"><b>Prende:</b> ${T.salaDois[n][0]}. <b>Liberta:</b> ${T.salaDois[n][1]}.</p>` : ''}</div>`;
       return o;
     }, { cheias: '', vazias: '' }) : T.casa.slice(1).map((c, i) => `<div class="sala"><div class="sala-h"><b>${i + 1}</b><div><h3>${c.nome}</h3><p class="tag">${c.campo}</p></div></div></div>`).join('');
 
@@ -122,7 +122,7 @@
  <div class="in hero-grid">
   <div>
    <p class="kicker">Mapa da Alma${nome ? ' · ' + nome : ''}</p>
-   <h1>${esc(S[sS].nome)} no Sol, ${esc(S[sL].nome)} na Lua${H ? `, ${esc(S[sA].nome)} na porta` : ''}</h1>
+   <h1>Sol em ${esc(S[sS].nome)}, Lua em ${esc(S[sL].nome)}${H ? `, Ascendente em ${esc(S[sA].nome)}` : ''}</h1>
    <p class="lead">Você é ${esc(tempNome.toLowerCase())}: uma alma de <strong>${E[e1].nome.toLowerCase()}</strong> com traço de <strong>${E[e2].nome.toLowerCase()}</strong>.</p>
    <div class="big3">${['sol', 'lua'].map(k => `<button type="button" data-k="${k}"><span class="g">${C.vs(C.GL[k])}</span>${NOMES[k]} em ${esc(S[sign(k)].nome)}</button>`).join('')}${H ? `<span class="chip"><b>AC</b> Ascendente em ${esc(S[sA].nome)}</span>` : ''}</div>
    <p class="meta">Nascimento em ${String(b.local.d).padStart(2, '0')}/${String(b.local.m).padStart(2, '0')}/${b.local.y}${b.semhora ? ', hora desconhecida' : `, ${String(b.local.hh).padStart(2, '0')}h${String(b.local.mm).padStart(2, '0')}`}, ${esc(b.city.name)}.${H ? ` Ascendente ${L.fmt(H.asc)}, Meio do Céu ${L.fmt(H.mc)}.` : ''}</p>
@@ -145,7 +145,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
   <div>${XA.retratoTexto(r, X, xctx)}</div>
  </div>
  <h3 style="margin-top:28px">O planeta que domina a carta</h3>
- ${root.LapisDom.bloco(DOM, r, domCtx, { janela: true })}
+ ${root.LapisDom.bloco(DOM, r, domCtx, { angular: true })}
  ${mais('Ver a ficha técnica da carta', XA.quadro(r, X, xctx, true))}
 </div></section>
 
@@ -173,11 +173,11 @@ ${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.Lapis
 </div></section>
 
 <section class="band" id="triade"><div class="in">
- <h2>Propósito, alma e porta</h2>
+ <h2>Sol, Lua e Ascendente</h2>
  <div class="three">
   <div class="t"><span class="g">${glyph('sol')}</span><h3>O Sol em ${S[sS].nome}</h3><p class="tag">o propósito consciente${casaTxt('sol')}</p><p>${S[sS].sol}</p></div>
   <div class="t"><span class="g">${glyph('lua')}</span><h3>A Lua em ${S[sL].nome}</h3><p class="tag">a memória e o que nutre${casaTxt('lua')}</p><p>${S[sL].lua}</p>${(P.lua.lon % 30 < 1.5 || P.lua.lon % 30 > 28.5) ? `<p class="small" style="margin-top:10px">A Lua está quase na troca de signo, perto de ${S[(P.lua.lon % 30 < 15 ? sL + 11 : sL + 1) % 12].nome}. Leia também esse signo: os dois falam de você.</p>` : ''}</div>
-  ${H ? `<div class="t"><span class="g" style="font:600 30px Cinzel,serif">AC</span><h3>O Ascendente em ${S[sA].nome}</h3><p class="tag">a porta de entrada</p><p>${S[sA].asc}</p></div>` : ''}
+  ${H ? `<div class="t"><span class="g" style="font:600 30px Cinzel,serif">AC</span><h3>O Ascendente em ${S[sA].nome}</h3><p class="tag">o modo de chegar ao mundo</p><p>${S[sA].asc}</p></div>` : ''}
  </div>
  <h3 style="margin-top:28px">O casamento interior</h3>
  <p>${T2.casamento[elRel(ELS[sS % 4], ELS[sL % 4])]}${r.sl ? ' ' + T2.solLua[r.sl.fam] : ''}</p>
@@ -206,9 +206,9 @@ ${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.Lapis
  ${XA.salasIntro(r, X, xctx)}
  ${H ? `<div class="salas compact">${salas.cheias}</div>${salas.vazias ? mais('Ver as casas sem planetas', `<ul class="pontos">${salas.vazias}</ul>`) : ''}` : `<div class="salas compact">${salas}</div>`}
  <h3 style="margin-top:28px">Vocação e trabalho</h3>
- ${H ? `<ul class="pontos"><li><b>O chamado (Meio do Céu):</b> ${T.mc[sM].charAt(0).toLowerCase() + T.mc[sM].slice(1)}</li><li><b>No dia a dia (casa 6):</b> com ${L.SIGNS[L.signOf(H.cusps[5])]} na porta, o seu jeito de trabalhar pede <b>${S[L.signOf(H.cusps[5])].oferece}</b>.</li></ul>` : '<p>A vocação se lê no Meio do Céu, que depende da hora de nascimento.</p>'}
+ ${H ? `<ul class="pontos"><li><b>O chamado (Meio do Céu):</b> ${T.mc[sM].charAt(0).toLowerCase() + T.mc[sM].slice(1)}</li><li><b>No dia a dia (casa 6):</b> com a cúspide em ${L.SIGNS[L.signOf(H.cusps[5])]}, o seu jeito de trabalhar pede <b>${S[L.signOf(H.cusps[5])].oferece}</b>.</li></ul>` : '<p>A vocação se lê no Meio do Céu, que depende da hora de nascimento.</p>'}
  <h3>Amor e encontro</h3>
- <ul class="pontos"><li><b>Como você ama:</b> ${T.venus[sign('venus')]}</li><li><b>Como você age e deseja:</b> ${T.marte[sign('marte')]}</li>${H ? `<li><b>O que você busca no outro:</b> o Descendente (a porta da casa 7) está em ${L.SIGNS[(sA + 6) % 12]}. Você tende a buscar no outro <b>${S[(sA + 6) % 12].oferece}</b>, qualidades que também são suas e esperam ser reconhecidas.</li>` : ''}</ul>
+ <ul class="pontos"><li><b>Como você ama:</b> ${T.venus[sign('venus')]}</li><li><b>Como você age e deseja:</b> ${T.marte[sign('marte')]}</li>${H ? `<li><b>O que você busca no outro:</b> o Descendente (a cúspide da casa 7) está em ${L.SIGNS[(sA + 6) % 12]}. Você tende a buscar no outro <b>${S[(sA + 6) % 12].oferece}</b>, qualidades que também são suas e esperam ser reconhecidas.</li>` : ''}</ul>
  <h3>O corpo que fala</h3>
  <p>Para Annick de Souzenelle, o corpo é um texto sagrado em que cada parte guarda um sentido:</p>
  <ul class="pontos">${corpoIdx.map(i => `<li><b>${S[i].nome} (${T.corpo[i].parte}):</b> ${T.corpo[i].texto}</li>`).join('')}</ul>

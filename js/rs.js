@@ -56,11 +56,11 @@
     if ([1, 6, 12].includes(cm)) add(-16 * w, `Marte na casa ${cm}, risco de desgaste e atritos`);
     else if ([7, 10].includes(cm)) add(-7, `Marte na casa ${cm}, disputas pedem cuidado`);
     const dAng = k => Math.min(dist(k, 'asc'), dist(k, 'mc'), dist(k, 'dsc'), dist(k, 'ic'));
-    if (dAng('marte') <= 8) add(-5 - 6 * (1 - dAng('marte') / 8), 'Marte colado num ângulo do mapa');
+    if (dAng('marte') <= 8) add(-5 - 6 * (1 - dAng('marte') / 8), 'Marte angular no mapa do ano');
     const csa = casa('saturno');
     if ([1, 6, 12].includes(csa)) add(-13 * w, `Saturno na casa ${csa}, ano de peso e responsabilidade`);
     else if ([7, 10].includes(csa)) add(-6, `Saturno na casa ${csa}, ${csa === 10 ? 'a carreira pede esforço e paciência' : 'as relações pedem maturidade'}`);
-    if (dAng('saturno') <= 8) add(-6 - 7 * (1 - dAng('saturno') / 8), 'Saturno sobre um ângulo do mapa');
+    if (dAng('saturno') <= 8) add(-6 - 7 * (1 - dAng('saturno') / 8), 'Saturno angular no mapa do ano');
     // Sol junto de Saturno ou Marte (Volguine): o brilho do ano vem com peso
     if (Math.abs(diff(rsPlanets.sol.lon, rsPlanets.saturno.lon)) <= 7) add(-8, 'Sol junto de Saturno: o destaque do ano vem com cobranças');
     if (Math.abs(diff(rsPlanets.sol.lon, rsPlanets.marte.lon)) <= 6) add(-5, 'Sol junto de Marte: ano intenso, de muita energia e atrito');

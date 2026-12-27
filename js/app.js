@@ -519,7 +519,7 @@ async function compute({ repetida = false } = {}) {
 
 /* ---------- peças comuns do relatório ---------- */
 const NOMES = C.NM;
-const PAPEL = { asc: 'a porta de entrada', mc: 'a vocação e o lugar no mundo', ...(TA ? TA.planetaPapel : {}) };
+const PAPEL = { asc: 'o modo de chegar ao mundo', mc: 'a vocação e o lugar no mundo', ...(TA ? TA.planetaPapel : {}) };
 /* Mandala com alternância para a tabela de posições (como na CHANI). */
 function wheelBlock(planets, houses, opts = {}) {
   const rows = Object.keys(C.GL).filter(k => planets[k]).map(k => {
@@ -794,7 +794,7 @@ function renderSol(b) {
   <p><b class="rot">O tom do ano.</b> ${esc(TR.ascSigno[ascSign])}</p>
   <p><b class="rot">O convite para a sua alma.</b> ${esc(TR.almaAno[TR.elemento[sunSign]])}</p>
   <p><b class="rot">O que a alma pede neste ano.</b> ${TR.chave[ascSign]}</p>
-  <p>Para Alice Bailey, quem guarda a porta de ${L.SIGNS[ascSign]} é ${gNome}. Em ${esc(best.city.name)}, ela se abre ${TR.chaveSala[casaGuia]}.</p>
+  <p>Para Alice Bailey, o regente esotérico de ${L.SIGNS[ascSign]} é ${gNome}. Em ${esc(best.city.name)}, a chave está ${TR.chaveSala[casaGuia]}.</p>
  </div>
  <blockquote>${esc(tema.semente)}<cite>Frase-semente para guardar durante o ano</cite></blockquote>
 </div></section>

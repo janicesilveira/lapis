@@ -61,10 +61,10 @@
     const v = X.via[c.via];
     const partes = [];
     if (c.moram.length) partes.push(`Na casa ${c.via} do seu mapa ${c.moram.length > 1 ? 'estão' : 'está'} ${lista(c.moram.map(com))}.`);
-    if (c.passam.length) partes.push(`Ela abre em ${S[c.porta]}, o mesmo signo onde ${c.passam.length > 1 ? 'estão' : 'está'} ${lista(c.passam.map(com))}, na casa ${(c.via + 10) % 12 + 1}. Um signo passa por duas casas, e assim o que você vive em uma continua na outra.`);
-    else if (c.porta === c.sS && !c.moram.includes('sol')) partes.push(`Ela abre em ${S[c.sS]}, o signo do seu Sol.`);
+    if (c.passam.length) partes.push(`A cúspide dessa casa está em ${S[c.porta]}, o mesmo signo onde ${c.passam.length > 1 ? 'estão' : 'está'} ${lista(c.passam.map(com))}, na casa ${(c.via + 10) % 12 + 1}. Um signo passa por duas casas, e assim o que você vive em uma continua na outra.`);
+    else if (c.porta === c.sS && !c.moram.includes('sol')) partes.push(`A cúspide dessa casa está em ${S[c.sS]}, o signo do seu Sol.`);
     const perto = c.perto.filter(k => !c.passam.includes(k));
-    if (perto.length) { const q = lista(perto.map(com)); partes.push(`${q[0].toUpperCase() + q.slice(1)} ${perto.length > 1 ? 'ficam' : 'fica'} bem junto da porta desta casa, e por isso ${perto.length > 1 ? 'falam' : 'fala'} alto nela.`); }
+    if (perto.length) { const q = lista(perto.map(com)); partes.push(`${q[0].toUpperCase() + q.slice(1)} ${perto.length > 1 ? 'ficam' : 'fica'} em conjunção com a cúspide desta casa, e por isso ${perto.length > 1 ? 'falam' : 'fala'} alto nela.`); }
     const porque = partes.join(' ');
     const seg = c.segunda ? ` Logo atrás vem outra via, quase com a mesma força: ${X.via[c.segunda].nome}. As duas se misturam na sua vida.` : '';
 
