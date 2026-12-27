@@ -70,6 +70,9 @@
     UI.setCtx({ planets: A.P, houses: A.H, rs: false, file: `Encontro de almas${b.nome || b2.nome ? ' - ' + [b.nome, b2.nome].filter(Boolean).join(' e ') : ''}.pdf`,
       card: { kicker: 'Encontro de almas', nome: [b.nome, b2.nome].filter(Boolean).join(' e '), title: `Sol composto em ${S[sc].nome}`, sub: `${S[sA('sol')].nome} e ${S[sB('sol')].nome}`, seed: T.semente, planets: A.P, houses: A.H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
 
+    // sóis em signos opostos: cada um tem o que falta ao outro (os seis pares, blog LOGOS)
+    const eixoCura = (sA('sol') + 6) % 12 === sB('sol') ? `<p><b class="rot">Dois signos que se curam.</b> ${S[sA('sol')].nome} e ${S[sB('sol')].nome} ficam frente a frente no zodíaco, e cada um guarda o que falta ao outro. ${root.LapisTextosChaves.eixo[sA('sol') % 6].join(' ')}</p>` : '';
+
     const pessoa = (X, bb, nm) => `<div class="t"><h3>${nm.replace(/^./, c => c.toUpperCase())}</h3><p class="tag">${gl('sol')} ${S[X.sign('sol')].nome} · ${gl('lua')} ${S[X.sign('lua')].nome}${X.H ? ` · AC ${S[X.sign('asc')].nome}` : ''} · alma de ${E[X.elOrd[0]].nome.toLowerCase()}</p><ul class="pontos"><li><b>Traz para a relação:</b> ${S[X.sign('sol')].oferece}.</li><li><b>Aprende com ela:</b> ${S[X.sign('sol')].pede}.</li><li><b>Precisa, pela Lua, para se sentir em casa:</b> ${S[X.sign('lua')].oferece}.</li></ul></div>`;
 
     $('#v-rel').innerHTML = `
@@ -96,8 +99,9 @@
  <p>${T.intro}</p>
  <div class="duo">${pessoa(A, b, nA)}${pessoa(B, b2, nB)}</div>
  <p style="margin-top:20px"><b class="rot">Os elementos.</b> ${nA.replace(/^./, c => c.toUpperCase())} ${b.nome ? 'tem' : 'tem'} uma alma de ${E[elA].nome.toLowerCase()}, e ${nB}, de ${E[elB].nome.toLowerCase()}. ${T.el[elRel(elA, elB)]}</p>
+ ${eixoCura}
  <p><b class="rot">O planeta que domina cada carta.</b> ${domRel}</p>
- <div class="duo">${root.LapisDom.bloco(DA, A, domCtx, { quem: nA === 'Você' ? 'Você' : nA, semAlto: true })}${root.LapisDom.bloco(DB, B, domCtx, { quem: NB, semAlto: true })}</div>
+ <div class="duo">${root.LapisDom.bloco(DA, A, domCtx, { quem: nA, semAlto: true, curto: true })}${root.LapisDom.bloco(DB, B, domCtx, { quem: NB, semAlto: true, curto: true })}</div>
  <p><b class="rot">O casamento interior.</b> Na tradição de Jung, o Sol é o princípio que age e a Lua, o que acolhe. ${elRel(EL[sA('sol') % 4], EL[sB('lua') % 4]) !== 'tenso' ? `O Sol de ${nA === 'Você' ? 'você' : nA} combina com a Lua de ${nB}` : `O Sol de ${nA === 'Você' ? 'você' : nA} e a Lua de ${nB} falam línguas diferentes`}, e ${elRel(EL[sB('sol') % 4], EL[sA('lua') % 4]) !== 'tenso' ? `o Sol de ${nB} combina com a Lua de ${nA === 'Você' ? 'você' : nA}` : `o Sol de ${nB} pede tradução para a Lua de ${nA === 'Você' ? 'você' : nA}`}.</p>
 </div></section>
 

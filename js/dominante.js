@@ -32,20 +32,44 @@
     // o mais alto: acima do horizonte (casas 7 a 12), mais perto do Meio do Céu
     let alto = null;
     if (H) for (const k of PL) { if (r.casa[k] < 7) continue; const d = Math.abs(L.diff(P[k].lon, H.mc)); if (!alto || d < alto.d) alto = { k, d }; }
-    return { lista, d1, d2: lista[1], porque, alto, sc };
+    // planeta colado a um dos quatro ângulos: o mais próximo, até 8 graus
+    let perto = null;
+    if (H) for (const k of PL) for (const [a, lon] of [['asc', H.asc], ['mc', H.mc], ['dc', L.norm(H.asc + 180)], ['fc', L.norm(H.mc + 180)]]) { const d = Math.abs(L.diff(P[k].lon, lon)); if (d <= 8 && (!perto || d < perto.d)) perto = { k, a, d }; }
+    return { lista, d1, d2: lista[1], porque, alto, perto, sc };
   }
 
   const TX = {
-    sol: { adj: 'solar', txt: 'A carta é solar: a vida pede que você brilhe com o que é seu, crie e assuma o centro da própria história.', sombra: 'O desafio é não depender do aplauso para saber quem é.', alto: 'O Sol no alto do céu pede visibilidade: a sua realização passa por ser vista e reconhecida pelo que faz.' },
-    lua: { adj: 'lunar', txt: 'A carta é lunar: a sensibilidade, a memória e o cuidado guiam a sua vida. Você sente antes de pensar.', sombra: 'O desafio é não se perder nas marés do humor nem nas necessidades dos outros.', alto: 'A Lua no alto do céu liga a vida pública ao cuidado: o público, as pessoas e a família aparecem no seu caminho.' },
-    mercurio: { adj: 'mercurial', txt: 'A carta é mercurial: a mente, a palavra e a troca são o seu instrumento. Você entende o mundo conversando.', sombra: 'O desafio é não viver só na cabeça e dar corpo ao que pensa.', alto: 'Mercúrio no alto do céu faz da palavra, do ensino ou do comércio uma marca pública sua.' },
-    venus: { adj: 'venusiana', txt: 'A carta é venusiana: beleza, afeto e harmonia dão o tom. Você tem o dom de unir e de tornar a vida mais bonita.', sombra: 'O desafio é não abrir mão de si para agradar.', alto: 'Vênus no alto do céu traz graça e simpatia ao seu lugar no mundo: arte, relações e beleza abrem caminhos.' },
-    marte: { adj: 'marciana', txt: 'A carta é marciana: coragem, desejo e ação movem você. Você nasceu para enfrentar e começar.', sombra: 'O desafio é transformar a raiva em força, e não em guerra.', alto: 'Marte no alto do céu dá ambição e combate: você conquista o seu lugar com as próprias mãos.' },
-    jupiter: { adj: 'jupiteriana', txt: 'A carta é jupiteriana: fé, generosidade e visão ampla guiam você. Você cresce ensinando e buscando sentido.', sombra: 'O desafio é a medida: não prometer nem esperar demais.', alto: 'Júpiter no alto do céu é sinal clássico de proteção e reconhecimento: orientar, ensinar e ampliar fazem parte da sua missão.' },
-    saturno: { adj: 'saturnina', txt: 'A carta é saturnina: responsabilidade, constância e profundidade marcam você. Liz Greene lembra que Saturno é o mestre que inicia.', sombra: 'O desafio é não se cobrar além do humano e permitir-se leveza.', alto: 'Saturno no alto do céu constrói uma autoridade lenta e sólida: o sucesso vem com o tempo, e dura.' },
-    urano: { adj: 'uraniana', txt: 'A carta é uraniana: liberdade, originalidade e mudança são a sua natureza. Você veio para despertar o novo.', sombra: 'O desafio é não romper só por romper: a liberdade também constrói.', alto: 'Urano no alto do céu pede um caminho original e livre: mudanças de rumo fazem parte da sua vocação.' },
-    netuno: { adj: 'netuniana', txt: 'A carta é netuniana: sensibilidade, imaginação e espiritualidade conduzem você. Você sente o invisível.', sombra: 'O desafio é ter limites claros e não se perder em ilusões.', alto: 'Netuno no alto do céu traz uma vocação de inspiração, arte ou serviço espiritual.' },
-    plutao: { adj: 'plutoniana', txt: 'A carta é plutoniana: intensidade, profundidade e poder de transformação marcam você. Você renasce das crises.', sombra: 'O desafio é soltar o controle e confiar no processo.', alto: 'Plutão no alto do céu dá força de transformação pública: a sua obra passa por crises que renovam.' }
+    sol: { adj: 'solar', outro: 'A carta é solar: pede brilho próprio, criação e um lugar no centro da própria história. O desafio é não depender do aplauso.', txt: 'A carta é solar: a vida pede que você brilhe com o que é seu, crie e assuma o centro da própria história.', sombra: 'O desafio é não depender do aplauso para saber quem é.', alto: 'O Sol no alto do céu pede visibilidade: a sua realização passa por ser vista e reconhecida pelo que faz.' },
+    lua: { adj: 'lunar', outro: 'A carta é lunar: a sensibilidade, a memória e o cuidado vão na frente, e o sentir chega antes do pensar. O desafio é não se perder nas marés do humor.', txt: 'A carta é lunar: a sensibilidade, a memória e o cuidado guiam a sua vida. Você sente antes de pensar.', sombra: 'O desafio é não se perder nas marés do humor nem nas necessidades dos outros.', alto: 'A Lua no alto do céu liga a vida pública ao cuidado: o público, as pessoas e a família aparecem no seu caminho.' },
+    mercurio: { adj: 'mercurial', outro: 'A carta é mercurial: a mente, a palavra e a troca são o instrumento. O desafio é não viver só na cabeça e dar corpo ao que se pensa.', txt: 'A carta é mercurial: a mente, a palavra e a troca são o seu instrumento. Você entende o mundo conversando.', sombra: 'O desafio é não viver só na cabeça e dar corpo ao que pensa.', alto: 'Mercúrio no alto do céu faz da palavra, do ensino ou do comércio uma marca pública sua.' },
+    venus: { adj: 'venusiana', outro: 'A carta é venusiana: beleza, afeto e harmonia dão o tom, com o dom de unir. O desafio é não abrir mão de si para agradar.', txt: 'A carta é venusiana: beleza, afeto e harmonia dão o tom. Você tem o dom de unir e de tornar a vida mais bonita.', sombra: 'O desafio é não abrir mão de si para agradar.', alto: 'Vênus no alto do céu traz graça e simpatia ao seu lugar no mundo: arte, relações e beleza abrem caminhos.' },
+    marte: { adj: 'marciana', outro: 'A carta é marciana: coragem, desejo e ação, com gosto por enfrentar e começar. O desafio é transformar a raiva em força, e não em guerra.', txt: 'A carta é marciana: coragem, desejo e ação movem você. Você nasceu para enfrentar e começar.', sombra: 'O desafio é transformar a raiva em força, e não em guerra.', alto: 'Marte no alto do céu dá ambição e combate: você conquista o seu lugar com as próprias mãos.' },
+    jupiter: { adj: 'jupiteriana', outro: 'A carta é jupiteriana: fé, generosidade e visão ampla, com alegria em ensinar. O desafio é a medida.', txt: 'A carta é jupiteriana: fé, generosidade e visão ampla guiam você. Você cresce ensinando e buscando sentido.', sombra: 'O desafio é a medida: não prometer nem esperar demais.', alto: 'Júpiter no alto do céu é sinal clássico de proteção e reconhecimento: orientar, ensinar e ampliar fazem parte da sua missão.' },
+    saturno: { adj: 'saturnina', outro: 'A carta é saturnina: responsabilidade, constância e profundidade. O desafio é não se cobrar além do humano e permitir-se leveza.', txt: 'A carta é saturnina: responsabilidade, constância e profundidade marcam você. Liz Greene lembra que Saturno é o mestre que inicia.', sombra: 'O desafio é não se cobrar além do humano e permitir-se leveza.', alto: 'Saturno no alto do céu constrói uma autoridade lenta e sólida: o sucesso vem com o tempo, e dura.' },
+    urano: { adj: 'uraniana', outro: 'A carta é uraniana: liberdade, originalidade e gosto pelo novo. O desafio é não romper só por romper.', txt: 'A carta é uraniana: liberdade, originalidade e mudança são a sua natureza. Você veio para despertar o novo.', sombra: 'O desafio é não romper só por romper: a liberdade também constrói.', alto: 'Urano no alto do céu pede um caminho original e livre: mudanças de rumo fazem parte da sua vocação.' },
+    netuno: { adj: 'netuniana', outro: 'A carta é netuniana: sensibilidade, imaginação e um sentido para o invisível. O desafio é ter limites claros.', txt: 'A carta é netuniana: sensibilidade, imaginação e espiritualidade conduzem você. Você sente o invisível.', sombra: 'O desafio é ter limites claros e não se perder em ilusões.', alto: 'Netuno no alto do céu traz uma vocação de inspiração, arte ou serviço espiritual.' },
+    plutao: { adj: 'plutoniana', outro: 'A carta é plutoniana: intensidade, profundidade e força para renascer das crises. O desafio é soltar o controle.', txt: 'A carta é plutoniana: intensidade, profundidade e poder de transformação marcam você. Você renasce das crises.', sombra: 'O desafio é soltar o controle e confiar no processo.', alto: 'Plutão no alto do céu dá força de transformação pública: a sua obra passa por crises que renovam.' }
+  };
+
+  /* Os quatro ângulos como janelas e o planeta perto deles como lente de aumento (blog LOGOS, "Investigando o poder dos 4 ângulos").
+     Os dois usos de cada planeta valem para todos: nunca dizer em qual a pessoa está. */
+  const JANELA = {
+    asc: ['ao Ascendente', 'a janela do ser, por onde a alma aspira a ser quem veio ser'],
+    fc: ['ao Fundo do Céu', 'a janela da raiz, por onde a alma entra na casa, na família e na herança'],
+    dc: ['ao Descendente', 'a janela do encontro, por onde a alma procura lugar junto do outro'],
+    mc: ['ao Meio do Céu', 'a janela do serviço, por onde o que amadureceu por dentro chega aos outros']
+  };
+  const LENTE = {
+    sol: ['a luz quer ser vista', 'a luz mostra o caminho a quem está perto'],
+    lua: ['o passado decide por você', 'a memória vira cuidado, e o instinto vira compreensão'],
+    mercurio: ['a palavra corre e se dispersa', 'a mente faz a ponte entre o que você compreende e o que os outros precisam ouvir'],
+    venus: ['o afeto espera algo em troca', 'dar e receber acontecem no mesmo gesto'],
+    marte: ['a força procura uma briga', 'a coragem serve a um ideal'],
+    jupiter: ['a fé promete mais do que cabe', 'a generosidade ensina e inclui'],
+    saturno: ['o medo ergue um muro', 'o limite vira uma pausa para refletir e escolher de novo'],
+    urano: ['a diferença vira ruptura', 'a intuição vira algo prático, que liberta também os outros'],
+    netuno: ['a sensibilidade foge para a ilusão', 'a sensibilidade vira compaixão'],
+    plutao: ['a mão se fecha para não perder', 'só cai o que já não tinha sentido, e o essencial fica']
   };
 
   const INTRO = 'Todo mapa tem um planeta que fala mais alto, e a tradição o chamava de regente da natividade. Ele rege o Ascendente, o Sol ou a Lua, está forte no próprio signo, colado a um ângulo do céu ou ligado a muitos pontos. Os antigos também davam força especial ao planeta mais alto do céu, perto do Meio do Céu: ele "domina" a carta e marca o que a vida torna visível.';
@@ -55,13 +79,15 @@
     const { L, NM, gl, TA } = ctx, d = TX[D.d1], d2 = TX[D.d2];
     const quem = opts.quem ? `${opts.quem}: ` : '';
     const casa = k => r.H ? `, na casa ${r.casa[k]} (${TA.casa[r.casa[k]].nome.toLowerCase()})` : '';
-    const alto = D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', colado ao Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
+    const pj = opts.janela && D.perto, J = pj && JANELA[pj.a], X = pj && LENTE[pj.k];
+    const alto = pj ? `<p><b class="rot">Uma lente de aumento: ${NM[pj.k]} junto ${J[0]}.</b> Os quatro ângulos do mapa são como janelas, e um planeta perto de uma delas aparece maior. Esta é ${J[1]}.</p>
+ <ul class="pontos"><li><b>Quando o hábito conduz:</b> ${X[0]}.</li><li><b>Quando a alma conduz:</b> ${X[1]}.</li></ul>` : D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', colado ao Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
     return `<div class="dom-box"><span class="dom-g">${gl(D.d1)}</span><div>
   <h3>${quem}${NM[D.d1]} domina a carta</h3>
   <p class="tag">${NM[D.d1]} em ${L.SIGNS[r.sign(D.d1)]}${casa(D.d1)}</p>
   <p><b>Por que esse planeta:</b> ${D.porque}.</p>
-  <p>${d.txt} ${d.sombra}</p>
-  <p class="small"><b>Logo depois vem ${NM[D.d2]}:</b> ${d2.txt.replace(/^A carta é \S+: /, '').charAt(0).toLowerCase() + d2.txt.replace(/^A carta é \S+: /, '').slice(1)}</p>
+  <p>${opts.quem && opts.quem !== 'Você' ? d.outro : `${d.txt} ${d.sombra}`}</p>
+  ${opts.curto ? '' : `<p class="small"><b>Logo depois vem ${NM[D.d2]}:</b> ${d2.txt.replace(/^A carta é \S+: /, '').charAt(0).toLowerCase() + d2.txt.replace(/^A carta é \S+: /, '').slice(1)}</p>`}
  </div></div>${opts.semAlto ? '' : alto}`;
   }
 

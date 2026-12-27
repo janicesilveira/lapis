@@ -41,7 +41,7 @@
     },
     lua: {
       jupiter: 'As suas emoções são generosas e protetoras. Há fé que nutre, e a capacidade de acolher quem chega como quem abre a casa inteira.',
-      saturno: 'As suas emoções aprenderam cedo a se conter. Talvez tenha faltado colo ou sobrado dever. A cura é oferecer a si o cuidado que você oferece aos outros, sem precisar merecê-lo.',
+      saturno: 'As suas emoções aprenderam cedo a se conter. Quando o hábito conduz, vem a pergunta "por que eu?". Quando a alma conduz, a solidão ganha nobreza: você descobre o que é seu, solta o que não é e oferece a si o cuidado que dá aos outros.',
       urano: 'As suas emoções precisam de espaço e de ar. Você se sente sufocada ou sufocado em vínculos que prendem, e o desafio é conciliar liberdade e pertencimento.',
       netuno: 'As suas emoções são oceânicas: você sente o que os outros sentem. É um dom de empatia e intuição que pede proteção, limites e tempo de silêncio.',
       plutao: 'As suas emoções não conhecem meio-termo. Os vínculos são totais e as perdas, profundas. É a alma que aprende, como na lenda da fênix, que sentir até o fundo também regenera.',
@@ -99,9 +99,9 @@
   };
   T.dignTexto = {
     dom: 'Está em casa, no próprio domicílio. É um ponto de força natural da sua carta: aqui as coisas fluem sem esforço, e você pode confiar nesse recurso.',
-    exa: 'Está em exaltação, recebida como uma visita ilustre. Tem brilho e reconhecimento, e às vezes pede cuidado com o orgulho.',
+    exa: 'Está em exaltação: aqui a força aparece com brilho. Por vir fácil, tende ao excesso, e se suaviza quando serve a alguém além de você.',
     exi: 'Está longe de casa, em exílio. Precisa aprender outra língua para se expressar. É mais difícil, e por isso mesmo forma uma sabedoria rara.',
-    que: 'Está no signo onde perde força. Pede cuidado e humildade, e amadurece quando você aceita aprender com essa parte de si.'
+    que: 'Está no signo onde perde força, e isso não é fraqueza. Mostra o que precisa ceder para que o ser apareça: ali, a personalidade não tem como se impor, e a alma encontra espaço.'
   };
 
   /* Lemas da alma por signo do Ascendente (paráfrase livre de Alice Bailey, Astrologia Esotérica). */

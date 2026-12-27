@@ -94,7 +94,7 @@
   ${linha(`<span class="qg">${g('lua')}</span>Lua`, `<b>${L.fmt(P.lua.lon)}</b>${casaDe('lua')}${lunar}`)}
   ${H ? linha('<span class="qg">AC</span>Ascendente', `<b>${L.fmt(H.asc)}</b>${X.regAsc ? ` · regente: ${NOMES[X.regAsc]}` : ''}`) : ''}
   ${H ? linha('<span class="qg">MC</span>Meio do Céu', `<b>${L.fmt(H.mc)}</b>`) : ''}
-  ${linha('<span class="qg">△</span>Elementos dos planetas', fmtEl(X.el))}
+  ${linha('<span class="qg">△</span>Elementos (dez planetas, com o mesmo peso)', fmtEl(X.el))}
   ${X.elc ? linha('<span class="qg">⌂</span>Elementos das casas', fmtEl(X.elc)) : ''}
   ${linha('<span class="qg">✦</span>Ritmo dominante', ordem(X.md).map(k => `<b>${MDN[k]}</b> ${X.md[k]}%`).join(' · '))}
   ${linha('<span class="qg">☯</span>Polaridade', `<b>Yang</b> ${X.yang}% · <b>Yin</b> ${100 - X.yang}%`)}
@@ -229,8 +229,21 @@
   }
 
   /* Texto de abertura das casas: onde a vida acontece (elementos por casa). */
-  function salasIntro(r, X) {
+  /* Casas ligadas em caminhos (blog LOGOS): escolhe o que reúne mais planetas em pelo menos duas das suas casas. */
+  const CAMINHOS = [
+    { c: [4, 8, 12], n: 'o rio da emoção', t: 'Na casa 4 a emoção nasce, na 8 ela é posta à prova e na 12 se dissolve em algo maior, como um rio que chega ao mar.' },
+    { c: [4, 5, 10], n: 'a parábola dos talentos', t: 'Na casa 4 se herda um dom, na 5 se toma consciência dele e na 10 ele é oferecido aos outros.' },
+    { c: [8, 9, 10], n: 'a subida', t: 'Na casa 8 se solta o que pesa, na 9 a mente fica livre e na 10 a alma põe a sua obra no mundo.' },
+    { c: [5, 11], n: 'o movimento do coração', t: 'Na casa 5 a luz se recolhe e se reconhece, e na 11 ela se abre para muitos. Um movimento não existe sem o outro.' },
+    { c: [1, 7], n: 'o eu e o tu', t: 'A casa 1 diz "eu sou", e a casa 7 pergunta "e tu?". Uma amadurece a outra.' }
+  ];
+  function salasIntro(r, X, ctx) {
     if (!X.elc) return '';
+    const cam = CAMINHOS.map(x => ({ ...x, por: x.c.map(n => [n, DEZ.filter(k => r.casa[k] === n)]).filter(p => p[1].length) }))
+      .map(x => ({ ...x, q: x.por.reduce((s, p) => s + p[1].length, 0) })).filter(x => x.por.length > 1 && x.q > 2)
+      .sort((a, b) => b.por.length / b.c.length - a.por.length / a.c.length || b.q - a.q)[0];
+    if (cam) return `<p>Algumas casas se ligam em <b>caminhos</b>. Na sua carta, o mais percorrido é este: <b>${cam.n}</b> (casas ${lista(cam.c)}). ${cam.t}</p>
+ <p class="small"><b>Quem passa por ele:</b> ${cam.por.map(([n, ks]) => `${lista(ks.map(k => ctx.NOMES[k]))} na casa ${n}`).join('; ')}.</p>`;
     const e4 = ordem(X.el)[3], ec = ordem(X.elc)[0];
     return X.elc[e4] >= 30
       ? `<p>O elemento que falta no temperamento aparece nas casas da vida: ${ELN[e4].toLowerCase()} reúne ${X.elc[e4]}% dos planetas por casa. O que não vem por natureza, a experiência ensina.</p>`

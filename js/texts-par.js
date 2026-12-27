@@ -74,7 +74,7 @@
     'O que eu admiro no outro que também existe em mim, esperando para ser vivido?',
     'O que me irrita no outro, e que parte minha isso revela?',
     'O que esta relação veio construir que nenhum de nós faria sozinho?',
-    'Como posso dar ao outro aquilo que ele precisa, e não só o que eu daria?'
+    'No lugar do outro, com a história dele, o que eu faria?'
   ];
   T.semente = 'Quando duas almas se encontram de verdade, as duas se transformam.';
   T.jung = 'Jung comparava o encontro de duas pessoas ao contato de duas substâncias químicas: se há reação, as duas saem transformadas.';

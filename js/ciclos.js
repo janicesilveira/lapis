@@ -152,7 +152,7 @@
  <p>Hoje ele está a ${Math.round(satAng)}° desse ponto, na fase de <b>${fase.nome.toLowerCase()}</b>. ${fase.txt}</p>
  <h3 style="margin-top:26px">O planeta que domina a sua carta</h3>
  <p>Os ciclos tocam todos, mas cada pessoa os sente pelo seu planeta mais forte. Quando um planeta lento passa sobre ele, a passagem soa mais alto.</p>
- ${root.LapisDom.bloco(DOM, R0, domCtx)}
+ ${root.LapisDom.bloco(DOM, R0, domCtx, { curto: true, semAlto: true })}
  <h3 style="margin-top:26px">As estações de sete anos</h3>
  <p>A ideia de que cada idade tem o seu planeta vem de Ptolomeu, no <em>Tetrabiblos</em>. Rudolf Steiner e Bernard Lievegoed, em <em>Fases da vida</em>, a desenvolveram nos septênios: ciclos de sete anos que acompanham os ângulos de Saturno.</p>
  <div class="sets">${setGrid}</div>
@@ -167,7 +167,7 @@
 <section class="band" id="linha"><div class="in">
  <h2>A linha do tempo</h2>
  <p>Do nascimento aos 95 anos, cada ponto é uma passagem. Os pontos grandes são os ritos maiores; os dourados claros já passaram; o ponto vermelho é o que está acontecendo agora.</p>
- <div class="tl-wrap">${grafico}</div>
+ <div class="tl-wrap" tabindex="0" role="region" aria-label="Linha do tempo, role para o lado">${grafico}</div>
  <ol class="tl">${lista}</ol>
 </div></section>
 

@@ -13,8 +13,11 @@ const state = { kind: 'sol', i: 0, birthCity: null, homeCity: null, intencao: nu
 const STORE = 'lapis.v1';
 
 /* ---------- dados ---------- */
+/* Países em guerra ou com alerta geral de "não viajar" (lista de 2026 do Departamento de Estado dos EUA; rever uma vez por ano).
+   As leituras não convidam ninguém a ir até lá; quem digita uma cidade desses países continua vendo a nota dela. */
+const SEM_CONVITE = new Set(['AF', 'BF', 'BY', 'CF', 'HT', 'IQ', 'IR', 'KP', 'LB', 'LY', 'ML', 'MM', 'NE', 'PS', 'RU', 'SD', 'SO', 'SS', 'SY', 'UA', 'VE', 'YE']);
 const ready = Promise.all([
-  fetch('data/cities.json?v=2').then(r => r.json()),
+  fetch('data/cities.json?v=3').then(r => r.json()),
   fetch('data/chiron.json').then(r => r.json())
 ]).then(([cities, chiron]) => {
   L.setChironTable(chiron);
@@ -22,7 +25,7 @@ const ready = Promise.all([
     const br = !!(c[5] & 2);
     return { name: c[0], region: c[1], lat: c[2], lon: c[3], tz: cities.zones[c[4]], cand: !!(c[5] & 1), br, key: fold(c[0]), label: br ? c[1] : regionNames.of(c[1]) || c[1] };
   });
-  CANDS = CITIES.filter(c => c.cand);
+  CANDS = CITIES.filter(c => c.cand && (c.br || !SEM_CONVITE.has(c.region)));
 });
 
 /* ---------- céu estrelado ---------- */
@@ -741,7 +744,7 @@ function renderSol(b) {
   <div><h3>No Brasil</h3>${br[0] && br[0].score < 54 ? `<p class="note">Neste aniversário, nenhuma cidade brasileira chega a uma nota boa: o mesmo céu desfavorável se repete em todo o país. As cidades abaixo são as menos difíceis. Se puder viajar, veja as opções no mundo.</p>` : ''}<div class="rank">${br.map(cityLine).join('')}</div></div>
   <div><h3>No mundo</h3><div class="rank">${mundo.map(cityLine).join('')}</div></div>
  </div>
- ${evitar.length ? `<h3 style="margin-top:36px">Pontos de atenção</h3><p>Lugares que a tradição pede para evitar neste aniversário. Não é proibição: é um céu mais exigente.</p><div class="rank">${evitar.map((x, i) => cityLine(x, i)).join('').replace(/class="n">\d+/g, 'class="n">·')}</div>` : ''}
+ ${evitar.length ? `<h3 style="margin-top:36px">Pontos de atenção</h3><p>Lugares onde o céu deste aniversário fica mais exigente. Não é proibição: é um convite a ir com mais consciência.</p><div class="rank">${evitar.map((x, i) => cityLine(x, i)).join('').replace(/class="n">\d+/g, 'class="n">·')}</div>` : ''}
 </div></section>
 
 <section class="band" id="casa" style="padding-top:0"><div class="in">
@@ -760,7 +763,7 @@ function renderSol(b) {
  <h2>O mapa do mundo para o seu aniversário</h2>
  <p>Cada ponto é uma cidade. Quanto mais dourado, melhor o céu do seu retorno solar ali.</p>
  <svg id="mapa" viewBox="0 0 1000 470" role="img" aria-label="Mapa-múndi de pontos com a nota de cada cidade">${worldDots(r.ranked)}</svg>
- <div class="legend"><span style="--c:#ffd56a">Excelente e muito bom</span><span style="--c:#8fa8ff">Bom</span><span style="--c:#d99a4e">Com ressalvas</span><span style="--c:#e0614a">Evitar</span></div>
+ <div class="legend"><span style="--c:#ffd56a">Excelente e muito bom</span><span style="--c:#8fa8ff">Bom</span><span style="--c:#d99a4e">Com ressalvas</span><span style="--c:#e0614a">Exigente</span></div>
 </div></section>
 
 <section class="band" id="chaves" style="padding-top:0"><div class="in">
@@ -819,9 +822,9 @@ function chaves(P, H) {
     { k: 'lua', titulo: 'Onde mora o coração', tag: sala(nL), texto: `A Lua do ano mostra o que vai pedir cuidado e emoção: <b>${campo(nL)}</b>. É aqui que você vai sentir mais, e onde vale se nutrir.` },
     ['jupiter', 'saturno'].includes(reg)
       ? { k: 'sol', titulo: 'Onde você brilha', tag: sala(casa('sol')), texto: `O Sol do ano mostra onde está o centro da sua vida nestes doze meses: <b>${campo(casa('sol'))}</b>. É aqui que você vai se reconhecer.` }
-      : { k: reg, titulo: 'Para onde vai a energia', tag: `${NOMES[reg]}, regente do Ascendente · ${sala(nR)}`, texto: `O regente do Ascendente do ano aponta o destino da sua energia: <b>${campo(nR)}</b>. Os acontecimentos importantes tendem a passar por aqui.` },
+      : { k: reg, titulo: 'Para onde vai a energia', tag: `${NOMES[reg]}, regente do Ascendente · ${sala(nR)}`, texto: `O regente do Ascendente do ano aponta o destino da sua energia: <b>${campo(nR)}</b>. É por aqui que a sua vontade pede para se mover.` },
     { k: 'saturno', titulo: 'Onde o ano pede esforço', tag: sala(nS) + (reg === 'saturno' ? ' · regente do Ascendente do ano' : ''), texto: `Saturno mostra onde o ano cobra paciência e responsabilidade: <b>${campo(nS)}</b>. Como ensina Liz Greene, é também onde você amadurece e constrói algo que fica.` },
-    { k: 'jupiter', titulo: 'Onde o ano abre portas', tag: sala(nJ) + (reg === 'jupiter' ? ' · regente do Ascendente do ano' : ''), texto: `Júpiter mostra onde a vida se expande e a sorte ajuda: <b>${campo(nJ)}</b>. Diga sim às oportunidades que vierem por aqui.` }
+    { k: 'jupiter', titulo: 'Onde o ano abre portas', tag: sala(nJ) + (reg === 'jupiter' ? ' · regente do Ascendente do ano' : ''), texto: `Júpiter mostra onde a vida se expande e a confiança cresce: <b>${campo(nJ)}</b>. O que você recebe aqui fica maior quando é partilhado.` }
   ];
 }
 

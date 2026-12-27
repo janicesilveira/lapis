@@ -27,7 +27,7 @@
     { nome: 'O porão das raízes', campo: 'a casa, a família, a origem e a memória ancestral', texto: 'É a casa mais íntima e mais funda. Guarda a herança emocional da família e o lugar onde você se recolhe.' },
     { nome: 'O jardim', campo: 'o amor, a criatividade, o prazer e os filhos', texto: 'É a casa onde o coração brinca e cria. Fala de romances, de filhos, de arte e de tudo o que fazemos por alegria.' },
     { nome: 'A oficina', campo: 'o trabalho diário, a saúde, os hábitos e o serviço', texto: 'É a casa do cotidiano: rotina, corpo, ofício e a arte de colocar a vida em ordem para servir bem.' },
-    { nome: 'O encontro', campo: 'o casamento, as parcerias e os inimigos declarados', texto: 'É a casa do outro. Mostra o que buscamos e o que projetamos em quem caminha ao nosso lado.' },
+    { nome: 'O encontro', campo: 'o casamento, as parcerias e o espelho do outro', texto: 'É a casa do outro. Nela uma voz pequena pergunta: e você, o que faria no lugar dele?' },
     { nome: 'A câmara secreta', campo: 'as crises, a sexualidade, as heranças e a transformação', texto: 'É a casa da intimidade profunda e do que é partilhado. Fala de morte e renascimento simbólicos.' },
     { nome: 'O templo', campo: 'a filosofia, a fé, as viagens longas e o ensino superior', texto: 'É a casa da busca de sentido. Abre a visão para outras culturas, outras ideias e o sagrado.' },
     { nome: 'O alto da torre', campo: 'a carreira, a vocação, a reputação e o lugar no mundo', texto: 'É a casa mais visível do mapa. Mostra o que você veio realizar diante dos outros.' },

@@ -188,7 +188,7 @@
  ${na10.length ? `<ul class="pontos">${na10.map(k => T.na10[k]).filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>` : `<p>A sua casa 10 está vazia de planetas, o que não é falta: o chamado fala pelo signo na porta e pelo regente, e a carreira tem mais liberdade para ser construída do seu jeito.</p>`}
  <h3 style="margin-top:24px">O planeta que domina e o mais alto do céu</h3>
  <p>Na astrologia de vocação, o planeta mais alto do céu, perto do Meio do Céu, mostra o que o mundo vê em você; o planeta que domina a carta mostra a força que você leva para qualquer trabalho.</p>
- ${root.LapisDom.bloco(DOM, r, domCtx)}
+ ${root.LapisDom.bloco(DOM, r, domCtx, { curto: true })}
  <p><b class="rot">Onde você precisa brilhar.</b> O Sol, na casa ${r.casa.sol}, mostra onde você precisa brilhar para sentir a vida pulsar por dentro: <b>${TA.casa[r.casa.sol].campo}</b>. ${S[sS].sol}</p>
  <h3 style="margin-top:24px">Caminhos possíveis</h3>
  <p>Somando o Meio do Céu, o Sol, o regente e os planetas do alto do céu, estes são os campos onde a sua vocação tende a se reconhecer:</p>

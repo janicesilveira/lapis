@@ -86,10 +86,10 @@
     const R0 = r; const DOM = root.LapisDom.calc(L, R0, root.LapisTextosAlma2), domCtx = { L, NM: C.NM, gl: k => C.vs(C.GL[k]), TA: root.LapisTextosAlma };
     const wheel = UI.wheelBlock(P, H, { aspects: r.asp.filter(x => x.tipo !== 'conj'), label: 'Mandala do mapa natal' });
     UI.setCtx({ planets: P, houses: H, rs: false, file: `Mapa da Alma${b.nome ? ' - ' + b.nome : ''}.pdf`,
-      card: { kicker: 'Mapa da Alma', nome: b.nome, title: `${S[sS].nome} · ${S[sL].nome}${H ? ' · ' + S[sA].nome : ''}`, sub: `Sol, Lua${H ? ' e Ascendente' : ''} · alma de ${E[e1].nome.toLowerCase()}`, seed: T.semente[sS], planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
+      card: { kicker: 'Mapa da Alma', nome: b.nome, title: `${S[sS].nome} · ${S[sL].nome}${H ? ' · ' + S[sA].nome : ''}`, sub: `Sol, Lua${H ? ' e Ascendente' : ''} · alma de ${E[e1].nome.toLowerCase()}`, seed: H ? T2.lema[sA] : T.semente[sS], planets: P, houses: H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
 
     // caminho da alma (Bailey): o Ascendente e o seu regente ficam em "Análise esotérica"
-    const esoTxt = H ? `<p>${T2.lema[sA]}</p>` : '<p>O caminho da alma, na leitura de Alice Bailey, parte do Ascendente, que depende da hora de nascimento. Com a hora, esta parte se completa.</p>';
+    const esoTxt = H ? '' : '<p>O caminho da alma, na leitura de Alice Bailey, parte do Ascendente, que depende da hora de nascimento. Com a hora, esta parte se completa.</p>';
 
     // nodos
     const nn = sign('nodoNorte');
@@ -145,7 +145,7 @@ ${b.semhora ? '<p class="note" style="max-width:1180px;margin:20px auto">Sem a h
   <div>${XA.retratoTexto(r, X, xctx)}</div>
  </div>
  <h3 style="margin-top:28px">O planeta que domina a carta</h3>
- ${root.LapisDom.bloco(DOM, r, domCtx)}
+ ${root.LapisDom.bloco(DOM, r, domCtx, { janela: true })}
  ${mais('Ver a ficha técnica da carta', XA.quadro(r, X, xctx, true))}
 </div></section>
 
@@ -202,8 +202,8 @@ ${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.Lapis
 
 <section class="band" id="vida"><div class="in">
  <h2>As áreas da vida</h2>
- <p>As casas do mapa são <b>doze campos de experiência</b>. Estas são as suas casas habitadas.</p>
- ${XA.salasIntro(r, X)}
+ <p>O signo mostra a qualidade, e a casa mostra <b>onde a alma pratica</b>. Estas são as suas casas habitadas.</p>
+ ${XA.salasIntro(r, X, xctx)}
  ${H ? `<div class="salas compact">${salas.cheias}</div>${salas.vazias ? mais('Ver as casas sem planetas', `<ul class="pontos">${salas.vazias}</ul>`) : ''}` : `<div class="salas compact">${salas}</div>`}
  <h3 style="margin-top:28px">Vocação e trabalho</h3>
  ${H ? `<ul class="pontos"><li><b>O chamado (Meio do Céu):</b> ${T.mc[sM].charAt(0).toLowerCase() + T.mc[sM].slice(1)}</li><li><b>No dia a dia (casa 6):</b> com ${L.SIGNS[L.signOf(H.cusps[5])]} na porta, o seu jeito de trabalhar pede <b>${S[L.signOf(H.cusps[5])].oferece}</b>.</li></ul>` : '<p>A vocação se lê no Meio do Céu, que depende da hora de nascimento.</p>'}
@@ -223,8 +223,8 @@ ${H && root.LapisChaves ? root.LapisChaves.secao(r, { L, NOMES, T, X: root.Lapis
  <ul class="pontos"><li><b>A bagagem (Nodo Sul em ${L.SIGNS[(nn + 6) % 12]}):</b> o que você já sabe fazer. Por ser fácil, pode prender. Por não haver mais o que provar ali, é também onde você age com mais liberdade.</li><li><b>A direção do crescimento (Nodo Norte em ${L.SIGNS[nn]}):</b> ${T.nodo[nn].charAt(0).toLowerCase() + T.nodo[nn].slice(1)} Só cuide da medida: o que atrai tanto também pode virar excesso.</li>${eixo ? `<li><b>${eixo.replace(':', ':</b>')}</li>` : ''}</ul>
 ${H ? '' : `<p>${T2.complementar.replace('{sol}', S[sS].nome).replace('{oposto}', S[(sS + 6) % 12].nome).replace('{oferece}', S[sS].oferece).replace('{ofereceOposto}', S[(sS + 6) % 12].oferece)}</p>`}${na12.length ? `<p>${T2.casa12} Na sua casa 12 ${na12.length > 1 ? 'moram' : 'mora'} <b>${lista2(na12.map(k => NOMES[k]))}</b>.</p>` : ''}
  <h3 style="margin-top:28px">Perguntas para levar com você</h3>
- <ol class="perguntas"><li><b>${glyph('sol')} Sol em ${S[sS].nome}.</b> ${S[sS].pergunta}</li><li><b>${glyph('lua')} Lua em ${S[sL].nome}.</b> ${S[sL].pergunta}</li>${H ? `<li><b>AC em ${S[sA].nome}.</b> ${S[sA].pergunta}</li>` : ''}${nn !== sS && nn !== sL && nn !== sA ? `<li><b>${glyph('nodoNorte')} Nodo Norte em ${S[nn].nome}.</b> ${S[nn].pergunta}</li>` : ''}</ol>
- <blockquote>${esc(T.semente[sS])}<cite>Frase-semente do seu Sol em ${S[sS].nome}</cite></blockquote>
+ <ol class="perguntas"><li><b>${glyph('sol')} Sol em ${S[sS].nome}.</b> ${S[sS].pergunta}</li>${sL !== sS ? `<li><b>${glyph('lua')} Lua em ${S[sL].nome}.</b> ${S[sL].pergunta}</li>` : ''}${H && sA !== sS && sA !== sL ? `<li><b>AC em ${S[sA].nome}.</b> ${S[sA].pergunta}</li>` : ''}${nn !== sS && nn !== sL && nn !== sA ? `<li><b>${glyph('nodoNorte')} Nodo Norte em ${S[nn].nome}.</b> ${S[nn].pergunta}</li>` : ''}</ol>
+ <blockquote>${H ? `${T2.lema[sA]}<cite>Lema da alma para o seu Ascendente, a partir de Alice Bailey</cite>` : `${esc(T.semente[sS])}<cite>Frase-semente do seu Sol em ${S[sS].nome}</cite>`}</blockquote>
  <p class="small">A astrologia descreve tendências e convites. A alma escolhe o caminho.</p>
 </div></section>
 

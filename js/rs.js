@@ -31,7 +31,7 @@
     // 1. Ascendente da RS em casa natal 1, 6 ou 12 (regra central de Discepolo)
     if (natalCusps) {
       const c = houseOf(h.asc, natalCusps);
-      if (c === 1 || c === 6 || c === 12) add(-28 * w, `Ascendente do ano cai na sua casa ${c} natal, posição que a tradição pede para evitar`);
+      if (c === 1 || c === 6 || c === 12) add(-28 * w, `Ascendente do ano cai na sua casa ${c} natal, posição que pede mais recolhimento e cuidado`);
     }
     // 2. Sol da RS
     const dist0 = (k, x) => Math.abs(diff(rsPlanets[k].lon, x));
@@ -43,7 +43,7 @@
       if (cs === 10 || cs === 9) s += 6 * Math.max(0, 1 - dist0('sol', h.mc) / 30);
       if (SOL[cs]) add(SOL[cs], `Sol na casa ${cs}: o ano gira em torno ${CASA_DE[cs]}`);
     }
-    if (cs === 1 || cs === 6 || cs === 12) add(-24 * w, `Sol na casa ${cs}, uma das casas mais pesadas para o ano`);
+    if (cs === 1 || cs === 6 || cs === 12) add(-24 * w, `Sol na casa ${cs}, um ano que pede cuidado com a energia`);
     if (cs === 8) add(-8, 'Sol na casa 8, ano de transformações profundas');
     // 3. Benéficos em ângulo
     const dist = (k, a) => Math.abs(diff(rsPlanets[k].lon, ang[a]));
@@ -85,7 +85,7 @@
     return { score, raw: s, pos, neg, casaSol: cs };
   }
 
-  const NIVEIS = [[82, 'Excelente'], [68, 'Muito bom'], [54, 'Bom'], [38, 'Com ressalvas'], [0, 'Evitar']];
+  const NIVEIS = [[82, 'Excelente'], [68, 'Muito bom'], [54, 'Bom'], [38, 'Com ressalvas'], [0, 'Exigente']];
   const nivel = s => NIVEIS.find(([m]) => s >= m)[1];
 
   /* Trânsitos fortes no instante da RS sobre os pontos natais. */

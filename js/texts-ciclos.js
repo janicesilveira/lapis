@@ -2,7 +2,7 @@
 (function (root) {
   const T = {};
 
-  T.intro = 'A vida não é uma linha reta, é uma sucessão de estações. Os planetas lentos voltam aos pontos do seu mapa em idades que se repetem para todos, e cada volta marca uma passagem: uma porta que se abre quando outra se fecha. Alexander Ruperti chamou esses ritmos de ciclos do vir a ser, Liz Greene os estudou em <em>The Outer Planets and Their Cycles</em>, e Dane Rudhyar mostrou que cada um tem fases, como a Lua, da semente à colheita. Conhecer o relógio não apressa nada: ajuda a atravessar cada porta sabendo que ela faz parte do caminho.';
+  T.intro = 'A vida não é uma linha reta, é uma sucessão de estações. Os planetas lentos voltam aos pontos do seu mapa em idades que se repetem para todos, e cada volta marca uma passagem: uma porta que se abre quando outra se fecha. Para a astrologia esotérica, a crise não é castigo: ela nega uma satisfação antiga e, nessa falta, deixa a alma aparecer. É parecida com um parto. Dane Rudhyar mostrou que cada ciclo tem fases, como a Lua, da semente à colheita. Conhecer o relógio não apressa nada: ajuda a atravessar cada porta sabendo que ela faz parte do caminho.';
 
   /* Fases do ciclo de Saturno, lidas como as fases da Lua (Rudhyar). */
   T.fase = [
@@ -53,7 +53,7 @@
     ura90: { pl: 'urano', nome: 'Quadratura crescente de Urano', curto: 'o despertar da liberdade',
       txt: () => 'Por volta dos 21 anos, Urano pede independência. É a hora de romper com o que foi herdado e experimentar o próprio caminho, às vezes de forma brusca.' },
     ura180: { pl: 'urano', nome: 'Oposição de Urano', curto: 'o meio da vida', maior: true,
-      txt: () => 'Entre os 40 e os 43 anos, Urano chega ao ponto oposto ao do seu nascimento. É o coração da crise do meio da vida, que Jung chamou de metanoia: a virada da alma, quando a energia que ia para fora começa a voltar para dentro. Tudo o que foi reprimido pede para viver. Na leitura de Richard Tarnas, Urano é Prometeu, que rouba o fogo dos deuses: a centelha de liberdade que não aceita mais uma vida pela metade.',
+      txt: () => 'Entre os 38 e os 45 anos, conforme o ano em que se nasceu, Urano chega ao ponto oposto ao do seu nascimento. É o coração da crise do meio da vida, que Jung chamou de metanoia: a virada da alma, quando a energia que ia para fora começa a voltar para dentro. Tudo o que foi reprimido pede para viver. Na leitura de Richard Tarnas, Urano é Prometeu, que rouba o fogo dos deuses: a centelha de liberdade que não aceita mais uma vida pela metade.',
       atravessar: () => 'Não queime tudo de uma vez. Ouça o que pede para mudar e mude com consciência, aos poucos. Dê espaço ao talento esquecido, à viagem adiada, ao jeito de ser que ficou guardado.' },
     ura270: { pl: 'urano', nome: 'Quadratura minguante de Urano', curto: 'a liberdade madura',
       txt: () => 'Por volta dos 63 anos, Urano traz um novo sopro de liberdade. Aposentadoria, mudança de casa ou um novo estudo podem abrir uma fase surpreendentemente criativa.' },
