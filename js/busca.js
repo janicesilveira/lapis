@@ -22,6 +22,7 @@
     alma: 'mapa astral natal personalidade signo ascendente temperamento dons sombra missão autoconhecimento',
     ciclos: 'idade fases crise saturno quíron urano retorno 29 40 50 anos envelhecer',
     ano: 'previsão futuro trânsitos eclipse mês 2026 2027 profecção',
+    semana: 'hoje semanal horóscopo trânsitos lua fase dia agora clima energia momento',
     vocacao: 'trabalho emprego profissão carreira dinheiro talento propósito meio do céu',
     kids: 'filho filha criança bebê mãe pai educação infantil',
     par: 'amor namoro casamento casal relacionamento sinastria compatibilidade combinação amizade sócio paixão'

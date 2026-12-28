@@ -88,12 +88,13 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-kind
 
 /* ---------- formulário: uma pergunta por tela ---------- */
 const BASE = ['nome', 'data', 'hora', 'cidade', 'revisao'];
-const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: ['nome', 'data', 'hora', 'cidade', 'momento', 'revisao'], vocacao: BASE, kids: BASE, par: ['nome', 'data', 'hora', 'cidade', 'outro', 'revisao'] };
+const FLOW = { sol: ['nome', 'data', 'hora', 'cidade', 'intencao', 'mora', 'revisao'], alma: BASE, ciclos: BASE, ano: ['nome', 'data', 'hora', 'cidade', 'momento', 'revisao'], vocacao: BASE, semana: BASE, kids: BASE, par: ['nome', 'data', 'hora', 'cidade', 'outro', 'revisao'] };
 /* leituras extras: glifo, título no formulário, módulo que desenha o relatório e mensagens de espera */
 const KINDS = {
   sol: { g: '☉', t: 'Leitura: onde passar meu aniversário' },
   alma: { g: '☽', t: 'Leitura: quem eu sou, meu Mapa da Alma' },
   ano: { g: '♃', t: 'Leitura: o meu ano pessoal', mod: 'LapisAno', msgs: ['Posicionando os planetas de hoje…', 'Contando a profecção do seu ano…', 'Procurando os trânsitos exatos…', 'Calculando os eclipses…'] },
+  semana: { g: '☿', t: 'Leitura: as influências da minha semana', mod: 'LapisSemana', msgs: ['Posicionando os planetas da semana…', 'Colocando o céu sobre as suas casas…', 'Procurando os encontros com o seu mapa…', 'Seguindo a Lua, dia a dia…'] },
   vocacao: { g: '♑', t: 'Leitura: a vocação da minha alma', mod: 'LapisVocacao', hora: true, msgs: ['Posicionando os planetas…', 'Subindo ao Meio do Céu…', 'Visitando as cidades onde a vocação floresce…', 'Procurando as janelas dos próximos anos…'] },
   kids: { g: '☽', t: 'Leitura: Astro Kids, o mapa da criança', mod: 'LapisKids', crianca: true, msgs: ['Posicionando os planetas…', 'Ouvindo a Lua da criança…', 'Procurando os dons…', 'Marcando as passagens da infância…'] },
   par: { g: '♀', t: 'Leitura: encontro de almas', mod: 'LapisPar', msgs: ['Posicionando os dois céus…', 'Comparando os elementos…', 'Procurando o que um desperta no outro…', 'Desenhando o mapa da relação…'] },
@@ -187,6 +188,8 @@ async function startForm(kind) {
   $('#toolbadge').innerHTML = `<span class="g">${KINDS[kind].g}&#xFE0E;</span> ${KINDS[kind].t}`;
   await restore();
   setKidsForm(!!KINDS[kind].crianca);
+  // leitura para voltar toda semana: com os dados já guardados, vai direto à conferência
+  if (kind === 'semana' && $('#data').value && ($('#hora').value || $('#semhora').checked) && state.birthCity) state.i = flow().length - 1;
   renderQ();
 }
 function renderQ() {
@@ -402,7 +405,7 @@ async function compute() {
   try {
     const b = birthInput(); if (state.kind === 'ano') b.momento = state.momento;
     if (state.kind === 'sol') renderSol(b);
-    else if (KINDS[state.kind].mod) window[KINDS[state.kind].mod].render(b, { $, esc, L, C, show, cands: CANDS, b2: state.kind === 'par' ? birthInput2() : null });
+    else if (KINDS[state.kind].mod) window[KINDS[state.kind].mod].render(b, { $, esc, L, C, show, religar: bindReport, cands: CANDS, b2: state.kind === 'par' ? birthInput2() : null });
     else window.LapisAlma.render(b, { $, esc, L, C, show });
     show('v-rel');
     bindReport();
@@ -479,6 +482,8 @@ function bindReport() {
     tema: ic('<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>'),
     transitos: ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="7" r="1.8" fill="currentColor"/>'),
     meses: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>'),
+    campos: ic('<path d="M3.5 10 12 3.5l8.5 6.5V20h-17Z"/><path d="M3.5 14.5h17M12 10v10"/>'),
+    lua: ic('<path d="M19.5 14.5A8.5 8.5 0 1 1 9.5 4.5a7 7 0 0 0 10 10Z"/>'),
     eclipses: ic('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16 5.5 5.5 0 0 1 0-16Z" fill="currentColor"/>'),
     chamado: ic('<path d="M12 3v3M12 3l-2 2M12 3l2 2"/><path d="M4 21l8-13 8 13Z"/><path d="M9 16h6"/>'),
     talentos: ic('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/>'),
