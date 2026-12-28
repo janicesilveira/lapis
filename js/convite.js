@@ -12,6 +12,7 @@
     kids: { msg: 'Achei a sua cara. É o mapa da criança, escrito para quem cuida dela: o jeito de ser, do que ela precisa e como aprende. Sem rótulos e grátis.', feito: 'Tem alguém com criança pequena por perto? Mande o Astro Kids para essa família.' },
     vocacao: { msg: 'Pensei em você nessa fase de mudança. Este site faz uma leitura sobre vocação: o seu chamado, os seus talentos e os melhores momentos para agir. É grátis.', feito: 'Tem alguém diante de uma escolha de trabalho? Esta leitura pode chegar em boa hora.' },
     ciclos: { msg: 'Acho que isto conversa com o seu momento. É uma leitura dos ciclos da vida, com as datas das grandes passagens. É grátis.', feito: 'Conhece alguém que está virando uma página? Mande os Ciclos da vida.' },
+    semana: { msg: 'Olha que bonito para começar a semana: este site mostra as energias destes dias e em que campos da sua vida elas atuam. É grátis.', feito: 'Quem ia gostar de começar a semana com esse olhar? Mande as Influências da semana.' },
     ano: { msg: 'Para começar o ano com mais consciência: este site mostra o chamado da alma para os seus próximos 12 meses. É grátis.', feito: 'Quem você gostaria que lesse o próprio ano com esse olhar? Mande o Ano pessoal para essa pessoa.' }
   };
 

@@ -1,10 +1,10 @@
-// Confere os PDFs das 7 leituras: todo o texto da tela está nas folhas e nada passa da margem.
+// Confere os PDFs das 8 leituras: todo o texto da tela está nas folhas e nada passa da margem.
 // Uso: python3 -m http.server 8765 (na raiz do site) e, em outro terminal:
 //   node ferramentas/conferir-pdf.js [pasta de saída] [largura da tela] [semhora]
 const { chromium } = require('playwright');
 const fs = require('fs');
 const [saida = '/tmp/pdfs', largura = '1200', semhora = ''] = process.argv.slice(2);
-const LEITURAS = ['sol', 'alma', 'ano', 'vocacao', 'kids', 'par', 'ciclos'].filter(k => !semhora || !['sol', 'vocacao'].includes(k)); // estas duas exigem a hora
+const LEITURAS = ['sol', 'alma', 'ano', 'semana', 'vocacao', 'kids', 'par', 'ciclos'].filter(k => !semhora || !['sol', 'vocacao'].includes(k)); // estas duas exigem a hora
 (async () => {
   fs.mkdirSync(saida, { recursive: true });
   const br = await chromium.launch(); let falhas = 0;

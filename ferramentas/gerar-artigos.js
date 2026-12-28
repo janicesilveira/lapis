@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..'), PASTA = path.join(RAIZ, 'artigos'), TEXTOS = path.join(PASTA, 'textos');
 const SITE = 'https://janicesilveira.github.io/lapis/', NA_CAPA = 3;
-const LEITURAS = { alma: 'Quem eu sou: meu Mapa da Alma', sol: 'Onde passar meu aniversário', ciclos: 'Ciclos da vida', ano: 'Ano pessoal', vocacao: 'Vocação da Alma', kids: 'Astro Kids', par: 'Encontro de almas' };
+const LEITURAS = { alma: 'Quem eu sou: meu Mapa da Alma', sol: 'Onde passar meu aniversário', ciclos: 'Ciclos da vida', ano: 'Ano pessoal', semana: 'Influências da semana', vocacao: 'Vocação da Alma', kids: 'Astro Kids', par: 'Encontro de almas' };
 const MESES = 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
