@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1798420000">
+<link rel="stylesheet" href="css/app.css?v=1798430000">
 </head>
 <body>
 <header class="top">
@@ -299,12 +299,9 @@
      <p class="qd">Escreva só o <b>nome da cidade</b> e toque nela na lista que vai aparecer. O resto o Lápis encontra sozinho.</p>
      <div class="ac"><input id="cidade" autocomplete="off" placeholder="Nome da cidade" role="combobox" aria-expanded="false" aria-controls="cidade-list"><ul id="cidade-list" role="listbox" class="hidden"></ul></div>
      <p class="city-ok" id="cidade-info" role="status"></p>
-     <button type="button" class="linkb hidden" id="man-open" aria-expanded="false" aria-controls="man">Não encontrei a minha cidade</button>
+     <button type="button" class="linkb" id="man-open" aria-expanded="false" aria-controls="man">ou inserir coordenadas</button>
      <div class="man hidden" id="man">
-      <p class="qd"><b>Confira se o nome está escrito por inteiro</b>, sem abreviar.</p>
-      <p class="qd">Se mesmo assim ela não aparecer, <b>escreva o nome da cidade maior mais próxima</b>. Estando perto, o mapa quase não muda.</p>
-      <details class="man-x"><summary>Prefiro marcar o ponto exato no mapa</summary>
-      <p class="qd">Este caminho é opcional. No Google Maps, toque e segure sobre o lugar: os dois números que aparecem são a latitude e a longitude.</p>
+      <p class="qd">No Google Maps, toque e segure sobre o lugar: os dois números que aparecem são a latitude e a longitude.</p>
       <div class="man-g">
        <label>Nome do lugar <span>(opcional)</span><input id="man-nome" placeholder="Ex.: Mercedes, Uruguai"></label>
        <label>Latitude<input id="man-lat" inputmode="text" placeholder="Ex.: -33,25"></label>
@@ -313,7 +310,6 @@
       </div>
       <small class="hint">Também vale o formato 33°15'S e 58°02'O. Ao sul do Equador a latitude é negativa; a oeste de Greenwich a longitude é negativa.</small>
       <div class="man-a"><button type="button" class="ghost" id="man-ok">Usar este lugar</button><span class="err" id="man-err" role="alert"></span></div>
-      </details>
      </div>
     </div>
     <div class="q" data-q="intencao">
@@ -333,19 +329,15 @@
      <p class="qd">Para mostrar como fica o seu ano se você não viajar. É opcional.</p>
      <div class="ac"><input id="mora" autocomplete="off" placeholder="Nome da cidade" role="combobox" aria-expanded="false" aria-controls="mora-list"><ul id="mora-list" role="listbox" class="hidden"></ul></div>
      <p class="city-ok" id="mora-info" role="status"></p>
-     <button type="button" class="linkb hidden" id="mora-man-open" aria-expanded="false" aria-controls="mora-man">Não encontrei a minha cidade</button>
+     <button type="button" class="linkb" id="mora-man-open" aria-expanded="false" aria-controls="mora-man">ou inserir coordenadas</button>
      <div class="man hidden" id="mora-man">
-      <p class="qd"><b>Confira se o nome está escrito por inteiro</b>, sem abreviar.</p>
-      <p class="qd">Se mesmo assim ela não aparecer, <b>escreva o nome da cidade maior mais próxima</b>. Estando perto, o mapa quase não muda.</p>
-      <details class="man-x"><summary>Prefiro marcar o ponto exato no mapa</summary>
-      <p class="qd">Este caminho é opcional. No Google Maps, toque e segure sobre o lugar: os dois números que aparecem são a latitude e a longitude.</p>
+      <p class="qd">No Google Maps, toque e segure sobre o lugar: os dois números que aparecem são a latitude e a longitude.</p>
       <div class="man-g">
        <label>Nome do lugar <span>(opcional)</span><input id="mora-man-nome" placeholder="Ex.: Mercedes, Uruguai"></label>
        <label>Latitude<input id="mora-man-lat" placeholder="Ex.: -33,25"></label>
        <label>Longitude<input id="mora-man-lon" placeholder="Ex.: -58,03"></label>
       </div>
       <div class="man-a"><button type="button" class="ghost" id="mora-man-ok">Usar este lugar</button><span class="err" id="mora-man-err" role="alert"></span></div>
-      </details>
      </div>
     </div>
     <div class="q" data-q="outro">
@@ -361,7 +353,7 @@
       </div></div>
       <label>Hora<input id="hora2" type="time"></label>
       <label class="check"><input type="checkbox" id="semhora2"> Não sei a hora</label>
-      <div class="wide lbl"><label for="cidade2">Cidade em que nasceu</label><div class="ac"><input id="cidade2" autocomplete="off" placeholder="Nome da cidade" role="combobox" aria-expanded="false" aria-controls="cidade2-list"><ul id="cidade2-list" role="listbox" class="hidden"></ul></div><p class="city-ok" id="cidade2-info" role="status"></p></div>
+      <div class="wide lbl"><label for="cidade2">Cidade em que nasceu</label><div class="ac"><input id="cidade2" autocomplete="off" placeholder="Nome da cidade" role="combobox" aria-expanded="false" aria-controls="cidade2-list"><ul id="cidade2-list" role="listbox" class="hidden"></ul></div><p class="city-ok" id="cidade2-info" role="status"></p><button type="button" class="linkb" id="cidade2-coord">ou inserir coordenadas</button></div>
      </div>
     </div>
     <div class="q" data-q="revisao">
@@ -386,38 +378,38 @@
 
 <footer class="foot"><div class="in"><span class="logo-s"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="lmark" aria-hidden="true"><defs><radialGradient id="lzr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3557cf"/><stop offset=".55" stop-color="#1f3a9e"/><stop offset="1" stop-color="#0e1d5c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lzr)"/><g fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 7 53.65 44.5H10.35Z"/><rect x="23.16" y="23.16" width="17.68" height="17.68"/><circle cx="32" cy="32" r="8.84"/></g><circle cx="32" cy="32" r="2.4" fill="#e3b23c"/></svg>Lápis</span><span>Astrologia da alma, para autoconhecimento. A astrologia descreve tendências; as escolhas são suas.</span><span>Cálculos com <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>.</span><a href="#glossario" id="gl-rodape">Glossário</a><a href="#" id="privacidade" hidden>Privacidade e cookies</a></div></footer>
 
-<script src="js/medida.js?v=1798420000"></script>
-<script src="js/numeros.js?v=1798420000"></script>
-<script src="js/vendor/astronomy.min.js?v=1798420000"></script>
-<script src="js/astro.js?v=1798420000"></script>
-<script src="js/rs.js?v=1798420000"></script>
-<script src="js/chart.js?v=1798420000"></script>
-<script src="js/texts-rs.js?v=1798420000"></script>
-<script src="js/texts-alma.js?v=1798420000"></script>
-<script src="js/texts-alma2.js?v=1798420000"></script>
-<script src="js/alma-extra.js?v=1798420000"></script>
-<script src="js/texts-mito.js?v=1798420000"></script>
-<script src="js/dominante.js?v=1798420000"></script>
-<script src="js/texts-ciclos.js?v=1798420000"></script>
-<script src="js/ciclos.js?v=1798420000"></script>
-<script src="js/texts-ano.js?v=1798420000"></script>
-<script src="js/ano.js?v=1798420000"></script>
-<script src="js/figuras.js?v=1798420000"></script>
-<script src="js/texts-vocacao.js?v=1798420000"></script>
-<script src="js/vocacao.js?v=1798420000"></script>
-<script src="js/texts-kids.js?v=1798420000"></script>
-<script src="js/kids.js?v=1798420000"></script>
-<script src="js/texts-par.js?v=1798420000"></script>
-<script src="js/par.js?v=1798420000"></script>
-<script src="js/texts-chaves.js?v=1798420000"></script>
-<script src="js/chaves.js?v=1798420000"></script>
-<script src="js/alma.js?v=1798420000"></script>
-<script src="js/pdf.js?v=1798420000"></script>
-<script src="js/ritmo.js?v=1798420000"></script>
-<script src="js/glossario.js?v=1798420000"></script>
-<script src="js/artigos.js?v=1798420000"></script>
-<script src="js/busca.js?v=1798420000"></script>
-<script src="js/app.js?v=1798420000"></script>
-<script src="js/convite.js?v=1798420000"></script>
+<script src="js/medida.js?v=1798430000"></script>
+<script src="js/numeros.js?v=1798430000"></script>
+<script src="js/vendor/astronomy.min.js?v=1798430000"></script>
+<script src="js/astro.js?v=1798430000"></script>
+<script src="js/rs.js?v=1798430000"></script>
+<script src="js/chart.js?v=1798430000"></script>
+<script src="js/texts-rs.js?v=1798430000"></script>
+<script src="js/texts-alma.js?v=1798430000"></script>
+<script src="js/texts-alma2.js?v=1798430000"></script>
+<script src="js/alma-extra.js?v=1798430000"></script>
+<script src="js/texts-mito.js?v=1798430000"></script>
+<script src="js/dominante.js?v=1798430000"></script>
+<script src="js/texts-ciclos.js?v=1798430000"></script>
+<script src="js/ciclos.js?v=1798430000"></script>
+<script src="js/texts-ano.js?v=1798430000"></script>
+<script src="js/ano.js?v=1798430000"></script>
+<script src="js/figuras.js?v=1798430000"></script>
+<script src="js/texts-vocacao.js?v=1798430000"></script>
+<script src="js/vocacao.js?v=1798430000"></script>
+<script src="js/texts-kids.js?v=1798430000"></script>
+<script src="js/kids.js?v=1798430000"></script>
+<script src="js/texts-par.js?v=1798430000"></script>
+<script src="js/par.js?v=1798430000"></script>
+<script src="js/texts-chaves.js?v=1798430000"></script>
+<script src="js/chaves.js?v=1798430000"></script>
+<script src="js/alma.js?v=1798430000"></script>
+<script src="js/pdf.js?v=1798430000"></script>
+<script src="js/ritmo.js?v=1798430000"></script>
+<script src="js/glossario.js?v=1798430000"></script>
+<script src="js/artigos.js?v=1798430000"></script>
+<script src="js/busca.js?v=1798430000"></script>
+<script src="js/app.js?v=1798430000"></script>
+<script src="js/convite.js?v=1798430000"></script>
 </body>
 </html>

@@ -459,8 +459,6 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .city-ok:empty{display:none}
 .city-ok::before{content:"✓";margin-right:8px;color:var(--gold)}
 .man .qd{margin-bottom:12px}
-.man-x summary{cursor:pointer;color:var(--soft);font-size:14.5px;padding:8px 0}
-.man-x[open] summary{margin-bottom:8px}
 @media (max-width:520px){.man-g{grid-template-columns:1fr}}
 
 /* método na página inicial */

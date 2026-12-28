@@ -241,7 +241,7 @@ function validate(q) {
 
 /* autocompletar cidades: a pessoa escreve só o nome. "Pelotas RS", "Pelotas/RS" e "Lisboa, Portugal" também valem. */
 const UFS = { AC: 'acre', AL: 'alagoas', AP: 'amapa', AM: 'amazonas', BA: 'bahia', CE: 'ceara', DF: 'distrito federal', ES: 'espirito santo', GO: 'goias', MA: 'maranhao', MT: 'mato grosso', MS: 'mato grosso do sul', MG: 'minas gerais', PA: 'para', PB: 'paraiba', PR: 'parana', PE: 'pernambuco', PI: 'piaui', RJ: 'rio de janeiro', RN: 'rio grande do norte', RS: 'rio grande do sul', RO: 'rondonia', RR: 'roraima', SC: 'santa catarina', SP: 'sao paulo', SE: 'sergipe', TO: 'tocantins' };
-const SEM_NUMEROS = 'Aqui vai só o nome da cidade, sem números.';
+const FORMATO = 'Para usar coordenadas, escreva a latitude e a longitude assim: -32.56, -53.38';
 const NAO_ACHEI = 'Não encontrei essa cidade. Confira se o nome está por inteiro ou escreva o nome da cidade maior mais próxima.';
 const noLugar = (c, r) => c.br ? r === c.region.toLowerCase() || r === UFS[c.region] || r === 'brasil' : r === c.region.toLowerCase() || r === fold(c.label);
 function procurarCidades(txt) {
@@ -271,11 +271,12 @@ function procurarCidades(txt) {
 const CAMPOS = {}; // id do campo -> escolher cidade e reabrir a lista
 function cityInfo(id, c) {
   const el = $(`#${id}-info`); if (!el) return;
-  el.textContent = c ? (c.manual ? `Lugar marcado: ${c.name}${/^Etc/.test(c.tz) ? ', fuso ' + tzLabel(c) : c.near ? ', com o horário de ' + c.near : ''}. Pode continuar.` : `Cidade encontrada: ${c.name}, ${c.label}. Pode continuar.`) : '';
+  el.textContent = c ? (c.manual ? `Lugar marcado: ${c.name}${c.near ? ', perto de ' + c.near : ''}${/^Etc/.test(c.tz) ? ', fuso ' + tzLabel(c) : ''}. Pode continuar.` : `Cidade encontrada: ${c.name}, ${c.label}. Pode continuar.`) : '';
   if (c) $('#form-err').textContent = '';
-  mostrarAjuda(id, !c && $(`#${id}`).value.trim().length >= 3);
+  mostrarAjuda(id, !c);
 }
 function mostrarAjuda(id, on) {
+  if (id === 'cidade2') { $('#cidade2-coord').classList.toggle('hidden', !on); return; }
   const pre = { cidade: 'man', mora: 'mora-man' }[id]; if (!pre) return;
   $(`#${pre}-open`).classList.toggle('hidden', !on);
   if (!on) { $(`#${pre}`).classList.add('hidden'); $(`#${pre}-open`).setAttribute('aria-expanded', 'false'); }
@@ -284,7 +285,7 @@ function mostrarAjuda(id, on) {
 function resolverCidade(id) {
   const txt = $(`#${id}`).value.trim();
   if (!txt) return id === 'cidade2' ? 'Escreva o nome da cidade em que a outra pessoa nasceu.' : 'Escreva o nome da cidade.';
-  if (/\d/.test(txt)) return SEM_NUMEROS;
+  if (/\d/.test(txt)) { const c = lerCoordenadas(txt); if (!c) return FORMATO; CAMPOS[id].pick(c); return ''; }
   const { q, items } = procurarCidades(txt), iguais = items.filter(c => c.key === q);
   if (iguais.length === 1) { CAMPOS[id].pick(iguais[0]); return ''; }
   if (!items.length) return NAO_ACHEI;
@@ -295,14 +296,14 @@ function autocomplete(input, list, onPick) {
   let items = [], sel = -1;
   const close = () => { list.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); };
   const draw = () => {
-    list.innerHTML = (items.length ? '<li class="none" role="presentation">Toque na cidade:</li>' : '') + items.map((c, i) => `<li role="option" id="${list.id}-${i}" aria-selected="${i === sel}" data-i="${i}">${esc(c.name)}<small>${esc(c.label)}</small></li>`).join('');
+    list.innerHTML = (items.length ? `<li class="none" role="presentation">${items[0].manual ? 'Toque para usar este lugar:' : 'Toque na cidade:'}</li>` : '') + items.map((c, i) => `<li role="option" id="${list.id}-${i}" aria-selected="${i === sel}" data-i="${i}">${esc(c.name)}<small>${esc(c.manual ? 'perto de ' + c.near : c.label)}</small></li>`).join('');
     list.classList.toggle('hidden', !items.length); input.setAttribute('aria-expanded', String(!!items.length));
     if (sel >= 0) input.setAttribute('aria-activedescendant', `${list.id}-${sel}`); else input.removeAttribute('aria-activedescendant');
   };
   const aviso = t => { list.innerHTML = `<li class="none" role="presentation">${t}</li>`; list.classList.remove('hidden'); };
   const buscar = () => {
     const txt = input.value.trim(); sel = -1; items = [];
-    if (/\d/.test(txt)) { draw(); aviso(SEM_NUMEROS + ' Exemplo: Pelotas.'); return; }
+    if (/\d/.test(txt)) { const c = lerCoordenadas(txt); if (c) { items = [c]; sel = 0; } draw(); if (!c) aviso(FORMATO); return; }
     const r = procurarCidades(txt); items = r.items.slice(0, 8);
     if (items.length) sel = 0;
     draw();
@@ -319,11 +320,12 @@ function autocomplete(input, list, onPick) {
   });
   list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li && !li.dataset.i) { e.preventDefault(); return; } if (li) { pick(items[+li.dataset.i]); e.preventDefault(); } });
   input.addEventListener('blur', () => setTimeout(close, 150));
-  function pick(c) { input.value = `${c.name}, ${c.label}`; onPick(c); cityInfo(input.id, c); close(); }
+  function pick(c) { input.value = c.manual ? c.name : `${c.name}, ${c.label}`; onPick(c); cityInfo(input.id, c); close(); }
 }
 autocomplete($('#cidade'), $('#cidade-list'), c => { state.birthCity = c; });
 autocomplete($('#mora'), $('#mora-list'), c => { state.homeCity = c; });
 autocomplete($('#cidade2'), $('#cidade2-list'), c => { state.city2 = c; });
+$('#cidade2-coord').onclick = () => { $('#cidade2').value = ''; $('#cidade2').placeholder = 'Ex.: -32.56, -53.38'; $('#cidade2').focus(); };
 $('#semhora2').onchange = () => { $('#hora2').disabled = $('#semhora2').checked; };
 function birthInput2() {
   const [y, m, d] = $('#data2').value.split('-').map(Number);
@@ -341,10 +343,8 @@ function birthInput2() {
     if (isNaN(lat)) { err.textContent = 'Confira a latitude (ex.: -33,25).'; return; }
     if (isNaN(lon)) { err.textContent = 'Confira a longitude (ex.: -58,03).'; return; }
     err.textContent = '';
-    const nome = $('#mora-man-nome').value.trim() || `${Math.abs(lat).toFixed(2)}°${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(2)}°${lon < 0 ? 'O' : 'L'}`;
-    const near = nearestCity(lat, lon);
-    state.homeCity = { name: nome, region: '~', label: 'coordenadas', lat, lon, tz: near.tz, near: near.name, manual: true, cand: false, br: false, key: fold(nome) };
-    $('#mora').value = nome; cityInfo('mora', state.homeCity); save();
+    state.homeCity = lugarManual(lat, lon, $('#mora-man-nome').value.trim());
+    $('#mora').value = state.homeCity.name; cityInfo('mora', state.homeCity); save();
   };
 })();
 
@@ -360,6 +360,22 @@ function parseCoord(str, isLat) {
   const [d, m = 0, sec = 0] = nums.map(Number);
   const v = sign * (d + m / 60 + sec / 3600);
   return Math.abs(v) <= (isLat ? 90 : 180) ? v : NaN;
+}
+/* Os dois números escritos no próprio campo: "-32.56, -53.38", "-32,56 -53,38" ou "32°33'S 53°22'O". */
+function lerCoordenadas(txt) {
+  const t = txt.trim().toUpperCase().replace(/[−–]/g, '-').replace(/[()]/g, '').replace(/\b(LATITUDE|LONGITUDE|LAT|LONG|LON)\b[:=]?/g, ' ').trim();
+  if (/^[+-]?\d+,\d+$/.test(t)) return null; // "-32,56" é só a latitude
+  const m = t.match(/^([+-]?\d{1,3}(?:[.,]\d+)?)°?(?:\s*[,;\/]\s*|\s+)([+-]?\d{1,3}(?:[.,]\d+)?)°?$/)
+    || t.match(/^([^A-Z]+[NS])[\s,;\/]*([^A-Z]+[LEOW])$/) || t.match(/^([NS][^A-Z]+?)[\s,;\/]*([LEOW][^A-Z]+)$/)
+    || (t.includes('°') && t.match(/^(-?[^A-Z-]+?)[\s,;]+(-[^A-Z-]+)$/));
+  if (!m) return null;
+  const lat = parseCoord(m[1], true), lon = parseCoord(m[2], false);
+  return isNaN(lat) || isNaN(lon) ? null : lugarManual(lat, lon);
+}
+function lugarManual(lat, lon, nome, tz) {
+  const near = nearestCity(lat, lon);
+  nome = nome || `${Math.abs(lat).toFixed(2)}°${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(2)}°${lon < 0 ? 'O' : 'L'}`;
+  return { name: nome, region: '~', label: 'coordenadas', lat, lon, tz: tz || near.tz, near: near.name, manual: true, cand: false, br: false, key: fold(nome) };
 }
 function nearestCity(lat, lon) {
   let best = null, bd = Infinity;
@@ -385,10 +401,8 @@ async function useManual() {
   if (isNaN(lat)) { err.textContent = 'Confira a latitude (ex.: -33,25).'; return; }
   if (isNaN(lon)) { err.textContent = 'Confira a longitude (ex.: -58,03).'; return; }
   err.textContent = '';
-  const near = nearestCity(lat, lon);
-  const z = $('#man-tz').value === 'auto' ? near.tz : $('#man-tz').value;
-  const nome = $('#man-nome').value.trim() || `${Math.abs(lat).toFixed(2)}°${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(2)}°${lon < 0 ? 'O' : 'L'}`;
-  setManualCity({ name: nome, region: '~', label: 'coordenadas', lat, lon, tz: z, near: near && near.name, manual: true, cand: false, br: false, key: fold(nome) });
+  const z = $('#man-tz').value;
+  setManualCity(lugarManual(lat, lon, $('#man-nome').value.trim(), z === 'auto' ? null : z));
 }
 function tzLabel(c) {
   if (/^Etc\/GMT/.test(c.tz)) { const m = c.tz.match(/GMT([+-]\d+)?/); const h = m[1] ? -Number(m[1]) : 0; return `UTC${h < 0 ? '−' : '+'}${Math.abs(h)} fixo`; }
@@ -705,7 +719,7 @@ function renderSol(b) {
   <select id="ch-sel">${chOpts.map((x, i) => `<option value="${i}">${esc(x.city.name)}${x.city.manual ? '' : ', ' + esc(x.city.label)} · nota ${x.score}</option>`).join('')}</select>
   <div class="ac"><input id="ch-city" autocomplete="off" placeholder="Ou digite outra cidade" role="combobox" aria-expanded="false" aria-controls="ch-list" aria-label="Buscar outra cidade"><ul id="ch-list" role="listbox" class="hidden"></ul></div>
  </div>
- <button type="button" class="linkb" id="ch-man-open" aria-expanded="false" aria-controls="ch-man">Prefiro marcar um ponto exato no mapa</button>
+ <button type="button" class="linkb" id="ch-man-open" aria-expanded="false" aria-controls="ch-man">ou inserir coordenadas</button>
  <div class="man hidden" id="ch-man">
   <div class="man-g">
    <label>Nome do lugar <span>(opcional)</span><input id="ch-man-nome" placeholder="Ex.: Mercedes, Uruguai"></label>
