@@ -453,7 +453,14 @@ dialog .g{font-size:42px;color:var(--accent);display:block;margin-bottom:8px}
 .man-g label:last-child{grid-column:1/-1}
 .man-a{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
 .man-a .err{color:#e0614a;font-size:14.5px}
-.ac li.none{color:var(--soft);font-weight:400}
+.ac li.none{color:var(--soft);font-weight:400;cursor:default;font-size:15.5px}
+.ac li.none:hover{background:none}
+.city-ok{margin:12px 0 0;font-weight:600;font-size:16px}
+.city-ok:empty{display:none}
+.city-ok::before{content:"✓";margin-right:8px;color:var(--gold)}
+.man .qd{margin-bottom:12px}
+.man-x summary{cursor:pointer;color:var(--soft);font-size:14.5px;padding:8px 0}
+.man-x[open] summary{margin-bottom:8px}
 @media (max-width:520px){.man-g{grid-template-columns:1fr}}
 
 /* método na página inicial */
