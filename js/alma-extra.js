@@ -111,53 +111,6 @@
 
   const bul = items => `<ul class="bul">${items.filter(Boolean).map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join('')}</ul>`;
 
-  function campos(r, X, ctx) {
-    const { L, NOMES, T } = ctx; const { H } = r;
-    const e1 = ordem(X.el)[0], e4 = ordem(X.el)[3];
-    const itens = [
-      ['Função mais forte:', `${FUNC[e1]} (${ELN[e1].toLowerCase()}). Na linguagem de Jung, é por ela que você percebe o mundo primeiro e com mais confiança.`],
-      ['Função menos natural:', `${FUNC[e4]} (${ELN[e4].toLowerCase()}). É a porta da sombra e também do crescimento: o que vem com esforço amadurece com o tempo.`],
-      ['Polaridade:', X.yang >= 60 ? `${X.yang}% Yang. A energia sai para fora: agir, falar, iniciar.` : X.yang <= 40 ? `${100 - X.yang}% Yin. A energia circula primeiro por dentro: sentir, guardar, consolidar.` : 'equilíbrio entre Yin e Yang, entre agir e receber.']
-    ];
-    if (X.elc) {
-      const ec = ordem(X.elc)[0];
-      if (X.elc[e4] >= 30) itens.push(['Compensação:', `o elemento que falta no temperamento aparece nas casas da vida (${ELN[e4].toLowerCase()} ${X.elc[e4]}% por casa). O que não vem por natureza é aprendido pela experiência.`]);
-      else itens.push(['Onde a vida acontece:', `as casas de ${ELN[ec].toLowerCase()} concentram ${X.elc[ec]}% dos planetas.`]);
-    }
-    if (X.hemi) {
-      const h = X.hemi;
-      itens.push(['Hemisfério:', h.leste >= 6 ? `${h.leste} de 10 planetas no lado leste. Você se autodetermina e faz o próprio caminho.` : h.oeste >= 6 ? `${h.oeste} de 10 planetas no lado oeste. A vida se faz no encontro e na resposta aos outros.` : 'os planetas se dividem entre o leste e o oeste: autonomia e encontro em equilíbrio.']);
-      itens.push(['Céu de cima ou de baixo:', h.acima >= 6 ? `${h.acima} planetas acima do horizonte. A vida pede presença no mundo, nos outros e na sociedade.` : h.abaixo >= 6 ? `${h.abaixo} planetas abaixo do horizonte. A vida se constrói por dentro, no pessoal e no íntimo, antes de aparecer.` : 'equilíbrio entre a vida interior e a vida pública.']);
-      for (const [c, ks] of h.cheias.slice(0, 3)) itens.push([`Casa ${c}, ${T.casa[c].nome.toLowerCase()}:`, `${ks.map(k => NOMES[k]).join(', ')}. Um campo muito ativado: ${T.casa[c].campo}.`]);
-    }
-    itens.push([`Configuração ${X.padrao.nome}:`, `${X.padrao.txt}.${X.padrao.nome !== 'Respingo' ? ` O vazio fica ${/^entre /.test(X.padrao.vazio) ? X.padrao.vazio : 'em ' + X.padrao.vazio}, e é para lá que a vida empurra você a se desenvolver.` : ''}`]);
-    return `<section class="band" id="campos" style="padding-top:0"><div class="in">
- <h2>O modo de perceber e os campos ativados</h2>
- ${bul(itens)}
-</div></section>`;
-  }
-
-  function desafiosDons(r, X, ctx) {
-    const { L, NOMES, T, T2 } = ctx; const { P, H, sign } = r;
-    const desaf = X.tq.slice(0, 2).map(t => [`T-quadrada ${NOMES[t.a]}–${NOMES[t.b]} com ${NOMES[t.apice]} no ápice:`, `A tensão entre ${T.planetaPapel[t.a]} e ${T.planetaPapel[t.b]} se resolve pelo ponto do ápice, ${T.planetaPapel[t.apice]}. O ponto de liberação fica em ${L.SIGNS[L.signOf(t.livre)]}${H ? `, na casa ${L.houseOf(t.livre, H.cusps)} (${T.casa[L.houseOf(t.livre, H.cusps)].campo})` : ''}: desenvolver essa área alivia o peso.`]);
-    for (const d of X.fracos) desaf.push([`${NOMES[d.k]} em ${L.SIGNS[sign(d.k)]}, ${d.t === 'exi' ? 'em exílio' : 'em queda'}`, `(${T.planetaPapel[d.k]}). ${T2.dignTexto[d.t]}`]);
-    const tens = r.motores.filter(m => m.fam === 'tens').slice(0, 2);
-    for (const m of tens) desaf.push([`${NOMES[m.p]} ${NOMEASP[m.key]} ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
-    const dons = [];
-    for (const d of X.fortes) dons.push([`${NOMES[d.k]} em ${L.SIGNS[sign(d.k)]}, ${d.t === 'dom' ? 'em domicílio' : 'em exaltação'}`, `(${T.planetaPapel[d.k]}): um recurso natural, que funciona com força e sem esforço.`]);
-    if (X.regAsc && P[X.regAsc] && H) {
-      const c = r.casa[X.regAsc] || L.houseOf(P[X.regAsc].lon, H.cusps);
-      dons.push([`${NOMES[X.regAsc]}, regente do mapa, na casa ${c}:`, `O planeta que governa o Ascendente mostra onde a vida encontra força e direção: ${T.casa[c].campo}.`]);
-    }
-    for (const m of r.motores.filter(m => m.fam === 'harm').slice(0, 2)) dons.push([`${NOMES[m.p]} ${NOMEASP[m.key]} ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
-    if (r.finais.length) dons.push(['Quem sustenta a carta:', T2.sustenta(r.finais, r.donoUnico)]);
-    return `<section class="band" id="desafios" style="background:var(--card)"><div class="in cols">
- <div><h2>Os desafios centrais</h2>${desaf.length ? bul(desaf) : '<p>Não há tensões fortes concentradas na sua carta. Os desafios vêm mais das escolhas do que do destino.</p>'}</div>
- <div><h2>Os dons</h2>${bul(dons)}</div>
-</div></section>`;
-  }
-
-
   /* Lista em tópicos com selo de símbolos à esquerda (aspecto, planeta, signo). */
   const hb = items => `<ul class="bul hb">${items.filter(Boolean).map(([sel, b, t]) => `<li><span class="ab" aria-hidden="true">${sel}</span><div><b>${b}</b> ${t}</div></li>`).join('')}</ul>`;
   const lista = arr => arr.length > 2 ? arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1] : arr.join(' e ');
@@ -203,123 +156,14 @@
     return s + '</svg>';
   }
 
-  /* Bullets do desenho: configuração, hemisférios, fase da Lua, seita e Fortuna. */
-  function desenhoItens(r, X, ctx) {
-    const { L, T2 } = ctx; const pd = X.padrao;
-    const it = [[`Configuração ${pd.nome}:`, `${pd.txt}.${pd.nome !== 'Respingo' ? ` O vazio fica ${/^entre /.test(pd.vazio) ? pd.vazio : 'em ' + pd.vazio}, e é para lá que a vida convida você a crescer.` : ''}`]];
-    if (X.hemi) {
-      const h = X.hemi;
-      it.push(['Leste ou oeste:', h.leste >= 6 ? `${h.leste} de 10 planetas no lado do Ascendente. Você se autodetermina e faz o próprio caminho.` : h.oeste >= 6 ? `${h.oeste} de 10 planetas no lado do Descendente. A vida se faz no encontro e na resposta aos outros.` : 'os planetas se dividem entre os dois lados: autonomia e encontro em equilíbrio.']);
-      it.push(['Acima ou abaixo:', h.acima >= 6 ? `${h.acima} planetas acima do horizonte. A vida pede presença no mundo e na sociedade.` : h.abaixo >= 6 ? `${h.abaixo} planetas abaixo do horizonte. A vida se constrói por dentro, no íntimo, antes de aparecer.` : 'equilíbrio entre a vida interior e a vida pública.']);
-    }
-    if (r.fase) it.push([`${r.fase.nome}:`, r.fase.texto]);
-    if (r.H) it.push([r.diurno ? 'Carta diurna:' : 'Carta noturna:', T2.seita[r.diurno ? 'dia' : 'noite']]);
-    if (r.fortuna) it.push(['Parte da Fortuna:', `em ${L.SIGNS[L.signOf(r.fortuna.lon)]}, na casa ${r.fortuna.casa}. ${T2.fortuna[r.fortuna.casa]}`]);
-    return bul(it);
-  }
-
-  /* Modo de perceber (Jung) e polaridade, para a seção do temperamento. */
-  function perceber(r, X) {
-    const e1 = ordem(X.el)[0], e4 = ordem(X.el)[3];
-    return bul([
-      ['Por onde você percebe primeiro:', `${PELA[e1]} ${FUNC[e1]} (${ELN[e1].toLowerCase()}, ${X.el[e1]}% dos planetas). Na linguagem de Jung, é a função em que você mais confia.`],
-      ['O que pede esforço:', `${ART[e4]} ${FUNC[e4]} (${ELN[e4].toLowerCase()}). É a porta da sombra e também do crescimento: o que não vem por natureza amadurece com o tempo.`],
-      ['Polaridade:', X.yang >= 60 ? `${X.yang}% Yang. A energia sai para fora: agir, falar, iniciar.` : X.yang <= 40 ? `${100 - X.yang}% Yin. A energia circula primeiro por dentro: sentir, guardar, consolidar.` : 'equilíbrio entre Yin e Yang, entre agir e receber.']
-    ]);
-  }
-
-  /* Texto de abertura das casas: onde a vida acontece (elementos por casa). */
-  /* Casas ligadas em caminhos (blog LOGOS): escolhe o que reúne mais planetas em pelo menos duas das suas casas. */
-  const CAMINHOS = [
-    { c: [4, 8, 12], n: 'o rio da emoção', t: 'Na casa 4 a emoção nasce, na 8 ela é posta à prova e na 12 se dissolve em algo maior, como um rio que chega ao mar.' },
-    { c: [4, 5, 10], n: 'a parábola dos talentos', t: 'Na casa 4 se herda um dom, na 5 se toma consciência dele e na 10 ele é oferecido aos outros.' },
-    { c: [8, 9, 10], n: 'a subida', t: 'Na casa 8 se solta o que pesa, na 9 a mente fica livre e na 10 a alma põe a sua obra no mundo.' },
-    { c: [5, 11], n: 'o movimento do coração', t: 'Na casa 5 a luz se recolhe e se reconhece, e na 11 ela se abre para muitos. Um movimento não existe sem o outro.' },
-    { c: [1, 7], n: 'o eu e o tu', t: 'A casa 1 diz "eu sou", e a casa 7 pergunta "e tu?". Uma amadurece a outra.' }
-  ];
-  function salasIntro(r, X, ctx) {
-    if (!X.elc) return '';
-    const cam = CAMINHOS.map(x => ({ ...x, por: x.c.map(n => [n, DEZ.filter(k => r.casa[k] === n)]).filter(p => p[1].length) }))
-      .map(x => ({ ...x, q: x.por.reduce((s, p) => s + p[1].length, 0) })).filter(x => x.por.length > 1 && x.q > 2)
-      .sort((a, b) => b.por.length / b.c.length - a.por.length / a.c.length || b.q - a.q)[0];
-    if (cam) return `<p>Algumas casas se ligam em <b>caminhos</b>. Na sua carta, o mais percorrido é este: <b>${cam.n}</b> (casas ${lista(cam.c)}). ${cam.t}</p>
- <p class="small"><b>Quem passa por ele:</b> ${cam.por.map(([n, ks]) => `${lista(ks.map(k => ctx.NOMES[k]))} na casa ${n}`).join('; ')}.</p>`;
-    const e4 = ordem(X.el)[3], ec = ordem(X.elc)[0];
-    return X.elc[e4] >= 30
-      ? `<p>O elemento que falta no temperamento aparece nas casas da vida: ${ELN[e4].toLowerCase()} reúne ${X.elc[e4]}% dos planetas por casa. O que não vem por natureza, a experiência ensina.</p>`
-      : `<p>As casas de ${ELN[ec].toLowerCase()} concentram ${X.elc[ec]}% dos planetas: é nesse tipo de experiência que a sua vida mais acontece.</p>`;
-  }
-
-  /* Desafios, dons e mestres com selo de símbolos. */
-  /* no: o aspecto que "Análise esotérica" já explica; aqui ele não se repete. */
-  function tensoes(r, X, ctx, no) {
-    const { L, NOMES, T, T2 } = ctx; const { P, H, sign } = r;
-    const g = k => ctx.glyph(k), sg = k => ctx.sg(sign(k)), A = k => GLA[k] + '&#xFE0E;';
-    const desaf = X.tq.slice(0, 2).map(t => [`${g(t.a)}${A('oposicao')}${g(t.b)}<br>${A('quadratura')}${g(t.apice)}`, `T-quadrada ${NOMES[t.a]}, ${NOMES[t.b]} e ${NOMES[t.apice]}:`, `Três forças que se apertam: ${T.planetaPapel[t.a]}, ${T.planetaPapel[t.b]} e ${T.planetaPapel[t.apice]}. O ponto de liberação fica em ${L.SIGNS[L.signOf(t.livre)]}${H ? `, na casa ${L.houseOf(t.livre, H.cusps)} (${T.casa[L.houseOf(t.livre, H.cusps)].campo})` : ''}: desenvolver essa área alivia o peso.`]);
-    const usados = new Set(X.tq.slice(0, 2).flatMap(t => [[t.a, t.b].sort().join(), [t.a, t.apice].sort().join(), [t.b, t.apice].sort().join()]));
-    if (no) usados.add([no.p, no.o].sort().join());
-    for (const m of r.motores.filter(m => m.fam === 'tens' && !usados.has([m.p, m.o].sort().join())).slice(0, 2)) desaf.push([`${g(m.p)}${A(m.key)}${g(m.o)}`, `${NOMES[m.p]} em ${NOMEASP[m.key]} com ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
-    for (const tp of ['exi', 'que']) {
-      const ks = X.fracos.filter(d => d.t === tp && d.k !== 'saturno').map(d => d.k);
-      if (ks.length) desaf.push([ks.map(k => g(k) + sg(k)).join(' '), `${lista(ks.map(k => `${NOMES[k]} em ${L.SIGNS[sign(k)]}`))}, ${tp === 'exi' ? 'em exílio' : 'em queda'}:`, T2.dignTexto[tp]]);
-    }
-    const dons = [];
-    for (const tp of ['dom', 'exa']) {
-      const ks = X.fortes.filter(d => d.t === tp).map(d => d.k);
-      if (ks.length) dons.push([ks.map(k => g(k) + sg(k)).join(' '), `${lista(ks.map(k => `${NOMES[k]} em ${L.SIGNS[sign(k)]}`))}, ${tp === 'dom' ? 'em domicílio' : 'em exaltação'}:`, T2.dignTexto[tp]]);
-    }
-    for (const m of r.motores.filter(m => m.fam === 'harm').slice(0, 2)) dons.push([`${g(m.p)}${A(m.key)}${g(m.o)}`, `${NOMES[m.p]} em ${NOMEASP[m.key]} com ${NOMES[m.o]}:`, T2.par[m.p][m.o]]);
-    if (r.finais.length) dons.push([r.finais.map(g).join(' '), 'Quem sustenta a carta:', T2.sustenta(r.finais, r.donoUnico)]);
-    return { desaf, dons };
-  }
-
-
   /* Retrato: o desenho da carta contado em parágrafos (Jones, Rudhyar, a tradição helenística). */
   function retratoTexto(r, X, ctx) {
-    const { L, T2 } = ctx; const pd = X.padrao;
-    const ps = []; let hemi = '';
-    let p1 = `O desenho da sua carta é ${/a$/.test(pd.nome) ? 'uma' : 'um'} <b>${pd.nome}</b>: ${pd.txt}.`;
-    if (pd.nome !== 'Respingo') p1 += ` O vazio fica <b>${/^entre /.test(pd.vazio) ? pd.vazio : 'em ' + pd.vazio}</b>, e é para lá que a vida convida você a crescer.`;
-    if (X.hemi) {
-      const h = X.hemi;
-      const lo = h.leste >= 6 ? `${h.leste} dos 10 planetas estão do lado do Ascendente, sinal de quem <b>se autodetermina e abre o próprio caminho</b>` : h.oeste >= 6 ? `${h.oeste} dos 10 planetas estão do lado do Descendente, sinal de que a vida se faz <b>no encontro e na resposta aos outros</b>` : 'os planetas se dividem entre o lado do eu e o lado do outro, em <b>equilíbrio entre autonomia e encontro</b>';
-      const ab = h.acima >= 6 ? `${h.acima} dos 10 planetas estão acima do horizonte, pedindo <b>presença no mundo</b>` : h.abaixo >= 6 ? `${h.abaixo} dos 10 planetas estão abaixo do horizonte, numa vida que <b>se constrói por dentro</b> antes de aparecer` : 'a vida interior e a pública pesam <b>quase o mesmo</b>';
-      hemi = `<ul class="pontos"><li><b>Entre o eu e o outro:</b> ${lo}.</li><li><b>Entre o íntimo e o público:</b> ${ab}.</li></ul>`;
-    }
-    ps.push(p1);
-    if (r.fase) ps.push(`<b class="rot">${r.fase.nome}.</b> ${r.fase.texto}`);
-    if (r.H) ps.push(`<b class="rot">${r.diurno ? 'Uma carta diurna.' : 'Uma carta noturna.'}</b> ${T2.seita[r.diurno ? 'dia' : 'noite']}`);
-    if (r.fortuna) ps.push(`<b class="rot">A Parte da Fortuna.</b> O ponto que os antigos calculavam (unindo Sol, Lua e Ascendente) cai em <b>${L.SIGNS[L.signOf(r.fortuna.lon)]}, na casa ${r.fortuna.casa}</b>. ${T2.fortuna[r.fortuna.casa]}`);
-    return ps.map((p, i) => `<p>${p}</p>${i ? '' : hemi}`).join('');
+    const { L, T2 } = ctx, pd = X.padrao, ps = [];
+    ps.push(`O desenho da sua carta se chama <b>${pd.nome}</b>: ${pd.txt}.${pd.nome !== 'Respingo' ? ` O espaço vazio fica ${/^entre /.test(pd.vazio) ? pd.vazio : 'em ' + pd.vazio}, e é para lá que você tem o que crescer.` : ''}`);
+    if (r.H) ps.push(T2.seita[r.diurno ? 'dia' : 'noite']);
+    if (r.fortuna) ps.push(`Os antigos também calculavam a <b>Parte da Fortuna</b>, um ponto que une o Sol, a Lua e o Ascendente. O seu cai em ${L.SIGNS[L.signOf(r.fortuna.lon)]}, na casa ${r.fortuna.casa}. ${T2.fortuna[r.fortuna.casa]}`);
+    return ps.map(p => `<p>${p}</p>`).join('');
   }
 
-  /* Modo de perceber (Jung) e polaridade em um parágrafo. */
-  function perceberTexto(r, X) {
-    const e1 = ordem(X.el)[0], e4 = ordem(X.el)[3];
-    const pol = X.yang >= 60 ? `com ${X.yang}% de signos Yang, a energia <b>sai para fora</b>: agir, falar, iniciar.` : X.yang <= 40 ? `com ${100 - X.yang}% de signos Yin, a energia <b>circula primeiro por dentro</b>: sentir, guardar, consolidar.` : 'Yin e Yang estão <b>em equilíbrio</b>, entre agir e receber.';
-    return `<p>Jung chamaria isso de <b>modo de perceber</b>. Aqui os dez planetas valem o mesmo:</p>
- <ul class="pontos"><li><b>Como você conhece o mundo primeiro:</b> ${PELA[e1]} <b>${FUNC[e1]}</b> (${ELN[e1].toLowerCase()}), a função em que mais confia.</li><li><b>O que pede esforço:</b> ${ART[e4]} <b>${FUNC[e4]}</b> (${ELN[e4].toLowerCase()}), a porta da sombra e também do crescimento.</li><li><b>Para onde vai a energia:</b> ${pol}</li></ul>`;
-  }
-
-  function sintese(r, X, ctx, soLista) {
-    const { L, NOMES, T, T2, S, sS, sL, sA } = ctx;
-    const e1 = ordem(X.el)[0];
-    const tq = X.tq[0], m = r.motores.find(x => x.fam === 'tens'), d = X.fortes[0] || r.motores.find(x => x.fam === 'harm');
-    const itens = [
-      ['Quem é:', `uma alma de ${ELN[e1].toLowerCase()}, com o Sol em ${S[sS].nome}${sA !== null ? ` e o Ascendente em ${S[sA].nome}` : ''}. ${S[sS].oferece[0].toUpperCase() + S[sS].oferece.slice(1)}.`],
-      ['O que sente:', `a Lua em ${S[sL].nome} pede ${S[sL].pede}.${r.fase ? ` Fase da Lua ao nascer: ${r.fase.nome}.` : ''}`],
-      ['O que pesa:', tq ? `a cruz formada por ${NOMES[tq.a]}, ${NOMES[tq.b]} e ${NOMES[tq.apice]}.` : m ? `${NOMES[m.p]} em ${NOMEASP[m.key]} com ${NOMES[m.o]}.` : 'poucas tensões fortes: a vida dá liberdade de escolha.'],
-      ['O que sustenta:', d ? (d.k ? `${NOMES[d.k]} em ${L.SIGNS[r.sign(d.k)]}, onde a força já está pronta.` : `${NOMES[d.p]} em ${NOMEASP[d.key]} com ${NOMES[d.o]}.`) : 'a própria capacidade de escolher e construir.'],
-      root.LapisMito ? ['O mito:', `${root.LapisMito.heroi[sS].mito}. A jornada volta sempre para Ítaca, a Lua em ${S[sL].nome}.`] : null,
-      ['Para onde vai:', `do Nodo Sul em ${L.SIGNS[(r.sign('nodoNorte') + 6) % 12]} para o Nodo Norte em ${L.SIGNS[r.sign('nodoNorte')]}.`],
-      soLista ? null : ['A frase da alma:', `«${T.semente[sS]}»`]
-    ];
-    if (soLista) return bul(itens);
-    return `<section class="band soul" id="sintese"><div class="in" style="display:block">
- <h2>Síntese integradora</h2>
- ${bul(itens)}
-</div></section>`;
-  }
-
-  root.LapisAlmaExtra = { analisar, quadro, campos, desafiosDons, sintese, desenhoSvg, desenhoItens, perceber, salasIntro, tensoes, hb, retratoTexto, perceberTexto };
+  root.LapisAlmaExtra = { analisar, quadro, desenhoSvg, hb, retratoTexto };
 })(typeof window !== 'undefined' ? window : globalThis);
