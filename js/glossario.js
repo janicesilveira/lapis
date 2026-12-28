@@ -94,7 +94,7 @@
   }
   /* rel: a leitura. */
   function attach(rel) {
-    for (const p of rel.querySelectorAll(':scope > header, :scope > .summary, details.acc > section')) marcarParte(p);
+    for (const p of rel.querySelectorAll(':scope > header, :scope > .summary, details.acc > section, :scope > .sem-t')) marcarParte(p);
     const alvo = rel.querySelector('details.acc > section .in') || rel.querySelector('details.acc > section');
     if (alvo && rel.querySelector('.gl')) alvo.insertAdjacentHTML('afterbegin', '<div class="gl-dica">Toque nas palavras com <span>pontinhos</span> para ver o que querem dizer. <button type="button" class="linkb" data-gl-lista>Ver o glossário</button></div>');
     if (rel._gl) return; rel._gl = true;

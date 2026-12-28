@@ -876,7 +876,7 @@ sente [a presença do outro] com
     if (!el) return;
     // rótulo em linha própria: o ponto final sai da vista, mas continua lá para a leitura em voz alta fazer a pausa
     for (const r of el.querySelectorAll('.rot')) if (/\.$/.test(r.textContent) && r.lastChild.nodeType === 3) { r.lastChild.data = r.lastChild.data.slice(0, -1); r.insertAdjacentHTML('beforeend', '<span class="rot-p">.</span>'); }
-    for (const p of [...el.querySelectorAll('p')]) if (!p.closest('.lead, .meta, .tag, .kicker, .endbar, .convite, .leitor, .gl-dica')) quebrar(p, 'p');
+    for (const p of [...el.querySelectorAll('p')]) if (!p.closest('.lead, .meta, .tag, .kicker, .endbar, .convite, .leitor, .gl-dica, .sem-t')) quebrar(p, 'p');
     for (const li of el.querySelectorAll('.bul li, .pontos li')) quebrar(li.querySelector(':scope > div') || li, 'span');
     destacar(el);
   }

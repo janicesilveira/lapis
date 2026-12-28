@@ -482,8 +482,6 @@ function bindReport() {
     tema: ic('<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>'),
     transitos: ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="7" r="1.8" fill="currentColor"/>'),
     meses: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>'),
-    campos: ic('<path d="M3.5 10 12 3.5l8.5 6.5V20h-17Z"/><path d="M3.5 14.5h17M12 10v10"/>'),
-    lua: ic('<path d="M19.5 14.5A8.5 8.5 0 1 1 9.5 4.5a7 7 0 0 0 10 10Z"/>'),
     eclipses: ic('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16 5.5 5.5 0 0 1 0-16Z" fill="currentColor"/>'),
     chamado: ic('<path d="M12 3v3M12 3l-2 2M12 3l2 2"/><path d="M4 21l8-13 8 13Z"/><path d="M9 16h6"/>'),
     talentos: ic('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/>'),
