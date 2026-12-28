@@ -51,7 +51,13 @@
   T.casaPl = { sol: 'ilumina', lua: 'aquece', venus: 'embeleza', marte: 'agita', saturno: 'estrutura e testa', jupiter: 'expande' };
 
   T.nodo = 'Quando o Nodo de uma pessoa toca um planeta pessoal da outra, a astrologia esotérica fala em laço de alma: um encontro que parece marcado. O Nodo Norte aponta para o que a relação veio construir; o Nodo Sul, para uma familiaridade antiga, como se vocês já se conhecessem.';
-  T.compostoIntro = 'O mapa composto junta os dois céus num só, pelo ponto médio de cada planeta. Ele não descreve nenhum de vocês: descreve a relação, como um terceiro ser com vida própria. O Sol composto mostra o propósito do encontro.';
+  T.compostoIntro = 'Também existe um mapa só da relação, feito com o ponto médio entre os planetas dos dois. Chama-se mapa composto. Ele não fala de nenhum de vocês em separado: fala do que vocês são juntos, e o Sol dele mostra para que vocês se encontraram.';
+  T.solComposto = [
+    'Vocês se dão bem quando começam alguma coisa juntos, e a relação esfria quando nada acontece.', 'Vocês se dão bem quando constroem algo com calma: uma casa, uma rotina, um projeto que dure.', 'Vocês se dão bem conversando. Enquanto houver assunto e curiosidade, há relação.',
+    'Vocês se dão bem quando cuidam um do outro e têm um lugar que é dos dois.', 'Vocês se dão bem quando criam, brincam e comemoram juntos.', 'Vocês se dão bem quando se ajudam nas coisas do dia a dia, sem cobrar perfeição.',
+    'Vocês se dão bem quando há equilíbrio, e cada um tem a sua vez de escolher.', 'Vocês se dão bem quando podem dizer a verdade, até a mais difícil.', 'Vocês se dão bem quando aprendem, viajam e acreditam juntos em alguma coisa.',
+    'Vocês se dão bem quando têm um objetivo comum e cumprem o que combinaram.', 'Vocês se dão bem quando são amigos antes de tudo, e cada um tem o seu espaço.', 'Vocês se dão bem quando há delicadeza, e um percebe o que o outro sente sem precisar perguntar.'
+  ];
   /* "A quem este encontro serve": o signo do Sol composto. */
   T.serve = [
     'Este encontro serve <b>ao que ainda não começou</b>. Juntos, vocês têm a coragem que falta a cada um a sós, e ela fica mais bonita quando abre caminho para outros.',
@@ -74,7 +80,7 @@
     'O que eu admiro no outro que também existe em mim, esperando para ser vivido?',
     'O que me irrita no outro, e que parte minha isso revela?',
     'O que esta relação veio construir que nenhum de nós faria sozinho?',
-    'Como posso dar ao outro aquilo que ele precisa, e não só o que eu daria?'
+    'No lugar do outro, com a história dele, o que eu faria?'
   ];
   T.semente = 'Quando duas almas se encontram de verdade, as duas se transformam.';
   T.jung = 'Jung comparava o encontro de duas pessoas ao contato de duas substâncias químicas: se há reação, as duas saem transformadas.';

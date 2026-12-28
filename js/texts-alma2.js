@@ -41,7 +41,7 @@
     },
     lua: {
       jupiter: 'As suas emoções são generosas e protetoras. Há fé que nutre, e a capacidade de acolher quem chega como quem abre a casa inteira.',
-      saturno: 'As suas emoções aprenderam cedo a se conter. Talvez tenha faltado colo ou sobrado dever. A cura é oferecer a si o cuidado que você oferece aos outros, sem precisar merecê-lo.',
+      saturno: 'As suas emoções aprenderam cedo a se conter. No automático, elas repetem uma velha defesa e perguntam "por que eu?". Vividas com consciência, a solidão ganha nobreza: você descobre o que é seu, solta o que não é e oferece a si o cuidado que dá aos outros.',
       urano: 'As suas emoções precisam de espaço e de ar. Você se sente sufocada ou sufocado em vínculos que prendem, e o desafio é conciliar liberdade e pertencimento.',
       netuno: 'As suas emoções são oceânicas: você sente o que os outros sentem. É um dom de empatia e intuição que pede proteção, limites e tempo de silêncio.',
       plutao: 'As suas emoções não conhecem meio-termo. Os vínculos são totais e as perdas, profundas. É a alma que aprende, como na lenda da fênix, que sentir até o fundo também regenera.',
@@ -99,9 +99,9 @@
   };
   T.dignTexto = {
     dom: 'Está em casa, no próprio domicílio. É um ponto de força natural da sua carta: aqui as coisas fluem sem esforço, e você pode confiar nesse recurso.',
-    exa: 'Está em exaltação, recebida como uma visita ilustre. Tem brilho e reconhecimento, e às vezes pede cuidado com o orgulho.',
+    exa: 'Está em exaltação: aqui a força aparece com brilho. Por vir fácil, tende ao excesso, e se suaviza quando serve a alguém além de você.',
     exi: 'Está longe de casa, em exílio. Precisa aprender outra língua para se expressar. É mais difícil, e por isso mesmo forma uma sabedoria rara.',
-    que: 'Está no signo onde perde força. Pede cuidado e humildade, e amadurece quando você aceita aprender com essa parte de si.'
+    que: 'Está no signo onde perde força, e isso não é fraqueza. Mostra o que precisa ceder para que o ser apareça: ali, a personalidade não tem como se impor, e a alma encontra espaço.'
   };
 
   /* Lemas da alma por signo do Ascendente (paráfrase livre de Alice Bailey, Astrologia Esotérica). */
@@ -132,6 +132,15 @@
     saturno: 'Saturno é o dono final do seu mapa: tudo converge para a responsabilidade e o tempo. A sua obra se constrói devagar e fica.'
   };
 
+  /* Quem sustenta a carta. Só um planeta pode ser o dono final; se há mais de um no próprio signo, o comando é partilhado. */
+  const FORCA = { sol: ['o Sol', 'o propósito'], lua: ['a Lua', 'o sentir e a memória'], mercurio: ['Mercúrio', 'a mente e a palavra'], venus: ['Vênus', 'o amor e o valor'], marte: ['Marte', 'a coragem e o desejo'], jupiter: ['Júpiter', 'a fé e o sentido'], saturno: ['Saturno', 'a responsabilidade e o tempo'] };
+  T.sustenta = (finais, unico) => {
+    if (unico) return T.dispositor[finais[0]];
+    const f = finais.map(k => `${FORCA[k][0]} (${FORCA[k][1]})`);
+    if (f.length === 1) return `Uma parte da sua carta se apoia em ${f[0]}, forte no próprio signo. Os outros planetas se sustentam entre si, em círculo, sem um dono único. A alma pede que essa força sirva ao conjunto, sem querer decidir tudo.`;
+    return `O comando da sua carta é partilhado entre ${f.slice(0, -1).join(', ')} e ${f[f.length - 1]}. Cada um está forte no próprio signo, e nenhum manda sozinho. A alma pede que você os faça conversar, para que a força de um não cale a do outro.`;
+  };
+
   /* Parte da Fortuna por casa. */
   T.fortuna = [null,
     'A sua fortuna está no próprio corpo e na iniciativa: a sorte aparece quando você se apresenta.',
@@ -157,7 +166,6 @@
   };
   T.possivel = 'Na leitura esotérica, o Sol é o sol da probabilidade: o que você tende a ser, o caminho já conhecido. O Ascendente é o sol da possibilidade: o que você pode vir a ser, se responder ao chamado da alma. O possível nem sempre é o provável, e é nessa distância que mora o trabalho espiritual.';
   T.complementar = 'A personalidade ganha expressão espiritual quando o signo do Sol se integra ao seu signo complementar, o oposto no zodíaco. Para você, isso significa unir {sol} e {oposto}: {oferece}, junto com {ofereceOposto}.';
-  T.casa12 = 'Para a astrologia esotérica, a casa 12 guarda o que a alma já foi, e a casa 1 aponta o que ela está se tornando. Os planetas no santuário são memórias antigas: talentos e medos que você já traz prontos e que pedem para ser trazidos à luz com delicadeza.';
 
 
   /* Os quatro temperamentos na leitura de Robert Ambelain, Scala Philosophorum,
@@ -175,9 +183,9 @@
 
   /* Comunicação por temperamento: como se expressar e como os outros chegam até a pessoa. */
   T.comunica = {
-    fogo: { fala: 'Diga o essencial sem atropelar o outro. Antes de decidir por todos, pergunte. Quando a pressa virar irritação, baixe o tom: a sua força convence mais quando chega com calor e menos com pressão.', ouvir: 'Quem fala com você deve ir direto ao ponto, trazer propostas e reconhecer a sua competência. Rodeios e drama demais fazem você perder a paciência. Desafios honestos despertam o seu melhor.', cuida: 'O seu cuidado é mão na massa: se vê que algo pesa para alguém, você já pensa no que pode tirar das costas da pessoa, e compra a briga de quem ama. Vale lembrar de perguntar se ela quer ajuda antes de resolver tudo sozinho.' },
-    ar: { fala: 'Escute até o fim antes de responder, cumpra o que promete e escolha um tema para ir fundo. A sua leveza ganha peso quando vem com constância.', ouvir: 'Quem fala com você deve chegar com calor, conversa e um elogio sincero. Frieza e críticas secas apagam a sua luz. E nem todo dia é dia de festa: às vezes você só quer ser ouvido, e quem percebe isso ganha a sua confiança.', cuida: 'O seu cuidado é presença leve: mandar mensagem só porque bateu saudade, comemorar de verdade a conquista do outro, até a pequena, e ajudar alguém a tirar a cabeça do problema com uma boa risada.' },
-    terra: { fala: 'Diga o que sente antes de remoer sozinho e aceite que o bom já basta, sem esperar a perfeição para falar. Compartilhar o processo, e não só o resultado, aproxima as pessoas de você.', ouvir: 'Quem fala com você deve chegar com tempo, sinceridade e coerência. Promessas vagas e críticas em público ferem a sua confiança, porque as palavras ficam guardadas por muito tempo. Respeitar o seu silêncio é um modo de ganhar a sua porta.', cuida: 'O seu cuidado é atenção: lembrar de perguntar sobre a preocupação que o outro comentou de passagem e ouvir a tristeza sem mudar de assunto. Como você lê muito nas entrelinhas, vale confirmar com a pessoa como ela está, em vez de adivinhar.' },
+    fogo: { fala: 'Diga o essencial sem atropelar o outro. Antes de decidir por todos, pergunte. Quando a pressa virar irritação, baixe o tom: a sua força convence mais quando chega com calor e menos com pressão.', ouvir: 'Quem fala com você deve ir direto ao ponto, trazer propostas e reconhecer a sua competência. Rodeios e drama demais fazem você perder a paciência. Desafios honestos despertam o seu melhor.', cuida: 'O seu cuidado é mão na massa: se vê que algo pesa para alguém, você já pensa no que pode tirar das costas da pessoa, e compra a briga de quem ama. Vale lembrar de perguntar se ela quer ajuda antes de resolver tudo.' },
+    ar: { fala: 'Escute até o fim antes de responder, cumpra o que promete e escolha um tema para ir fundo. A sua leveza ganha peso quando vem com constância.', ouvir: 'Quem fala com você deve chegar com calor, conversa e um elogio sincero. Frieza e críticas secas fazem você se afastar. E nem todo dia é dia de festa: às vezes você só quer que alguém escute, e quem percebe isso ganha a sua confiança.', cuida: 'O seu cuidado é presença leve: mandar mensagem só porque bateu saudade, comemorar de verdade a conquista do outro, até a pequena, e ajudar alguém a tirar a cabeça do problema com uma boa risada.' },
+    terra: { fala: 'Diga o que sente antes de ficar remoendo e aceite que o bom já basta, sem esperar a perfeição para falar. Compartilhar o processo, e não só o resultado, aproxima as pessoas de você.', ouvir: 'Quem fala com você deve chegar com tempo, sinceridade e coerência. Promessas vagas e críticas em público machucam, porque as palavras ficam guardadas por muito tempo. Quem respeita o seu silêncio ganha a sua confiança.', cuida: 'O seu cuidado é atenção: lembrar de perguntar sobre a preocupação que o outro comentou de passagem e ouvir a tristeza sem mudar de assunto. Como você lê muito nas entrelinhas, vale confirmar com a pessoa como ela está, em vez de adivinhar.' },
     agua: { fala: 'Diga não quando precisar e dê a sua opinião antes que os outros decidam por você. Ceder por carinho é bonito; sentir que sempre precisa ceder é outra coisa.', ouvir: 'Quem fala com você deve chegar com gentileza, sem gritos nem pressão, e dar tempo para você responder. Cobranças bruscas fazem você se fechar. Você se abre para quem valoriza a paz que você traz.', cuida: 'O seu cuidado é silencioso: ficar por perto sem precisar puxar assunto, pegar para si um pouco do trabalho de quem está cansado sem alardear, e topar um programa só porque ele importa para o outro.' }
   };
 

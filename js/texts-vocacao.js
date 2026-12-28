@@ -62,23 +62,23 @@
     agua: 'Com água forte, você trabalha por vínculo. Precisa sentir que o que faz cuida de alguém e tem alma.'
   };
 
-  /* Signo na porta da casa 6: o trabalho de cada dia. */
+  /* Signo na cúspide da casa 6: o trabalho de cada dia. */
   T.casa6 = [
-    'Com Áries na porta da casa 6, o dia a dia pede ritmo rápido, iniciativa e tarefas que tenham começo e fim.',
-    'Com Touro na porta da casa 6, o dia a dia pede constância, conforto e tempo: você rende melhor sem pressa.',
-    'Com Gêmeos na porta da casa 6, o dia a dia pede variedade, conversa e várias tarefas ao mesmo tempo.',
-    'Com Câncer na porta da casa 6, o dia a dia pede um ambiente acolhedor, quase familiar, para render.',
-    'Com Leão na porta da casa 6, o dia a dia pede reconhecimento e espaço para pôr o seu toque pessoal no que faz.',
-    'Com Virgem na porta da casa 6, o ofício é um caminho de aperfeiçoamento: método, cuidado e utilidade.',
-    'Com Libra na porta da casa 6, o dia a dia pede harmonia, beleza no ambiente e trabalho em parceria.',
-    'Com Escorpião na porta da casa 6, o dia a dia pede profundidade e foco total; tarefas superficiais cansam.',
-    'Com Sagitário na porta da casa 6, o dia a dia pede liberdade, movimento e um sentido maior para cada tarefa.',
-    'Com Capricórnio na porta da casa 6, o dia a dia pede estrutura, metas claras e responsabilidade.',
-    'Com Aquário na porta da casa 6, o dia a dia pede autonomia, horários flexíveis e espaço para inovar.',
-    'Com Peixes na porta da casa 6, o dia a dia pede um trabalho com alma, sensível, e pausas para recarregar.'
+    'Com a cúspide da casa 6 em Áries, o dia a dia pede ritmo rápido, iniciativa e tarefas que tenham começo e fim.',
+    'Com a cúspide da casa 6 em Touro, o dia a dia pede constância, conforto e tempo: você rende melhor sem pressa.',
+    'Com a cúspide da casa 6 em Gêmeos, o dia a dia pede variedade, conversa e várias tarefas ao mesmo tempo.',
+    'Com a cúspide da casa 6 em Câncer, o dia a dia pede um ambiente acolhedor, quase familiar, para render.',
+    'Com a cúspide da casa 6 em Leão, o dia a dia pede reconhecimento e espaço para pôr o seu toque pessoal no que faz.',
+    'Com a cúspide da casa 6 em Virgem, o ofício é um caminho de aperfeiçoamento: método, cuidado e utilidade.',
+    'Com a cúspide da casa 6 em Libra, o dia a dia pede harmonia, beleza no ambiente e trabalho em parceria.',
+    'Com a cúspide da casa 6 em Escorpião, o dia a dia pede profundidade e foco total; tarefas superficiais cansam.',
+    'Com a cúspide da casa 6 em Sagitário, o dia a dia pede liberdade, movimento e um sentido maior para cada tarefa.',
+    'Com a cúspide da casa 6 em Capricórnio, o dia a dia pede estrutura, metas claras e responsabilidade.',
+    'Com a cúspide da casa 6 em Aquário, o dia a dia pede autonomia, horários flexíveis e espaço para inovar.',
+    'Com a cúspide da casa 6 em Peixes, o dia a dia pede um trabalho com alma, sensível, e pausas para recarregar.'
   ];
 
-  /* Signo na porta da casa 2: talentos e dinheiro, pelo elemento. */
+  /* Signo na cúspide da casa 2: talentos e dinheiro, pelo elemento. */
   T.casa2 = {
     fogo: 'O dinheiro vem pela iniciativa e pela coragem de se lançar. O seu talento maior é inspirar.',
     terra: 'O dinheiro vem pelo trabalho paciente e pelo que é concreto. O seu talento maior é construir valor que dura.',
@@ -86,7 +86,7 @@
     agua: 'O dinheiro vem pelo cuidado, pela intuição e pela confiança. O seu talento maior é perceber o que o outro precisa.'
   };
 
-  T.ondeIntro = 'O mesmo céu do seu nascimento, visto de outra cidade, muda de lugar nas casas. Na relocação, procuramos as cidades onde os planetas de sucesso e de sentido ficam no alto do céu, perto do Meio do Céu ou dentro da casa 10. Ali a sua vocação tende a ganhar mais visibilidade.';
+  T.ondeIntro = 'O mesmo céu do seu nascimento, visto de outra cidade, muda de lugar nas casas. Na relocação, procuramos as cidades onde os planetas de sucesso e de sentido ficam no alto do céu, perto do Meio do Céu ou dentro da casa 10: ali o seu trabalho tende a ser mais visto. Quando um deles fica no Ascendente, é a sua presença que ganha força.';
   T.ondePl = { sol: 'o Sol, o brilho próprio', jupiter: 'Júpiter, a expansão', venus: 'Vênus, o talento e o prazer', mercurio: 'Mercúrio, a palavra', lua: 'a Lua, o público', saturno: 'Saturno, a autoridade', marte: 'Marte, a força de conquista' };
   T.quandoIntro = 'O tempo da vocação também tem estações. Júpiter abre as portas, Saturno consolida, Urano muda o rumo. Estes são os momentos dos próximos cinco anos em que o céu toca o seu Meio do Céu, o regente dele e o seu Sol.';
   T.quando = {
@@ -142,7 +142,7 @@
      "O poder dos 4 ângulos" (planeta no ângulo é lente de aumento) e Alice Bailey, Astrologia Esotérica (regentes esotéricos).
      As frases são leitura nossa. Dois usos de cada força, sem dizer em qual a pessoa está, e nada de previsão. */
 
-  /* Meio do Céu: [quando a ambição conduz, quando a alma conduz, a obra em poucas palavras (completa "servir a quem..., ")]. */
+  /* Meio do Céu: [quando a ambição age sozinha; com consciência, a obra em poucas palavras (completa "servir a quem..., ")]. */
   T.obra = [
     ['a pressa de chegar primeiro escolhe o caminho, e cada obra vira uma disputa', 'a ação nasce de uma ideia clara, e o que você começa abre passagem para outras pessoas', 'abrindo caminhos onde ainda não havia'],
     ['a obra serve para juntar e garantir, e o medo de perder decide por você', 'a matéria é trabalhada com amor até deixar passar beleza, e o que você constrói alimenta mais gente', 'dando forma e beleza ao que tem valor'],
@@ -279,7 +279,7 @@
     'A palavra e o aprendizado são a sua oficina. É conversando, estudando e ensinando que a alma ganha forma.',
     'A origem é a sua oficina. O que você compreende da própria história sustenta tudo o que faz fora de casa.',
     'A criação é a sua oficina. O coração pede para dar à luz algo seu, e a autenticidade é o seu ofício.',
-    'O serviço é a sua oficina. É no trabalho de cada dia, no corpo e no cuidado com o que parece pequeno, que a alma se constrói. Sob o hábito, isso vira cobrança sem descanso; sob a alma, vira amor em ação.',
+    'O serviço é a sua oficina. É no trabalho de cada dia, no corpo e no cuidado com o que parece pequeno, que a alma se constrói. No automático, isso vira cobrança sem descanso; com consciência, vira amor em ação.',
     'O encontro é a sua oficina. O outro mostra a você quem você é, e a obra nasce entre dois.',
     'A transformação é a sua oficina. Você trabalha com o que termina, com o que é partilhado e com o que renasce.',
     'A busca de sentido é a sua oficina. Estudar, viajar por dentro e por fora e partilhar uma visão são o seu trabalho mais verdadeiro.',

@@ -6,7 +6,8 @@
   M.intro = 'Os antigos liam o céu como um livro de histórias. Cada signo guarda um mito, cada planeta é um deus, e a carta inteira pode ser lida como uma jornada: a alma que parte, atravessa provas e volta para casa transformada.';
 
   /* As duas portas do céu (Porfírio e Macróbio). */
-  M.portas = 'Na tradição neoplatônica que Porfírio e Macróbio transmitiram, o céu tem duas portas no solstício. Câncer é a <b>Porta dos Homens</b>, por onde a alma desce à matéria para nascer. Capricórnio é a <b>Porta dos Deuses</b>, por onde ela sobe de volta ao alto.';
+  M.portas = 'Os antigos diziam que o céu tem duas portas: Câncer, a <b>Porta dos Homens</b>, por onde a alma chega para nascer, e Capricórnio, a <b>Porta dos Deuses</b>, por onde ela volta.';
+  M.portaDe = { 3: 'uma parte sua sabe, desde cedo, que viver é pertencer a alguém e cuidar', 9: 'uma parte sua sente, desde cedo, que a vida precisa ter um propósito' };
   M.portaCasa = 'No seu mapa, a porta de descida (Câncer) se abre na casa {d}, {cd}: é ali que a alma se encarna, cria raízes e aprende a pertencer. A porta de subida (Capricórnio) fica na casa {s}, {cs}: é ali que a vida pede elevação, responsabilidade e sentido.';
   M.portaLuminar = {
     3: 'Você tem {quem} em Câncer, bem na Porta dos Homens. A sua alma conhece de perto a descida: o desejo de pertencer, de cuidar e de ter um lugar no mundo.',
@@ -70,5 +71,26 @@
     saturno: 'Cronos, senhor do tempo e da antiga Idade de Ouro, ensina com lentidão e rigor. Ser governado por ele pede paciência, estrutura e a coragem de envelhecer bem.'
   };
 
+  /* O mito do Sol e a "volta para casa" da Lua, contados de modo simples no Mapa da Alma. */
+  M.simples = [
+    'A de Áries é a de Jasão, que embarcou para um lugar desconhecido em busca do Velocino de Ouro. Ele não tinha garantia nenhuma. O Sol em Áries é assim: descobre a sua força depois de partir, e não antes.',
+    'A de Touro é a de Europa, que confiou num touro branco e manso e atravessou o mar nas costas dele. Dela nasceu um continente. O Sol em Touro é assim: conquista com calma, e o que constrói fica.',
+    'A de Gêmeos é a de Castor e Pólux, dois irmãos, um mortal e o outro imortal. Quando Castor morreu, Pólux dividiu com ele a própria imortalidade. O Sol em Gêmeos é assim: tem dois lados, e só fica bem quando um conversa com o outro.',
+    'A de Câncer é a do caranguejo que enfrentou Héracles, muito maior do que ele, para defender o seu lugar. Perdeu, mas ganhou um lugar no céu. O Sol em Câncer é assim: parece frágil, até alguém mexer com quem ele ama.',
+    'A de Leão é a de Héracles, que venceu um leão que nenhuma arma feria e passou a usar a pele dele como manto. O Sol em Leão é assim: quando domina o próprio orgulho, ele vira proteção para os outros.',
+    'A de Virgem é a de Perséfone, que passa parte do ano embaixo da terra e volta trazendo a colheita. O Sol em Virgem é assim: trabalha onde ninguém vê, e um dia o resultado aparece.',
+    'A de Libra é a da balança de Têmis, a deusa que pesava os dois lados antes de julgar. O Sol em Libra é assim: procura o que é justo, e aprende sobre si na convivência.',
+    'A de Escorpião é a de Órion, um caçador que se achava invencível e foi vencido por um animal pequeno. O Sol em Escorpião é assim: sabe que a força de verdade não faz barulho, e que perder também transforma.',
+    'A de Sagitário é a de Quíron, o centauro que curava todos e tinha uma ferida que não fechava. Mesmo assim, ensinou muitos heróis. O Sol em Sagitário é assim: ensina melhor aquilo que também precisou aprender.',
+    'A de Capricórnio é a de Pã, que para escapar de um monstro virou metade cabra e metade peixe. A cabra sobe a montanha, o peixe conhece o fundo. O Sol em Capricórnio é assim: por fora é firme, por dentro sente mais do que mostra.',
+    'A de Aquário é a de Ganimedes, um rapaz levado ao Olimpo para servir a bebida dos deuses. O Sol em Aquário é assim: recebe uma ideia e não quer guardá-la, quer servir a todos.',
+    'A de Peixes é a de Afrodite e Eros, que para fugir de um monstro viraram peixes e se amarraram com uma fita, para não se perderem. O Sol em Peixes é assim: mergulha no que sente, e precisa de um laço que o traga de volta.'
+  ];
+  M.casaLua = [
+    'Áries, é a ação: você se reencontra quando se mexe e decide.', 'Touro, é o corpo em paz: boa comida, um abraço, nada com pressa.', 'Gêmeos, é uma boa conversa.',
+    'Câncer, é a própria casa, com as pessoas que você ama dentro.', 'Leão, é onde você pode brincar e receber carinho sem precisar merecer.', 'Virgem, é a rotina em ordem: as coisas no lugar e o corpo cuidado.',
+    'Libra, é uma boa companhia, num lugar bonito e sem brigas.', 'Escorpião, são as poucas pessoas com quem você não precisa esconder nada.', 'Sagitário, é a estrada: um estudo novo, uma viagem, um motivo para acreditar.',
+    'Capricórnio, é ter algo para construir: a sensação de dever cumprido acalma você.', 'Aquário, são os amigos que aceitam você do jeito que você é.', 'Peixes, é o silêncio: música, oração, mar, sono.'
+  ].map(t => 'E, como Ulisses, que passou anos tentando voltar para Ítaca, todo mundo tem um lugar para onde volta. O seu, com a Lua em ' + t);
   root.LapisMito = M;
 })(typeof window !== 'undefined' ? window : globalThis);

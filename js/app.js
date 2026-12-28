@@ -13,8 +13,11 @@ const state = { kind: 'sol', i: 0, birthCity: null, homeCity: null, intencao: nu
 const STORE = 'lapis.v1';
 
 /* ---------- dados ---------- */
+/* Países em guerra ou com alerta geral de "não viajar" (lista de 2026 do Departamento de Estado dos EUA; rever uma vez por ano).
+   As leituras não convidam ninguém a ir até lá; quem digita uma cidade desses países continua vendo a nota dela. */
+const SEM_CONVITE = new Set(['AF', 'BF', 'BY', 'CF', 'HT', 'IQ', 'IR', 'KP', 'LB', 'LY', 'ML', 'MM', 'NE', 'PS', 'RU', 'SD', 'SO', 'SS', 'SY', 'UA', 'VE', 'YE']);
 const ready = Promise.all([
-  fetch('data/cities.json?v=2').then(r => r.json()),
+  fetch('data/cities.json?v=3').then(r => r.json()),
   fetch('data/chiron.json').then(r => r.json())
 ]).then(([cities, chiron]) => {
   L.setChironTable(chiron);
@@ -22,7 +25,7 @@ const ready = Promise.all([
     const br = !!(c[5] & 2);
     return { name: c[0], region: c[1], lat: c[2], lon: c[3], tz: cities.zones[c[4]], cand: !!(c[5] & 1), br, key: fold(c[0]), label: br ? c[1] : regionNames.of(c[1]) || c[1] };
   });
-  CANDS = CITIES.filter(c => c.cand);
+  CANDS = CITIES.filter(c => c.cand && (c.br || !SEM_CONVITE.has(c.region)));
 });
 
 /* ---------- céu estrelado ---------- */
@@ -80,10 +83,10 @@ const nowH = L.houses(new Date(), -23.55, -46.63);
 
 $('#wait-wheel').innerHTML = C.mandala({ planets: nowP, houses: nowH, label: 'Mandala do céu' });
 for (const cv of $$('#v-inicio canvas.stars')) stars(cv);
-$('#home-link').onclick = e => { e.preventDefault(); show('v-inicio'); };
-$('#btn-new').onclick = () => { show('v-inicio'); setTimeout(() => $('#leituras').scrollIntoView(), 50); };
+$('#home-link').onclick = e => { e.preventDefault(); irInicio(); };
+$('#btn-new').onclick = () => { irInicio(); setTimeout(() => $('#leituras').scrollIntoView(), 50); };
 $('#btn-start-top').onclick = () => $('#leituras').scrollIntoView({ behavior: 'smooth' });
-document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); if (m) { show('v-inicio'); setTimeout(() => { const t = document.getElementById('mais'); if (t) t.scrollIntoView({ block: 'start' }); }, 30); } });
+document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); if (m) { irInicio(); setTimeout(() => { const t = document.getElementById('mais'); if (t) t.scrollIntoView({ block: 'start' }); }, 30); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b && !b.closest('#v-rel')) startForm(b.dataset.kind); });
 
 /* ---------- formulário: uma pergunta por tela ---------- */
@@ -180,15 +183,112 @@ function setKidsForm(on) {
     $('#nome').value = a.nome; porData('data', a.data); $('#hora').value = a.hora; $('#semhora').checked = a.semhora; $('#semhora').onchange(); state.birthCity = a.city; $('#cidade').value = a.cidade; cityInfo('cidade', a.city);
   }
 }
+/* ---------- botão voltar do aparelho ----------
+   Cada tela vira uma entrada no histórico do navegador: { v: tela, kind, i: passo, sid: esta visita, rel: número da leitura aberta }. */
+const SID = Math.random().toString(36).slice(2);
+let relAberta = 0, corrida = 0, homeY = 0, toqueLink = 0;
+const visivel = () => ['v-inicio', 'v-form', 'v-wait', 'v-rel'].find(v => !$('#' + v).classList.contains('hidden'));
+const marcar = (st, trocar) => history[trocar ? 'replaceState' : 'pushState'](Object.assign({ sid: SID }, st), '', location.pathname);
+function irInicio() {
+  corrida++;
+  const ja = visivel() === 'v-inicio';
+  show('v-inicio'); mostrarGuardada();
+  if (!ja) marcar({ v: 'inicio' });
+}
+document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) toqueLink = Date.now(); }, true);
+addEventListener('popstate', e => {
+  // um link interno (#mais, #metodo…) também dispara este evento, mas não muda de tela
+  if (!e.state && Date.now() - toqueLink < 400) { toqueLink = 0; return; }
+  const st = e.state || { v: 'inicio' }, antes = visivel();
+  corrida++;
+  for (const d of $$('dialog[open]')) d.close();
+  if (st.v === 'form') { abrirForm(st.kind, st.sid === SID ? st.i : 0); return; }
+  if (st.v === 'rel') {
+    if (st.sid === SID && st.rel === relAberta) { state.kind = st.kind; show('v-rel'); return; }
+    if (abrirGuardada(st.kind, true)) return;
+  }
+  if (antes !== 'v-inicio') { show('v-inicio'); mostrarGuardada(); window.scrollTo({ top: homeY, behavior: 'instant' }); }
+});
+
+/* ---------- a última leitura, para continuar depois ----------
+   Guardada só neste aparelho. A da criança e a de duas pessoas ficam só enquanto a aba está aberta, e a resposta de "Como você chega a este ano?" nunca é guardada. */
+const LEITURA = 'lapis.leitura';
+const cidadeCurta = c => c && (c.manual ? { m: 1, name: c.name, lat: c.lat, lon: c.lon, tz: c.tz, near: c.near } : [c.name, c.region]);
+function cidadeInteira(a) {
+  if (!a) return null;
+  if (a.m) return { name: a.name, region: '~', label: 'coordenadas', lat: a.lat, lon: a.lon, tz: a.tz, near: a.near, manual: true, cand: false, br: false, key: fold(a.name) };
+  return CITIES.find(c => c.name === a[0] && c.region === a[1]) || null;
+}
+const nomeCidade = c => !c ? '' : c.manual ? c.name : `${c.name}, ${c.label}`;
+function guardarLeitura() {
+  const k = state.kind, s = { kind: k, nome: $('#nome').value, data: $('#data').value, hora: $('#hora').value, semhora: $('#semhora').checked, cidade: cidadeCurta(state.birthCity) };
+  if (k === 'sol') Object.assign(s, { mora: cidadeCurta(state.homeCity), intencao: state.intencao, ano: $('#ano').value });
+  if (k === 'par') Object.assign(s, { nome2: $('#nome2').value, data2: $('#data2').value, hora2: $('#hora2').value, semhora2: $('#semhora2').checked, cidade2: cidadeCurta(state.city2) });
+  const soAba = k === 'par' || !!KINDS[k].crianca;
+  try { sessionStorage.setItem(LEITURA, JSON.stringify(s)); if (!soAba) localStorage.setItem(LEITURA, JSON.stringify(s)); } catch { }
+}
+function lerGuardada() {
+  for (const onde of ['sessionStorage', 'localStorage']) {
+    try { const s = JSON.parse(window[onde].getItem(LEITURA) || 'null'); if (s && Object.hasOwn(KINDS, s.kind) && s.data && s.cidade) return s; } catch { }
+  }
+  return null;
+}
+const TITULO = { sol: 'Onde passar meu aniversário', alma: 'Mapa da Alma', ano: 'Ano pessoal', vocacao: 'Vocação da Alma', kids: 'Astro Kids', par: 'Encontro de almas', ciclos: 'Ciclos da vida' };
+function mostrarGuardada() {
+  const s = lerGuardada(), box = $('#continuar');
+  box.classList.toggle('hidden', !s); if (!s) return;
+  const nomes = [s.nome, s.nome2].map(n => (n || '').trim()).filter(Boolean).join(' e ');
+  $('#cont-t').textContent = TITULO[s.kind] + (nomes ? ` · ${nomes}` : '');
+}
+/* Refaz a leitura guardada. Devolve false se não há nenhuma (ou se a guardada é de outro tipo). */
+function abrirGuardada(kind, trocar) {
+  const s = lerGuardada(); if (!s || (kind && s.kind !== kind)) return false;
+  const vez = ++corrida;
+  homeY = visivel() === 'v-inicio' ? scrollY : homeY;
+  show('v-wait');
+  if (!trocar) marcar({ v: 'rel', kind: s.kind, rel: relAberta + 1 });
+  (async () => {
+    await restore(); await ready;
+    if (vez !== corrida) return;
+    state.kind = s.kind; setKidsForm(!!KINDS[s.kind].crianca);
+    const cid = cidadeInteira(s.cidade), cid2 = cidadeInteira(s.cidade2);
+    if (!cid || (s.kind === 'par' && !cid2)) { show('v-inicio'); marcar({ v: 'inicio' }, true); return; }
+    $('#nome').value = s.nome || ''; porData('data', s.data); $('#hora').value = s.hora || ''; $('#semhora').checked = !!s.semhora; $('#semhora').onchange();
+    state.birthCity = cid; $('#cidade').value = nomeCidade(cid);
+    if (s.kind === 'sol') {
+      state.homeCity = cidadeInteira(s.mora); $('#mora').value = nomeCidade(state.homeCity);
+      state.intencao = s.intencao || null; for (const x of $('#intencoes').children) x.setAttribute('aria-pressed', String(x.dataset.k === state.intencao));
+      if ([...$('#ano').options].some(o => o.value === s.ano)) { $('#ano').value = s.ano; anoTocado = true; }
+    }
+    if (s.kind === 'par') { $('#nome2').value = s.nome2 || ''; porData('data2', s.data2); $('#hora2').value = s.hora2 || ''; $('#semhora2').checked = !!s.semhora2; $('#semhora2').onchange(); state.city2 = cid2; $('#cidade2').value = nomeCidade(cid2); }
+    compute({ repetida: true });
+  })();
+  return true;
+}
+$('#cont-abrir').onclick = () => abrirGuardada();
+$('#cont-apagar').onclick = () => {
+  try { sessionStorage.removeItem(LEITURA); localStorage.removeItem(LEITURA); localStorage.removeItem(STORE); } catch { }
+  location.reload();
+};
+
 async function startForm(kind) {
-  state.kind = kind; state.i = 0;
+  if (visivel() === 'v-inicio') homeY = scrollY;
+  corrida++;
+  marcar({ v: 'form', kind, i: 0 });
+  await abrirForm(kind, 0);
+}
+async function abrirForm(kind, i) {
+  state.kind = kind; state.i = Math.min(i, FLOW[kind].length - 1);
+  const vez = corrida;
   show('v-form');
   $('#toolbadge').className = 'toolbadge ' + kind;
   $('#toolbadge').innerHTML = `<span class="g">${KINDS[kind].g}&#xFE0E;</span> ${KINDS[kind].t}`;
   await restore();
+  if (vez !== corrida) return;
   setKidsForm(!!KINDS[kind].crianca);
   renderQ();
 }
+function irPasso(i) { state.i = i; marcar({ v: 'form', kind: state.kind, i }); renderQ(); }
 function renderQ() {
   const q = flow()[state.i];
   for (const d of $$('.q')) d.classList.toggle('hidden', d.dataset.q !== q);
@@ -210,14 +310,14 @@ function renderReview() {
   if (state.kind === 'sol') rows.push(['intencao', 'Intenção', state.intencao ? RS.INTENCOES[state.intencao].nome : 'Equilíbrio'], ['intencao', 'Aniversário de', $('#ano').value], ['mora', 'Mora em', state.homeCity ? state.homeCity.name : 'Mesma de nascimento']);
   $('#review').innerHTML = rows.map(([q, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd><dd class="ed"><button type="button" data-go="${q}">Editar</button></dd>`).join('');
 }
-$('#review').onclick = e => { const b = e.target.closest('[data-go]'); if (b) { state.i = flow().indexOf(b.dataset.go); renderQ(); } };
-$('#back').onclick = () => { if (state.i > 0) { state.i--; renderQ(); } else show('v-inicio'); };
+$('#review').onclick = e => { const b = e.target.closest('[data-go]'); if (b) irPasso(flow().indexOf(b.dataset.go)); };
+$('#back').onclick = () => history.back();
 $('#form').onsubmit = e => {
   e.preventDefault();
   const err = validate(flow()[state.i]);
   if (err) { $('#form-err').textContent = err; return; }
-  if (state.i < flow().length - 1) { state.i++; renderQ(); return; }
-  save(); compute();
+  if (state.i < flow().length - 1) { irPasso(state.i + 1); return; }
+  save(); marcar({ v: 'rel', kind: state.kind, rel: relAberta + 1 }); compute();
 };
 function validate(q) {
   if (q === 'data') {
@@ -445,13 +545,16 @@ function birthInput() {
   const c = state.birthCity;
   return { nome: $('#nome').value.trim(), local: { y, m, d, hh, mm }, semhora, city: c, lat: c.lat, lon: c.lon, date: L.zonedToUtc(y, m, d, hh, mm, c.tz) };
 }
-async function compute() {
+/* Quem chama já deixou a entrada da leitura no histórico; aqui ela só recebe o número. */
+async function compute({ repetida = false } = {}) {
+  const vez = ++corrida;
   show('v-wait');
   const msgs = KINDS[state.kind].msgs || ['Posicionando os planetas…', 'Calculando as casas…', state.kind === 'sol' ? 'Procurando o instante do retorno do Sol…' : 'Contando os elementos…', state.kind === 'sol' ? 'Visitando as cidades…' : 'Abrindo as 12 casas…'];
   let i = 0; $('#wait-msg').textContent = msgs[0];
   const timer = setInterval(() => { $('#wait-msg').textContent = msgs[++i % msgs.length]; }, 700);
   await ready;
-  await new Promise(r => setTimeout(r, 1500));
+  await new Promise(r => setTimeout(r, repetida ? 400 : 1500));
+  if (vez !== corrida) { clearInterval(timer); return; } // a pessoa voltou enquanto calculava
   try {
     const b = birthInput(); if (state.kind === 'ano') b.momento = state.momento;
     if (state.kind === 'sol') renderSol(b);
@@ -459,16 +562,17 @@ async function compute() {
     else window.LapisAlma.render(b, { $, esc, L, C, show });
     show('v-rel');
     bindReport();
-    if (window.LapisMedida) LapisMedida.relatorio($('#v-rel'), state.kind);
+    marcar({ v: 'rel', kind: state.kind, rel: ++relAberta }, true); guardarLeitura();
+    if (window.LapisMedida) LapisMedida.relatorio($('#v-rel'), state.kind, repetida);
   } catch (e) {
     console.error(e);
-    show('v-form'); $('#form-err').textContent = 'Não consegui calcular com esses dados. Confira a data, a hora e a cidade.';
+    show('v-form'); state.i = flow().length - 1; renderQ(); marcar({ v: 'form', kind: state.kind, i: state.i }, true); $('#form-err').textContent = 'Não consegui calcular com esses dados. Confira a data, a hora e a cidade.';
   } finally { clearInterval(timer); }
 }
 
 /* ---------- peças comuns do relatório ---------- */
 const NOMES = C.NM;
-const PAPEL = { asc: 'a porta de entrada', mc: 'a vocação e o lugar no mundo', ...(TA ? TA.planetaPapel : {}) };
+const PAPEL = { asc: 'o modo de chegar ao mundo', mc: 'a vocação e o lugar no mundo', ...(TA ? TA.planetaPapel : {}) };
 /* Mandala com alternância para a tabela de posições (como na CHANI). */
 function wheelBlock(planets, houses, opts = {}) {
   const rows = Object.keys(C.GL).filter(k => planets[k]).map(k => {
@@ -487,6 +591,10 @@ function wheelBlock(planets, houses, opts = {}) {
 function planetInfo(k, ctx) {
   const p = ctx.planets[k]; const sg = L.signOf(p.lon); const S = TA.signo[sg];
   const casa = ctx.houses ? L.houseOf(p.lon, ctx.houses.cusps) : null;
+  if (ctx.crianca) {
+    const K = window.LapisTextosKids, t = k === 'sol' ? K.sol[sg] : k === 'lua' ? K.lua[sg] : `Traz ${S.oferece}.`;
+    return `<span class="g">${C.vs(C.GL[k])}</span><h3 id="info-h">${NOMES[k]} em ${S.nome}</h3><p class="tag">${L.fmt(p.lon)} · ${K.papel[k] || ''}</p><p>${t}</p>${casa ? `<p><b>Casa ${casa}:</b> ${K.casa[casa]}. É nesse campo da vida que isso mais aparece.</p>` : ''}`;
+  }
   let txt = k === 'sol' ? S.sol : k === 'lua' ? S.lua : `${NOMES[k]} em ${S.nome} oferece ${S.oferece} e pede ${S.pede}.`;
   if (k === 'nodoNorte') txt = TA.nodo[sg];
   const sala = casa ? `<p><b>Casa ${casa}, ${TA.casa[casa].nome.toLowerCase()}:</b> ${TA.casa[casa].campo}. ${ctx.rs ? 'Neste ano, é aqui que se move' : 'É aqui que se vive'} ${PAPEL[k] || NOMES[k]}.</p>` : '';
@@ -645,7 +753,7 @@ function renderSol(b) {
     for (const k in P) casa[k] = L.houseOf(P[k].lon, H.cusps);
     const R0 = { P, H, sign, casa, finais: [] };
     const D = LapisDom.calc(L, R0, window.LapisTextosAlma2);
-    return `<h3 style="margin-top:28px">O planeta que domina o seu ano</h3><p>O mapa da Revolução Solar também tem um planeta que fala mais alto. Em ${esc(best.city.name)}, ele colore o ano inteiro.</p>${LapisDom.bloco(D, R0, { L, NM: C.NM, gl: k => C.vs(C.GL[k]), TA }).replace(/A carta é \S+: /, 'O ano tem esse tom: ').replace(/domina a carta/, 'domina o mapa do ano').replace(/ que domina a carta/, ' que domina o ano')}`;
+    return `<p style="margin-top:28px">O mapa do ano também tem um planeta mais forte. Em ${esc(best.city.name)}, é <b>${C.NM[D.d1]}</b>: ${LapisDom.TX[D.d1].ano}.</p>`;
   })();
   const home = r.home;
   const homeBad = home.score < 54;
@@ -689,7 +797,7 @@ function renderSol(b) {
   <div><h3>No Brasil</h3>${br[0] && br[0].score < 54 ? `<p class="note">Neste aniversário, nenhuma cidade brasileira chega a uma nota boa: o mesmo céu desfavorável se repete em todo o país. As cidades abaixo são as menos difíceis. Se puder viajar, veja as opções no mundo.</p>` : ''}<div class="rank">${br.map(cityLine).join('')}</div></div>
   <div><h3>No mundo</h3><div class="rank">${mundo.map(cityLine).join('')}</div></div>
  </div>
- ${evitar.length ? `<h3 style="margin-top:36px">Pontos de atenção</h3><p>Lugares que a tradição pede para evitar neste aniversário. Não é proibição: é um céu mais exigente.</p><div class="rank">${evitar.map((x, i) => cityLine(x, i)).join('').replace(/class="n">\d+/g, 'class="n">·')}</div>` : ''}
+ ${evitar.length ? `<h3 style="margin-top:36px">Pontos de atenção</h3><p>Lugares onde o céu deste aniversário fica mais exigente. Não é proibição: é um convite a ir com mais consciência.</p><div class="rank">${evitar.map((x, i) => cityLine(x, i)).join('').replace(/class="n">\d+/g, 'class="n">·')}</div>` : ''}
 </div></section>
 
 <section class="band" id="casa" style="padding-top:0"><div class="in">
@@ -708,7 +816,7 @@ function renderSol(b) {
  <h2>O mapa do mundo para o seu aniversário</h2>
  <p>Cada ponto é uma cidade. Quanto mais dourado, melhor o céu do seu retorno solar ali.</p>
  <svg id="mapa" viewBox="0 0 1000 470" role="img" aria-label="Mapa-múndi de pontos com a nota de cada cidade">${worldDots(r.ranked)}</svg>
- <div class="legend"><span style="--c:#ffd56a">Excelente e muito bom</span><span style="--c:#8fa8ff">Bom</span><span style="--c:#d99a4e">Com ressalvas</span><span style="--c:#e0614a">Evitar</span></div>
+ <div class="legend"><span style="--c:#ffd56a">Excelente e muito bom</span><span style="--c:#8fa8ff">Bom</span><span style="--c:#d99a4e">Com ressalvas</span><span style="--c:#e0614a">Exigente</span></div>
 </div></section>
 
 <section class="band" id="chaves" style="padding-top:0"><div class="in">
@@ -735,11 +843,9 @@ function renderSol(b) {
 <section class="band soul" id="alma"><div class="in">
  <div>
   <h2>A alma do ano</h2>
-  <p><b class="rot">${esc(tema.tema)}.</b> ${esc(tema.texto)}</p>
-  <p><b class="rot">O tom do ano.</b> ${esc(TR.ascSigno[ascSign])}</p>
-  <p><b class="rot">O convite para a sua alma.</b> ${esc(TR.almaAno[TR.elemento[sunSign]])}</p>
-  <p><b class="rot">O que a alma pede neste ano.</b> ${TR.chave[ascSign]}</p>
-  <p>Para Alice Bailey, quem guarda a porta de ${L.SIGNS[ascSign]} é ${gNome}. Em ${esc(best.city.name)}, ela se abre ${TR.chaveSala[casaGuia]}.</p>
+  <p><b>${esc(tema.tema)}.</b> ${esc(tema.texto)}</p>
+  <p>${esc(TR.ascSigno[ascSign])} ${esc(TR.almaAno[TR.elemento[sunSign]])}</p>
+  <p>${TR.chave[ascSign]} Para Alice Bailey, o regente esotérico de ${L.SIGNS[ascSign]} é ${gNome}. Em ${esc(best.city.name)}, ele está ${TR.chaveSala[casaGuia]}.</p>
  </div>
  <blockquote>${esc(tema.semente)}<cite>Frase-semente para guardar durante o ano</cite></blockquote>
 </div></section>
@@ -760,16 +866,16 @@ function renderSol(b) {
 function chaves(P, H) {
   const casa = k => L.houseOf(P[k].lon, H.cusps);
   const campo = n => TA.casa[n].campo;
-  const sala = n => `Casa ${n}, ${TA.casa[n].nome.toLowerCase()}`;
+  const sala = n => `Casa ${n}, ${TA.casa[n].nome.toLowerCase()}`; // nome simples da casa
   const reg = TA && window.LapisTextosAlma2 ? window.LapisTextosAlma2.regente[L.signOf(H.asc)] : 'sol';
   const nL = casa('lua'), nR = casa(reg), nS = casa('saturno'), nJ = casa('jupiter');
   return [
     { k: 'lua', titulo: 'Onde mora o coração', tag: sala(nL), texto: `A Lua do ano mostra o que vai pedir cuidado e emoção: <b>${campo(nL)}</b>. É aqui que você vai sentir mais, e onde vale se nutrir.` },
     ['jupiter', 'saturno'].includes(reg)
       ? { k: 'sol', titulo: 'Onde você brilha', tag: sala(casa('sol')), texto: `O Sol do ano mostra onde está o centro da sua vida nestes doze meses: <b>${campo(casa('sol'))}</b>. É aqui que você vai se reconhecer.` }
-      : { k: reg, titulo: 'Para onde vai a energia', tag: `${NOMES[reg]}, regente do Ascendente · ${sala(nR)}`, texto: `O regente do Ascendente do ano aponta o destino da sua energia: <b>${campo(nR)}</b>. Os acontecimentos importantes tendem a passar por aqui.` },
+      : { k: reg, titulo: 'Para onde vai a energia', tag: `${NOMES[reg]}, regente do Ascendente · ${sala(nR)}`, texto: `O regente do Ascendente do ano aponta o destino da sua energia: <b>${campo(nR)}</b>. É por aqui que a sua vontade pede para se mover.` },
     { k: 'saturno', titulo: 'Onde o ano pede esforço', tag: sala(nS) + (reg === 'saturno' ? ' · regente do Ascendente do ano' : ''), texto: `Saturno mostra onde o ano cobra paciência e responsabilidade: <b>${campo(nS)}</b>. Como ensina Liz Greene, é também onde você amadurece e constrói algo que fica.` },
-    { k: 'jupiter', titulo: 'Onde o ano abre portas', tag: sala(nJ) + (reg === 'jupiter' ? ' · regente do Ascendente do ano' : ''), texto: `Júpiter mostra onde a vida se expande e a sorte ajuda: <b>${campo(nJ)}</b>. Diga sim às oportunidades que vierem por aqui.` }
+    { k: 'jupiter', titulo: 'Onde o ano abre portas', tag: sala(nJ) + (reg === 'jupiter' ? ' · regente do Ascendente do ano' : ''), texto: `Júpiter mostra onde a vida se expande e a confiança cresce: <b>${campo(nJ)}</b>. O que você recebe aqui fica maior quando é partilhado.` }
   ];
 }
 
@@ -852,8 +958,10 @@ async function shareCard(c) {
   center(c.kicker, 230, '600 34px Manrope, sans-serif', '#ffd56a');
   let y = wrap(c.title, 340, '600 104px "EB Garamond", serif', '#ffffff', 920, 104);
   wrap(c.sub, y + 10, '500 36px Manrope, sans-serif', '#dfe3f7', 900, 48);
-  wrap(`“${c.seed}”`, 1560, 'italic 500 62px "EB Garamond", serif', '#ffffff', 900, 72);
-  center(c.nome ? `${c.nome} · astrologia da alma` : 'astrologia da alma', 1840, '500 30px Manrope, sans-serif', '#aeb7e3');
+  y = wrap(`“${c.seed}”`, 1530, 'italic 500 62px "EB Garamond", serif', '#ffffff', 900, 72);
+  center(c.nome ? `${c.nome} · astrologia da alma` : 'astrologia da alma', y + 14, '500 30px Manrope, sans-serif', '#aeb7e3');
+  center('Faça o seu, é grátis', y + 82, '600 32px Manrope, sans-serif', '#ffd56a');
+  center('janicesilveira.github.io/lapis', y + 128, '600 36px Manrope, sans-serif', '#ffffff');
   const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
   const file = new File([blob], 'lapis-cartao.png', { type: 'image/png' });
   try {
@@ -874,5 +982,12 @@ async function downloadPdf(filename, btn) {
   catch (e) { console.error(e); toast('Não consegui gerar o PDF. Tente de novo em um computador.'); }
   finally { btn.disabled = false; btn.innerHTML = old; }
 }
+/* Ao recarregar a página numa leitura, ela volta sozinha; nos outros casos, começa na página inicial. */
+mostrarGuardada();
+{
+  const st = history.state;
+  if (!(st && st.v === 'rel' && !location.search && abrirGuardada(st.kind, true))) marcarInicio();
+}
+function marcarInicio() { if (history.state && history.state.v) history.replaceState({ v: 'inicio', sid: SID }, ''); }
 window.LapisUI = { startForm, downloadPdf, shareCard, esc, show, state, toast, wheelBlock, setCtx: c => { reportCtx = c; } };
 }

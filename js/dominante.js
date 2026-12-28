@@ -25,45 +25,55 @@
     if (H && T2.regente[L.signOf(H.asc)] === d1) m.push('rege o Ascendente');
     if (T2.regente[sign('sol')] === d1) m.push('rege o Sol');
     if (T2.regente[sign('lua')] === d1) m.push('rege a Lua');
-    if (angDist(d1) <= 8) m.push('está colado a um dos ângulos do céu');
+    if (angDist(d1) <= 8) m.push('está em conjunção com um dos quatro ângulos do mapa');
     const dg = T2.dign[d1]; if (dg && (dg.dom.includes(sign(d1)) || dg.exa.includes(sign(d1)))) m.push(`está forte em ${L.SIGNS[sign(d1)]}`);
-    if (r.finais && r.finais.includes(d1)) m.push('é o dispositor final (aquele a quem os outros planetas "respondem")');
+    if (r.donoUnico && r.finais.includes(d1)) m.push('todos os outros planetas respondem a ele, de regente em regente');
     const porque = m.length ? m.join(', ').replace(/, ([^,]*)$/, ' e $1') : 'reúne mais ligações com os pontos centrais do mapa';
     // o mais alto: acima do horizonte (casas 7 a 12), mais perto do Meio do Céu
     let alto = null;
     if (H) for (const k of PL) { if (r.casa[k] < 7) continue; const d = Math.abs(L.diff(P[k].lon, H.mc)); if (!alto || d < alto.d) alto = { k, d }; }
-    return { lista, d1, d2: lista[1], porque, alto, sc };
+    // planeta em conjunção com um dos quatro ângulos: o mais próximo, até 8 graus
+    let perto = null;
+    if (H) for (const k of PL) for (const [a, lon] of [['asc', H.asc], ['mc', H.mc], ['dc', L.norm(H.asc + 180)], ['fc', L.norm(H.mc + 180)]]) { const d = Math.abs(L.diff(P[k].lon, lon)); if (d <= 8 && (!perto || d < perto.d)) perto = { k, a, d }; }
+    return { lista, d1, d2: lista[1], porque, alto, perto, sc };
   }
 
+  /* adj: como se chama; outro: no Encontro; alto: na Vocação, quando é o mais alto do céu; ciclo, oficio e ano: a frase própria de cada leitura. */
   const TX = {
-    sol: { adj: 'solar', txt: 'A carta é solar: a vida pede que você brilhe com o que é seu, crie e assuma o centro da própria história.', sombra: 'O desafio é não depender do aplauso para saber quem é.', alto: 'O Sol no alto do céu pede visibilidade: a sua realização passa por ser vista e reconhecida pelo que faz.' },
-    lua: { adj: 'lunar', txt: 'A carta é lunar: a sensibilidade, a memória e o cuidado guiam a sua vida. Você sente antes de pensar.', sombra: 'O desafio é não se perder nas marés do humor nem nas necessidades dos outros.', alto: 'A Lua no alto do céu liga a vida pública ao cuidado: o público, as pessoas e a família aparecem no seu caminho.' },
-    mercurio: { adj: 'mercurial', txt: 'A carta é mercurial: a mente, a palavra e a troca são o seu instrumento. Você entende o mundo conversando.', sombra: 'O desafio é não viver só na cabeça e dar corpo ao que pensa.', alto: 'Mercúrio no alto do céu faz da palavra, do ensino ou do comércio uma marca pública sua.' },
-    venus: { adj: 'venusiana', txt: 'A carta é venusiana: beleza, afeto e harmonia dão o tom. Você tem o dom de unir e de tornar a vida mais bonita.', sombra: 'O desafio é não abrir mão de si para agradar.', alto: 'Vênus no alto do céu traz graça e simpatia ao seu lugar no mundo: arte, relações e beleza abrem caminhos.' },
-    marte: { adj: 'marciana', txt: 'A carta é marciana: coragem, desejo e ação movem você. Você nasceu para enfrentar e começar.', sombra: 'O desafio é transformar a raiva em força, e não em guerra.', alto: 'Marte no alto do céu dá ambição e combate: você conquista o seu lugar com as próprias mãos.' },
-    jupiter: { adj: 'jupiteriana', txt: 'A carta é jupiteriana: fé, generosidade e visão ampla guiam você. Você cresce ensinando e buscando sentido.', sombra: 'O desafio é a medida: não prometer nem esperar demais.', alto: 'Júpiter no alto do céu é sinal clássico de proteção e reconhecimento: orientar, ensinar e ampliar fazem parte da sua missão.' },
-    saturno: { adj: 'saturnina', txt: 'A carta é saturnina: responsabilidade, constância e profundidade marcam você. Liz Greene lembra que Saturno é o mestre que inicia.', sombra: 'O desafio é não se cobrar além do humano e permitir-se leveza.', alto: 'Saturno no alto do céu constrói uma autoridade lenta e sólida: o sucesso vem com o tempo, e dura.' },
-    urano: { adj: 'uraniana', txt: 'A carta é uraniana: liberdade, originalidade e mudança são a sua natureza. Você veio para despertar o novo.', sombra: 'O desafio é não romper só por romper: a liberdade também constrói.', alto: 'Urano no alto do céu pede um caminho original e livre: mudanças de rumo fazem parte da sua vocação.' },
-    netuno: { adj: 'netuniana', txt: 'A carta é netuniana: sensibilidade, imaginação e espiritualidade conduzem você. Você sente o invisível.', sombra: 'O desafio é ter limites claros e não se perder em ilusões.', alto: 'Netuno no alto do céu traz uma vocação de inspiração, arte ou serviço espiritual.' },
-    plutao: { adj: 'plutoniana', txt: 'A carta é plutoniana: intensidade, profundidade e poder de transformação marcam você. Você renasce das crises.', sombra: 'O desafio é soltar o controle e confiar no processo.', alto: 'Plutão no alto do céu dá força de transformação pública: a sua obra passa por crises que renovam.' }
+    sol: { adj: 'solar', outro: 'precisa criar, decidir e ter um lugar próprio, e às vezes depende demais do elogio.', alto: 'as pessoas veem você logo, e o seu nome fica ligado ao que você faz', ciclo: 'você sente mais as passagens que mexem com a sua identidade e com o rumo que escolheu', oficio: 'em qualquer trabalho, você precisa de autoria', ano: 'é um ano para decidir por si e aparecer mais' },
+    lua: { adj: 'lunar', outro: 'sente antes de pensar e cuida quase sem perceber, e o humor do dia pesa bastante.', alto: 'as pessoas veem em você alguém que cuida, e procuram você por isso', ciclo: 'você sente mais as passagens que mexem com a casa, a família e a memória', oficio: 'em qualquer trabalho, você cuida de quem está em volta', ano: 'é um ano em que o que você sente pesa em cada escolha' },
+    mercurio: { adj: 'mercurial', outro: 'entende a vida conversando, lendo e perguntando, e às vezes fica só na cabeça.', alto: 'as pessoas conhecem você pelo que diz, escreve ou ensina', ciclo: 'você atravessa melhor cada passagem quando entende o que está acontecendo e conversa sobre isso', oficio: 'em qualquer trabalho, você explica, organiza e liga as pessoas', ano: 'é um ano de muita conversa, estudo e papel para resolver' },
+    venus: { adj: 'venusiana', outro: 'une as pessoas e procura o que é belo, e às vezes cede demais para agradar.', alto: 'as pessoas lembram de você pela gentileza e pelo bom gosto', ciclo: 'você sente mais as passagens que mexem com os afetos e com o que você valoriza', oficio: 'em qualquer trabalho, você melhora o ambiente e faz as pessoas se entenderem', ano: 'é um ano em que as relações e o que dá prazer ficam no centro' },
+    marte: { adj: 'marciana', outro: 'age, começa e enfrenta, e precisa de cuidado para essa força não virar briga.', alto: 'as pessoas veem em você alguém que faz acontecer', ciclo: 'você tende a enfrentar cada passagem de frente, e ganha quando espera um pouco antes de agir', oficio: 'em qualquer trabalho, você toma a iniciativa', ano: 'é um ano de ação, em que vale escolher bem as brigas' },
+    jupiter: { adj: 'jupiteriana', outro: 'confia, ensina e quer ver mais longe, e às vezes promete demais.', alto: 'as pessoas confiam no que você orienta e ensina', ciclo: 'você atravessa melhor cada passagem quando encontra nela um sentido', oficio: 'em qualquer trabalho, você acaba ensinando ou orientando alguém', ano: 'é um ano de crescer, e a medida é o cuidado' },
+    saturno: { adj: 'saturnina', outro: 'é uma pessoa responsável e constante, e às vezes se cobra além do que é humano.', alto: 'as pessoas veem em você seriedade, e o respeito cresce com os anos', ciclo: 'você sente com força os retornos e as quadraturas de Saturno, e costuma sair deles com mais segurança', oficio: 'em qualquer trabalho, acabam deixando com você o que é difícil', ano: 'é um ano de compromisso, em que o que for bem feito fica' },
+    urano: { adj: 'uraniana', outro: 'pensa diferente e precisa de liberdade, e às vezes rompe cedo demais.', alto: 'as pessoas reconhecem em você um jeito que não se parece com o de ninguém', ciclo: 'você sente mais as passagens que pedem mudança e liberdade, e elas costumam chegar de repente', oficio: 'em qualquer trabalho, você encontra um jeito novo de fazer', ano: 'é um ano de mudanças, e convém deixar espaço na agenda para elas' },
+    netuno: { adj: 'netuniana', outro: 'é muito sensível e tem imaginação e fé, e precisa de limites claros.', alto: 'as pessoas veem em você sensibilidade, e nem sempre entendem logo o que você faz', ciclo: 'você sente as passagens antes que elas apareçam por fora, no corpo e nos sonhos', oficio: 'em qualquer trabalho, você percebe o que ninguém falou', ano: 'é um ano sensível, em que vale confirmar tudo o que for combinado' },
+    plutao: { adj: 'plutoniana', outro: 'vai fundo e sabe recomeçar, e precisa aprender a soltar o controle.', alto: 'as pessoas sentem a sua força, e o seu trabalho muda de tempos em tempos', ciclo: 'você vive cada passagem com muita intensidade, e recomeça de verdade depois dela', oficio: 'em qualquer trabalho, você vai até a raiz do problema', ano: 'é um ano intenso, bom para terminar o que já acabou' }
   };
 
-  const INTRO = 'Todo mapa tem um planeta que fala mais alto, e a tradição o chamava de regente da natividade. Ele rege o Ascendente, o Sol ou a Lua, está forte no próprio signo, colado a um ângulo do céu ou ligado a muitos pontos. Os antigos também davam força especial ao planeta mais alto do céu, perto do Meio do Céu: ele "domina" a carta e marca o que a vida torna visível.';
+  /* O planeta angular como lente de aumento (blog LOGOS, "Investigando o poder dos 4 ângulos").
+     Os dois usos de cada planeta valem para todos: nunca dizer em qual a pessoa está. */
+  const ANGULO = {
+    asc: ['o Ascendente'],
+    fc: ['o Fundo do Céu'],
+    dc: ['o Descendente'],
+    mc: ['o Meio do Céu']
+  };
+  const LENTE = {
+    sol: ['você quer ser o centro', 'a sua confiança anima quem está perto'],
+    lua: ['o passado decide por você', 'você cuida bem porque entende o que o outro sente'],
+    mercurio: ['você fala e pensa em mil coisas e não termina nenhuma', 'você explica de um jeito que todo mundo entende'],
+    venus: ['você dá afeto esperando algo em troca', 'você gosta sem cobrar'],
+    marte: ['você procura briga', 'você usa a coragem para defender o que importa'],
+    jupiter: ['você promete mais do que pode cumprir', 'você ensina, inclui e divide'],
+    saturno: ['você se fecha por medo', 'você para, pensa e escolhe melhor'],
+    urano: ['você rompe só para mostrar que é livre', 'você encontra soluções novas, que ajudam também os outros'],
+    netuno: ['você foge do que é difícil', 'você entende a dor dos outros e ajuda'],
+    plutao: ['você controla tudo por medo de perder', 'você deixa ir o que já acabou e fica com o essencial']
+  };
 
-  /* Bloco HTML para as leituras de adultos. ctx: { L, NM, gl, TA, nome? } */
-  function bloco(D, r, ctx, opts = {}) {
-    const { L, NM, gl, TA } = ctx, d = TX[D.d1], d2 = TX[D.d2];
-    const quem = opts.quem ? `${opts.quem}: ` : '';
-    const casa = k => r.H ? `, na casa ${r.casa[k]} (${TA.casa[r.casa[k]].nome.toLowerCase()})` : '';
-    const alto = D.alto ? `<p><b class="rot">${quem}No alto do céu: ${NM[D.alto.k]}${D.alto.d <= 10 ? ', colado ao Meio do Céu' : ''}.</b> ${TX[D.alto.k].alto}${D.alto.k === D.d1 ? ' E ele é o mesmo planeta que domina a carta, o que dobra a sua força.' : ''}</p>` : '';
-    return `<div class="dom-box"><span class="dom-g">${gl(D.d1)}</span><div>
-  <h3>${quem}${NM[D.d1]} domina a carta</h3>
-  <p class="tag">${NM[D.d1]} em ${L.SIGNS[r.sign(D.d1)]}${casa(D.d1)}</p>
-  <p><b>Por que esse planeta:</b> ${D.porque}.</p>
-  <p>${d.txt} ${d.sombra}</p>
-  <p class="small"><b>Logo depois vem ${NM[D.d2]}:</b> ${d2.txt.replace(/^A carta é \S+: /, '').charAt(0).toLowerCase() + d2.txt.replace(/^A carta é \S+: /, '').slice(1)}</p>
- </div></div>${opts.semAlto ? '' : alto}`;
-  }
-
-  root.LapisDom = { calc, bloco, TX, INTRO };
+  /* O planeta angular em poucas palavras, para a conversa do Mapa da Alma. */
+  const angulo = p => p && LENTE[p.k] ? { onde: ANGULO[p.a][0], a: LENTE[p.k][0], b: LENTE[p.k][1] } : null;
+  root.LapisDom = { angulo, calc, TX };
 })(window);

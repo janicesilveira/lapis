@@ -46,7 +46,7 @@
     // casas sobrepostas
     const sobre = (P, H, quem) => H ? ['sol', 'lua', 'venus', 'marte', 'jupiter', 'saturno'].map(k => ({ k, casa: L.houseOf(P[k].lon, H.cusps), quem })) : [];
     const BemA = sobre(B.P, A.H), AemB = sobre(A.P, B.H);
-    const casaLi = (x, dono, hospede) => `<li><span class="ab" aria-hidden="true">${gl(x.k)}</span><div><b>${({ sol: 'O Sol', lua: 'A Lua' })[x.k] || NM[x.k]} de ${hospede} ${T.casaPl[x.k]} a casa ${x.casa} de ${dono}.</b> ${TA.casa[x.casa].campo.replace(/^./, c => c.toUpperCase())}.</div></li>`;
+    const casaLi = (x, dono, hospede) => `<li><span class="ab" aria-hidden="true">${gl(x.k)}</span><div><b>${({ sol: 'O Sol', lua: 'A Lua' })[x.k] || NM[x.k]} de ${hospede} ${T.casaPl[x.k]} a casa ${x.casa} de ${dono}.</b> É ${root.LapisTextosConversa.assunto[x.casa]}.</div></li>`;
 
     // laços nodais
     const lacos = [];
@@ -63,12 +63,15 @@
     const sc = L.signOf(cSol), lc = L.signOf(cLua), vc = L.signOf(cVen);
 
     const elA = A.elOrd[0], elB = B.elOrd[0];
-    const T2x = root.LapisTextosAlma2, domCtx = { L, NM, gl, TA }, DA = root.LapisDom.calc(L, A, T2x), DB = root.LapisDom.calc(L, B, T2x);
-    const domRel = DA.d1 === DB.d1 ? `Os dois têm ${NM[DA.d1]} dominando a carta: vocês vibram no mesmo tom, para o bem e para o excesso.` : (() => { const asp = L.aspect(A.P[DA.d1].lon, B.P[DB.d1].lon, 0.8); return `O planeta que domina a carta de ${nA === 'Você' ? 'você' : nA} é ${NM[DA.d1]}, e o de ${nB}, ${NM[DB.d1]}.${asp ? ` Eles se tocam ${({ conjuncao: "em conjunção", oposicao: "em oposição", quadratura: "em quadratura", trigono: "em trígono", sextil: "em sextil" })[asp.key]} entre os mapas: ${['trigono', 'sextil'].includes(asp.key) ? 'as duas forças centrais se ajudam' : asp.key === 'conjuncao' ? 'as duas forças centrais se fundem' : 'as duas forças centrais se provocam e se lapidam'}.` : ' Cada um traz ao encontro um tom diferente.'}`; })();
+    const T2x = root.LapisTextosAlma2, DA = root.LapisDom.calc(L, A, T2x), DB = root.LapisDom.calc(L, B, T2x);
+    const domRel = DA.d1 === DB.d1 ? `Os dois têm ${NM[DA.d1]} como planeta mais forte, e isso aproxima: cada um ${root.LapisDom.TX[DA.d1].outro}` : (() => { const asp = L.aspect(A.P[DA.d1].lon, B.P[DB.d1].lon, 0.8); return `O planeta mais forte da carta de ${nA === 'Você' ? 'você' : nA} é ${NM[DA.d1]}: ${root.LapisDom.TX[DA.d1].outro} O de ${nB} é ${NM[DB.d1]}: ${root.LapisDom.TX[DB.d1].outro}${asp ? ` ${['trigono', 'sextil', 'conjuncao'].includes(asp.key) ? 'Entre os dois mapas, essas duas forças se ajudam.' : 'Entre os dois mapas, essas duas forças se provocam, e vocês aprendem com isso.'}` : ''}`; })();
     const E = TA.elemento;
     const wheelA = UI.wheelBlock(A.P, A.H, { label: 'Mapa de ' + nA });
     UI.setCtx({ planets: A.P, houses: A.H, rs: false, file: `Encontro de almas${b.nome || b2.nome ? ' - ' + [b.nome, b2.nome].filter(Boolean).join(' e ') : ''}.pdf`,
       card: { kicker: 'Encontro de almas', nome: [b.nome, b2.nome].filter(Boolean).join(' e '), title: `Sol composto em ${S[sc].nome}`, sub: `${S[sA('sol')].nome} e ${S[sB('sol')].nome}`, seed: T.semente, planets: A.P, houses: A.H || { asc: 0, mc: 270, cusps: Array.from({ length: 12 }, (_, i) => i * 30) } } });
+
+    // sóis em signos opostos: cada um tem o que falta ao outro (os seis pares, blog LOGOS)
+    const eixoCura = (sA('sol') + 6) % 12 === sB('sol') ? `<p>${S[sA('sol')].nome} e ${S[sB('sol')].nome} são signos opostos, e cada um tem o que falta ao outro. ${root.LapisTextosChaves.eixo[sA('sol') % 6]}</p>` : '';
 
     const pessoa = (X, bb, nm) => `<div class="t"><h3>${nm.replace(/^./, c => c.toUpperCase())}</h3><p class="tag">${gl('sol')} ${S[X.sign('sol')].nome} · ${gl('lua')} ${S[X.sign('lua')].nome}${X.H ? ` · AC ${S[X.sign('asc')].nome}` : ''} · alma de ${E[X.elOrd[0]].nome.toLowerCase()}</p><ul class="pontos"><li><b>Traz para a relação:</b> ${S[X.sign('sol')].oferece}.</li><li><b>Aprende com ela:</b> ${S[X.sign('sol')].pede}.</li><li><b>Precisa, pela Lua, para se sentir em casa:</b> ${S[X.sign('lua')].oferece}.</li></ul></div>`;
 
@@ -78,7 +81,7 @@
   <div>
    <p class="kicker">Encontro de almas</p>
    <h1>${nA} e ${nB}</h1>
-   <p class="lead">${S[sA('sol')].nome} e ${S[sB('sol')].nome} no Sol. Juntos, vocês formam uma relação com o Sol em <strong>${S[sc].nome}</strong>: ${S[sc].oferece}.</p>
+   <p class="lead">${S[sA('sol')].nome} e ${S[sB('sol')].nome} no Sol. Juntos, vocês formam uma relação com o Sol em <strong>${S[sc].nome}</strong>.</p>
    <div class="big3"><span class="chip"><b class="chip-g">${gl('sol')}</b> ${S[sA('sol')].nome} · ${S[sB('sol')].nome}</span><span class="chip"><b class="chip-g">${gl('lua')}</b> ${S[sA('lua')].nome} · ${S[sB('lua')].nome}</span><span class="chip"><b class="chip-g">☌</b> ${harm} laços de fluxo · ${tens} de desafio</span></div>
    <p class="meta">${nA}: ${String(b.local.d).padStart(2, '0')}/${String(b.local.m).padStart(2, '0')}/${b.local.y}, ${esc(b.city.name)}. ${NB}: ${String(b2.local.d).padStart(2, '0')}/${String(b2.local.m).padStart(2, '0')}/${b2.local.y}, ${esc(b2.city.name)}.${b.semhora || b2.semhora ? ' Sem a hora de um dos dois, a leitura das casas fica de fora.' : ''}</p>
   </div>
@@ -95,10 +98,10 @@
  <h2>O encontro</h2>
  <p>${T.intro}</p>
  <div class="duo">${pessoa(A, b, nA)}${pessoa(B, b2, nB)}</div>
- <p style="margin-top:20px"><b class="rot">Os elementos.</b> ${nA.replace(/^./, c => c.toUpperCase())} ${b.nome ? 'tem' : 'tem'} uma alma de ${E[elA].nome.toLowerCase()}, e ${nB}, de ${E[elB].nome.toLowerCase()}. ${T.el[elRel(elA, elB)]}</p>
- <p><b class="rot">O planeta que domina cada carta.</b> ${domRel}</p>
- <div class="duo">${root.LapisDom.bloco(DA, A, domCtx, { quem: nA === 'Você' ? 'Você' : nA, semAlto: true })}${root.LapisDom.bloco(DB, B, domCtx, { quem: NB, semAlto: true })}</div>
- <p><b class="rot">O casamento interior.</b> Na tradição de Jung, o Sol é o princípio que age e a Lua, o que acolhe. ${elRel(EL[sA('sol') % 4], EL[sB('lua') % 4]) !== 'tenso' ? `O Sol de ${nA === 'Você' ? 'você' : nA} combina com a Lua de ${nB}` : `O Sol de ${nA === 'Você' ? 'você' : nA} e a Lua de ${nB} falam línguas diferentes`}, e ${elRel(EL[sB('sol') % 4], EL[sA('lua') % 4]) !== 'tenso' ? `o Sol de ${nB} combina com a Lua de ${nA === 'Você' ? 'você' : nA}` : `o Sol de ${nB} pede tradução para a Lua de ${nA === 'Você' ? 'você' : nA}`}.</p>
+ <p style="margin-top:20px">${nA.replace(/^./, c => c.toUpperCase())} ${b.nome ? 'tem' : 'tem'} uma alma de ${E[elA].nome.toLowerCase()}, e ${nB}, de ${E[elB].nome.toLowerCase()}. ${T.el[elRel(elA, elB)]}</p>
+ ${eixoCura}
+ <p>${domRel}</p>
+ <p>Na astrologia, o Sol mostra o que cada um quer, e a Lua, o que cada um precisa para se sentir bem. ${elRel(EL[sA('sol') % 4], EL[sB('lua') % 4]) !== 'tenso' ? `O Sol de ${nA === 'Você' ? 'você' : nA} combina com a Lua de ${nB}` : `O Sol de ${nA === 'Você' ? 'você' : nA} e a Lua de ${nB} pedem um pouco mais de paciência`}, e ${elRel(EL[sB('sol') % 4], EL[sA('lua') % 4]) !== 'tenso' ? `o Sol de ${nB} combina com a Lua de ${nA === 'Você' ? 'você' : nA}` : `o Sol de ${nB} nem sempre entende a Lua de ${nA === 'Você' ? 'você' : nA}`}.</p>
 </div></section>
 
 <section class="band" id="desperta" style="background:var(--card)"><div class="in">
@@ -117,21 +120,18 @@ ${A.H && B.H ? `<section class="band" id="casas2"><div class="in">
 <section class="band soul" id="proposito"><div class="in" style="display:block">
  <h2>O propósito da relação</h2>
  <p>${T.compostoIntro}</p>
- <p><b class="rot">Sol composto em ${S[sc].nome}.</b> ${S[sc].sol.replace(/^Sua essência/, 'A essência desta relação')}</p>
- <p><b class="rot">Lua composta em ${S[lc].nome}.</b> O que nutre a relação e a faz sentir em casa: <b>${S[lc].oferece}</b>. Quando isso falta, os dois se sentem longe, mesmo estando perto.</p>
- <p><b class="rot">Vênus composta em ${S[vc].nome}.</b> O afeto entre vocês se expressa com <b>${S[vc].oferece}</b>.</p>
- <p><b class="rot">A quem este encontro serve.</b> ${T.serve[sc]}</p>
- ${A.H && B.H ? `<p>${sA('asc') === sB('asc') ? `As duas almas entram na vida pela mesma porta, ${S[sA('asc')].nome}, e trazem o mesmo dom: ${T.almaTraz[sA('asc')]}.` : `Pelo Ascendente, a alma de ${nA === 'Você' ? 'você' : nA} traz ${T.almaTraz[sA('asc')]}, e a de ${nB}, ${T.almaTraz[sB('asc')]}.`} ${T.almaFim}</p>` : ''}
+ <p>O de vocês está em <b>${S[sc].nome}</b>. ${T.solComposto[sc]}</p>
+ <p>A Lua da relação está em ${S[lc].nome}: o que mantém vocês próximos é <b>${S[lc].oferece}</b>, e quando isso falta os dois sentem. ${vc === lc ? 'Vênus está no mesmo signo, e por isso o carinho de vocês passa pelo mesmo lugar.' : `Vênus está em ${S[vc].nome}, e o carinho entre vocês aparece com <b>${S[vc].oferece}</b>.`}</p>
+ <p>${T.serve[sc]}</p>
+ ${A.H && B.H ? `<p>${sA('asc') === sB('asc') ? `As duas almas têm o Ascendente em ${S[sA('asc')].nome} e trazem o mesmo dom: ${T.almaTraz[sA('asc')]}.` : `Pelo Ascendente, a alma de ${nA === 'Você' ? 'você' : nA} traz ${T.almaTraz[sA('asc')]}, e a de ${nB}, ${T.almaTraz[sB('asc')]}.`} ${T.almaFim}</p>` : ''}
  ${lacos.length ? `<h3 style="margin-top:22px">Laços de alma</h3><p>${T.nodo}</p><ul class="pontos">${lacos.slice(0, 3).map(t => `<li>${t.replace(/^(.*?):/, '<b>$1:</b>')}</li>`).join('')}</ul>` : ''}
 </div></section>
 
 <section class="band soul" id="sintese"><div class="in" style="display:block">
  <h2>Síntese e perguntas para crescer</h2>
  <p>${nA.replace(/^./, c => c.toUpperCase())} e ${nB} formam uma relação de <b>${harm >= tens ? 'mais fluxo do que atrito' : 'mais desafio do que conforto'}</b>: ${harm} contatos de harmonia e ${tens} de tensão.</p>
- <p>${harm >= tens ? 'O cuidado é não se acomodar: a facilidade também pede escolha.' : 'O atrito é combustível: é por ele que os dois crescem, se houver respeito.'}</p>
- <p>O propósito do encontro, pelo Sol composto em ${S[sc].nome}:</p>
- <ul class="pontos"><li><b>Viver</b> ${S[sc].oferece}.</li><li><b>Aprender</b> ${S[sc].pede}.</li></ul>
- <h3 style="margin-top:28px">Perguntas chave para crescer</h3>
+ <p>${harm >= tens ? 'O cuidado é não se acomodar: a facilidade também pede escolha.' : 'O atrito faz os dois crescerem, se houver respeito.'}</p>
+ <p>Conversem sobre estas perguntas, sem pressa:</p>
  <ol class="perguntas">${T.perguntas.map(q => `<li>${q}</li>`).join('')}</ol>
  <blockquote>${T.semente}<cite>Lápis · Encontro de almas</cite></blockquote>
  <p class="small">A sinastria mostra tendências do encontro. O amor, a amizade e o respeito são escolhas de cada dia.</p>

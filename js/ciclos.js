@@ -42,7 +42,7 @@
     const now = new Date();
     const idade = (now - b.date) / YEAR, anos = Math.floor(idade);
     const ev = eventos(L, P, b.date);
-    const R0 = root.LapisAlma.compute(b); const DOM = root.LapisDom.calc(L, R0, root.LapisTextosAlma2), domCtx = { L, NM: C.NM, gl: k => C.vs(C.GL[k]), TA: root.LapisTextosAlma };
+    const R0 = root.LapisAlma.compute(b); const DOM = root.LapisDom.calc(L, R0, root.LapisTextosAlma2);
     const st = e => e.last.getTime() + 0.5 * YEAR < now ? 'passado' : e.first.getTime() - YEAR > now ? 'futuro' : e.first.getTime() - 0.25 * YEAR > now ? 'breve' : 'agora';
     for (const e of ev) e.st = st(e);
     const D = e => T.ev[e.k];
@@ -50,7 +50,14 @@
     const mesAno = d => `${MES[d.getUTCMonth()]}/${d.getUTCFullYear()}`;
     const quando = e => e.passes > 1 && e.last - e.first > 40 * DAY ? `de ${mesAno(e.first)} a ${mesAno(e.last)}, em ${e.passes} passagens` : `em ${mesAno(e.first)}`;
     const idadeTxt = e => { const a = Math.floor(e.age), z = Math.floor(e.ageEnd); return a === z ? `aos ${a} anos` : `dos ${a} aos ${z} anos`; };
-    const casaTxt = e => H ? T.casa.replace('{n}', L.houseOf(e.target, H.cusps)).replace('{campo}', TA.casa[L.houseOf(e.target, H.cusps)].campo) : '';
+    // a casa de cada passagem: a frase muda de uma para outra, e uma casa que volta é só lembrada
+    const casaVista = {}, frase = {}; let nCasa = 0;
+    if (H) for (const e of ev) if (e.cls === 'maior' || D(e).maior || e.st === 'agora' || e.st === 'breve') {
+      const n = L.houseOf(e.target, H.cusps);
+      frase[ev.indexOf(e)] = casaVista[n + e.pl] ? `É de novo na casa ${n}, como nos outros retornos.` : T.casa[nCasa++ % T.casa.length].replace('{n}', n).replace('{assunto}', root.LapisTextosConversa.assunto[n]);
+      casaVista[n + e.pl] = true;
+    }
+    const casaTxt = e => frase[ev.indexOf(e)] || '';
     const ordem = n => ['', 'primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto', 'sétimo', 'oitavo'][n] || `${n}º`;
     const titulo = e => (['sat0', 'jup0', 'nod0'].includes(e.k) ? `${ordem(e.n)[0].toUpperCase() + ordem(e.n).slice(1)} ${D(e).nome.charAt(0).toLowerCase() + D(e).nome.slice(1)}` : D(e).nome);
     const texto = e => D(e).txt(e.k === 'plu90' ? Math.floor(e.age) : e.n);
@@ -111,10 +118,10 @@
     const evCard = (e, full) => `<article class="rito ${e.st}">
   <div class="rito-h"><span class="rito-g">${gl(e.pl)}</span><div><h3>${titulo(e)}</h3><p class="tag">${idadeTxt(e)} · ${quando(e)}${e.st === 'agora' ? ' · <b class="agora-b">em andamento</b>' : e.st === 'breve' ? ' · <b class="agora-b">chegando</b>' : ''}</p></div></div>
   <p>${texto(e)}</p>
-  ${full && e.k === 'sat0' ? `<p>O seu Saturno natal está em ${L.SIGNS[L.signOf(P.saturno.lon)]}: o mestre pede <b>${S[L.signOf(P.saturno.lon)].pede}</b>.</p>` : ''}
-  ${casaTxt(e) ? `<p class="small">${casaTxt(e)}</p>` : ''}
-  ${full && T.soltar[e.k] ? `<p class="atr"><b class="rot">O que a alma pede que se solte.</b> ${T.soltar[e.k](e.n)}</p>` : ''}
-  ${full && D(e).atravessar ? `<p class="atr"><b class="rot">Como atravessar.</b> ${D(e).atravessar(e.n)}</p>` : ''}
+  ${full && e.k === 'sat0' && e.n === 1 ? `<p>O seu Saturno está em ${L.SIGNS[L.signOf(P.saturno.lon)]}, e o que ele mais pede de você é <b>${S[L.signOf(P.saturno.lon)].pede}</b>.</p>` : ''}
+  ${casaTxt(e) ? `<p>${casaTxt(e)}</p>` : ''}
+  ${full && T.soltar[e.k] ? `<p>${T.soltar[e.k](e.n)}</p>` : ''}
+  ${full && D(e).atravessar ? `<p>${D(e).atravessar(e.n)}</p>` : ''}
  </article>`;
 
     const lista = ev.filter(e => !(e.k === 'jup0' && e.age > 90)).map(e => `<li class="${e.st}${isMaior(e) ? ' maior' : ''}"><span class="tl-age">${Math.floor(e.age)}</span><span class="tl-gl">${gl(e.pl)}</span><div><b>${titulo(e)}</b> <span class="tl-q">${quando(e)}</span><br><span class="small">${D(e).curto[0].toUpperCase() + D(e).curto.slice(1)}${e.st === 'agora' ? ' · em andamento' : e.st === 'breve' ? ' · chegando' : ''}</span></div></li>`).join('');
@@ -140,9 +147,9 @@
  </div>
 </header>
 <div class="summary"><div class="box">
- <div><h3>A sua estação</h3><p>${set.ate < 100 ? `Dos ${set.de} aos ${set.ate} anos` : `Depois dos ${set.de} anos`}: ${set.nome.toLowerCase()}. ${set.txt}</p></div>
- <div><h3>A fase do ciclo</h3><p>${fase.nome}. ${fase.txt}</p></div>
- <div><h3>O próximo rito</h3><p>${prox ? `${titulo(prox)}, ${idadeTxt(prox)} (${quando(prox)}). ${D(prox).curto[0].toUpperCase() + D(prox).curto.slice(1)}.` : 'Você já atravessou os grandes ritos. Agora a vida pede colheita e partilha.'}</p></div>
+ <div><h3>A sua estação</h3><p>${set.ate < 100 ? `Dos ${set.de} aos ${set.ate} anos` : `Depois dos ${set.de} anos`}: ${set.nome.toLowerCase()}.</p></div>
+ <div><h3>A fase do ciclo</h3><p>${fase.nome}, a ${T.fase.indexOf(fase) + 1}ª das oito fases do ciclo de Saturno.</p></div>
+ <div><h3>A próxima passagem</h3><p>${prox ? `${titulo(prox)}, ${idadeTxt(prox)} (${quando(prox)}). ${D(prox).curto[0].toUpperCase() + D(prox).curto.slice(1)}.` : 'Você já atravessou os grandes ritos. Agora a vida pede colheita e partilha.'}</p></div>
 </div></div>
 
 <section class="band" id="ritmo"><div class="in">
@@ -150,44 +157,37 @@
  <p>${T.intro}</p>
  <p>Saturno leva cerca de 29 anos e meio para dar a volta no céu, e por isso marca as grandes etapas: a cada sete anos, mais ou menos, ele faz um ângulo forte com o ponto onde estava quando você nasceu.</p>
  <p>Hoje ele está a ${Math.round(satAng)}° desse ponto, na fase de <b>${fase.nome.toLowerCase()}</b>. ${fase.txt}</p>
- <h3 style="margin-top:26px">O planeta que domina a sua carta</h3>
- <p>Os ciclos tocam todos, mas cada pessoa os sente pelo seu planeta mais forte. Quando um planeta lento passa sobre ele, a passagem soa mais alto.</p>
- ${root.LapisDom.bloco(DOM, R0, domCtx)}
- <h3 style="margin-top:26px">As estações de sete anos</h3>
- <p>A ideia de que cada idade tem o seu planeta vem de Ptolomeu, no <em>Tetrabiblos</em>. Rudolf Steiner e Bernard Lievegoed, em <em>Fases da vida</em>, a desenvolveram nos septênios: ciclos de sete anos que acompanham os ângulos de Saturno.</p>
+ <p>Todo mundo passa por esses ciclos, mas cada um os sente do seu jeito. Na sua carta o planeta mais forte é <b>${NOMES[DOM.d1]}</b>: ${root.LapisDom.TX[DOM.d1].ciclo}.</p>
+ 
+ <p style="margin-top:26px">A ideia de que cada idade tem o seu planeta vem de Ptolomeu, no <em>Tetrabiblos</em>. Rudolf Steiner e Bernard Lievegoed, em <em>Fases da vida</em>, a desenvolveram nos septênios: ciclos de sete anos que acompanham os ângulos de Saturno.</p>
  <div class="sets">${setGrid}</div>
 </div></section>
 
 <section class="band" id="agora" style="background:var(--card)"><div class="in">
  <h2>O momento atual</h2>
  ${ativos.length ? `<p>Estes são os ciclos que estão tocando o seu mapa agora, ou vão tocar nos próximos meses.</p><div class="ritos">${ativos.map(e => evCard(e, true)).join('')}</div>` : `<p>${T.agoraNada}</p>`}
- ${prox && !ativos.includes(prox) ? `<h3 style="margin-top:24px">A próxima porta</h3><div class="ritos">${evCard(prox, true)}</div>` : ''}
+ ${prox && !ativos.includes(prox) ? `<p style="margin-top:24px">Depois disso, a próxima grande passagem é esta:</p><div class="ritos">${evCard(prox, true)}</div>` : ''}
 </div></section>
 
 <section class="band" id="linha"><div class="in">
  <h2>A linha do tempo</h2>
- <p>Do nascimento aos 95 anos, cada ponto é uma passagem. Os pontos grandes são os ritos maiores; os dourados claros já passaram; o ponto vermelho é o que está acontecendo agora.</p>
- <div class="tl-wrap">${grafico}</div>
+ <p>Do nascimento aos 95 anos, cada ponto é uma passagem. Os pontos grandes são as passagens mais fortes; os dourados claros já passaram; o ponto vermelho é o que está acontecendo agora.</p>
+ <div class="tl-wrap" tabindex="0" role="region" aria-label="Linha do tempo, role para o lado">${grafico}</div>
  <ol class="tl">${lista}</ol>
 </div></section>
 
 <section class="band" id="ritos" style="background:var(--card)"><div class="in">
- <h2>Os grandes ritos de passagem</h2>
- <p>Algumas passagens mudam a vida por dentro. Elas acontecem em idades parecidas para todas as pessoas, mas cada uma as vive no seu próprio mapa, na sua própria casa.</p>
- <div class="ritos">${maiores.map(e => evCard(e, true)).join('')}</div>
+ <h2>As outras grandes passagens</h2>
+ <p>Algumas passagens mudam a vida por dentro. Elas acontecem em idades parecidas para todas as pessoas, mas em cada mapa caem numa casa diferente.${prox || ativos.length ? ' As que estão mais perto de você já foram contadas acima; aqui estão as outras.' : ''}</p>
+ <div class="ritos">${maiores.filter(e => e !== prox && !ativos.includes(e)).map(e => evCard(e, true)).join('')}</div>
 </div></section>
 
 <section class="band soul" id="sintese"><div class="in" style="display:block">
- <h2>Síntese e perguntas para crescer</h2>
- ${feitos.length ? `<p>Você já atravessou <b>${feitos.length === 1 ? 'um grande rito' : `${feitos.length} grandes ritos`}</b>:</p>
- <ul class="pontos">${feitos.map(e => `<li><b>${titulo(e)}</b> (${idadeTxt(e)})</li>`).join('')}</ul>
- <p>Cada um deixou uma marca e uma força.</p>` : '<p>Os grandes ritos ainda estão à frente. A vida está preparando o terreno.</p>'}
- ${prox ? `<p><b class="rot">O próximo rito.</b> É ${tMin(prox)}, ${idadeTxt(prox)}. ${D(prox).atravessar ? D(prox).atravessar(prox.n) : ''}</p>` : ''}
- <p><b class="rot">O seu momento.</b> Agora você vive a estação <b>${est(set.nome)}</b>, na fase de <b>${fase.nome.toLowerCase()}</b> do ciclo de Saturno. ${fase.txt}</p>
- <h3 style="margin-top:28px">Perguntas chave para crescer</h3>
+ <h2>Perguntas para crescer</h2>
+ <p>${feitos.length ? `Você já viveu ${feitos.length === 1 ? 'uma grande passagem' : `${feitos.length} grandes passagens`}: ${feitos.map(e => tMin(e)).join(', ').replace(/, ([^,]*)$/, ' e $1')}. ${feitos.length === 1 ? 'Ela deixou uma força que você vai usar nas próximas' : 'Cada uma deixou uma força que você vai usar nas próximas'}.` : 'As grandes passagens ainda estão por vir, e o que você vive agora já prepara para elas.'} Leve estas perguntas com você:</p>
  <ol class="perguntas">${T.perguntas.map(q => `<li>${q}</li>`).join('')}</ol>
  <blockquote>${T.semente}<cite>Lápis · Ciclos da vida</cite></blockquote>
- <p class="small">As idades são aproximadas e variam um pouco de pessoa para pessoa; as datas acima são as do seu mapa. A astrologia descreve estações. A alma escolhe como vivê-las.</p>
+ <p class="small">As idades são aproximadas e variam um pouco de pessoa para pessoa; as datas acima são as do seu mapa. Quem escolhe como viver cada fase é você.</p>
 </div></section>
 
 <section class="band endbar sky"><canvas class="stars" aria-hidden="true"></canvas><div class="in">

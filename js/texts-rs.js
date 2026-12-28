@@ -4,18 +4,18 @@
 
   /* O Sol da Revolução em cada casa: o tema central do ano. */
   T.solCasa = [null,
-    { tema: 'Um ano de recomeço pessoal', texto: 'O Sol nasce junto com você. É um ano de colocar o próprio corpo e a própria vontade no centro, o que pede cuidado com a vitalidade e com o excesso de esforço. A tradição prefere evitar esta posição quando há escolha, porque tudo passa a depender só de você.', semente: 'Eu me apresento ao mundo como sou.' },
+    { tema: 'Um ano de recomeço pessoal', texto: 'O Sol nasce junto com você. É um ano de colocar o próprio corpo e a própria vontade no centro, o que pede cuidado com a vitalidade e com o excesso de esforço. A alma aprende a começar sem esperar que alguém dê a permissão.', semente: 'Eu me apresento ao mundo como sou.' },
     { tema: 'Um ano de construir segurança', texto: 'O ano gira em torno do que você tem e do que você vale. Dinheiro, talentos e recursos pedem atenção e estrutura. A alma aprende que segurança verdadeira nasce de reconhecer o próprio valor, não só de acumular.', semente: 'Meu valor é a terra onde planto.' },
     { tema: 'Um ano de palavra e aprendizado', texto: 'Estudos, escrita, conversas e pequenas viagens ganham força. Irmãos, vizinhos e o cotidiano trazem mensagens. É um ano para nomear o que você sente e pensa, e descobrir que a palavra também cria realidade.', semente: 'O que eu nomeio, eu compreendo.' },
-    { tema: 'Um ano de raízes', texto: 'A casa, a família e a história de origem pedem presença. Pode haver mudança de lar, reforma ou reencontro com os antepassados. Na leitura de Jung, é tempo de descer ao porão da psique e cuidar das memórias que sustentam a vida adulta.', semente: 'Minhas raízes me sustentam para eu crescer.' },
+    { tema: 'Um ano de raízes', texto: 'A casa, a família e a história de origem pedem presença. Pode haver mudança de lar, reforma ou reencontro com os antepassados. Na leitura de Jung, é tempo de olhar para a infância e cuidar das memórias que ainda pesam na vida adulta.', semente: 'Minhas raízes me sustentam para eu crescer.' },
     { tema: 'Um ano de criar e amar', texto: 'Amor, prazer, filhos e criatividade ocupam o centro. O coração quer se expressar e ser visto. É um ano para brincar com seriedade, criar algo seu e lembrar que a alegria também é um caminho espiritual.', semente: 'Meu coração cria quando se permite brincar.' },
-    { tema: 'Um ano de ajustar a rotina', texto: 'Trabalho diário, saúde e hábitos estão em foco. O corpo cobra coerência entre o que você pensa e o que você faz. A tradição pede cautela com esta posição, porque tende a trazer cansaço. Bem vivida, vira um ano de purificação e de serviço consciente.', semente: 'Cada gesto do dia é uma oferenda.' },
+    { tema: 'Um ano de ajustar a rotina', texto: 'Trabalho diário, saúde e hábitos estão em foco. O corpo cobra coerência entre o que você pensa e o que você faz. O cansaço, quando vem, avisa que o cuidado precisa incluir você. Vivido assim, é um ano de purificação e de serviço consciente.', semente: 'Cada gesto do dia é uma oferenda.' },
     { tema: 'Um ano de encontros', texto: 'O outro vira espelho. Casamento, sociedade, parcerias e também conflitos abertos revelam quem você é. Liz Greene lembra que atraímos no outro aquilo que ainda não reconhecemos em nós. É um ano de relação, e por isso de autoconhecimento.', semente: 'No encontro com o outro, eu me encontro.' },
     { tema: 'Um ano de transformação profunda', texto: 'Crises, heranças, sexualidade e finanças compartilhadas pedem coragem. Algo precisa morrer para que outra coisa nasça. É um ano intenso, menos confortável, que guarda a força da regeneração para quem aceita olhar o que estava escondido.', semente: 'Eu deixo morrer o que já cumpriu seu tempo.' },
     { tema: 'Um ano de horizonte', texto: 'Viagens longas, estudos superiores, filosofia e fé abrem a visão. É um ano para buscar sentido, sair do conhecido e escutar mestres. A alma quer ampliar o mapa do mundo e encontrar uma verdade que seja sua.', semente: 'Eu caminho em direção ao sentido.' },
-    { tema: 'Um ano de realização', texto: 'O Sol no alto do mapa é a posição mais desejada da Revolução Solar. Carreira, vocação e lugar no mundo ganham luz e reconhecimento. É um ano para assumir publicamente aquilo que você veio fazer, com a responsabilidade que a visibilidade traz.', semente: 'Eu ocupo meu lugar no mundo com inteireza.' },
-    { tema: 'Um ano de pertencimento', texto: 'Amigos, grupos e projetos de futuro florescem. Pessoas certas aparecem e sonhos coletivos ganham corpo. É um ano para descobrir sua tribo e colocar seus dons a serviço de algo maior que você.', semente: 'Juntos, meus sonhos ganham asas.' },
-    { tema: 'Um ano de recolhimento', texto: 'O Sol se esconde no bastidor do mapa. É um ano mais interior, de fechamento de ciclo, retiro e trabalho espiritual. A tradição evita esta posição quando há escolha, porque pode trazer isolamento. Vivida com consciência, é uma gestação silenciosa.', semente: 'No silêncio, eu me preparo para renascer.' }
+    { tema: 'Um ano de realização', texto: 'O que amadureceu por dentro pede para ser posto no mundo. Carreira, vocação e lugar no mundo ganham luz e reconhecimento. É um ano para assumir publicamente aquilo que você veio fazer, com a responsabilidade que a visibilidade traz.', semente: 'Eu ocupo meu lugar no mundo com inteireza.' },
+    { tema: 'Um ano de pertencimento', texto: 'Amigos, grupos e projetos de futuro florescem. Sonhos que são de muitos ganham corpo, e os amigos mostram o que você ainda não via em si. É um ano para descobrir sua tribo e colocar seus dons a serviço de algo maior que você.', semente: 'Juntos, meus sonhos ganham asas.' },
+    { tema: 'Um ano de recolhimento', texto: 'É um ano mais interior, de fechamento de ciclo, retiro e trabalho espiritual. A casa 12 pode ser prisão ou retiro: quem se recolhe por escolha volta com algo para dar. Muita coisa se prepara sem fazer barulho.', semente: 'No silêncio, eu me preparo para renascer.' }
   ];
 
   /* O signo que nasce no Ascendente da Revolução: o tom do ano. */
@@ -36,11 +36,11 @@
 
   /* Trânsitos: o que cada planeta lento traz, conforme o tipo de aspecto. */
   T.transito = {
-    jupiter: { titulo: 'o grande presente', conj: 'Júpiter traz crescimento, confiança e portas que se abrem', harm: 'Júpiter favorece com leveza, trazendo oportunidades sem esforço', tens: 'Júpiter expande, mas pede medida para o excesso não virar desperdício' },
+    jupiter: { titulo: 'o grande presente', conj: 'Júpiter traz crescimento, confiança e portas que se abrem', harm: 'Júpiter traz boas chances e convida a confiar', tens: 'Júpiter expande, mas pede medida para o excesso não virar desperdício' },
     saturno: { titulo: 'o mestre', conj: 'Saturno pede maturidade e dá forma ao que era vago', harm: 'Saturno ajuda a construir algo sólido com paciência', tens: 'Saturno testa o que está frágil e cobra responsabilidade' },
-    urano: { titulo: 'o despertar', conj: 'Urano chega como um raio, libertando o que estava preso', harm: 'Urano traz ideias novas e mudanças que fluem bem', tens: 'Urano agita a estrutura e pede liberdade sem ruptura cega' },
-    netuno: { titulo: 'o véu', conj: 'Netuno dissolve fronteiras e abre a sensibilidade espiritual', harm: 'Netuno inspira a imaginação, a arte e a compaixão', tens: 'Netuno pode confundir e pede discernimento entre sonho e ilusão' },
-    plutao: { titulo: 'a metamorfose', conj: 'Plutão transforma pela raiz e devolve um poder esquecido', harm: 'Plutão dá força para regenerar com profundidade', tens: 'Plutão expõe o que estava na sombra e pede que algo morra' },
+    urano: { titulo: 'o despertar', conj: 'Urano traz mudanças rápidas e solta o que estava preso', harm: 'Urano traz ideias novas e mudanças que fluem bem', tens: 'Urano pede mais liberdade, e convém mudar sem quebrar tudo' },
+    netuno: { titulo: 'o véu', conj: 'Netuno aumenta a sua sensibilidade e o seu lado espiritual', harm: 'Netuno inspira a imaginação, a arte e a compaixão', tens: 'Netuno pode confundir e pede discernimento entre sonho e ilusão' },
+    plutao: { titulo: 'a metamorfose', conj: 'Plutão muda algo por completo e devolve uma força esquecida', harm: 'Plutão dá força para recomeçar', tens: 'Plutão mostra o que estava escondido e pede que algo termine' },
     quiron: { titulo: 'a ferida que cura', conj: 'Quíron toca uma ferida antiga para que ela vire sabedoria', harm: 'Quíron facilita a cura e o ensinar pelo que foi vivido', tens: 'Quíron reabre uma dor conhecida, agora com a chance de curá-la' }
   };
   T.ponto = {
@@ -66,31 +66,31 @@
 
   /* Leitura da alma do ano, pelo elemento do signo onde está o Sol natal. */
   T.almaAno = {
-    fogo: 'Para uma alma de fogo, o ano é sempre um convite a acender e a inspirar. Arroyo lembra que o fogo precisa de algo para queimar: escolha onde colocar o seu entusiasmo para que ele aqueça em vez de consumir.',
-    terra: 'Para uma alma de terra, o ano é medido pelo que se torna concreto. Arroyo descreve a terra como a energia que dá forma: deixe que o espiritual também se encarne no corpo, no ofício e no tempo.',
-    ar: 'Para uma alma de ar, o ano é feito de ideias, encontros e palavras. O desafio do ar é descer ao coração: deixe que o que você compreende também seja sentido e vivido.',
-    agua: 'Para uma alma de água, o ano é atravessado pela sensibilidade. A água conhece os outros por dentro: o trabalho do ano é proteger essa porosidade sem fechar a fonte.'
+    fogo: 'Como o seu Sol está num signo de fogo, você começa o ano com entusiasmo. Escolha bem onde pôr essa força, para não gastar tudo nos primeiros meses.',
+    terra: 'Como o seu Sol está num signo de terra, você vai medir o ano pelo que conseguiu fazer. Inclua nessa conta o descanso e o tempo para a vida interior.',
+    ar: 'Como o seu Sol está num signo de ar, o ano passa por ideias, encontros e conversas. Lembre de perguntar também o que você está sentindo.',
+    agua: 'Como o seu Sol está num signo de água, você vai sentir o ano com força, o seu e o dos outros. Guarde um tempo a sós para saber o que é de quem.'
   };
 
   /* "O que a alma pede neste ano": o Ascendente do ano e o seu regente esotérico (Alice Bailey), na casa onde ele cai. */
   T.chave = [
-    'Neste ano a alma pede <b>uma coragem que saiba por quê</b>. O impulso é seu; a direção, deixe que venha de um lugar mais quieto.',
-    'Neste ano a alma pede <b>um desejo mais limpo</b>. O que você quer não é errado, só precisa ser olhado até mostrar o que há por trás dele.',
-    'Neste ano a alma pede <b>paz entre as suas duas vozes</b>. Uma explica, a outra sente, e nenhuma delas precisa vencer.',
-    'Neste ano a alma pede <b>um colo maior</b>. O cuidado que você conhece bem quer alcançar também quem não é da família.',
-    'Neste ano a alma pede <b>um coração que não precise de plateia</b>. O calor é o mesmo, com ou sem alguém olhando.',
-    'Neste ano a alma pede <b>paciência com o que cresce devagar</b>. Há uma luz sendo guardada no que parece só tarefa.',
-    'Neste ano a alma pede <b>o caminho do meio</b>, que não é ficar em cima do muro. É escolher sem precisar ferir o outro lado.',
-    'Neste ano a alma pede <b>uma vitória sobre si</b>, sem dureza. A força que você usa para se defender também serve para se libertar.',
-    'Neste ano a alma pede <b>um só alvo</b>. São muitos os horizontes, e um deles olha de volta para você.',
-    'Neste ano a alma pede <b>que a subida tenha um motivo</b>. O alto da montanha é bonito, e fica mais bonito para quem volta com algo nas mãos.',
-    'Neste ano a alma pede <b>que o que você sabe circule</b>. Uma ideia guardada é água parada; partilhada, mata a sede de alguém.',
-    'Neste ano a alma pede <b>entrega com os pés no chão</b>. Sentir com o outro é o seu dom, e voltar para si também faz parte dele.'
+    'Neste ano a alma pede <b>coragem com um motivo</b>. Antes de agir, vale parar um pouco e perguntar por quê.',
+    'Neste ano a alma pede <b>clareza no que você deseja</b>. Querer não é errado: só olhe o que existe por trás de cada vontade.',
+    'Neste ano a alma pede <b>paz entre a cabeça e o coração</b>. Uma explica, o outro sente, e nenhum precisa ganhar.',
+    'Neste ano a alma pede <b>um cuidado maior</b>, que inclua também quem não é da família.',
+    'Neste ano a alma pede <b>que você faça com o coração, mesmo sem plateia</b>. O valor é o mesmo quando ninguém está olhando.',
+    'Neste ano a alma pede <b>paciência com o que cresce devagar</b>. Há coisas importantes acontecendo no meio das tarefas simples.',
+    'Neste ano a alma pede <b>uma escolha justa</b>. Equilíbrio não é ficar em cima do muro: é decidir sem precisar ferir o outro lado.',
+    'Neste ano a alma pede <b>uma vitória sobre si</b>, sem dureza. A força que você usa para se defender também serve para mudar.',
+    'Neste ano a alma pede <b>um objetivo só</b>. Muita coisa vai parecer interessante, e uma delas é a que importa.',
+    'Neste ano a alma pede <b>um motivo para tanto esforço</b>. Chegar é bom, e é melhor ainda quando ajuda mais alguém.',
+    'Neste ano a alma pede <b>que você divida o que sabe</b>. Uma ideia guardada não ajuda ninguém.',
+    'Neste ano a alma pede <b>entrega com os pés no chão</b>. Sentir com o outro é o seu dom, e voltar para si também faz parte.'
   ];
   T.chaveSala = [null,
-    'na casa 1, a da presença: comece por habitar por inteiro o que você já é', 'na casa 2, a do valor: comece por separar o que você tem do que você é', 'na casa 3, a da palavra: comece por uma conversa verdadeira',
-    'na casa 4, a das raízes: comece pela casa que você leva por dentro', 'na casa 5, a da criação: comece pelo que faz o seu coração brincar', 'na casa 6, a do serviço: comece pelo gesto que você repete todos os dias',
-    'na casa 7, a do encontro: comece por olhar de verdade quem está à sua frente', 'na casa 8, a das transformações: comece por abrir a mão do que já terminou', 'na casa 9, a da busca de sentido: comece por perguntar para quê',
+    'na casa 1, a da presença: comece por ser você, sem esconder nada', 'na casa 2, a do valor: comece por separar o que você tem do que você é', 'na casa 3, a da palavra: comece por uma conversa verdadeira',
+    'na casa 4, a das raízes: comece por uma conversa com a família ou por cuidar da sua casa', 'na casa 5, a da criação: comece pelo que faz o seu coração brincar', 'na casa 6, a do serviço: comece pelo gesto que você repete todos os dias',
+    'na casa 7, a do encontro: comece por olhar de verdade quem está à sua frente', 'na casa 8, a das transformações: comece por soltar o que já terminou', 'na casa 9, a da busca de sentido: comece por perguntar para quê',
     'na casa 10, a da obra no mundo: comece por lembrar a quem o seu trabalho serve', 'na casa 11, a dos ideais: comece por quem sonha o mesmo sonho', 'na casa 12, a do silêncio: comece por alguns minutos sem explicar nada'
   ];
 

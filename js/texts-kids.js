@@ -4,6 +4,24 @@
 
   T.intro = 'Este não é um retrato para encaixar a criança numa caixa. É um mapa para os adultos que cuidam dela: um jeito de entender do que ela precisa, como ela aprende e que dons ela traz. Rudolf Steiner dizia que, nos primeiros anos, a criança aprende pelo exemplo e pela imitação; Jung via em cada criança a imagem do novo, daquilo que ainda pode nascer. Leia com o coração aberto e confira com a criança real, que sempre sabe mais do que o mapa.';
 
+  /* As doze casas na vida de uma criança (as de texts-alma.js são para adultos: não usar aqui). */
+  T.casa = [null,
+    'o corpo, o movimento e o jeito de chegar às coisas novas',
+    'as coisas de que ela gosta, os cinco sentidos e a confiança no próprio valor',
+    'as palavras, as perguntas, os irmãos, os colegas e a vizinhança',
+    'a casa, a família, o colo e as histórias dos avós',
+    'a brincadeira, a arte, o faz de conta e a alegria de criar',
+    'a rotina, o cuidado com o corpo, os bichos e o gosto de ajudar',
+    'a amizade a dois, o aprender a dividir e a escutar',
+    'os sentimentos mais fundos, a confiança em quem cuida dela e a coragem de atravessar mudanças',
+    'as histórias, os porquês, os passeios e o encanto com o sagrado',
+    'o gosto de fazer bem feito e os exemplos que ela admira',
+    'os amigos, a turma e a vontade de fazer parte',
+    'o sono, os sonhos, o silêncio e a imaginação'
+  ];
+  /* O que cada planeta é no mapa da criança: aparece ao tocar na mandala. */
+  T.papel = { sol: 'o brilho dela', lua: 'o que lhe dá segurança', mercurio: 'o jeito de pensar e de falar', venus: 'o que a encanta', marte: 'a energia dela', jupiter: 'a alegria de crescer', saturno: 'o ponto que pede apoio e paciência', urano: 'a originalidade', netuno: 'a imaginação', plutao: 'a força que ela traz por dentro', quiron: 'um ponto sensível, que pede carinho', nodoNorte: 'a direção em que a alma quer crescer' };
+
   T.sol = [
     'Tem uma chama de começo: gosta de ser a primeira, de testar, de correr na frente. Brilha quando pode tentar sozinha.',
     'Tem um ritmo próprio, calmo e firme. Brilha quando pode fazer as coisas com as mãos, sem pressa, e sentir que algo é seu.',
@@ -106,7 +124,7 @@
   T.semente = ['Eu nasci para ousar.', 'Eu cresço no meu tempo.', 'Eu pergunto o mundo.', 'Eu guardo quem eu amo.', 'Eu brilho do meu jeito.', 'Eu cuido do que faço.', 'Eu uno as pessoas.', 'Eu sinto fundo e sou forte.', 'Eu vejo longe.', 'Eu construo passo a passo.', 'Eu sou livre para ser eu.', 'Eu sonho o mundo mais bonito.'];
 
   /* Planeta dominante: o "tom" da carta, como a tradição chamava o almuten ou o regente da natividade. */
-  T.domIntro = 'Todo mapa tem um planeta que fala mais alto: o que rege o Ascendente, o Sol e a Lua, o que está forte no próprio signo, colado a um dos ângulos do céu ou ligado a muitos pontos. Os astrólogos antigos o chamavam de regente da natividade. Na criança, ele mostra o tom que colore tudo: o jeito de brincar, de reagir e de pedir amor.';
+  T.domIntro = 'Todo mapa tem um planeta que fala mais alto: o que rege o Ascendente, o Sol e a Lua, o que está forte no próprio signo, em conjunção com um dos ângulos do mapa ou ligado a muitos pontos. Os astrólogos antigos o chamavam de regente da natividade. Na criança, ele mostra o tom que colore tudo: o jeito de brincar, de reagir e de pedir amor.';
   T.dom = {
     sol: { adj: 'solar', txt: 'Uma criança solar tem presença: gosta de ser vista, de criar e de liderar a brincadeira. Tem calor, generosidade e um orgulho que se fere fácil.', precisa: 'Precisa de reconhecimento sincero e de pequenas lideranças, como escolher o passeio ou cuidar de uma planta.', cuidado: 'Evite comparações: elas apagam o brilho que ela tem.' },
     lua: { adj: 'lunar', txt: 'Uma criança lunar é feita de sentimento: percebe o clima da casa, se apega, lembra de tudo. A imaginação e a ternura são os seus dons.', precisa: 'Precisa de ritmo, colo e de um lugar seguro para voltar. Rotinas de dormir e comer são remédio.', cuidado: 'O humor muda como a Lua: acolha as fases sem rotular como "manha".' },

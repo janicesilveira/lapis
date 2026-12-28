@@ -5,56 +5,64 @@
 
   /* Os signos em três papéis: o Sol (propósito), a Lua (nutrição e memória), o Ascendente (a porta de entrada). */
   T.signo = [
-    { nome: 'Áries', sol: 'Sua essência é pioneira: começar, abrir caminho, ter coragem de ser a primeira faísca.', lua: 'Você encontra segurança quando pode agir. A emoção vem rápida, quente e direta, e precisa de movimento para não virar raiva.', asc: 'Você chega ao mundo com iniciativa e franqueza. As pessoas percebem energia e vontade antes de qualquer palavra.', oferece: 'coragem e começo', pede: 'paciência e escuta', pergunta: 'O que você começaria hoje se não tivesse medo de errar?' },
-    { nome: 'Touro', sol: 'Sua essência é de quem cultiva: dar forma, tornar fértil, criar beleza que dura.', lua: 'Você se nutre de estabilidade, conforto e presença do corpo. Comida, natureza e toque acalmam a sua alma.', asc: 'Você chega ao mundo com calma e firmeza. Transmite segurança e um senso natural de valor.', oferece: 'constância e presença', pede: 'abertura para o novo', pergunta: 'O que você segura por medo de perder, e não por amor?' },
-    { nome: 'Gêmeos', sol: 'Sua essência é mensageira: ligar ideias e pessoas, perguntar, traduzir o mundo em palavras.', lua: 'Você se sente bem quando pode falar sobre o que sente. A curiosidade é o seu abrigo, e a variedade, o seu alimento.', asc: 'Você chega ao mundo com leveza, curiosidade e conversa. Parece mais jovem e mais ágil do que se sente.', oferece: 'curiosidade e conexão', pede: 'profundidade e foco', pergunta: 'Qual pergunta tem acompanhado você há anos sem resposta?' },
-    { nome: 'Câncer', sol: 'Sua essência é de quem acolhe: proteger, nutrir, criar um lar onde a vida pode crescer.', lua: 'A Lua está em casa aqui. Você sente tudo com intensidade, guarda memórias e precisa de um ninho seguro.', asc: 'Você chega ao mundo com sensibilidade e cuidado. Percebe o clima emocional de um lugar antes de entrar.', oferece: 'cuidado e memória', pede: 'coragem de sair da concha', pergunta: 'Quem cuida de você quando você cuida de todos?' },
-    { nome: 'Leão', sol: 'O Sol está em casa aqui. Sua essência é criadora: irradiar, expressar o coração, dar calor ao que toca.', lua: 'Você se nutre de reconhecimento e de afeto expresso. Precisa de olhares de reconhecimento e de amor para florescer.', asc: 'Você chega ao mundo com presença e brilho. Mesmo em silêncio, ocupa o espaço com dignidade.', oferece: 'generosidade e alegria', pede: 'humildade e escuta do outro', pergunta: 'O que o seu coração criaria se ninguém estivesse olhando?' },
-    { nome: 'Virgem', sol: 'Sua essência é a de quem aperfeiçoa e cura: servir, discernir o essencial do excesso.', lua: 'Você se acalma pondo as coisas em ordem e sendo útil. A emoção passa pelo corpo e pela mente antes de se mostrar.', asc: 'Você chega ao mundo com discrição, atenção e cuidado com os detalhes. Inspira confiança pela competência.', oferece: 'discernimento e serviço', pede: 'aceitar a imperfeição', pergunta: 'O que mudaria se você se tratasse com a gentileza que dedica ao trabalho?' },
-    { nome: 'Libra', sol: 'Sua essência é de quem harmoniza: buscar equilíbrio, beleza e justiça no encontro com o outro.', lua: 'Você se sente bem em relações harmoniosas e ambientes bonitos. O conflito abala mais do que parece.', asc: 'Você chega ao mundo com graça, diplomacia e charme. As pessoas se sentem bem-vindas perto de você.', oferece: 'harmonia e senso de justiça', pede: 'coragem de escolher e desagradar', pergunta: 'Onde você cede para manter a paz e se perde de si?' },
-    { nome: 'Escorpião', sol: 'Sua essência é de quem transforma: mergulhar fundo, atravessar a crise e renascer.', lua: 'Você sente com uma intensidade rara e guarda tudo. Precisa de confiança total para se abrir.', asc: 'Você chega ao mundo com magnetismo e reserva. Os outros sentem a sua profundidade mesmo sem entendê-la.', oferece: 'profundidade e poder de regeneração', pede: 'soltar o controle e perdoar', pergunta: 'O que precisa morrer em você para que algo novo nasça?' },
-    { nome: 'Sagitário', sol: 'Sua essência é buscadora: encontrar sentido, ampliar horizontes, ensinar o que aprendeu.', lua: 'Você se nutre de liberdade, viagem e fé. O confinamento entristece; um horizonte aberto cura.', asc: 'Você chega ao mundo com entusiasmo e franqueza. Parece estar sempre a caminho de algum lugar.', oferece: 'fé e visão', pede: 'compromisso com o aqui e agora', pergunta: 'Qual verdade você defende e qual você ainda vive de verdade?' },
-    { nome: 'Capricórnio', sol: 'Sua essência é construtora: subir a montanha com paciência e deixar algo sólido para os outros.', lua: 'Você se protege com responsabilidade e autocontrole. A emoção existe, mas pede um lugar seguro e tempo.', asc: 'Você chega ao mundo com seriedade e maturidade. Parece confiável desde cedo e costuma rejuvenescer com a idade.', oferece: 'estrutura e perseverança', pede: 'permitir-se receber cuidado', pergunta: 'Para quem você ainda está tentando provar o seu valor?' },
-    { nome: 'Aquário', sol: 'Sua essência é visionária: pensar o futuro, libertar, servir ao coletivo com originalidade.', lua: 'Você se sente bem com espaço e amizade. Às vezes observa as próprias emoções de longe, como quem observa um experimento.', asc: 'Você chega ao mundo com originalidade e um ar de independência. Sua marca é ser diferente.', oferece: 'visão e fraternidade', pede: 'calor e intimidade', pergunta: 'Onde a sua liberdade virou distância de quem você ama?' },
-    { nome: 'Peixes', sol: 'Sua essência é mística: dissolver fronteiras, sentir o todo, servir pela compaixão e pela arte.', lua: 'Você absorve o que os outros sentem como uma esponja. Precisa de silêncio, água e espiritualidade para se limpar.', asc: 'Você chega ao mundo com suavidade e empatia. As pessoas confiam em você sem saber por quê.', oferece: 'compaixão e imaginação', pede: 'limites e chão', pergunta: 'O que é seu e o que é do outro naquilo que você sente?' }
+    { nome: 'Áries', sol: 'Você é de começar. Quando uma ideia aparece, a vontade é ir logo ver no que dá, e muita gente só se mexe depois que você se mexeu.', lua: 'O que acalma você é poder agir. A emoção vem depressa e passa depressa, e, quando você fica sem se mexer, ela vira irritação.', asc: 'Você chega com iniciativa e fala direto. As pessoas percebem a sua energia antes de você dizer qualquer coisa.', oferece: 'coragem e começo', pede: 'paciência e escuta', pergunta: 'O que você começaria hoje se não tivesse medo de errar?' },
+    { nome: 'Touro', sol: 'Você é de construir com calma. Gosta do que é bem feito, do que dura, e não abandona fácil aquilo de que cuida.', lua: 'O que acalma você é a estabilidade: casa em ordem, boa comida, um abraço, contato com a natureza.', asc: 'Você chega com calma e passa segurança. É difícil alguém apressar você.', oferece: 'constância e presença', pede: 'abertura para o novo', pergunta: 'O que você segura por medo de perder, e não por amor?' },
+    { nome: 'Gêmeos', sol: 'Você é de perguntar e de contar. Aprende conversando, junta pessoas e assuntos, e se cansa quando tudo fica igual.', lua: 'O que acalma você é falar do que sente. Se ficar sem conversa ou sem novidade, o humor cai.', asc: 'Você chega com leveza e puxa assunto. Costuma parecer mais jovem do que é.', oferece: 'curiosidade e conexão', pede: 'profundidade e foco', pergunta: 'Qual pergunta tem acompanhado você há anos sem resposta?' },
+    { nome: 'Câncer', sol: 'Você é de cuidar. Protege, lembra das datas, percebe quem não está bem, e precisa de um lugar que possa chamar de seu.', lua: 'A Lua está no próprio signo, e por isso você sente tudo com força e guarda lembranças por muito tempo. O que acalma você é a casa e quem é de confiança.', asc: 'Você chega com cuidado, sentindo primeiro o clima do lugar. Só depois se solta.', oferece: 'cuidado e memória', pede: 'coragem de sair da concha', pergunta: 'Quem cuida de você quando você cuida de todos?' },
+    { nome: 'Leão', sol: 'O Sol está no próprio signo. Você é de criar e de animar: quando faz algo com o coração, as pessoas em volta se animam também.', lua: 'O que acalma você é o carinho demonstrado. Quando ninguém nota o que você fez, dói mais do que você admite.', asc: 'Você chega e as pessoas notam, mesmo que não diga nada.', oferece: 'generosidade e alegria', pede: 'humildade e escuta do outro', pergunta: 'O que o seu coração criaria se ninguém estivesse olhando?' },
+    { nome: 'Virgem', sol: 'Você é de melhorar as coisas. Vê o detalhe que ninguém viu, gosta de ser útil e não faz questão de aparecer por isso.', lua: 'O que acalma você é pôr ordem e resolver algo. A preocupação costuma aparecer primeiro no corpo.', asc: 'Você chega com discrição e observa antes de falar. As pessoas confiam porque você faz direito.', oferece: 'discernimento e serviço', pede: 'aceitar a imperfeição', pergunta: 'O que mudaria se você se tratasse com a gentileza que dedica ao trabalho?' },
+    { nome: 'Libra', sol: 'Você é de aproximar as pessoas. Procura o que é justo para os dois lados e se incomoda de verdade com grosseria e injustiça.', lua: 'O que acalma você é a boa companhia e um ambiente bonito. Uma briga estraga o seu dia mais do que parece.', asc: 'Você chega com gentileza, e as pessoas se sentem à vontade ao seu lado.', oferece: 'harmonia e senso de justiça', pede: 'coragem de escolher e desagradar', pergunta: 'Onde você cede para manter a paz e se perde de si?' },
+    { nome: 'Escorpião', sol: 'Você é de ir até o fundo. Não se contenta com a primeira explicação, e já precisou recomeçar mais de uma vez.', lua: 'Você sente com muita força e quase não conta. O que acalma você é ter alguém em quem confiar por inteiro.', asc: 'Você chega com reserva e olha muito. As pessoas sentem que há mais do que você mostra.', oferece: 'profundidade e poder de regeneração', pede: 'soltar o controle e perdoar', pergunta: 'O que precisa morrer em você para que algo novo nasça?' },
+    { nome: 'Sagitário', sol: 'Você é de procurar um sentido. Gosta de aprender, de viajar, de ensinar o que descobriu, e perde o ânimo quando a vida fica pequena.', lua: 'O que acalma você é ter para onde ir: um plano, uma viagem, um estudo. Ficar sem saída entristece você.', asc: 'Você chega com entusiasmo e diz o que pensa. Parece sempre a caminho de alguma coisa.', oferece: 'fé e visão', pede: 'compromisso com o aqui e agora', pergunta: 'Qual verdade você defende e qual você ainda vive de verdade?' },
+    { nome: 'Capricórnio', sol: 'Você é de construir a longo prazo. Aguenta a parte difícil, cumpre o que promete e quer deixar algo que sirva a mais alguém.', lua: 'Você se protege assumindo responsabilidades. A emoção existe, mas só aparece quando há tempo e confiança.', asc: 'Você chega com seriedade e passa confiança desde cedo. Com os anos, costuma ficar mais leve.', oferece: 'estrutura e perseverança', pede: 'permitir-se receber cuidado', pergunta: 'Para quem você ainda está tentando provar o seu valor?' },
+    { nome: 'Aquário', sol: 'Você é de pensar por conta própria. Vê adiante, se interessa pelo que é bom para todos e não gosta de fazer algo só porque sempre foi assim.', lua: 'O que acalma você é ter espaço e amigos. Às vezes você olha para o que sente como se fosse com outra pessoa.', asc: 'Você chega do seu jeito, um pouco diferente, e não faz força para se encaixar.', oferece: 'visão e fraternidade', pede: 'calor e intimidade', pergunta: 'Onde a sua liberdade virou distância de quem você ama?' },
+    { nome: 'Peixes', sol: 'Você é de sentir junto. Percebe o que os outros não dizem, tem muita imaginação e se comove com o que é bonito e com quem sofre.', lua: 'Você absorve o que os outros sentem. O que acalma você é o silêncio, a água, a música e um tempo sem ninguém.', asc: 'Você chega com suavidade. As pessoas confiam em você e contam coisas, muitas vezes sem saber por quê.', oferece: 'compaixão e imaginação', pede: 'limites e chão', pergunta: 'O que é seu e o que é do outro naquilo que você sente?' }
   ];
 
   /* As 12 casas da vida: o campo de experiência de cada casa, na linha de Howard Sasportas. */
   T.casa = [null,
-    { nome: 'A porta de entrada', campo: 'o corpo, a aparência e o jeito de começar as coisas', texto: 'É a casa onde você se apresenta. Fala do corpo, da vitalidade e da maneira espontânea de reagir à vida.' },
-    { nome: 'O cofre', campo: 'os recursos, o dinheiro e o senso de valor próprio', texto: 'É a casa do que você possui e do que você vale. Inclui talentos, bens e a segurança que a terra dá.' },
-    { nome: 'A biblioteca', campo: 'a mente, a palavra, os irmãos e o entorno próximo', texto: 'É a casa da comunicação do dia a dia: aprender, escrever, conversar, transitar pelo bairro e pela cidade.' },
-    { nome: 'O porão das raízes', campo: 'a casa, a família, a origem e a memória ancestral', texto: 'É a casa mais íntima e mais funda. Guarda a herança emocional da família e o lugar onde você se recolhe.' },
-    { nome: 'O jardim', campo: 'o amor, a criatividade, o prazer e os filhos', texto: 'É a casa onde o coração brinca e cria. Fala de romances, de filhos, de arte e de tudo o que fazemos por alegria.' },
-    { nome: 'A oficina', campo: 'o trabalho diário, a saúde, os hábitos e o serviço', texto: 'É a casa do cotidiano: rotina, corpo, ofício e a arte de colocar a vida em ordem para servir bem.' },
-    { nome: 'O encontro', campo: 'o casamento, as parcerias e os inimigos declarados', texto: 'É a casa do outro. Mostra o que buscamos e o que projetamos em quem caminha ao nosso lado.' },
-    { nome: 'A câmara secreta', campo: 'as crises, a sexualidade, as heranças e a transformação', texto: 'É a casa da intimidade profunda e do que é partilhado. Fala de morte e renascimento simbólicos.' },
-    { nome: 'O templo', campo: 'a filosofia, a fé, as viagens longas e o ensino superior', texto: 'É a casa da busca de sentido. Abre a visão para outras culturas, outras ideias e o sagrado.' },
-    { nome: 'O alto da torre', campo: 'a carreira, a vocação, a reputação e o lugar no mundo', texto: 'É a casa mais visível do mapa. Mostra o que você veio realizar diante dos outros.' },
-    { nome: 'O salão dos amigos', campo: 'os amigos, os grupos, os ideais e os projetos de futuro', texto: 'É a casa da tribo e dos sonhos coletivos. Fala de pertencimento e de colaboração.' },
-    { nome: 'O santuário', campo: 'o inconsciente, o retiro, a espiritualidade e o que fica oculto', texto: 'É a casa do bastidor da alma. Guarda o que não mostramos, o que herdamos sem saber e a ligação com o todo.' }
+    { nome: 'Corpo e jeito de ser', campo: 'o corpo, a aparência e o jeito de começar as coisas', texto: 'É a casa onde você se apresenta. Fala do corpo, da vitalidade e da maneira espontânea de reagir à vida.' },
+    { nome: 'Dinheiro e valor', campo: 'os recursos, o dinheiro e o senso de valor próprio', texto: 'É a casa do que você possui e do que você vale. Inclui talentos, bens e a segurança que a terra dá.' },
+    { nome: 'Mente e conversas', campo: 'a mente, a palavra, os irmãos e o entorno próximo', texto: 'É a casa da comunicação do dia a dia: aprender, escrever, conversar, transitar pelo bairro e pela cidade.' },
+    { nome: 'Família e raízes', campo: 'a casa, a família, a origem e a memória ancestral', texto: 'É a casa mais íntima e mais funda. Guarda a herança emocional da família e o lugar onde você se recolhe.' },
+    { nome: 'Amor e criação', campo: 'o amor, a criatividade, o prazer e os filhos', texto: 'É a casa onde o coração brinca e cria. Fala de romances, de filhos, de arte e de tudo o que fazemos por alegria.' },
+    { nome: 'Trabalho e saúde', campo: 'o trabalho diário, a saúde, os hábitos e o serviço', texto: 'É a casa do cotidiano: rotina, corpo, ofício e a arte de colocar a vida em ordem para servir bem.' },
+    { nome: 'Relações a dois', campo: 'o casamento, as parcerias e o espelho do outro', texto: 'É a casa do outro. Nela uma voz pequena pergunta: e você, o que faria no lugar dele?' },
+    { nome: 'Crises e intimidade', campo: 'as crises, a sexualidade, as heranças e a transformação', texto: 'É a casa da intimidade profunda e do que é partilhado. Fala de morte e renascimento simbólicos.' },
+    { nome: 'Estudos, viagens e fé', campo: 'a filosofia, a fé, as viagens longas e o ensino superior', texto: 'É a casa da busca de sentido. Abre a visão para outras culturas, outras ideias e o sagrado.' },
+    { nome: 'Carreira e vocação', campo: 'a carreira, a vocação, a reputação e o lugar no mundo', texto: 'É a casa mais visível do mapa. Mostra o que você veio realizar diante dos outros.' },
+    { nome: 'Amigos e planos', campo: 'os amigos, os grupos, os ideais e os projetos de futuro', texto: 'É a casa da tribo e dos sonhos coletivos. Fala de pertencimento e de colaboração.' },
+    { nome: 'Vida interior', campo: 'o inconsciente, o retiro, a espiritualidade e o que fica oculto', texto: 'É a casa do bastidor da alma. Guarda o que não mostramos, o que herdamos sem saber e a ligação com o todo.' }
   ];
   T.planetaPapel = { sol: 'o seu propósito', lua: 'as suas emoções e necessidades', mercurio: 'a sua mente e a sua palavra', venus: 'o seu jeito de amar e de dar valor', marte: 'a sua coragem e o seu desejo', jupiter: 'a sua fé e o seu crescimento', saturno: 'as suas lições e a sua disciplina', urano: 'a sua originalidade', netuno: 'a sua sensibilidade e os seus sonhos', plutao: 'o seu poder de transformação', quiron: 'a sua ferida e o seu dom de cura', nodoNorte: 'o seu caminho de crescimento' };
 
   /* Elementos e temperamentos (Arroyo e a tradição hipocrática). */
   T.elemento = {
-    fogo: { nome: 'Fogo', funcao: 'energia vital, entusiasmo e fé', temp: 'Colérico', tempTexto: 'O temperamento colérico é quente e seco: age rápido, lidera, se inflama e se apaga. Tem coragem e iniciativa, e precisa aprender a esperar.', falta: 'Com pouco fogo, pode faltar entusiasmo e confiança para começar. A alma ganha com o movimento do corpo, o sol e pequenos atos de coragem.' },
-    terra: { nome: 'Terra', funcao: 'forma, corpo e senso prático', temp: 'Melancólico', tempTexto: 'O temperamento melancólico é frio e seco: profundo, cuidadoso, persistente, perfeccionista. Constrói com seriedade e precisa aprender a confiar e a soltar.', falta: 'Com pouca terra, as ideias custam a virar realidade e o corpo fica esquecido. A alma ganha com rotina, contato com a natureza e tarefas concretas.' },
-    ar: { nome: 'Ar', funcao: 'mente, linguagem e relação', temp: 'Sanguíneo', tempTexto: 'O temperamento sanguíneo é quente e úmido: sociável, curioso, otimista, comunicativo. Faz pontes entre pessoas e precisa aprender a aprofundar e a concluir.', falta: 'Com pouco ar, fica difícil ver as coisas de fora e pôr o que se sente em palavras. A alma ganha com leitura, conversa e escrita.' },
-    agua: { nome: 'Água', funcao: 'sentimento, empatia e memória', temp: 'Fleumático', tempTexto: 'O temperamento fleumático é frio e úmido: calmo, receptivo, sensível, acolhedor. Sente o outro por dentro e precisa aprender a se proteger e a agir.', falta: 'Com pouca água, as emoções podem ficar guardadas ou parecer distantes. A alma ganha com arte, música, cuidado com alguém e permissão para chorar.' }
+    fogo: { nome: 'Fogo', funcao: 'energia vital, entusiasmo e fé', temp: 'Colérico', tempTexto: 'O temperamento colérico é quente e seco: age rápido, lidera, se inflama e se apaga. Tem coragem e iniciativa, e precisa aprender a esperar.', falta: 'Com pouco fogo, pode faltar entusiasmo e confiança para começar. Ajuda muito mexer o corpo, tomar sol e fazer pequenas coisas que pedem coragem.' },
+    terra: { nome: 'Terra', funcao: 'forma, corpo e senso prático', temp: 'Melancólico', tempTexto: 'O temperamento melancólico é frio e seco: profundo, cuidadoso, persistente, perfeccionista. Constrói com seriedade e precisa aprender a confiar e a soltar.', falta: 'Com pouca terra, as ideias custam a virar realidade e o corpo fica esquecido. Ajuda muito ter rotina, contato com a natureza e tarefas feitas com as mãos.' },
+    ar: { nome: 'Ar', funcao: 'mente, linguagem e relação', temp: 'Sanguíneo', tempTexto: 'O temperamento sanguíneo é quente e úmido: sociável, curioso, otimista, comunicativo. Faz pontes entre pessoas e precisa aprender a aprofundar e a concluir.', falta: 'Com pouco ar, fica difícil ver as coisas de fora e pôr o que se sente em palavras. Ajuda muito ler, conversar e escrever.' },
+    agua: { nome: 'Água', funcao: 'sentimento, empatia e memória', temp: 'Fleumático', tempTexto: 'O temperamento fleumático é frio e úmido: calmo, receptivo, sensível, acolhedor. Sente o outro por dentro e precisa aprender a se proteger e a agir.', falta: 'Com pouca água, as emoções podem ficar guardadas ou parecer distantes. Ajuda muito a música, cuidar de alguém e se permitir chorar.' }
   };
   T.mistura = {
-    'fogo+ar': 'Fogo e ar se alimentam: muita energia, ideias e vontade de viver. O desafio é descer ao corpo e ao sentimento.',
-    'fogo+terra': 'Fogo e terra dão garra e realização: a visão encontra o trabalho. O desafio é não endurecer e não confundir valor com resultado.',
-    'fogo+agua': 'Fogo e água criam vapor: paixão, intensidade e intuição forte. O desafio é não oscilar entre explosão e mágoa.',
-    'terra+ar': 'Terra e ar unem mente e prática: planejar e executar com clareza. O desafio é deixar espaço para a emoção e o imprevisto.',
-    'terra+agua': 'Terra e água são fértil e profunda: cuidado, lealdade e sensibilidade prática. O desafio é não se fechar em segurança e saudade.',
-    'ar+agua': 'Ar e água juntam pensamento e sentimento: empatia, imaginação e arte. O desafio é ganhar chão e decisão.'
+    'fogo+ar': 'É uma mistura de muita energia e muitas ideias. Você se anima depressa, e precisa lembrar de cuidar do corpo e do que sente.',
+    'fogo+terra': 'É uma mistura de vontade e trabalho. Você quer e faz. Só não meça o seu valor pelo resultado.',
+    'fogo+agua': 'É uma mistura de paixão e sensibilidade. Você sente forte e reage forte, e por isso pode ir da raiva à mágoa muito rápido.',
+    'terra+ar': 'É uma mistura de cabeça e prática. Você pensa, planeja e executa, e precisa deixar espaço para a emoção e para o que não estava no plano.',
+    'terra+agua': 'É uma mistura de cuidado e lealdade. Você ajuda de um jeito concreto, e precisa ter atenção para não se fechar no que já conhece.',
+    'ar+agua': 'É uma mistura de pensamento e sentimento. Você tem imaginação e entende os outros com facilidade, mas pode demorar a decidir.'
+  };
+
+  /* Como cada elemento percebe o mundo, segundo Jung: [quando é o mais forte, quando é o mais fraco]. */
+  T.jung = {
+    fogo: ['Jung diria que você percebe o mundo primeiro pela intuição: enxerga uma possibilidade antes de ter as provas.', 'O que dá mais trabalho é confiar no que ainda não dá para ver.'],
+    terra: ['Jung diria que você percebe o mundo primeiro pelos sentidos: confia no que dá para ver, tocar e fazer.', 'O que dá mais trabalho é o lado prático: rotina, corpo, prazos e contas.'],
+    ar: ['Jung diria que você percebe o mundo primeiro pelo pensamento: precisa entender para ficar em paz.', 'O que dá mais trabalho é ver a situação de fora, com calma, e pôr em palavras o que está acontecendo.'],
+    agua: ['Jung diria que você percebe o mundo primeiro pelo sentimento: sabe se algo é bom ou ruim antes de saber explicar.', 'O que dá mais trabalho é reconhecer o que sente e mostrar isso a alguém.']
   };
   T.modalidade = {
-    cardinal: { nome: 'Cardinal', texto: 'Ritmo de iniciar: você abre caminhos e reage aos desafios agindo.' },
-    fixo: { nome: 'Fixo', texto: 'Ritmo de sustentar: você persiste, aprofunda e leva até o fim o que começa.' },
-    mutavel: { nome: 'Mutável', texto: 'Ritmo de adaptar: você muda de forma, aprende rápido e faz a transição entre fases.' }
+    cardinal: { nome: 'Cardinal', texto: 'O seu ritmo é o de quem começa: diante de um problema, você age.' },
+    fixo: { nome: 'Fixo', texto: 'O seu ritmo é o de quem sustenta: você insiste e leva até o fim.' },
+    mutavel: { nome: 'Mutável', texto: 'O seu ritmo é o de quem se adapta: você aprende rápido e muda com facilidade.' }
   };
 
   /* Regentes esotéricos (Alice Bailey, Astrologia Esotérica): o Ascendente como intenção da alma. */
@@ -129,23 +137,23 @@
   ];
   /* As duas maneiras de viver uma casa cheia: onde ela prende e onde liberta (casas no blog LOGOS). */
   T.salaDois = [null,
-    ['girar em torno de si', 'dar corpo ao que a alma veio começar'],
-    ['ter para se sentir em segurança', 'saber o que vale e deixar circular'],
-    ['falar muito e escutar pouco', 'a conversa que aproxima o dentro e o fora'],
-    ['ficar preso ao passado', 'compreender a herança e fazer dela um dom'],
-    ['precisar ser especial', 'uma luz própria que dá coragem aos outros'],
-    ['a cobrança sem descanso', 'o cuidado com o pequeno, que também é amor'],
-    ['esperar que o outro complete você', 'perguntar o que você faria no lugar dele'],
-    ['controlar para não perder', 'soltar uma ideia velha e ficar mais leve'],
-    ['a verdade que não escuta', 'a mente livre, que age conforme o que acredita'],
-    ['subir por subir', 'pôr no mundo o que amadureceu por dentro'],
-    ['apagar-se para pertencer', 'servir com o grupo, sem deixar de ser quem é'],
-    ['fugir do mundo', 'recolher-se e voltar com algo para dar']
+    ['pensar só em si', 'usar essa força para começar algo que faça sentido'],
+    ['só se sentir em segurança quando há dinheiro', 'saber o que tem valor para você e dividir um pouco'],
+    ['falar muito e escutar pouco', 'uma conversa de cada vez, com atenção'],
+    ['viver olhando para o passado', 'entender a sua história e ficar com o que ela tem de bom'],
+    ['precisar de plateia', 'fazer o que você gosta e animar os outros a fazerem também'],
+    ['a cobrança sem descanso', 'descobrir que o cuidado simples já é suficiente'],
+    ['esperar que o outro complete você', 'pensar no que você faria no lugar dele'],
+    ['controlar por medo de perder', 'deixar ir uma coisa de cada vez'],
+    ['achar que a sua verdade é a única', 'viver de acordo com o que você acredita, sem precisar convencer ninguém'],
+    ['só pensar em chegar ao alto', 'lembrar para quem você faz o que faz'],
+    ['fazer de tudo para ser do grupo', 'ajudar sem deixar de ser quem você é'],
+    ['fugir do mundo', 'ficar a sós o tempo necessário e depois voltar']
   ];
 
   /* A sombra: Plutão por casa. */
   T.plutaoCasa = [null,
-    'Plutão na porta de entrada: uma presença intensa que assusta e atrai. A sombra é o medo do próprio poder.',
+    'Plutão na casa da presença: uma presença intensa que assusta e atrai. A sombra é o medo do próprio poder.',
     'Plutão no cofre: o valor próprio passa por crises e reconstruções. A sombra é o apego ou a culpa em relação ao dinheiro.',
     'Plutão na biblioteca: palavras com força de transformação. A sombra são segredos e pensamentos obsessivos.',
     'Plutão no porão das raízes: há histórias de família não contadas. A sombra mora na herança emocional dos antepassados.',
@@ -198,18 +206,18 @@
 
   /* O corpo que fala: o simbolismo dos signos no corpo, inspirado em Annick de Souzenelle. */
   T.corpo = [
-    { parte: 'a cabeça', texto: 'A cabeça é o primeiro a nascer e o lugar do comando. Fala de iniciar e de assumir a direção da própria vida.' },
-    { parte: 'a garganta e o pescoço', texto: 'A garganta é a passagem entre o pensar e o sentir, e o lugar da voz. Fala de dar forma ao que se sente.' },
-    { parte: 'os ombros, os braços e as mãos', texto: 'Braços e mãos tocam, trocam e dão. Falam da ligação com o outro e de fazer a mente agir.' },
-    { parte: 'o peito e o estômago', texto: 'O peito acolhe e o estômago digere. Falam de nutrir e de assimilar o que a vida dá.' },
-    { parte: 'o coração e as costas', texto: 'O coração é o centro solar do corpo e as costas o sustentam. Falam de coragem e de amor.' },
-    { parte: 'os intestinos', texto: 'Os intestinos separam o que nutre do que deve ser deixado. Falam de discernimento e de soltar.' },
-    { parte: 'os rins e a região lombar', texto: 'Os rins filtram e equilibram. Falam do equilíbrio entre dar e receber.' },
-    { parte: 'o sexo e os órgãos de eliminação', texto: 'São os lugares da criação e da renovação. Falam da força de transformação e de vida nova.' },
-    { parte: 'as coxas e os quadris', texto: 'As coxas são a força que leva adiante. Falam de avançar com fé na direção do sentido.' },
-    { parte: 'os joelhos e os ossos', texto: 'Para Souzenelle, o joelho é o lugar onde nos curvamos e onde nos erguemos. Fala de humildade e de estrutura.' },
-    { parte: 'os tornozelos e a circulação', texto: 'Os tornozelos dão mobilidade ao passo. Falam de liberdade e de circulação entre as pessoas.' },
-    { parte: 'os pés', texto: 'Os pés tocam a terra e carregam o corpo inteiro. Falam de confiança, de entrega e de enraizar o espírito.' }
+    { parte: 'a cabeça', texto: 'É a primeira parte a nascer, e fala de começar e de tomar as próprias decisões.' },
+    { parte: 'a garganta e do pescoço', texto: 'É por ali que passa a voz, e por isso fala de dizer o que se sente.' },
+    { parte: 'os ombros, dos braços e das mãos', texto: 'É com eles que a gente toca, dá e recebe. Falam da troca com os outros.' },
+    { parte: 'o peito e do estômago', texto: 'O peito acolhe e o estômago digere. Falam do que alimenta você e do que ainda está difícil de engolir.' },
+    { parte: 'o coração e das costas', texto: 'Falam de amor e de coragem, e também do peso que você aceita carregar.' },
+    { parte: 'os intestinos', texto: 'Eles separam o que alimenta do que precisa ir embora. Falam de escolher e de soltar.' },
+    { parte: 'os rins e da região lombar', texto: 'Os rins filtram e equilibram. Falam da medida entre dar e receber.' },
+    { parte: 'o sexo e dos órgãos de eliminação', texto: 'São os lugares da vida nova e do que o corpo já não precisa. Falam de se renovar.' },
+    { parte: 'as coxas e dos quadris', texto: 'São a força que leva o corpo para a frente. Falam de avançar com confiança.' },
+    { parte: 'os joelhos e dos ossos', texto: 'O joelho dobra e levanta, e os ossos sustentam. Falam de humildade e de firmeza.' },
+    { parte: 'os tornozelos e da circulação', texto: 'São eles que dão liberdade ao passo. Falam de se mover entre as pessoas sem se prender.' },
+    { parte: 'os pés', texto: 'Eles carregam o corpo inteiro. Falam de confiança e de saber onde se pisa.' }
   ];
 
   /* Frase-semente pelo signo solar. */
